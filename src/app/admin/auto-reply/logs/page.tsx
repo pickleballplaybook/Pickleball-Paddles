@@ -1,0 +1,278 @@
+"use client";
+
+import { useState, useEffect, useCallback } from "react";
+import Link from "next/link";
+import { RefreshCw, RotateCcw, Wifi } from "lucide-react";
+
+type LogRow = {
+  id: string;
+  created_at: string;
+  platform: "instagram" | "facebook" | "youtube";
+  commenter_username: string | null;
+  comment_text: string | null;
+  matched_keyword: string | null;
+  reply_status: string;
+  reply_error: string | null;
+  reply_id: string | null;
+  dm_status: string;
+  dm_error: string | null;
+  dm_id: string | null;
+};
+
+const STATUS_COLOR: Record<string, string> = {
+  sent: "text-green-400 bg-green-950 border-green-800",
+  pending: "text-yellow-400 bg-yellow-950 border-yellow-800",
+  failed: "text-red-400 bg-red-950 border-red-800",
+  skipped: "text-gray-400 bg-gray-900 border-gray-700",
+  not_applicable: "text-gray-500 bg-gray-950 border-gray-800",
+};
+
+function StatusChip({ status }: { status: string }) {
+  const cls = STATUS_COLOR[status] ?? "text-gray-300 bg-gray-900 border-gray-700";
+  return (
+    <span className={`inline-block rounded border px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wide ${cls}`}>
+      {status}
+    </span>
+  );
+}
+
+function PlatformDot({ platform }: { platform: string }) {
+  const colors: Record<string, string> = {
+    instagram: "bg-pink-500",
+    facebook: "bg-blue-500",
+    youtube: "bg-red-500",
+  };
+  return (
+    <span className={`inline-block h-2 w-2 rounded-full ${colors[platform] ?? "bg-gray-500"}`} title={platform} />
+  );
+}
+
+export default function AutoReplyLogsPage() {
+  const [rows, setRows] = useState<LogRow[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [resubscribing, setResubscribing] = useState(false);
+  const [resubResult, setResubResult] = useState<string | null>(null);
+  const [retrying, setRetrying] = useState<string | null>(null);
+  const [filter, setFilter] = useState<"all" | "sent" | "failed">("all");
+
+  const load = useCallback(async () => {
+    setLoading(true);
+    try {
+      const res = await fetch("/api/admin/auto-reply/recent-logs");
+      const data = await res.json();
+      setRows(data.rows || []);
+    } finally {
+      setLoading(false);
+    }
+  }, []);
+
+  useEffect(() => { load(); }, [load]);
+
+  const resubscribe = async () => {
+    setResubscribing(true);
+    setResubResult(null);
+    try {
+      const res = await fetch("/api/admin/auto-reply/subscribe-pages", { method: "POST" });
+      const data = await res.json();
+      const fbOk = data.facebook?.results?.every((r: any) => r.ok) ?? false;
+      const igOk = data.instagram?.results?.every((r: any) => r.ok) ?? false;
+      if (fbOk && igOk) {
+        setResubResult("✓ Webhooks re-subscribed — events should now flow");
+      } else {
+        const fbFail = data.facebook?.results?.filter((r: any) => !r.ok).map((r: any) => r.page).join(", ");
+        const igFail = data.instagram?.results?.filter((r: any) => !r.ok).map((r: any) => r.ig_account).join(", ");
+        const failed = [fbFail && `FB: ${fbFail}`, igFail && `IG: ${igFail}`].filter(Boolean).join(" | ");
+        setResubResult(`⚠ Partial: ${failed || "check logs"}`);
+      }
+    } catch (e: any) {
+      setResubResult(`Error: ${e.message}`);
+    } finally {
+      setResubscribing(false);
+    }
+  };
+
+  const retry = async (logId: string) => {
+    setRetrying(logId);
+    try {
+      const res = await fetch("/api/admin/auto-reply/retry", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ log_id: logId }),
+      });
+      const data = await res.json();
+      if (data.ok) {
+        await load();
+      } else {
+        alert(`Retry failed: ${data.error || "unknown error"}`);
+      }
+    } finally {
+      setRetrying(null);
+    }
+  };
+
+  const filtered = rows.filter((r) => {
+    if (filter === "sent") return r.reply_status === "sent";
+    if (filter === "failed") return r.reply_status === "failed";
+    return true;
+  });
+
+  return (
+    <div className="min-h-screen bg-gray-950 text-white">
+      <main className="max-w-6xl mx-auto px-6 py-8 space-y-6">
+        {/* Header */}
+        <div className="flex items-center justify-between">
+          <div className="flex items-center gap-3">
+            <Link href="/admin/auto-reply" className="text-sm text-gray-400 hover:text-white">
+              ← Campaigns
+            </Link>
+            <span className="text-gray-700">/</span>
+            <h1 className="text-2xl font-bold tracking-tight">Activity Logs</h1>
+          </div>
+          <button
+            onClick={load}
+            disabled={loading}
+            className="flex items-center gap-2 rounded-xl border border-gray-700 bg-gray-900 px-3 py-2 text-sm text-gray-300 hover:bg-gray-800 disabled:opacity-50"
+          >
+            <RefreshCw className={`h-3.5 w-3.5 ${loading ? "animate-spin" : ""}`} />
+            Refresh
+          </button>
+        </div>
+
+        {/* Re-subscribe webhooks */}
+        <div className="rounded-2xl border border-gray-800 bg-gray-900 p-5">
+          <div className="flex items-start justify-between gap-4">
+            <div>
+              <div className="flex items-center gap-2 mb-1">
+                <Wifi className="h-4 w-4 text-gray-400" />
+                <span className="font-semibold text-sm">Webhook Subscriptions</span>
+              </div>
+              <p className="text-xs text-gray-400">
+                If comments aren&apos;t triggering replies, your webhook subscription may have lapsed.
+                Click to re-subscribe your FB Page and Instagram account to comment events.
+              </p>
+              {resubResult && (
+                <p className={`text-xs mt-2 font-medium ${resubResult.startsWith("✓") ? "text-green-400" : "text-amber-400"}`}>
+                  {resubResult}
+                </p>
+              )}
+            </div>
+            <button
+              onClick={resubscribe}
+              disabled={resubscribing}
+              className="shrink-0 rounded-xl bg-blue-600 hover:bg-blue-500 disabled:bg-gray-700 disabled:text-gray-500 px-4 py-2 text-sm font-bold text-white"
+            >
+              {resubscribing ? "Subscribing…" : "Re-subscribe Webhooks"}
+            </button>
+          </div>
+        </div>
+
+        {/* Filter tabs */}
+        <div className="flex items-center gap-2">
+          <div className="inline-flex bg-gray-900 border border-gray-800 rounded-xl p-1">
+            {(["all", "sent", "failed"] as const).map((f) => (
+              <button
+                key={f}
+                onClick={() => setFilter(f)}
+                className={`px-4 py-1.5 text-sm font-medium rounded-lg capitalize transition ${
+                  filter === f ? "bg-accent-500 text-black" : "text-gray-400 hover:text-white"
+                }`}
+              >
+                {f}
+                <span className="ml-1.5 text-[11px] opacity-70">
+                  {f === "all" ? rows.length : rows.filter((r) => r.reply_status === f).length}
+                </span>
+              </button>
+            ))}
+          </div>
+          <span className="text-xs text-gray-500">Last 50 events</span>
+        </div>
+
+        {/* Empty states */}
+        {loading ? (
+          <div className="text-sm text-gray-500 py-8 text-center">Loading…</div>
+        ) : rows.length === 0 ? (
+          <div className="rounded-2xl border border-dashed border-gray-700 bg-gray-900 p-10 text-center">
+            <p className="text-gray-400 font-medium mb-1">No events yet</p>
+            <p className="text-xs text-gray-500">
+              Events appear here when a comment matches a campaign keyword.
+              If you&apos;re expecting activity, click <strong>Re-subscribe Webhooks</strong> above
+              to make sure Meta is sending events to this server.
+            </p>
+          </div>
+        ) : filtered.length === 0 ? (
+          <div className="text-sm text-gray-500 py-6 text-center">No {filter} entries.</div>
+        ) : (
+          <div className="space-y-2">
+            {filtered.map((row) => (
+              <div
+                key={row.id}
+                className="rounded-xl border border-gray-800 bg-gray-900 p-4"
+              >
+                <div className="flex items-start gap-3">
+                  <PlatformDot platform={row.platform} />
+                  <div className="flex-1 min-w-0">
+                    {/* Top row: user + time */}
+                    <div className="flex items-center gap-2 flex-wrap mb-1">
+                      <span className="text-sm font-medium text-gray-200">
+                        {row.commenter_username ? `@${row.commenter_username}` : "unknown"}
+                      </span>
+                      <span className="text-xs text-gray-500">
+                        {new Date(row.created_at).toLocaleString()}
+                      </span>
+                    </div>
+
+                    {/* Comment text */}
+                    {row.comment_text && (
+                      <p className="text-sm text-gray-300 mb-1 italic truncate max-w-xl">
+                        &ldquo;{row.comment_text}&rdquo;
+                      </p>
+                    )}
+
+                    {/* Keyword hit */}
+                    {row.matched_keyword && (
+                      <span className="inline-block rounded bg-accent-500/15 border border-accent-500/30 px-2 py-0.5 text-[10px] font-mono text-accent-300 mr-2 mb-2">
+                        keyword: {row.matched_keyword}
+                      </span>
+                    )}
+
+                    {/* Statuses */}
+                    <div className="flex flex-wrap items-center gap-2 mt-1">
+                      <span className="text-[11px] text-gray-500">Reply:</span>
+                      <StatusChip status={row.reply_status} />
+                      {row.reply_error && (
+                        <span className="text-[11px] text-red-400 font-mono truncate max-w-sm" title={row.reply_error}>
+                          {row.reply_error}
+                        </span>
+                      )}
+
+                      <span className="text-[11px] text-gray-500 ml-2">DM:</span>
+                      <StatusChip status={row.dm_status} />
+                      {row.dm_error && (
+                        <span className="text-[11px] text-red-400 font-mono truncate max-w-sm" title={row.dm_error}>
+                          {row.dm_error}
+                        </span>
+                      )}
+                    </div>
+                  </div>
+
+                  {/* Retry button for failed replies */}
+                  {row.reply_status === "failed" && (
+                    <button
+                      onClick={() => retry(row.id)}
+                      disabled={retrying === row.id}
+                      className="shrink-0 flex items-center gap-1.5 rounded-lg border border-gray-700 bg-gray-800 hover:bg-gray-700 px-2.5 py-1.5 text-xs font-medium text-gray-300 disabled:opacity-50"
+                      title="Retry sending this reply"
+                    >
+                      <RotateCcw className={`h-3 w-3 ${retrying === row.id ? "animate-spin" : ""}`} />
+                      Retry
+                    </button>
+                  )}
+                </div>
+              </div>
+            ))}
+          </div>
+        )}
+      </main>
+    </div>
+  );
+}

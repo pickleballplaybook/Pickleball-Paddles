@@ -87,12 +87,15 @@ export async function userAlreadyTriggered(
   platform: Platform,
   commenterId: string
 ): Promise<boolean> {
+  // Only count rows where the reply was actually sent — a failed/pending row
+  // means the reply never reached the user, so they should be retried.
   const { data, error } = await supabase
     .from("auto_reply_logs")
     .select("id")
     .eq("campaign_id", campaignId)
     .eq("platform", platform)
     .eq("commenter_id", commenterId)
+    .eq("reply_status", "sent")
     .limit(1);
 
   if (error) {
