@@ -786,8 +786,8 @@ function CompDifferenceSlide({ slide, paletteA, paletteB, paletteC }: { slide: E
       {/* Main content — text left, image right */}
       <div style={{ flex: 1, display: "flex", overflow: "hidden" }}>
         {/* Text */}
-        <div style={{ flex: "0 0 38%", minWidth: 0, display: "flex", flexDirection: "column", justifyContent: "center", padding: "0 8px 0 16px", overflow: "hidden" }}>
-          <p style={{ color: t.text, fontWeight: 900, fontSize: "20px", lineHeight: 1.05, marginBottom: "8px", letterSpacing: "-0.02em", textTransform: "uppercase" }}>
+        <div style={{ flex: "0 0 46%", minWidth: 0, display: "flex", flexDirection: "column", justifyContent: "center", padding: "0 8px 0 14px", overflow: "hidden" }}>
+          <p style={{ color: t.text, fontWeight: 900, fontSize: "17px", lineHeight: 1.05, marginBottom: "8px", letterSpacing: "-0.02em", textTransform: "uppercase" }}>
             {slide.headline}
           </p>
           {slide.subtext && (
@@ -797,7 +797,7 @@ function CompDifferenceSlide({ slide, paletteA, paletteB, paletteC }: { slide: E
           )}
         </div>
         {/* Paddle image */}
-        <div style={{ flex: "0 0 62%", display: "flex", alignItems: "center", justifyContent: "center", padding: "6px 8px 6px 0" }}>
+        <div style={{ flex: "0 0 54%", display: "flex", alignItems: "center", justifyContent: "center", padding: "6px 8px 6px 0" }}>
           {slide.imageUrl && (
             // eslint-disable-next-line @next/next/no-img-element
             <img src={slide.imageUrl} alt="" crossOrigin="anonymous"
