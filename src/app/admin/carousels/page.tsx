@@ -53,6 +53,28 @@ function rgbToHsl(r: number, g: number, b: number): [number, number, number] {
   return [h * 360, s * 100, l * 100];
 }
 
+// Ordered by visual distinctiveness — used as fallback when two accent colors are too similar
+const CONTRAST_PALETTE = ["#f97316", "#a855f7", "#4ade80", "#ef4444", "#facc15", "#06b6d4", "#ec4899"];
+
+function colorDistance(hexA: string, hexB: string): number {
+  try {
+    const a = hexToRgb(hexA), b = hexToRgb(hexB);
+    return Math.sqrt((a.r - b.r) ** 2 + (a.g - b.g) ** 2 + (a.b - b.b) ** 2);
+  } catch { return 999; }
+}
+
+// If B is too similar to A (distance < 80 out of max ~441), pick the CONTRAST_PALETTE
+// color with the greatest distance from A. Otherwise return B unchanged.
+function resolveContrastAccent(hexA: string, hexB: string): string {
+  if (colorDistance(hexA, hexB) >= 80) return hexB;
+  let best = CONTRAST_PALETTE[0], bestDist = 0;
+  for (const c of CONTRAST_PALETTE) {
+    const d = colorDistance(hexA, c);
+    if (d > bestDist) { bestDist = d; best = c; }
+  }
+  return best;
+}
+
 async function extractPaddleColors(imageUrl: string): Promise<{ bg: string; accent: string } | null> {
   try {
     const img = document.createElement("img");
@@ -457,7 +479,7 @@ function CompCoverSlide({ slide, paletteA, paletteB, paletteC }: { slide: Extrac
   const bgA = paletteA?.bg ?? PB_NAVY;
   const bgB = paletteB?.bg ?? "#1a1a2e";
   const accentA = paletteA?.accent ?? PB_RED;
-  const accentB = paletteB?.accent ?? "#FF6B35";
+  const accentB = resolveContrastAccent(accentA, paletteB?.accent ?? "#FF6B35");
   const accentC = paletteC?.accent ?? "#818cf8";
   const overlayBg = bgA;
   const isThree = !!slide.paddleNameC;
@@ -551,7 +573,7 @@ function CompCoverSlide({ slide, paletteA, paletteB, paletteC }: { slide: Extrac
 
 function CompSpecsSlide({ slide, paletteA, paletteB, paletteC }: { slide: Extract<ComparisonSlide, { type: "comp-specs" }>; paletteA?: { bg: string; accent: string }; paletteB?: { bg: string; accent: string }; paletteC?: { bg: string; accent: string } }) {
   const t = getWhiteTheme(paletteA?.accent ?? PB_RED);
-  const accentB = paletteB?.accent ?? "#FF6B35";
+  const accentB = resolveContrastAccent(paletteA?.accent ?? PB_RED, paletteB?.accent ?? "#FF6B35");
   const accentC = paletteC?.accent ?? "#818cf8";
   const isThree = !!slide.paddleNameC;
 
@@ -661,7 +683,7 @@ function CompSpecsSlide({ slide, paletteA, paletteB, paletteC }: { slide: Extrac
 
 function CompFeelSlide({ slide, paletteA, paletteB, paletteC }: { slide: Extract<ComparisonSlide, { type: "comp-feel" }>; paletteA?: { bg: string; accent: string }; paletteB?: { bg: string; accent: string }; paletteC?: { bg: string; accent: string } }) {
   const t = getWhiteTheme(paletteA?.accent ?? PB_RED);
-  const accentB = paletteB?.accent ?? "#FF6B35";
+  const accentB = resolveContrastAccent(paletteA?.accent ?? PB_RED, paletteB?.accent ?? "#FF6B35");
   const accentC = paletteC?.accent ?? "#818cf8";
 
   const dotLeftA = `${10 + ((slide.feelXA + 1) / 2) * 80}%`;
@@ -727,7 +749,7 @@ function CompFeelSlide({ slide, paletteA, paletteB, paletteC }: { slide: Extract
 
 function CompDifferenceSlide({ slide, paletteA, paletteB, paletteC }: { slide: Extract<ComparisonSlide, { type: "comp-difference" }>; paletteA?: { bg: string; accent: string }; paletteB?: { bg: string; accent: string }; paletteC?: { bg: string; accent: string } }) {
   const t = getWhiteTheme(paletteA?.accent ?? PB_RED);
-  const accentB = paletteB?.accent ?? "#FF6B35";
+  const accentB = resolveContrastAccent(paletteA?.accent ?? PB_RED, paletteB?.accent ?? "#FF6B35");
   const accentC = paletteC?.accent ?? "#818cf8";
   const winnerName = slide.winner === "A" ? slide.paddleNameA : slide.winner === "B" ? slide.paddleNameB : slide.winner === "C" ? (slide.paddleNameC ?? null) : null;
   const winnerAccent = slide.winner === "A" ? t.accent : slide.winner === "B" ? accentB : slide.winner === "C" ? accentC : null;
@@ -779,7 +801,7 @@ function CompDifferenceSlide({ slide, paletteA, paletteB, paletteC }: { slide: E
 
 function CompVerdictSlide({ slide, paletteA, paletteB, paletteC }: { slide: Extract<ComparisonSlide, { type: "comp-verdict" }>; paletteA?: { bg: string; accent: string }; paletteB?: { bg: string; accent: string }; paletteC?: { bg: string; accent: string } }) {
   const t = getWhiteTheme(paletteA?.accent ?? PB_RED);
-  const accentB = paletteB?.accent ?? "#FF6B35";
+  const accentB = resolveContrastAccent(paletteA?.accent ?? PB_RED, paletteB?.accent ?? "#FF6B35");
   const accentC = paletteC?.accent ?? "#818cf8";
   const isThree = !!slide.cForWho;
   const imgHeight = isThree ? "100px" : "140px";
@@ -847,7 +869,7 @@ function CompVerdictSlide({ slide, paletteA, paletteB, paletteC }: { slide: Extr
 
 function CompDiscountSlide({ slide, paletteA, paletteB, paletteC }: { slide: Extract<ComparisonSlide, { type: "comp-discount" }>; paletteA?: { bg: string; accent: string }; paletteB?: { bg: string; accent: string }; paletteC?: { bg: string; accent: string } }) {
   const t = getWhiteTheme(paletteA?.accent ?? PB_RED);
-  const accentB = paletteB?.accent ?? "#FF6B35";
+  const accentB = resolveContrastAccent(paletteA?.accent ?? PB_RED, paletteB?.accent ?? "#FF6B35");
   const accentC = paletteC?.accent ?? "#818cf8";
   const hasC = !!slide.paddleNameC;
   const allSame = slide.discountA && slide.discountA === slide.discountB && (!hasC || slide.discountA === slide.discountC);
@@ -1963,7 +1985,7 @@ function ComparisonCarouselCard({ carousel, onUpdate, onDelete }: {
           {editing && currentSlide?.type === "comp-feel" && (() => {
             const hasC = currentSlide.feelXC != null;
             const accentA = carousel.paletteA?.accent ?? PB_RED;
-            const accentB = carousel.paletteB?.accent ?? "#FF6B35";
+            const accentB = resolveContrastAccent(accentA, carousel.paletteB?.accent ?? "#FF6B35");
             const accentC = carousel.paletteC?.accent ?? "#818cf8";
             return (
               <div className="w-full flex flex-col gap-2 px-1">
