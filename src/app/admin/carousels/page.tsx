@@ -349,7 +349,7 @@ function TipSlide({ slide }: { slide: Extract<Slide, { type: "tip" }> }) {
             {slide.title}
           </p>
           {/* No overflow:hidden — the card itself clips at 338px; text is always fully visible */}
-          <p style={{ color: "rgba(255,255,255,0.65)", fontSize: "12px", lineHeight: 1.5, flex: 1 }}>
+          <p style={{ color: "rgba(255,255,255,0.65)", fontSize: "13.5px", lineHeight: 1.5, flex: 1 }}>
             {slide.body}
           </p>
           <LogoFooter />
@@ -374,7 +374,7 @@ function TipSlide({ slide }: { slide: Extract<Slide, { type: "tip" }> }) {
         <p style={{ color: "#fff", fontWeight: 900, fontSize: "18px", textTransform: "uppercase", lineHeight: 1.2, marginBottom: "8px" }}>
           {slide.title}
         </p>
-        <p style={{ color: "rgba(255,255,255,0.65)", fontSize: "13px", lineHeight: 1.55, flex: 1 }}>
+        <p style={{ color: "rgba(255,255,255,0.65)", fontSize: "14.5px", lineHeight: 1.55, flex: 1 }}>
           {slide.body}
         </p>
         <LogoFooter />
@@ -392,7 +392,7 @@ function TipSlide({ slide }: { slide: Extract<Slide, { type: "tip" }> }) {
         <p style={{ color: "#fff", fontWeight: 900, fontSize: "19px", textTransform: "uppercase", lineHeight: 1.2, marginBottom: "10px" }}>
           {slide.title}
         </p>
-        <p style={{ color: "rgba(255,255,255,0.65)", fontSize: "13px", lineHeight: 1.55, flex: 1 }}>
+        <p style={{ color: "rgba(255,255,255,0.65)", fontSize: "14.5px", lineHeight: 1.55, flex: 1 }}>
           {slide.body}
         </p>
         <LogoFooter />
@@ -410,7 +410,7 @@ function TipSlide({ slide }: { slide: Extract<Slide, { type: "tip" }> }) {
           {slide.title}
         </p>
         <div style={{ width: "24px", height: "2px", background: "#defa32", borderRadius: "1px", marginBottom: "12px", flexShrink: 0 }} />
-        <p style={{ color: "rgba(255,255,255,0.65)", fontSize: "13px", lineHeight: 1.55, flex: 1 }}>
+        <p style={{ color: "rgba(255,255,255,0.65)", fontSize: "14.5px", lineHeight: 1.55, flex: 1 }}>
           {slide.body}
         </p>
         <LogoFooter />
@@ -429,7 +429,7 @@ function TipSlide({ slide }: { slide: Extract<Slide, { type: "tip" }> }) {
           {slide.title}
         </p>
         <div style={{ width: "20px", height: "2px", background: "#defa32", borderRadius: "1px", marginBottom: "10px", flexShrink: 0 }} />
-        <p style={{ color: "rgba(255,255,255,0.65)", fontSize: "13px", lineHeight: 1.55, flex: 1 }}>
+        <p style={{ color: "rgba(255,255,255,0.65)", fontSize: "14.5px", lineHeight: 1.55, flex: 1 }}>
           {slide.body}
         </p>
         <div style={{ display: "flex", alignItems: "center", gap: "5px", marginTop: "10px" }}>
@@ -467,7 +467,7 @@ function CtaSlide({ slide: _ }: { slide: Extract<Slide, { type: "cta" }> }) {
           APP
         </p>
         <p style={{
-          color: "rgba(255,255,255,0.65)", fontWeight: 500, fontSize: "13px",
+          color: "rgba(255,255,255,0.65)", fontWeight: 500, fontSize: "14.5px",
           lineHeight: 1.45, textAlign: "center", maxWidth: "220px",
         }}>
           to get a free personalized drill plan for the next 7 days
@@ -791,18 +791,10 @@ function CompDifferenceSlide({ slide, paletteA, paletteB, paletteC }: { slide: E
             {slide.headline}
           </p>
           {slide.subtext && (
-            <p style={{ color: t.textSub, fontSize: "11px", lineHeight: 1.5, marginBottom: "14px" }}>
+            <p style={{ color: t.textSub, fontSize: "12.5px", lineHeight: 1.5, marginBottom: "14px" }}>
               {slide.subtext}
             </p>
           )}
-          {winnerName && winnerAccent ? (
-            <div>
-              <p style={{ color: t.textMuted, fontSize: "6.5px", fontWeight: 800, textTransform: "uppercase", letterSpacing: "0.14em", marginBottom: "4px" }}>WINNER</p>
-              <div style={{ display: "block", background: winnerAccent, borderRadius: "6px", padding: "4px 10px" }}>
-                <span style={{ color: accentTextColor(winnerAccent), fontSize: "8px", fontWeight: 800, textTransform: "uppercase", letterSpacing: "0.08em" }}>{winnerName}</span>
-              </div>
-            </div>
-          ) : null}
         </div>
         {/* Paddle image */}
         <div style={{ flex: "0 0 62%", display: "flex", alignItems: "center", justifyContent: "center", padding: "6px 8px 6px 0" }}>
@@ -828,7 +820,7 @@ function CompVerdictSlide({ slide, paletteA, paletteB, paletteC }: { slide: Extr
   const isThree = !!slide.cForWho;
   const imgHeight = isThree ? "100px" : "140px";
   const nameFontSize = isThree ? "6px" : "7px";
-  const textFontSize = isThree ? "8px" : "9px";
+  const textFontSize = isThree ? "9.5px" : "10.5px";
   const colPad = isThree ? "5px" : "10px";
 
   return (
@@ -1000,7 +992,7 @@ function CompYouTubeSlide({ slide, paletteA }: { slide: Extract<ComparisonSlide,
           <span style={{ color: t.accent, fontSize: "16px", fontWeight: 900 }}>→</span>
         </div>
         <div style={{ display: "inline-block", border: `1px solid ${t.chipBorder}`, borderRadius: "10px", padding: "6px 14px", background: t.chipBg, textAlign: "center" }}>
-          <p style={{ color: t.textSub, fontSize: "9px", lineHeight: 1.4, fontWeight: 500 }}>{slide.subtext}</p>
+          <p style={{ color: t.textSub, fontSize: "10.5px", lineHeight: 1.4, fontWeight: 500 }}>{slide.subtext}</p>
         </div>
         <div style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: "5px", marginTop: "8px" }}>
           {pbUrlBadge(t)}
@@ -1052,7 +1044,7 @@ function PaddleCoverSlide({ slide, coverLabel, palette }: { slide: Extract<Paddl
         <p style={{ color: t.text, fontWeight: 900, fontSize: "24px", lineHeight: 1.1, marginBottom: "5px", letterSpacing: "-0.02em", textTransform: "uppercase" }}>
           {slide.paddleName}
         </p>
-        <p style={{ color: t.textSub, fontSize: "11.5px", lineHeight: 1.4, marginBottom: "12px", opacity: 0.85 }}>
+        <p style={{ color: t.textSub, fontSize: "13px", lineHeight: 1.4, marginBottom: "12px", opacity: 0.85 }}>
           {slide.tagline}
         </p>
         <div style={{ display: "flex", alignItems: "center", gap: "5px" }}>
@@ -1179,7 +1171,7 @@ function PaddleFeelSlide({ slide, palette }: { slide: Extract<PaddleSlide, { typ
         {/* Feel description */}
         <div style={{ marginTop: "12px", textAlign: "center", padding: "0 4px" }}>
           <p style={{ color: t.text, fontWeight: 900, fontSize: "15px", letterSpacing: "-0.01em", marginBottom: "4px", textTransform: "uppercase" }}>{feelLabel}</p>
-          <p style={{ color: t.textSub, fontSize: "10px", lineHeight: 1.5, opacity: 0.72 }}>{feelDetail}</p>
+          <p style={{ color: t.textSub, fontSize: "11.5px", lineHeight: 1.5, opacity: 0.72 }}>{feelDetail}</p>
         </div>
       </div>
       {/* Footer */}
@@ -1218,7 +1210,7 @@ function PaddlePerformanceSlide({ slide, palette }: { slide: Extract<PaddleSlide
       <div style={{ position: "absolute", bottom: "14px", left: "16px", right: "16px" }}>
         <p style={{ color: t.text, fontWeight: 900, fontSize: "26px", lineHeight: 1.05, marginBottom: "7px", letterSpacing: "-0.02em", textTransform: "uppercase" }}>{slide.headline}</p>
         {slide.subtext && (
-          <p style={{ color: t.textSub, fontSize: "13px", lineHeight: 1.45, marginBottom: "10px" }}>{slide.subtext}</p>
+          <p style={{ color: t.textSub, fontSize: "14.5px", lineHeight: 1.45, marginBottom: "10px" }}>{slide.subtext}</p>
         )}
         {!slide.subtext && <div style={{ marginBottom: "10px" }} />}
         {pbUrlBadge(t)}
@@ -1267,7 +1259,7 @@ function PaddleYouTubeSlide({ slide, palette }: { slide: Extract<PaddleSlide, { 
         </div>
 
         <div style={{ display: "inline-block", border: `1px solid ${t.chipBorder}`, borderRadius: "10px", padding: "6px 14px", background: t.chipBg, textAlign: "center" }}>
-          <p style={{ color: t.textSub, fontSize: "9px", lineHeight: 1.4, fontWeight: 500 }}>
+          <p style={{ color: t.textSub, fontSize: "10.5px", lineHeight: 1.4, fontWeight: 500 }}>
             comment <span style={{ color: t.text, fontWeight: 900, letterSpacing: "0.04em" }}>YOUTUBE</span>
           </p>
           <p style={{ color: t.textMuted, fontSize: "8px", lineHeight: 1.3 }}>and we&apos;ll send you the link</p>
