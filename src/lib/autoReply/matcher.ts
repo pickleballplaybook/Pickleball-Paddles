@@ -107,12 +107,16 @@ export async function userAlreadyTriggered(
 }
 
 /**
- * Render templates: replace {{name}} tokens.
+ * Render templates: replace name/username placeholder tokens.
+ * Supports: {{name}}, {name}, {{username}}, {username}, {{first_name}}, {first_name}
+ * All are replaced with the commenter's first name / username.
  */
 export function renderTemplate(
   template: string | null | undefined,
   vars: { name?: string }
 ): string {
   if (!template) return "";
-  return template.replace(/\{\{\s*name\s*\}\}/g, vars.name?.split(" ")[0] || "there");
+  const display = vars.name?.split(" ")[0] || "there";
+  return template
+    .replace(/\{\{?\s*(?:name|username|first_name)\s*\}?\}/g, display);
 }

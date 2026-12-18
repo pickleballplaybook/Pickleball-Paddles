@@ -303,7 +303,7 @@ export function CampaignForm({
           </Section>
 
           <Section title="Public reply (posted as a comment)">
-            <Field label="Reply text" hint="Use {{name}} to insert the commenter's name.">
+            <Field label="Reply text" hint="Use {{name}} or {username} to insert the commenter's name.">
               <textarea
                 value={form.reply_text}
                 onChange={(e) => update("reply_text", e.target.value)}
@@ -322,7 +322,7 @@ export function CampaignForm({
             )}
             {dmCapable && (
               <>
-                <Field label="DM text" hint="Use {{name}} to personalize.">
+                <Field label="DM text" hint="Use {{name}} or {username} to personalize.">
                   <textarea
                     value={form.dm_text ?? ""}
                     onChange={(e) => update("dm_text", e.target.value)}
