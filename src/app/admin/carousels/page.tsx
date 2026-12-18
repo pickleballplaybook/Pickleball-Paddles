@@ -63,16 +63,38 @@ function colorDistance(hexA: string, hexB: string): number {
   } catch { return 999; }
 }
 
-// If B is too similar to A (distance < 80 out of max ~441), pick the CONTRAST_PALETTE
-// color with the greatest distance from A. Otherwise return B unchanged.
+// If B is too similar to A, try a much lighter or darker shade of the same hue first.
+// Only fall back to CONTRAST_PALETTE if same-hue variants are still too similar.
 function resolveContrastAccent(hexA: string, hexB: string): string {
   if (colorDistance(hexA, hexB) >= 80) return hexB;
+  try {
+    const { r, g, b } = hexToRgb(hexA);
+    const [h, s] = rgbToHsl(r, g, b);
+    const dark  = hslToHex(h, Math.min(s + 15, 90), 22);
+    const light = hslToHex(h, Math.max(s - 15, 50), 78);
+    const darkDist  = colorDistance(hexA, dark);
+    const lightDist = colorDistance(hexA, light);
+    const best = darkDist >= lightDist ? dark : light;
+    if (colorDistance(hexA, best) >= 60) return best;
+  } catch { /* fall through */ }
   let best = CONTRAST_PALETTE[0], bestDist = 0;
   for (const c of CONTRAST_PALETTE) {
     const d = colorDistance(hexA, c);
     if (d > bestDist) { bestDist = d; best = c; }
   }
   return best;
+}
+
+// Returns the distinctive part of `name` relative to `otherName`.
+// E.g. "J2CR M105 Crystal Blue Long Handle" vs "J2CR M105 Crystal Blue" → "Long Handle".
+// If `name` has no suffix beyond the common prefix, returns "Standard".
+function distinguishName(name: string, otherName: string): string {
+  if (name === otherName) return name;
+  let i = 0;
+  const shorter = Math.min(name.length, otherName.length);
+  while (i < shorter && name[i] === otherName[i]) i++;
+  const suffix = name.slice(i).trim();
+  return suffix || "Standard";
 }
 
 async function extractPaddleColors(imageUrl: string): Promise<{ bg: string; accent: string } | null> {
@@ -725,9 +747,9 @@ function CompFeelSlide({ slide, paletteA, paletteB, paletteC }: { slide: Extract
         {/* Legend */}
         <div style={{ marginTop: "10px", display: "flex", gap: "10px", alignItems: "center", flexWrap: "wrap", justifyContent: "center" }}>
           {[
-            { name: slide.paddleNameA, label: slide.feelLabelA, color: t.accent },
-            { name: slide.paddleNameB, label: slide.feelLabelB, color: accentB },
-            ...(slide.paddleNameC ? [{ name: slide.paddleNameC, label: slide.feelLabelC ?? "", color: accentC }] : []),
+            { name: distinguishName(slide.paddleNameA, slide.paddleNameB), label: slide.feelLabelA, color: t.accent },
+            { name: distinguishName(slide.paddleNameB, slide.paddleNameA), label: slide.feelLabelB, color: accentB },
+            ...(slide.paddleNameC ? [{ name: distinguishName(slide.paddleNameC, slide.paddleNameA), label: slide.feelLabelC ?? "", color: accentC }] : []),
           ].map(({ name, label, color }) => (
             <div key={name} style={{ display: "flex", alignItems: "center", gap: "5px" }}>
               <div style={{ width: "10px", height: "10px", borderRadius: "50%", background: color, flexShrink: 0 }} />
@@ -2058,7 +2080,7 @@ function ComparisonCarouselCard({ carousel, onUpdate, onDelete }: {
                 </div>
                 {/* Legend */}
                 <div style={{ display: "flex", gap: "10px", flexWrap: "wrap" }}>
-                  {[{ label: carousel.paddleNameA, color: accentA }, { label: carousel.paddleNameB, color: accentB }, ...(hasC ? [{ label: carousel.paddleNameC ?? "C", color: accentC }] : [])].map(({ label, color }) => (
+                  {[{ label: distinguishName(carousel.paddleNameA ?? "", carousel.paddleNameB ?? ""), color: accentA }, { label: distinguishName(carousel.paddleNameB ?? "", carousel.paddleNameA ?? ""), color: accentB }, ...(hasC ? [{ label: distinguishName(carousel.paddleNameC ?? "C", carousel.paddleNameA ?? ""), color: accentC }] : [])].map(({ label, color }) => (
                     <div key={label} style={{ display: "flex", alignItems: "center", gap: "5px" }}>
                       <div style={{ width: "8px", height: "8px", borderRadius: "50%", background: color, flexShrink: 0 }} />
                       <span style={{ color: "rgba(255,255,255,0.5)", fontSize: "9px", fontWeight: 600, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis", maxWidth: "80px" }}>{label}</span>
