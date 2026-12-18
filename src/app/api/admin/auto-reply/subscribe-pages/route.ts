@@ -34,10 +34,16 @@ export async function POST(_req: NextRequest) {
   const APP_SECRET = process.env.META_APP_SECRET;
   const VERIFY_TOKEN = process.env.META_WEBHOOK_VERIFY_TOKEN;
 
-  const appLevelResults: Array<{ object: string; ok: boolean; body?: any }> = [];
+  const appLevelResults: Array<{ object: string; ok: boolean; body?: any; used_oauth_secret?: boolean }> = [];
+
+  // Also try the OAuth app secret as a fallback — some setups have two Meta apps
+  // (one for OAuth page connections, one for webhooks) with different secrets.
+  const APP_SECRET_OAUTH = process.env.META_APP_SECRET_OAUTH || process.env.META_OAUTH_APP_SECRET;
 
   if (APP_ID && APP_SECRET && VERIFY_TOKEN) {
+    // Try main secret first; if it fails with an auth error, retry with the OAuth secret.
     const appToken = `${APP_ID}|${APP_SECRET}`;
+    const appTokenOauth = APP_SECRET_OAUTH ? `${APP_ID}|${APP_SECRET_OAUTH}` : null;
     for (const { object, fields } of [
       { object: "instagram", fields: "comments,messages" },
       { object: "page",      fields: "feed" },
@@ -56,9 +62,32 @@ export async function POST(_req: NextRequest) {
           body: body.toString(),
         });
         const data = await res.json().catch(() => ({}));
-        appLevelResults.push({ object, ok: !!(res.ok || data?.success), body: data });
-        if (!res.ok && !data?.success) {
-          console.error(`[subscribe-pages] app-level ${object} subscription failed:`, data);
+        const authFailed = data?.error?.code === 190 || data?.error?.type === "OAuthException";
+
+        // If main secret failed with an auth error, retry with the OAuth secret
+        if (authFailed && appTokenOauth) {
+          const body2 = new URLSearchParams({
+            object,
+            callback_url: CALLBACK_URL,
+            fields,
+            verify_token: VERIFY_TOKEN,
+            access_token: appTokenOauth,
+          });
+          const res2 = await fetch(`${GRAPH}/${APP_ID}/subscriptions`, {
+            method: "POST",
+            headers: { "Content-Type": "application/x-www-form-urlencoded" },
+            body: body2.toString(),
+          });
+          const data2 = await res2.json().catch(() => ({}));
+          appLevelResults.push({ object, ok: !!(res2.ok || data2?.success), body: data2, used_oauth_secret: true });
+          if (!res2.ok && !data2?.success) {
+            console.error(`[subscribe-pages] app-level ${object} subscription failed (both secrets):`, data2);
+          }
+        } else {
+          appLevelResults.push({ object, ok: !!(res.ok || data?.success), body: data });
+          if (!res.ok && !data?.success) {
+            console.error(`[subscribe-pages] app-level ${object} subscription failed:`, data);
+          }
         }
       } catch (err: any) {
         appLevelResults.push({ object, ok: false, body: { error: String(err) } });

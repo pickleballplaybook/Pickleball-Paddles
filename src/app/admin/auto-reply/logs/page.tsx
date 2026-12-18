@@ -306,14 +306,22 @@ export default function AutoReplyLogsPage() {
                   subStatus.app_level.data.length === 0 ? (
                     <p className="text-red-400">⚠ No app-level subscriptions found — click Re-subscribe Webhooks</p>
                   ) : (
-                    subStatus.app_level.data.map((s: any, i: number) => (
-                      <p key={i} className={s.active ? "text-green-400" : "text-amber-400"}>
-                        {s.active ? "✓" : "○"} {s.object} → fields: [{(s.fields || []).join(", ")}] | url: {s.callback_url}
-                      </p>
-                    ))
+                    subStatus.app_level.data.map((s: any, i: number) => {
+                      // Meta returns fields as [{name, version}] objects
+                      const fieldNames = (s.fields || []).map((f: any) => f.name || String(f)).join(", ");
+                      return (
+                        <p key={i} className={s.active ? "text-green-400" : "text-amber-400"}>
+                          {s.active ? "✓" : "○"} {s.object} → fields: [{fieldNames}] | url: {s.callback_url}
+                        </p>
+                      );
+                    })
                   )
                 ) : (
-                  <p className="text-red-400">{subStatus.app_level?.error || JSON.stringify(subStatus.app_level)}</p>
+                  <p className="text-red-400">
+                    {subStatus.app_level?.error?.message
+                      || subStatus.app_level?.message
+                      || (typeof subStatus.app_level === "string" ? subStatus.app_level : JSON.stringify(subStatus.app_level))}
+                  </p>
                 )}
               </div>
 

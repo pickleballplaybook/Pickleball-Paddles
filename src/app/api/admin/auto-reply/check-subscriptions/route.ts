@@ -28,14 +28,26 @@ export async function GET(req: NextRequest) {
   // -------------------------------------------------------------------------
   // 1. App-level subscription state
   // -------------------------------------------------------------------------
+  const APP_SECRET_OAUTH = process.env.META_APP_SECRET_OAUTH || process.env.META_OAUTH_APP_SECRET;
+
   let appLevel: any = { error: "META_APP_ID or META_APP_SECRET not set" };
   if (APP_ID && APP_SECRET) {
-    const appToken = `${APP_ID}|${APP_SECRET}`;
-    try {
-      const res = await fetch(`${GRAPH}/${APP_ID}/subscriptions?access_token=${encodeURIComponent(appToken)}`);
-      appLevel = await res.json().catch(() => ({ error: "non-json response" }));
-    } catch (err: any) {
-      appLevel = { error: String(err) };
+    // Try main secret; fall back to OAuth secret if auth fails
+    for (const secret of [APP_SECRET, APP_SECRET_OAUTH].filter(Boolean)) {
+      const appToken = `${APP_ID}|${secret}`;
+      try {
+        const res = await fetch(`${GRAPH}/${APP_ID}/subscriptions?access_token=${encodeURIComponent(appToken)}`);
+        const data = await res.json().catch(() => ({ error: "non-json response" }));
+        const authFailed = data?.error?.code === 190 || data?.error?.type === "OAuthException";
+        if (!authFailed || secret === APP_SECRET_OAUTH) {
+          appLevel = data;
+          break;
+        }
+        // auth failed with main secret — try next
+      } catch (err: any) {
+        appLevel = { error: String(err) };
+        break;
+      }
     }
   }
 
