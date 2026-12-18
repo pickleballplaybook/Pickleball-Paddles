@@ -79,21 +79,27 @@ export default function AutoReplyLogsPage() {
       const data = await res.json();
       const fbResults: any[] = data.facebook?.results || [];
       const igResults: any[] = data.instagram?.results || [];
-      const allOk = [...fbResults, ...igResults].every((r) => r.ok);
+      const dbErrors: string[] = data.db_errors || [];
+      const debug = data.debug || {};
+      const total = fbResults.length + igResults.length;
+      const allOk = total > 0 && [...fbResults, ...igResults].every((r) => r.ok);
 
-      if (allOk && (fbResults.length + igResults.length) > 0) {
+      if (dbErrors.length > 0) {
+        setResubResult(`⚠ Database error — could not read connections`);
+        setResubDetails(dbErrors);
+      } else if (total === 0) {
+        setResubResult(`⚠ No active connections in database (FB: ${debug.fb_connections_found ?? 0}, IG: ${debug.ig_connections_found ?? 0}) — reconnect from Connections page`);
+      } else if (allOk) {
         setResubResult("✓ Webhooks re-subscribed — events should now flow");
-      } else if (fbResults.length + igResults.length === 0) {
-        setResubResult("⚠ No connected accounts found — reconnect from Connections page");
       } else {
         const failed = [...fbResults, ...igResults].filter((r) => !r.ok);
         const details = failed.map((r) => {
           const name = r.page || r.ig_account || r.page_id || r.ig_id || "unknown";
-          const errMsg = r.body?.error?.message || JSON.stringify(r.body).slice(0, 120);
+          const errMsg = r.body?.error?.message || JSON.stringify(r.body).slice(0, 150);
           return `${name}: ${errMsg}`;
         });
         const ok = [...fbResults, ...igResults].filter((r) => r.ok).length;
-        setResubResult(`⚠ ${ok}/${fbResults.length + igResults.length} subscriptions succeeded`);
+        setResubResult(`⚠ ${ok}/${total} subscriptions succeeded`);
         setResubDetails(details);
       }
     } catch (e: any) {
