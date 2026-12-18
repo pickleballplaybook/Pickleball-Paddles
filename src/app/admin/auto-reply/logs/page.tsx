@@ -549,8 +549,8 @@ export default function AutoReplyLogsPage() {
                     </div>
                   </div>
 
-                  {/* Retry button for failed replies */}
-                  {row.reply_status === "failed" && (
+                  {/* Retry button for failed or stuck-pending replies */}
+                  {(row.reply_status === "failed" || row.reply_status === "pending") && (
                     <button
                       onClick={() => retry(row.id)}
                       disabled={retrying === row.id}
