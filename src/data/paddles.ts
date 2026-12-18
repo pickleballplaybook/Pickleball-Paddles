@@ -6492,10 +6492,11 @@ addedAt: "2026-12-07",
     price: "$195.00",
     amountOff: "10%",
     discountLink: "https://808pickle.com/discount/PLAYBOOK?redirect=/products/j2cr-crystal-blue%E2%84%A2-endurance-surface%E2%84%A2-copy?variant=68092242035008",
+    reviewUrl: "https://youtu.be/FCa9vhxORLQ",
     accentColor: "#2196F3",
     addedAt: "2026-12-10",
     feelX: 0.5, feelY: 0.5,
-    trendingScore: 72,
+    trendingScore: 80,
     playStyle: "power",
     seriesSlug: "honolulu-m105",
   },
@@ -6514,10 +6515,11 @@ addedAt: "2026-12-07",
     price: "$195.00",
     amountOff: "10%",
     discountLink: "https://808pickle.com/discount/PLAYBOOK?redirect=/products/j2cr-crystal-blue%E2%84%A2-endurance-surface%E2%84%A2-copy?variant=68092242067776",
+    reviewUrl: "https://youtu.be/FCa9vhxORLQ",
     accentColor: "#2196F3",
     addedAt: "2026-12-10",
     feelX: 0.5, feelY: 0.5,
-    trendingScore: 71,
+    trendingScore: 79,
     playStyle: "power",
     seriesSlug: "honolulu-m105",
   },
@@ -6805,7 +6807,8 @@ addedAt: "2026-12-07",
 // that moment passes. ISR (revalidate=3600) flips it live within an hour.
 // Date-only strings ("2026-06-06") are treated as already-published.
 export const reviewDates: Record<string, string> = {
-  "SM-IuR2XGxw": "2026-12-15",  // Fang 1                                              ← newest
+  FCa9vhxORLQ:   "2026-12-18",  // Honolulu J2CR M105 Crystal Blue                     ← newest
+  "SM-IuR2XGxw": "2026-12-15",  // Fang 1
   "6vhrRwa7r80": "2026-12-14",  // Six Zero Coral Pro Flat Top Blackout & Whiteout
   fFLgulLzREM:   "2026-12-14",  // Luzz Inferno 2 M3
   edEBS4MCIXA:   "2026-12-14",  // Ronbus Refoam 2 R3.16
