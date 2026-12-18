@@ -69,6 +69,8 @@ export default function AutoReplyLogsPage() {
   useEffect(() => { load(); }, [load]);
 
   const [resubDetails, setResubDetails] = useState<string[]>([]);
+  const [loopbackRunning, setLoopbackRunning] = useState(false);
+  const [loopbackResult, setLoopbackResult] = useState<any>(null);
   const [testOpen, setTestOpen] = useState(false);
   const [testPlatform, setTestPlatform] = useState<"instagram" | "facebook">("instagram");
   const [testText, setTestText] = useState("");
@@ -113,6 +115,20 @@ export default function AutoReplyLogsPage() {
       setResubResult(`Error: ${e.message}`);
     } finally {
       setResubscribing(false);
+    }
+  };
+
+  const runLoopback = async () => {
+    setLoopbackRunning(true);
+    setLoopbackResult(null);
+    try {
+      const res = await fetch("/api/admin/auto-reply/webhook-loopback", { method: "POST" });
+      const data = await res.json();
+      setLoopbackResult(data);
+    } catch (e: any) {
+      setLoopbackResult({ ok: false, diagnosis: `Error: ${e.message}` });
+    } finally {
+      setLoopbackRunning(false);
     }
   };
 
@@ -214,14 +230,35 @@ export default function AutoReplyLogsPage() {
                 </div>
               )}
             </div>
-            <button
-              onClick={resubscribe}
-              disabled={resubscribing}
-              className="shrink-0 rounded-xl bg-blue-600 hover:bg-blue-500 disabled:bg-gray-700 disabled:text-gray-500 px-4 py-2 text-sm font-bold text-white"
-            >
-              {resubscribing ? "Subscribing…" : "Re-subscribe Webhooks"}
-            </button>
+            <div className="flex flex-col gap-2 shrink-0">
+              <button
+                onClick={resubscribe}
+                disabled={resubscribing}
+                className="rounded-xl bg-blue-600 hover:bg-blue-500 disabled:bg-gray-700 disabled:text-gray-500 px-4 py-2 text-sm font-bold text-white"
+              >
+                {resubscribing ? "Subscribing…" : "Re-subscribe Webhooks"}
+              </button>
+              <button
+                onClick={runLoopback}
+                disabled={loopbackRunning}
+                className="rounded-xl border border-gray-700 bg-gray-800 hover:bg-gray-700 disabled:opacity-50 px-4 py-2 text-sm font-semibold text-gray-300"
+              >
+                {loopbackRunning ? "Testing…" : "🔁 Test Webhook Delivery"}
+              </button>
+            </div>
           </div>
+          {loopbackResult && (
+            <div className={`mt-3 rounded-xl border p-3 text-xs font-mono space-y-1 ${loopbackResult.ok ? "border-green-800 bg-green-950 text-green-300" : "border-red-800 bg-red-950 text-red-300"}`}>
+              <p className="font-semibold text-sm">{loopbackResult.diagnosis}</p>
+              <p>Signature verified: {String(loopbackResult.signature_verified)}</p>
+              <p>Webhook status: {loopbackResult.webhook_status ?? loopbackResult.fetch_error ?? "—"}</p>
+              <p>Log row created: {String(loopbackResult.log_row_created)}</p>
+              {loopbackResult.keyword_used && <p>Keyword used: {loopbackResult.keyword_used}</p>}
+              {loopbackResult.log_row && (
+                <p>Log: reply={loopbackResult.log_row.reply_status} | dm={loopbackResult.log_row.dm_status} | err={loopbackResult.log_row.reply_error || "none"}</p>
+              )}
+            </div>
+          )}
         </div>
 
         {/* Manual test panel */}
