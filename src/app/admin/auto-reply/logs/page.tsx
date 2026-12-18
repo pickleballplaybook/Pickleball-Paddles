@@ -69,6 +69,12 @@ export default function AutoReplyLogsPage() {
   useEffect(() => { load(); }, [load]);
 
   const [resubDetails, setResubDetails] = useState<string[]>([]);
+  const [testOpen, setTestOpen] = useState(false);
+  const [testPlatform, setTestPlatform] = useState<"instagram" | "facebook">("instagram");
+  const [testText, setTestText] = useState("");
+  const [testPostId, setTestPostId] = useState("");
+  const [testRunning, setTestRunning] = useState(false);
+  const [testResult, setTestResult] = useState<any>(null);
 
   const resubscribe = async () => {
     setResubscribing(true);
@@ -125,6 +131,30 @@ export default function AutoReplyLogsPage() {
       }
     } finally {
       setRetrying(null);
+    }
+  };
+
+  const runTest = async () => {
+    if (!testText.trim()) return;
+    setTestRunning(true);
+    setTestResult(null);
+    try {
+      const res = await fetch("/api/admin/auto-reply/test-comment", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          platform: testPlatform,
+          comment_text: testText,
+          post_id: testPostId || undefined,
+        }),
+      });
+      const data = await res.json();
+      setTestResult(data);
+      if (data.ok) await load();
+    } catch (e: any) {
+      setTestResult({ error: e.message });
+    } finally {
+      setTestRunning(false);
     }
   };
 
@@ -191,6 +221,72 @@ export default function AutoReplyLogsPage() {
               {resubscribing ? "Subscribing…" : "Re-subscribe Webhooks"}
             </button>
           </div>
+        </div>
+
+        {/* Manual test panel */}
+        <div className="rounded-2xl border border-gray-800 bg-gray-900">
+          <button
+            onClick={() => setTestOpen((o) => !o)}
+            className="w-full flex items-center justify-between px-5 py-4 text-sm font-semibold text-gray-300 hover:text-white"
+          >
+            <span>🧪 Test comment pipeline (bypasses webhook)</span>
+            <span className="text-gray-500 text-xs">{testOpen ? "▲ hide" : "▼ show"}</span>
+          </button>
+          {testOpen && (
+            <div className="px-5 pb-5 space-y-3 border-t border-gray-800 pt-4">
+              <p className="text-xs text-gray-400">
+                Simulates a comment event end-to-end: finds matching campaign, sends reply, records log.
+                Use this to confirm matching and tokens work before debugging the webhook.
+              </p>
+              <div className="flex gap-2 flex-wrap">
+                <select
+                  value={testPlatform}
+                  onChange={(e) => setTestPlatform(e.target.value as any)}
+                  className="bg-gray-800 border border-gray-700 rounded-lg px-3 py-1.5 text-sm text-white"
+                >
+                  <option value="instagram">Instagram</option>
+                  <option value="facebook">Facebook</option>
+                </select>
+                <input
+                  value={testText}
+                  onChange={(e) => setTestText(e.target.value)}
+                  placeholder="Comment text (e.g. drill)"
+                  className="flex-1 min-w-48 bg-gray-800 border border-gray-700 rounded-lg px-3 py-1.5 text-sm text-white placeholder-gray-500"
+                />
+                <input
+                  value={testPostId}
+                  onChange={(e) => setTestPostId(e.target.value)}
+                  placeholder="Post ID (optional)"
+                  className="w-48 bg-gray-800 border border-gray-700 rounded-lg px-3 py-1.5 text-sm text-white placeholder-gray-500"
+                />
+                <button
+                  onClick={runTest}
+                  disabled={testRunning || !testText.trim()}
+                  className="rounded-lg bg-accent-500 hover:bg-accent-400 disabled:bg-gray-700 disabled:text-gray-500 text-black font-bold px-4 py-1.5 text-sm"
+                >
+                  {testRunning ? "Running…" : "Run Test"}
+                </button>
+              </div>
+              {testResult && (
+                <div className="rounded-xl bg-gray-950 border border-gray-800 p-3 space-y-1.5">
+                  {testResult.error && (
+                    <p className="text-red-400 text-xs font-mono">{testResult.error}</p>
+                  )}
+                  {testResult.steps && Object.entries(testResult.steps).map(([k, v]) => (
+                    <div key={k}>
+                      <span className="text-gray-500 text-[11px] font-mono uppercase">{k}: </span>
+                      <span className={`text-[11px] font-mono ${
+                        JSON.stringify(v).includes('"ok":false') || JSON.stringify(v).includes('"found":false')
+                          ? "text-red-400" : "text-green-400"
+                      }`}>
+                        {JSON.stringify(v)}
+                      </span>
+                    </div>
+                  ))}
+                </div>
+              )}
+            </div>
+          )}
         </div>
 
         {/* Filter tabs */}
