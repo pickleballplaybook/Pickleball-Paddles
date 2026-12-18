@@ -109,25 +109,36 @@ export async function POST(req: NextRequest) {
 
 // ---------------------------------------------------------------------------
 function verifySignature(rawBody: string, signatureHeader: string): boolean {
-  const appSecret = process.env.META_APP_SECRET;
-  if (!appSecret) {
-    console.error("[meta webhook] META_APP_SECRET not set");
+  // Try every configured app secret. The active one depends on which Meta app
+  // was used to create the webhook subscription — META_APP_SECRET and
+  // META_APP_SECRET_OAUTH may belong to different apps.
+  const secrets = [
+    process.env.META_APP_SECRET,
+    process.env.META_APP_SECRET_OAUTH,
+    process.env.META_OAUTH_APP_SECRET,
+  ].filter((s): s is string => !!s);
+
+  if (secrets.length === 0) {
+    console.error("[meta webhook] No app secret configured (META_APP_SECRET / META_APP_SECRET_OAUTH)");
     return false;
   }
   if (!signatureHeader.startsWith("sha256=")) return false;
   const provided = signatureHeader.slice("sha256=".length);
-  const expected = crypto
-    .createHmac("sha256", appSecret)
-    .update(rawBody, "utf8")
-    .digest("hex");
-  try {
-    return crypto.timingSafeEqual(
-      Buffer.from(provided, "hex"),
-      Buffer.from(expected, "hex")
-    );
-  } catch {
-    return false;
+
+  for (const secret of secrets) {
+    const expected = crypto
+      .createHmac("sha256", secret)
+      .update(rawBody, "utf8")
+      .digest("hex");
+    try {
+      if (crypto.timingSafeEqual(Buffer.from(provided, "hex"), Buffer.from(expected, "hex"))) {
+        return true;
+      }
+    } catch {
+      // Buffer length mismatch — try next secret
+    }
   }
+  return false;
 }
 
 // ---------------------------------------------------------------------------
