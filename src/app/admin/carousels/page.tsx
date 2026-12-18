@@ -787,11 +787,11 @@ function CompDifferenceSlide({ slide, paletteA, paletteB, paletteC }: { slide: E
       <div style={{ flex: 1, display: "flex", overflow: "hidden" }}>
         {/* Text */}
         <div style={{ flex: "0 0 38%", minWidth: 0, display: "flex", flexDirection: "column", justifyContent: "center", padding: "0 8px 0 16px", overflow: "hidden" }}>
-          <p style={{ color: t.text, fontWeight: 900, fontSize: "20px", lineHeight: 1.05, marginBottom: "8px", letterSpacing: "-0.02em", textTransform: "uppercase", wordBreak: "break-word" }}>
+          <p style={{ color: t.text, fontWeight: 900, fontSize: "20px", lineHeight: 1.05, marginBottom: "8px", letterSpacing: "-0.02em", textTransform: "uppercase" }}>
             {slide.headline}
           </p>
           {slide.subtext && (
-            <p style={{ color: t.textSub, fontSize: "11px", lineHeight: 1.5, marginBottom: "14px", wordBreak: "break-word" }}>
+            <p style={{ color: t.textSub, fontSize: "11px", lineHeight: 1.5, marginBottom: "14px" }}>
               {slide.subtext}
             </p>
           )}
@@ -799,7 +799,7 @@ function CompDifferenceSlide({ slide, paletteA, paletteB, paletteC }: { slide: E
             <div>
               <p style={{ color: t.textMuted, fontSize: "6.5px", fontWeight: 800, textTransform: "uppercase", letterSpacing: "0.14em", marginBottom: "4px" }}>WINNER</p>
               <div style={{ display: "block", background: winnerAccent, borderRadius: "6px", padding: "4px 10px" }}>
-                <span style={{ color: accentTextColor(winnerAccent), fontSize: "8px", fontWeight: 800, textTransform: "uppercase", letterSpacing: "0.08em", wordBreak: "break-word" }}>{winnerName}</span>
+                <span style={{ color: accentTextColor(winnerAccent), fontSize: "8px", fontWeight: 800, textTransform: "uppercase", letterSpacing: "0.08em" }}>{winnerName}</span>
               </div>
             </div>
           ) : null}
