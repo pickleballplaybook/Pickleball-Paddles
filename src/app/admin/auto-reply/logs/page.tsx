@@ -75,6 +75,7 @@ export default function AutoReplyLogsPage() {
   const [testPostId, setTestPostId] = useState("");
   const [testRunning, setTestRunning] = useState(false);
   const [testResult, setTestResult] = useState<any>(null);
+  const [envHealth, setEnvHealth] = useState<Record<string, boolean> | null>(null);
 
   const resubscribe = async () => {
     setResubscribing(true);
@@ -226,7 +227,16 @@ export default function AutoReplyLogsPage() {
         {/* Manual test panel */}
         <div className="rounded-2xl border border-gray-800 bg-gray-900">
           <button
-            onClick={() => setTestOpen((o) => !o)}
+            onClick={() => {
+            const next = !testOpen;
+            setTestOpen(next);
+            if (next && !envHealth) {
+              fetch("/api/admin/auto-reply/webhook-health")
+                .then((r) => r.json())
+                .then((d) => setEnvHealth(d.env || {}))
+                .catch(() => {});
+            }
+          }}
             className="w-full flex items-center justify-between px-5 py-4 text-sm font-semibold text-gray-300 hover:text-white"
           >
             <span>🧪 Test comment pipeline (bypasses webhook)</span>
@@ -238,6 +248,15 @@ export default function AutoReplyLogsPage() {
                 Simulates a comment event end-to-end: finds matching campaign, sends reply, records log.
                 Use this to confirm matching and tokens work before debugging the webhook.
               </p>
+              {envHealth && (
+                <div className="flex flex-wrap gap-2">
+                  {Object.entries(envHealth).map(([k, v]) => (
+                    <span key={k} className={`text-[10px] font-mono px-2 py-0.5 rounded border ${v ? "text-green-400 border-green-800 bg-green-950" : "text-red-400 border-red-800 bg-red-950"}`}>
+                      {v ? "✓" : "✗"} {k}
+                    </span>
+                  ))}
+                </div>
+              )}
               <div className="flex gap-2 flex-wrap">
                 <select
                   value={testPlatform}
