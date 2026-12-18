@@ -70,6 +70,7 @@ export default function AutoReplyLogsPage() {
 
   const [resubDetails, setResubDetails] = useState<string[]>([]);
   const [loopbackRunning, setLoopbackRunning] = useState(false);
+  const [loopbackPlatform, setLoopbackPlatform] = useState<"instagram" | "facebook">("instagram");
   const [loopbackResult, setLoopbackResult] = useState<any>(null);
   const [checkingStatus, setCheckingStatus] = useState(false);
   const [subStatus, setSubStatus] = useState<any>(null);
@@ -146,11 +147,16 @@ export default function AutoReplyLogsPage() {
     }
   };
 
-  const runLoopback = async () => {
+  const runLoopback = async (platform: "instagram" | "facebook") => {
+    setLoopbackPlatform(platform);
     setLoopbackRunning(true);
     setLoopbackResult(null);
     try {
-      const res = await fetch("/api/admin/auto-reply/webhook-loopback", { method: "POST" });
+      const res = await fetch("/api/admin/auto-reply/webhook-loopback", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ platform }),
+      });
       const data = await res.json();
       setLoopbackResult(data);
     } catch (e: any) {
@@ -274,23 +280,35 @@ export default function AutoReplyLogsPage() {
                 {checkingStatus ? "Checking…" : "🔍 Check Status"}
               </button>
               <button
-                onClick={runLoopback}
+                onClick={() => runLoopback("instagram")}
                 disabled={loopbackRunning}
                 className="rounded-xl border border-gray-700 bg-gray-800 hover:bg-gray-700 disabled:opacity-50 px-4 py-2 text-sm font-semibold text-gray-300"
               >
-                {loopbackRunning ? "Testing…" : "🔁 Test Delivery"}
+                {loopbackRunning && loopbackPlatform === "instagram" ? "Testing…" : "🔁 Test IG Delivery"}
+              </button>
+              <button
+                onClick={() => runLoopback("facebook")}
+                disabled={loopbackRunning}
+                className="rounded-xl border border-gray-700 bg-gray-800 hover:bg-gray-700 disabled:opacity-50 px-4 py-2 text-sm font-semibold text-gray-300"
+              >
+                {loopbackRunning && loopbackPlatform === "facebook" ? "Testing…" : "🔁 Test FB Delivery"}
               </button>
             </div>
           </div>
           {loopbackResult && (
             <div className={`mt-3 rounded-xl border p-3 text-xs font-mono space-y-1 ${loopbackResult.ok ? "border-green-800 bg-green-950 text-green-300" : "border-red-800 bg-red-950 text-red-300"}`}>
               <p className="font-semibold text-sm">{loopbackResult.diagnosis}</p>
-              <p>Signature verified: {String(loopbackResult.signature_verified)}</p>
-              <p>Webhook status: {loopbackResult.webhook_status ?? loopbackResult.fetch_error ?? "—"}</p>
-              <p>Log row created: {String(loopbackResult.log_row_created)}</p>
-              {loopbackResult.keyword_used && <p>Keyword used: {loopbackResult.keyword_used}</p>}
+              <p>Platform: {loopbackResult.platform ?? "instagram"} | Signature verified: {String(loopbackResult.signature_verified)} | Webhook: {loopbackResult.webhook_status ?? loopbackResult.fetch_error ?? "—"}</p>
+              <p>Log row created: {String(loopbackResult.log_row_created)} | Campaign: {loopbackResult.campaign_name ?? "none"} | Keyword: {loopbackResult.keyword_used}</p>
               {loopbackResult.log_row && (
-                <p>Log: reply={loopbackResult.log_row.reply_status} | dm={loopbackResult.log_row.dm_status} | err={loopbackResult.log_row.reply_error || "none"}</p>
+                <>
+                  <p className={loopbackResult.log_row.reply_status === "sent" ? "text-green-300" : "text-amber-300"}>
+                    Reply: {loopbackResult.log_row.reply_status}{loopbackResult.log_row.reply_error ? ` — ${loopbackResult.log_row.reply_error}` : ""}
+                  </p>
+                  <p className={loopbackResult.log_row.dm_status === "sent" ? "text-green-300" : loopbackResult.log_row.dm_status === "failed" ? "text-red-300" : "text-amber-300"}>
+                    DM: {loopbackResult.log_row.dm_status}{loopbackResult.log_row.dm_error ? ` — ${loopbackResult.log_row.dm_error}` : ""}
+                  </p>
+                </>
               )}
             </div>
           )}
@@ -549,16 +567,21 @@ export default function AutoReplyLogsPage() {
                     </div>
                   </div>
 
-                  {/* Retry button for failed or stuck-pending replies */}
-                  {(row.reply_status === "failed" || row.reply_status === "pending") && (
+                  {/* Retry: show whenever reply OR DM needs another attempt */}
+                  {(row.reply_status === "failed" || row.reply_status === "pending" ||
+                    row.dm_status === "failed" || row.dm_status === "pending") && (
                     <button
                       onClick={() => retry(row.id)}
                       disabled={retrying === row.id}
                       className="shrink-0 flex items-center gap-1.5 rounded-lg border border-gray-700 bg-gray-800 hover:bg-gray-700 px-2.5 py-1.5 text-xs font-medium text-gray-300 disabled:opacity-50"
-                      title="Retry sending this reply"
+                      title={
+                        row.reply_status === "sent"
+                          ? "Retry DM only (reply already sent)"
+                          : "Retry reply + DM"
+                      }
                     >
                       <RotateCcw className={`h-3 w-3 ${retrying === row.id ? "animate-spin" : ""}`} />
-                      Retry
+                      {row.reply_status === "sent" ? "Retry DM" : "Retry"}
                     </button>
                   )}
                 </div>

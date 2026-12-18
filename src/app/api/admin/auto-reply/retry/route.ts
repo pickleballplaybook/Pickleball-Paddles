@@ -28,15 +28,27 @@ export async function POST(req: NextRequest) {
 
   const supabase = getSupabaseAdmin();
 
-  // Reset status fields so the processor will re-attempt
+  // Load current state so we know what actually needs retrying.
+  const { data: current } = await supabase
+    .from("auto_reply_logs")
+    .select("reply_status, dm_status")
+    .eq("id", logId)
+    .single();
+
+  // Only reset statuses that haven't succeeded yet. Never reset reply_status
+  // back to pending if it's already "sent" — that would re-send a duplicate reply.
+  const resetFields: Record<string, string | null> = {
+    dm_status: "pending",
+    dm_error: null,
+  };
+  if (current?.reply_status !== "sent") {
+    resetFields.reply_status = "pending";
+    resetFields.reply_error = null;
+  }
+
   await supabase
     .from("auto_reply_logs")
-    .update({
-      reply_status: "pending",
-      reply_error: null,
-      dm_status: "pending",
-      dm_error: null,
-    })
+    .update(resetFields)
     .eq("id", logId);
 
   try {

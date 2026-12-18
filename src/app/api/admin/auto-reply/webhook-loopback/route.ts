@@ -7,14 +7,13 @@ export const dynamic = "force-dynamic";
 
 /**
  * POST /api/admin/auto-reply/webhook-loopback
+ * Body (optional): { platform: "instagram" | "facebook" }
  *
- * Sends a properly-signed fake Instagram comment webhook event to our own
+ * Sends a properly-signed fake comment webhook event to our own
  * /api/webhooks/meta endpoint, then checks whether a log row was created.
  *
- * If this passes → signature verification works, META_APP_SECRET is correct,
- * and webhook delivery is functional on our side. If real Meta webhooks still
- * don't work → the issue is Meta-side (app-level subscription not configured,
- * app in Development mode, or wrong callback URL in Meta Developer Console).
+ * Tests both Instagram (object: "instagram", field: "comments") and
+ * Facebook (object: "page", field: "feed").
  */
 export async function POST(req: NextRequest) {
   const cookie = req.cookies.get("shorts_auth");
@@ -22,56 +21,95 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
 
-  const appSecret = process.env.META_APP_SECRET;
-  if (!appSecret) {
-    return NextResponse.json({ ok: false, error: "META_APP_SECRET is not set — cannot sign the test payload" });
+  const body = await req.json().catch(() => ({}));
+  const platform: "instagram" | "facebook" = body.platform === "facebook" ? "facebook" : "instagram";
+
+  // Try the OAuth secret first (more likely to match what Meta actually uses),
+  // then fall back to the main secret.
+  const secrets = [
+    process.env.META_APP_SECRET_OAUTH,
+    process.env.META_OAUTH_APP_SECRET,
+    process.env.META_APP_SECRET,
+  ].filter((s): s is string => !!s);
+
+  if (secrets.length === 0) {
+    return NextResponse.json({ ok: false, error: "No META_APP_SECRET configured — cannot sign the test payload" });
   }
+
+  const appSecret = secrets[0];
 
   const supabase = getSupabaseAdmin();
 
-  // Find an active IG campaign so we can include a real keyword in the test comment.
+  // Find an active campaign for this platform so we can include a real keyword.
   const { data: campaigns } = await supabase
     .from("auto_reply_campaigns")
     .select("id, name, keywords, platforms")
     .eq("is_active", true)
     .limit(10);
 
-  const igCampaign = (campaigns || []).find(
-    (c: any) => Array.isArray(c.platforms) && c.platforms.includes("instagram")
+  const matchingCampaign = (campaigns || []).find(
+    (c: any) => Array.isArray(c.platforms) && c.platforms.includes(platform)
   );
-  const keyword: string = igCampaign?.keywords?.[0] || null;
-  const fakeCommentId = `loopback-${Date.now()}`;
+  const keyword: string | null = matchingCampaign?.keywords?.[0] || null;
+  const fakeCommentId = `loopback-${platform}-${Date.now()}`;
+  const fakePageId = "000000000000001";
 
-  // Build a minimal valid Instagram comment webhook payload.
-  const payload = {
-    object: "instagram",
-    entry: [
-      {
-        id: "000000000000000", // fake IG Business Account ID
-        time: Math.floor(Date.now() / 1000),
-        changes: [
-          {
-            field: "comments",
-            value: {
-              id: fakeCommentId,
-              text: keyword ? `loopback test ${keyword}` : "loopback test",
-              from: { id: "loopback-user-999", username: "loopback_tester" },
-              media: { id: "loopback-media-id" },
+  // Build platform-specific payload
+  let payload: any;
+  if (platform === "instagram") {
+    payload = {
+      object: "instagram",
+      entry: [
+        {
+          id: fakePageId,
+          time: Math.floor(Date.now() / 1000),
+          changes: [
+            {
+              field: "comments",
+              value: {
+                id: fakeCommentId,
+                text: keyword ? `loopback test ${keyword}` : "loopback test",
+                from: { id: "loopback-user-999", username: "loopback_tester" },
+                media: { id: "loopback-media-id" },
+              },
             },
-          },
-        ],
-      },
-    ],
-  };
+          ],
+        },
+      ],
+    };
+  } else {
+    // Facebook: object="page", field="feed", item="comment"
+    payload = {
+      object: "page",
+      entry: [
+        {
+          id: fakePageId,
+          time: Math.floor(Date.now() / 1000),
+          changes: [
+            {
+              field: "feed",
+              value: {
+                item: "comment",
+                verb: "add",
+                comment_id: fakeCommentId,
+                post_id: `${fakePageId}_loopback_post`,
+                message: keyword ? `loopback test ${keyword}` : "loopback test",
+                from: { id: "loopback-user-999", name: "Loopback Tester" },
+              },
+            },
+          ],
+        },
+      ],
+    };
+  }
 
   const rawBody = JSON.stringify(payload);
   const hmac = crypto.createHmac("sha256", appSecret).update(rawBody, "utf8").digest("hex");
   const signature = `sha256=${hmac}`;
 
-  // Determine our own base URL.
   const host = req.headers.get("host") || "playbookpaddles.com";
-  const protocol = host.startsWith("localhost") ? "http" : "https";
-  const webhookUrl = `${protocol}://${host}/api/webhooks/meta`;
+  const proto = host.startsWith("localhost") ? "http" : "https";
+  const webhookUrl = `${proto}://${host}/api/webhooks/meta`;
 
   let webhookStatus: number | null = null;
   let webhookResponse: string | null = null;
@@ -93,12 +131,11 @@ export async function POST(req: NextRequest) {
   }
 
   // Give the handler a moment to finish writing the log row.
-  await new Promise((r) => setTimeout(r, 400));
+  await new Promise((r) => setTimeout(r, 500));
 
-  // Check whether the webhook handler created a log row.
   const { data: logRow } = await supabase
     .from("auto_reply_logs")
-    .select("id, reply_status, reply_error, dm_status, matched_keyword")
+    .select("id, reply_status, reply_error, dm_status, dm_error, matched_keyword")
     .eq("comment_id", fakeCommentId)
     .maybeSingle();
 
@@ -106,23 +143,28 @@ export async function POST(req: NextRequest) {
 
   return NextResponse.json({
     ok: signatureOk,
+    platform,
     signature_verified: signatureOk,
     webhook_url: webhookUrl,
     webhook_status: webhookStatus,
     webhook_response: webhookResponse,
     fetch_error: fetchError,
-    keyword_used: keyword || "(no active IG campaign found — log row won't be created)",
-    campaign_name: igCampaign?.name || null,
+    keyword_used: keyword || `(no active ${platform} campaign — log row won't be created)`,
+    campaign_name: matchingCampaign?.name || null,
     log_row_created: !!logRow,
     log_row: logRow,
     diagnosis: signatureOk
       ? logRow
-        ? "✓ Full round-trip works. If real Meta webhooks still don't trigger replies, the issue is in Meta Developer Console: check app-level Instagram webhook subscription and app mode (Development vs Live)."
+        ? logRow.dm_status === "skipped"
+          ? `✓ Pipeline works. DM skipped: "${logRow.dm_error}" — add DM text to the campaign to enable DMs.`
+          : logRow.dm_status === "failed"
+          ? `✓ Pipeline works. DM failed: "${logRow.dm_error}" — check token permissions (pages_messaging / instagram_manage_messages).`
+          : `✓ Full round-trip works. Reply: ${logRow.reply_status}, DM: ${logRow.dm_status}.`
         : keyword
-        ? "✓ Signature OK — webhook handler is running. No log row because campaign match failed for the fake post ID. Pipeline is working; check Meta Developer Console for delivery."
-        : "✓ Signature OK — webhook handler is running. No active IG campaign to match. Create a campaign to fully test."
+        ? `✓ Signature OK — webhook handler running. No log row (campaign match failed for fake post ID — expected). ${platform} webhook pipeline is functional.`
+        : `✓ Signature OK — webhook handler running. No active ${platform} campaign to match. Add "${platform}" to a campaign's platforms to test fully.`
       : fetchError
       ? `✗ Could not reach ${webhookUrl} — ${fetchError}`
-      : `✗ Webhook returned ${webhookStatus} — META_APP_SECRET may be wrong or webhook handler has an error.`,
+      : `✗ Webhook returned ${webhookStatus} — signature may not match any configured secret.`,
   });
 }

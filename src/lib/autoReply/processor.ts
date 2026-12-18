@@ -95,10 +95,13 @@ export async function processPendingLog(
   });
 
   // ---------------------------------------------------------------------
-  // Step A: post the public reply
+  // Step A: post the public reply (skip if already sent — avoids duplicate
+  // replies when this function is called a second time just to retry the DM)
   // ---------------------------------------------------------------------
-  let replyOk = false;
-  if (replyText.trim().length > 0) {
+  let replyOk = log.reply_status === "sent";
+  if (replyOk) {
+    // already sent, nothing to do
+  } else if (replyText.trim().length > 0) {
     const replyResult =
       platform === "instagram"
         ? await replyToInstagramComment({

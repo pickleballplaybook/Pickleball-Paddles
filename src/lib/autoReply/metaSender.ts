@@ -112,6 +112,7 @@ export async function sendFacebookPrivateReply(opts: {
 }): Promise<SendResult> {
   const body: any = {
     recipient: { comment_id: opts.commentId },
+    messaging_type: "RESPONSE",
     message: {
       text: opts.ctaLink ? `${opts.message}\n\n${opts.ctaLink}` : opts.message,
     },
