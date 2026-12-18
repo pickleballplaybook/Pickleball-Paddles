@@ -15,6 +15,8 @@ export interface Brand {
   // Use when paddle-level discountLinks point to specific products and a
   // general store URL is preferable for the top-level "Shop [Brand]" CTA.
   storeLink?: string;
+  // YouTube video reviews for this brand — shown above featured paddles on brand page.
+  videos?: { id: string; label: string }[];
 }
 
 export const brands: Brand[] = [
@@ -22,9 +24,10 @@ export const brands: Brand[] = [
   { name: "Six Zero", slug: "6-0", logo: "/images/brands/6.0-Pickleball.png", description: "Six Zero delivers well-spec'd all-court paddles at fair prices. Their Coral series offers balanced performance for players who want versatility." },
   { name: "Aireo", slug: "aireo", logo: "/images/brands/Aireo-Pickleball.png", description: "Aireo brings NanoGraph technology to pickleball, producing ultra-lightweight paddles like the Cyclone that prioritize hand speed and maneuverability." },
   { name: "Beyond Measure", slug: "beyond-measure", logo: "/images/brands/Beyond-measure-pickleball.png", description: "Beyond Measure delivers competitive specs at accessible prices. The Ronin series proves you don't need to spend $200+ to get a serious all-court paddle." },
-  { name: "Bread & Butter", slug: "bread-and-butter", logo: "/images/brands/Bread-and-Butter-Pickleball-Co.png", description: "Bread & Butter has become one of the most talked-about brands in competitive pickleball. The Loco 2 is the hottest power paddle of 2026 — bigger sweet spot, durable grit surface, and elite swing weight across the Elongated and Hybrid shapes.", featuredPaddleSlugs: ["bread-and-butter-loco-2-elongated", "bread-and-butter-loco-2-hybrid"] },
+  { name: "Bread & Butter", slug: "bread-and-butter", logo: "/images/brands/Bread-and-Butter-Pickleball-Co.png", description: "Bread & Butter has become one of the most talked-about brands in competitive pickleball. The Loco 2 is the hottest power paddle of 2026 — bigger sweet spot, durable grit surface, and elite swing weight across the Elongated and Hybrid shapes.", featuredPaddleSlugs: ["bread-and-butter-loco-2-elongated", "bread-and-butter-loco-2-hybrid"], videos: [{ id: "dwBzuFYcv6c", label: "Loco 2 Review" }, { id: "Resqv15qaXw", label: "Loco 2 Comparison" }, { id: "fEzgY0ZQGAU", label: "Loco Review" }] },
   { name: "Chorus", slug: "chorus", logo: "/images/brands/Chorus-Pickleball.png", description: "Chorus Pickleball brings the Coda Harmony Grit series with all-foam power construction available in three shapes for every play style." },
   { name: "CRBN", slug: "crbn", logo: "/images/brands/CRBN-Pickleball.png", description: "CRBN has built a loyal following with innovative TruFoam core technology. Their Barrage series brings proprietary foam construction to power-oriented play." },
+  { name: "Diadem", slug: "diadem", logo: "/images/brands/Diadem-Pickleball.png", description: "Diadem Sports brings a tennis-heritage engineering pedigree to pickleball. The Blue Core and Edge Flex series deliver high swing weights and aggressive spin grit for power-oriented players.", storeLink: "https://diademsports.com/discount/PLAYBOOK?sca_ref=11522018.FS6VKOMxxmPR" },
   { name: "Engage", slug: "engage", logo: "/images/brands/Engage-Pickleball.png", description: "Engage has been a staple in competitive pickleball for years. Their X2 represents their latest thinking on all-court elongated design." },
   { name: "Enhance", slug: "enhance", logo: "/images/brands/Enhance-Pickleball.png", description: "Enhance Pickleball proves performance doesn't require a premium price. Their Turbo EPP and MPP series deliver genuine foam core performance under $120." },
   { name: "Flik", slug: "flik", logo: "/images/brands/Flik-Pickleball.png", description: "Flik Pickleball innovates with their proprietary Triple Core construction — three-layer core technology that creates a uniquely versatile playing experience." },

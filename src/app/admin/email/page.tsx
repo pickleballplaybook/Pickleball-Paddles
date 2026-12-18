@@ -117,7 +117,7 @@ const STATUS_META: Record<Status, { label: string; color: string; bg: string }> 
   captured: { label: "captured", color: "#94a3b8", bg: "rgba(148,163,184,0.15)" },
   trial:    { label: "trial",    color: "#defa32", bg: "rgba(222,250,50,0.15)" },
   active:   { label: "active",   color: "#22c55e", bg: "rgba(34,197,94,0.15)" },
-  canceled: { label: "canceled", color: "#f59e0b", bg: "rgba(245,158,11,0.15)" },
+  canceled: { label: "canceled", color: "#fff800", bg: "rgba(255,248,0,0.15)" },
   churned:  { label: "churned",  color: "#ef4444", bg: "rgba(239,68,68,0.15)" },
 };
 
@@ -679,7 +679,12 @@ export default async function EmailAdminPage({
   let liveCapturedTotal = 0; // captured emails that never reached Stripe
   for (const r of unifiedRows) {
     if (r.status === "active") liveActiveTotal++;
-    else if (r.status === "trial") liveTrialTotal++;
+    else if (r.status === "trial") {
+      const trialDays = r.trial_ended_at && r.stripe_sub_created_at
+        ? (new Date(r.trial_ended_at).getTime() - new Date(r.stripe_sub_created_at).getTime()) / 86_400_000
+        : 0;
+      if (trialDays <= 7) liveTrialTotal++;
+    }
     else if (r.status === "canceled") liveCanceledTotal++;
     else if (r.status === "churned") liveChurnedTotal++;
     else if (r.status === "captured") liveCapturedTotal++;
@@ -921,7 +926,7 @@ export default async function EmailAdminPage({
                 hero
               />
               <StatCard icon={<UserCheck />}  iconColor="#22c55e" label="Trial → Paid" value={counts.active}   rate={rates.active}   rateLabel={rateLabels.active} />
-              <StatCard icon={<UserX />}      iconColor="#f59e0b" label="Canceled"     value={`${counts.canceled} / ${trialStarters}`} rate={rates.canceled} rateLabel={rateLabels.canceled} />
+              <StatCard icon={<UserX />}      iconColor="#fff800" label="Canceled"     value={`${counts.canceled} / ${trialStarters}`} rate={rates.canceled} rateLabel={rateLabels.canceled} />
               <StatCard icon={<UserX />}      iconColor="#ef4444" label="Churned"      value={counts.churned}  rate={rates.churned}  rateLabel={rateLabels.churned} />
             </div>
 
@@ -1113,8 +1118,8 @@ export default async function EmailAdminPage({
                         <span
                           className="inline-block px-2 py-0.5 rounded font-bold"
                           style={{
-                            background: e.includePrevious ? "rgba(245,158,11,0.15)" : "rgba(34,197,94,0.15)",
-                            color: e.includePrevious ? "#f59e0b" : "#22c55e",
+                            background: e.includePrevious ? "rgba(255,248,0,0.15)" : "rgba(34,197,94,0.15)",
+                            color: e.includePrevious ? "#fff800" : "#22c55e",
                             letterSpacing: 0.5,
                           }}
                         >
@@ -1291,7 +1296,7 @@ function AcquisitionView({ data }: { data: AcquisitionData }) {
         <BreakdownBar title="Channel (how they found us)" items={data.bySource} color="#60a5fa" />
         <BreakdownBar title="Goal (what they want to improve)" items={data.byGoal} color="#3cacae" />
         <BreakdownBar title="Platform" items={data.byPlatform} color="#a78bfa" />
-        <BreakdownBar title="Skill level" items={data.byLevel} color="#f59e0b" />
+        <BreakdownBar title="Skill level" items={data.byLevel} color="#fff800" />
         <BreakdownBar title="Play frequency" items={data.byFrequency} color="#22c55e" />
         <BreakdownBar title="Training setup" items={data.byTrainingSetup} color="#f472b6" />
       </div>
@@ -1488,7 +1493,7 @@ const PLATFORM_COLORS: Record<string, string> = {
   web: "#60a5fa",
   ios: "#a78bfa",
   android: "#34d399",
-  macos: "#f59e0b",
+  macos: "#fff800",
   unknown: "#94a3b8",
 };
 
@@ -1609,18 +1614,18 @@ function ChurnView({ data }: { data: ChurnViewData }) {
         <div
           className="rounded-2xl p-6"
           style={{
-            background: "linear-gradient(160deg, rgba(245,158,11,0.15), rgba(245,158,11,0.05))",
-            border: "1px solid rgba(245,158,11,0.35)",
+            background: "linear-gradient(160deg, rgba(255,248,0,0.15), rgba(255,248,0,0.05))",
+            border: "1px solid rgba(255,248,0,0.35)",
           }}
         >
           <div className="w-9 h-9 rounded-xl flex items-center justify-center [&>svg]:w-4 [&>svg]:h-4 mb-3"
-               style={{ background: "rgba(245,158,11,0.15)", color: "#f59e0b" }}>
+               style={{ background: "rgba(255,248,0,0.15)", color: "#fff800" }}>
             <Clock />
           </div>
           <p className="text-[10px] font-bold uppercase tracking-[0.18em] mb-2" style={{ color: "var(--text-muted)" }}>
             Canceled during trial
           </p>
-          <p className="text-4xl font-extrabold tabular-nums leading-none mb-2" style={{ color: "#f59e0b" }}>
+          <p className="text-4xl font-extrabold tabular-nums leading-none mb-2" style={{ color: "#fff800" }}>
             {data.countByKind.canceled}
           </p>
           <p className="text-xs" style={{ color: "var(--text-muted)" }}>Never paid — pre-paywall objections</p>
@@ -1666,7 +1671,7 @@ function ChurnView({ data }: { data: ChurnViewData }) {
         <ChurnReasonsBar
           title="Why they canceled (trial)"
           subtitle="Pre-paywall objections · never paid"
-          color="#f59e0b"
+          color="#fff800"
           rows={data.canceled}
           emptyMessage="No trial cancellations in this window."
         />
@@ -1720,7 +1725,7 @@ function ChurnView({ data }: { data: ChurnViewData }) {
               {data.rows.slice(0, 200).map((r, i) => {
                 const kindMeta =
                   r.kind === "canceled"
-                    ? { color: "#f59e0b", bg: "rgba(245,158,11,0.15)", label: "CANCELED" }
+                    ? { color: "#fff800", bg: "rgba(255,248,0,0.15)", label: "CANCELED" }
                     : { color: "#ef4444", bg: "rgba(239,68,68,0.15)", label: "CHURNED" };
                 return (
                   <tr key={i} style={{ borderTop: "1px solid var(--flip-card-border)" }}>
@@ -1761,7 +1766,7 @@ function Banner({ kind, children }: { kind: "error" | "warn"; children: React.Re
   const styles =
     kind === "error"
       ? { bg: "rgba(239,68,68,0.08)", border: "rgba(239,68,68,0.35)", color: "#ef4444" }
-      : { bg: "rgba(245,158,11,0.08)", border: "rgba(245,158,11,0.35)", color: "#f59e0b" };
+      : { bg: "rgba(255,248,0,0.08)", border: "rgba(255,248,0,0.35)", color: "#fff800" };
   return (
     <div
       className="rounded-2xl px-5 py-4 mb-6 text-sm flex items-start gap-3"

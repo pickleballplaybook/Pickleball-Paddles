@@ -15,7 +15,7 @@ const CONFIG: AudienceConfig = {
   intro:
     "Pickleball elbow (lateral epicondylitis) is real, and the wrong paddle makes it worse — stiff cores, thin honeycomb, and brittle thermoformed builds all transmit shock straight into your forearm. The picks below all use soft foam construction, thicker cores, and dampening materials that reduce ball-impact vibration. Note: this isn't medical advice — if you have persistent elbow pain, see a sports doctor.",
   trustSignals: ["Soft Foam Cores", "Thick Cushioning", "Vibration Dampening", "Discount Codes Included"],
-  accent: "#f59e0b",
+  accent: "#fff800",
   picks: [
     {
       slug: "mint-mon-ami-elongated",
@@ -71,8 +71,8 @@ const CONFIG: AudienceConfig = {
         elbow pain just by adding an overgrip or two to size up. Try that before assuming you need a new paddle.
       </p>,
       <p key="5">
-        See your <a href="/best-pickleball-paddles" style={{ color: "#f59e0b" }}>full best-paddles guide</a>{" "}
-        or browse all paddles in our <a href="/paddles" style={{ color: "#f59e0b" }}>paddle database</a> to compare specs directly.
+        See your <a href="/best-pickleball-paddles" style={{ color: "#fff800" }}>full best-paddles guide</a>{" "}
+        or browse all paddles in our <a href="/paddles" style={{ color: "#fff800" }}>paddle database</a> to compare specs directly.
       </p>,
     ],
   },

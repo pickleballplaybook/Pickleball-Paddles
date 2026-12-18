@@ -1,179 +1,243 @@
 "use client";
 
-import { useState, useEffect, useCallback } from "react";
+import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
+import { ChevronLeft, ChevronRight, TrendingUp } from "lucide-react";
+import { paddles as allPaddles, getTrending } from "@/data/paddles";
+import { getTrendingPaddles, isTrendingExcluded, takeTopBySeriesDedup } from "@/lib/trending";
+import { supabase } from "@/lib/supabaseClient";
 import type { Paddle } from "@/types";
 
-const ROTATE_MS = 15000;
-const LABEL = { text: "TRENDING", color: "#fb923c", rgb: "251,146,60" };
+const AUTO_ADVANCE_MS = 15_000;
 
 interface Props {
-  paddles: Paddle[];
-  showProgress?: boolean;
+  excludeSlug?: string;
+  fallback?: Paddle[];
 }
 
-export default function PaddleAdSidebar({ paddles, showProgress = true }: Props) {
-  const [idx, setIdx] = useState(0);
-  const [pct, setPct] = useState(0);
-  const total = paddles.length;
+function buildStaticList(excludeSlug?: string): Paddle[] {
+  const candidates = getTrending(100).filter(
+    (p) => p.image && !isTrendingExcluded(p.slug) && p.slug !== excludeSlug
+  );
+  return takeTopBySeriesDedup(candidates.map((p) => ({ paddle: p })), 20).map((t) => t.paddle);
+}
 
-  const next = useCallback(() => {
-    setIdx(i => (i + 1) % total);
-    setPct(0);
-  }, [total]);
+function calcPrice(price: string, amountOff: string): { discounted: string | null; savePct: string | null } {
+  if (!amountOff || amountOff === "$0" || amountOff === "") return { discounted: null, savePct: null };
+  const base = parseFloat(price.replace(/[^0-9.]/g, ""));
+  if (isNaN(base) || base <= 0) return { discounted: null, savePct: null };
+  if (amountOff.endsWith("%")) {
+    const pct = parseFloat(amountOff);
+    if (isNaN(pct)) return { discounted: null, savePct: null };
+    const d = base * (1 - pct / 100);
+    if (d <= 0) return { discounted: null, savePct: null };
+    return { discounted: `$${d.toFixed(2)}`, savePct: `${Math.round(pct)}%` };
+  }
+  const off = parseFloat(amountOff.replace(/[^0-9.]/g, ""));
+  if (isNaN(off) || off <= 0) return { discounted: null, savePct: null };
+  const d = base - off;
+  if (d <= 0) return { discounted: null, savePct: null };
+  return { discounted: `$${d.toFixed(2)}`, savePct: `${Math.round((off / base) * 100)}%` };
+}
+
+export default function PaddleAdSidebar({ excludeSlug, fallback }: Props) {
+  const [list, setList] = useState<Paddle[]>(() => fallback ?? buildStaticList(excludeSlug));
+  const [idx, setIdx] = useState(0);
+  const timerRef = useRef<ReturnType<typeof setInterval> | null>(null);
+
+  // Live trending data
+  useEffect(() => {
+    async function loadLive() {
+      try {
+        const [heartsRes, viewsRes] = await Promise.all([
+          supabase.from("paddle_hearts").select("paddle_id, created_at"),
+          fetch("/api/views/weighted?days=30", { cache: "no-store" })
+            .then((r) => r.json())
+            .catch(() => ({})),
+        ]);
+        const heartRecords = (heartsRes.data ?? []).map((row: { paddle_id: string; created_at: string }) => ({
+          paddleId: row.paddle_id,
+          createdAt: row.created_at,
+        }));
+        const viewCounts: Record<string, number> = viewsRes ?? {};
+        const cutoff = Date.now() - 30 * 86400000;
+        const filtered = heartRecords.filter(
+          (h: { paddleId: string; createdAt: string }) => new Date(h.createdAt).getTime() >= cutoff
+        );
+        const allTrending = getTrendingPaddles(allPaddles, filtered, allPaddles.length);
+        const scored = allTrending
+          .map((t) => ({ ...t, views: viewCounts[t.paddle.slug] ?? 0 }))
+          .sort((a, b) => b.views - a.views || b.weightedScore - a.weightedScore)
+          .filter((t) => !isTrendingExcluded(t.paddle.slug))
+          .filter((t) => t.paddle.image && t.paddle.slug !== excludeSlug);
+        const top20 = takeTopBySeriesDedup(scored, 20).map((t) => t.paddle);
+        if (top20.length >= 3) setList(top20);
+      } catch {}
+    }
+    loadLive();
+  }, [excludeSlug]);
+
+  // 15-second auto-advance
+  function startTimer() {
+    if (timerRef.current) clearInterval(timerRef.current);
+    timerRef.current = setInterval(() => {
+      setIdx((i) => (i + 1) % list.length);
+    }, AUTO_ADVANCE_MS);
+  }
 
   useEffect(() => {
-    if (total <= 1) return;
-    const id = setInterval(() => {
-      setPct(p => {
-        if (p >= 100) { next(); return 0; }
-        return p + (100 / (ROTATE_MS / 100));
-      });
-    }, 100);
-    return () => clearInterval(id);
-  }, [next, total]);
+    if (list.length > 1) startTimer();
+    return () => { if (timerRef.current) clearInterval(timerRef.current); };
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [list.length]);
 
-  if (!total) return null;
+  function goTo(next: number) {
+    setIdx(next);
+    startTimer(); // reset timer on manual nav
+  }
 
-  const paddle = paddles[idx];
-  const label  = LABEL;
-  const hasDeal = !!paddle.discountLink?.trim();
-  const hasSave = hasDeal && !!paddle.amountOff && paddle.amountOff !== "$0";
+  if (!list.length) return null;
+
+  const paddle = list[idx];
+  const { discounted, savePct } = paddle.price && paddle.amountOff
+    ? calcPrice(paddle.price, paddle.amountOff)
+    : { discounted: null, savePct: null };
 
   return (
     <div>
-      {/* Section label */}
-      <div className="flex items-center gap-3 mb-4">
+      {/* Section header */}
+      <div className="flex items-center gap-2 mb-3">
+        <TrendingUp className="w-3.5 h-3.5" style={{ color: "#5a9df9" }} />
         <span
-          className="text-[10px] font-extrabold uppercase tracking-[0.22em] whitespace-nowrap"
-          style={{ color: "var(--flip-text-muted, rgba(255,255,255,0.40))" }}
+          className="text-[10px] font-bold uppercase tracking-widest"
+          style={{ color: "var(--flip-text-muted)" }}
         >
-          Featured Gear
+          Trending Now
         </span>
-        <div className="flex-1 h-px" style={{ background: "var(--flip-card-border, rgba(255,255,255,0.08))" }} />
       </div>
 
-      {/* Thumbnail card */}
+      {/* Portrait card — full link */}
       <Link
         href={`/paddles/${paddle.slug}`}
-        className="group block rounded-2xl overflow-hidden transition-all duration-300 hover:-translate-y-0.5"
+        className="group block rounded-2xl overflow-hidden transition-all duration-200 hover:-translate-y-0.5"
         style={{
-          background: `linear-gradient(155deg, rgba(${label.rgb},0.12) 0%, var(--flip-bg-card) 55%)`,
-          border: `1px solid rgba(${label.rgb},0.24)`,
-          boxShadow: `0 4px 28px rgba(${label.rgb},0.08), inset 0 1px 0 rgba(255,255,255,0.04)`,
+          background: "var(--flip-bg-card)",
+          border: "1px solid var(--flip-card-border)",
         }}
       >
         {/* Badge */}
-        <div className="px-4 pt-4">
+        <div className="px-3 pt-3 pb-2">
           <span
-            className="inline-flex items-center gap-1.5 text-[10px] font-extrabold uppercase tracking-[0.18em] px-2.5 py-1 rounded-full"
+            className="text-[9px] font-extrabold uppercase tracking-widest px-2 py-0.5 rounded-full"
             style={{
-              background: `rgba(${label.rgb},0.16)`,
-              color: label.color,
-              border: `1px solid rgba(${label.rgb},0.28)`,
+              background: "rgba(90,157,249,0.15)",
+              color: "#5a9df9",
+              border: "1px solid rgba(90,157,249,0.3)",
             }}
           >
-            <span
-              className="w-1.5 h-1.5 rounded-full animate-pulse"
-              style={{ background: label.color }}
-            />
-            {label.text}
+            TRENDING
           </span>
         </div>
 
-        {/* Image */}
+        {/* Portrait image — tall, no inner box */}
         <div
-          className="mx-3 mt-3 rounded-xl overflow-hidden flex items-center justify-center"
-          style={{ height: 190, background: "var(--bg-section, rgba(255,255,255,0.03))" }}
+          className="flex items-center justify-center overflow-hidden"
+          style={{ height: 320 }}
         >
-          {paddle.image ? (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img
-              src={paddle.image}
-              alt={paddle.name}
-              className="h-full w-full object-contain p-3 transition-transform duration-500 group-hover:scale-[1.06]"
-              style={{ filter: "drop-shadow(0 8px 20px rgba(0,0,0,0.45))" }}
-            />
-          ) : (
-            <div className="w-full h-full" style={{ background: `rgba(${label.rgb},0.06)` }} />
-          )}
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={paddle.image}
+            alt={paddle.name}
+            className="h-full w-full object-contain px-6 group-hover:scale-[1.04] transition-transform duration-300"
+            style={{ filter: "drop-shadow(0 12px 28px rgba(0,0,0,0.5))" }}
+          />
         </div>
 
         {/* Info */}
-        <div className="p-4 pt-3">
+        <div className="p-3 pt-2">
           <p
             className="text-[9px] font-extrabold uppercase tracking-[0.22em] mb-0.5"
-            style={{ color: label.color }}
+            style={{ color: "#5a9df9" }}
           >
             {paddle.brand}
           </p>
           <p
             className="font-extrabold text-sm leading-snug mb-2 line-clamp-2"
-            style={{ color: "var(--flip-text-head, #fff)" }}
+            style={{ color: "var(--flip-text-head)" }}
           >
             {paddle.name}
           </p>
 
+          {/* Price / discount */}
           {paddle.price && (
-            <div className="flex items-center gap-2 mb-3 flex-wrap">
-              <span className="text-lg font-extrabold tabular-nums" style={{ color: "var(--flip-text-head, #fff)" }}>
-                {paddle.price}
-              </span>
-              {hasSave && (
+            <div className="flex items-center gap-2 flex-wrap">
+              {discounted ? (
+                <>
+                  <span
+                    className="text-base font-extrabold tabular-nums line-through"
+                    style={{ color: "var(--flip-text-muted)" }}
+                  >
+                    {paddle.price}
+                  </span>
+                  <span
+                    className="text-base font-extrabold tabular-nums"
+                    style={{ color: "var(--flip-text-head)" }}
+                  >
+                    {discounted}
+                  </span>
+                  {savePct && (
+                    <span
+                      className="text-[10px] font-extrabold px-1.5 py-0.5 rounded"
+                      style={{ background: "rgba(74,222,128,0.12)", color: "#4ade80" }}
+                    >
+                      Save {savePct}
+                    </span>
+                  )}
+                </>
+              ) : (
                 <span
-                  className="text-[10px] font-extrabold px-1.5 py-0.5 rounded"
-                  style={{ background: "rgba(34,197,94,0.15)", color: "#22c55e" }}
+                  className="text-base font-extrabold tabular-nums"
+                  style={{ color: "var(--flip-text-head)" }}
                 >
-                  SAVE {paddle.amountOff}
+                  {paddle.price}
                 </span>
               )}
             </div>
           )}
-
-          <div
-            className="w-full text-center text-[11px] font-bold py-2.5 rounded-xl transition-all duration-200 group-hover:brightness-110"
-            style={{
-              background: hasDeal ? `rgba(${label.rgb},0.20)` : "rgba(255,255,255,0.05)",
-              color: hasDeal ? label.color : "var(--flip-text-muted, rgba(255,255,255,0.4))",
-              border: `1px solid rgba(${label.rgb},${hasDeal ? "0.35" : "0.12"})`,
-            }}
-          >
-            {hasDeal ? "See Deal →" : "View Paddle →"}
-          </div>
         </div>
       </Link>
 
-      {/* Progress + dots */}
-      {total > 1 && (
-        <div className="mt-3 px-1">
-          {showProgress && (
-            <div className="h-0.5 rounded-full mb-2.5 overflow-hidden" style={{ background: "rgba(255,255,255,0.07)" }}>
-              <div
-                className="h-full rounded-full"
-                style={{
-                  width: `${pct}%`,
-                  background: label.color,
-                  transition: "width 0.1s linear",
-                  boxShadow: `0 0 6px ${label.color}`,
-                }}
-              />
-            </div>
-          )}
-          <div className="flex items-center justify-center gap-1.5">
-            {paddles.map((_, i) => (
-              <button
-                key={i}
-                onClick={(e) => { e.preventDefault(); setIdx(i); setPct(0); }}
-                className="rounded-full transition-all duration-300"
-                aria-label={`Go to featured paddle ${i + 1}`}
-                style={{
-                  width: i === idx ? 20 : 6,
-                  height: 6,
-                  background: i === idx ? label.color : "rgba(255,255,255,0.18)",
-                }}
-              />
-            ))}
-          </div>
+      {/* Nav arrows */}
+      {list.length > 1 && (
+        <div className="flex items-center justify-between mt-2.5 px-1">
+          <button
+            onClick={() => goTo((idx - 1 + list.length) % list.length)}
+            className="w-8 h-8 rounded-lg flex items-center justify-center transition-all hover:scale-105"
+            style={{
+              background: "var(--flip-bg-card)",
+              border: "1px solid var(--flip-card-border)",
+            }}
+            aria-label="Previous paddle"
+          >
+            <ChevronLeft className="w-4 h-4" style={{ color: "var(--flip-text-muted)" }} />
+          </button>
+          <span
+            className="text-xs tabular-nums"
+            style={{ color: "var(--flip-text-faint, rgba(255,255,255,0.3))" }}
+          >
+            {idx + 1} / {list.length}
+          </span>
+          <button
+            onClick={() => goTo((idx + 1) % list.length)}
+            className="w-8 h-8 rounded-lg flex items-center justify-center transition-all hover:scale-105"
+            style={{
+              background: "var(--flip-bg-card)",
+              border: "1px solid var(--flip-card-border)",
+            }}
+            aria-label="Next paddle"
+          >
+            <ChevronRight className="w-4 h-4" style={{ color: "var(--flip-text-muted)" }} />
+          </button>
         </div>
       )}
     </div>

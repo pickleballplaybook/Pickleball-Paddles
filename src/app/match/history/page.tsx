@@ -386,7 +386,7 @@ export default function MatchHistoryPage() {
             <div className="grid grid-cols-2 md:grid-cols-5 gap-4 mb-8">
               <StatCard label="Matches"   value={matches.length} />
               <StatCard label="Unforced"  value={t.ue}  accent="#ef4444" />
-              <StatCard label="Forced"    value={t.fe}  accent="#f59e0b" />
+              <StatCard label="Forced"    value={t.fe}  accent="#fff800" />
               <StatCard label="Winners"   value={t.wins} accent="#22c55e" />
               <StatCard label="Avg W : E" value={t.ratio.toFixed(2)} accent="#0a64bc" />
             </div>
@@ -397,7 +397,7 @@ export default function MatchHistoryPage() {
                 <Donut
                   slices={[
                     { label: "Unforced", value: t.ue, color: "#ef4444" },
-                    { label: "Forced",   value: t.fe, color: "#f59e0b" },
+                    { label: "Forced",   value: t.fe, color: "#fff800" },
                   ]}
                   centerValue={t.errors}
                   centerLabel="errors"
@@ -415,7 +415,7 @@ export default function MatchHistoryPage() {
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-5 mb-8">
               {[
                 { title: "Top unforced errors", data: ueAgg,  max: ueMax,  color: "#ef4444" },
-                { title: "Top forced errors",   data: feAgg,  max: feMax,  color: "#f59e0b" },
+                { title: "Top forced errors",   data: feAgg,  max: feMax,  color: "#fff800" },
                 { title: "Top winners",         data: winAgg, max: winMax, color: "#22c55e" },
               ].map(({ title, data, max, color }) => (
                 <div key={title} className="rounded-2xl p-5 md:p-6" style={{ background: "var(--flip-bg-card)", border: "1px solid var(--flip-card-border)" }}>
@@ -449,7 +449,7 @@ export default function MatchHistoryPage() {
                         {" · "}
                         <span style={{ color: "#ef4444" }}>{m.ueTotal} UE</span>
                         {" · "}
-                        <span style={{ color: "#f59e0b" }}>{m.feTotal} FE</span>
+                        <span style={{ color: "#fff800" }}>{m.feTotal} FE</span>
                         {" · ratio "}
                         <span style={{ color: "#60a5fa" }}>{m.ratio.toFixed(2)}</span>
                         {m.notes ? `  ·  ${m.notes}` : ""}

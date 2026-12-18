@@ -2,6 +2,7 @@
 
 import { useState, useEffect, useRef } from "react";
 import { ChevronLeft, ChevronRight, Download, Loader2 } from "lucide-react";
+import Link from "next/link";
 import { toPng } from "html-to-image";
 import JSZip from "jszip";
 import { paddles } from "@/data/paddles";
@@ -122,6 +123,10 @@ export default function TrendingPage() {
       engagement: engagementScore(
         t.weightedScore < 0 ? 0 : t.weightedScore,
         weightedViews[t.paddle.slug] ?? 0,
+        {
+          avgRating: ratingCounts[t.paddle.id]?.average ?? 0,
+          ratingCount: ratingCounts[t.paddle.id]?.count ?? 0,
+        },
       ),
     }))
     .sort((a, b) => b.views - a.views || b.engagement - a.engagement)
@@ -364,50 +369,100 @@ export default function TrendingPage() {
           </>
         )}
 
-        {/* List view for quick reference */}
+        {/* Full Rankings */}
         {dataReady && <div className="mt-16">
           <h2 className="text-2xl font-extrabold mb-6" style={{ color: "var(--text-primary)" }}>
             Full Rankings
           </h2>
           <div className="flex flex-col gap-3">
             {top10.map(({ paddle }, i) => {
+              const rank = i + 1;
               const hasLink = !!paddle.discountLink?.trim();
+              const code = getCode(paddle.brand, paddle.discountLink);
+              const podiumStyles = [
+                { bg: "linear-gradient(135deg, #f4d28a 0%, #d4a35a 100%)", border: "rgba(244,210,138,0.75)", shadow: "0 4px 12px rgba(212,163,90,0.35)", num: "#1a0f00" },
+                { bg: "linear-gradient(135deg, #e5e7eb 0%, #94a3b8 100%)", border: "rgba(229,231,235,0.75)", shadow: "0 4px 12px rgba(148,163,184,0.30)", num: "#0f172a" },
+                { bg: "linear-gradient(135deg, #d97a3a 0%, #92451c 100%)", border: "rgba(217,122,58,0.80)", shadow: "0 4px 12px rgba(146,69,28,0.30)", num: "#1a0a05" },
+              ];
+              const pod = i < 3 ? podiumStyles[i] : {
+                bg: "linear-gradient(135deg, rgba(90,157,249,0.45) 0%, rgba(42,100,200,0.25) 100%)",
+                border: "rgba(90,157,249,0.50)",
+                shadow: "0 4px 12px rgba(90,157,249,0.20)",
+                num: "#fff",
+              };
               return (
-                <div
+                <Link
                   key={paddle.id}
-                  className="flex items-center gap-4 p-4 rounded-2xl"
-                  style={{ background: "var(--bg-card)", border: "1px solid var(--border)" }}
+                  href={`/paddles/${paddle.slug}`}
+                  className="block rounded-2xl overflow-hidden transition-all hover:scale-[1.01] active:scale-[0.99]"
+                  style={{
+                    background: "linear-gradient(135deg, rgba(10,100,188,0.10) 0%, var(--bg-card) 55%)",
+                    border: "1px solid rgba(90,157,249,0.18)",
+                    boxShadow: "0 4px 20px rgba(0,0,0,0.12), inset 0 1px 0 rgba(255,255,255,0.03)",
+                  }}
                 >
-                  <span
-                    className="w-8 h-8 rounded-lg flex items-center justify-center text-sm font-extrabold flex-shrink-0"
-                    style={{ background: "rgba(90,157,249,0.15)", color: "#5a9df9" }}
-                  >
-                    {i + 1}
-                  </span>
-                  <div className="w-12 h-12 rounded-xl flex-shrink-0 flex items-center justify-center" style={{ background: "var(--bg-section)" }}>
-                    {paddle.image && (
-                      // eslint-disable-next-line @next/next/no-img-element
-                      <img src={paddle.image} alt={paddle.name} className="w-full h-full object-contain p-1" />
-                    )}
-                  </div>
-                  <div className="flex-1 min-w-0">
-                    <p className="text-sm font-bold truncate" style={{ color: "var(--text-primary)" }}>
-                      {paddle.brand} {paddle.name}
-                    </p>
-                    <p className="text-xs" style={{ color: "var(--text-muted)" }}>
-                      {paddle.shape} · {paddle.thickness} · {paddle.weight}
-                      {paddle.swingWeight ? ` · SW ${paddle.swingWeight}` : ""}
-                      {paddle.twistWeight ? ` · TW ${paddle.twistWeight}` : ""}
-                    </p>
-                  </div>
-                  <div className="flex items-center gap-2 flex-shrink-0">
+                  {/* Top row: rank + image + name + code chip */}
+                  <div className="flex items-center gap-3 p-4 pb-3">
+                    <span
+                      className="w-9 h-9 rounded-xl flex items-center justify-center text-sm font-extrabold flex-shrink-0 tabular-nums"
+                      style={{ background: pod.bg, color: pod.num, border: `1px solid ${pod.border}`, boxShadow: pod.shadow }}
+                    >
+                      {rank}
+                    </span>
+                    <div className="w-14 h-14 rounded-xl flex-shrink-0 flex items-center justify-center" style={{ background: "var(--bg-section)" }}>
+                      {paddle.image && (
+                        // eslint-disable-next-line @next/next/no-img-element
+                        <img src={paddle.image} alt={paddle.name} className="w-full h-full object-contain p-1" />
+                      )}
+                    </div>
+                    <div className="flex-1 min-w-0">
+                      <p className="text-sm font-bold leading-tight" style={{ color: "var(--text-primary)" }}>
+                        {paddle.brand} {paddle.name}
+                      </p>
+                      <p className="text-[11px] mt-0.5" style={{ color: "var(--text-muted)" }}>
+                        {paddle.shape} · {paddle.thickness}
+                      </p>
+                    </div>
                     {hasLink && (
-                      <span className="text-[10px] font-bold font-mono px-2 py-0.5 rounded-md" style={{ background: "rgba(90,157,249,0.15)", color: "#5a9df9" }}>
-                        {getCode(paddle.brand, paddle.discountLink)}
+                      <span
+                        className="text-[10px] font-bold font-mono px-2 py-1 rounded-lg flex-shrink-0"
+                        style={{ background: "rgba(90,157,249,0.12)", color: "#5a9df9", border: "1px solid rgba(90,157,249,0.28)" }}
+                      >
+                        {code}
                       </span>
                     )}
                   </div>
-                </div>
+
+                  {/* Stats strip */}
+                  <div className="flex gap-2 px-4 pb-4">
+                    {paddle.weight && (
+                      <div className="flex-1 rounded-xl p-2 text-center" style={{ background: "rgba(90,157,249,0.06)", border: "1px solid rgba(90,157,249,0.10)" }}>
+                        <p className="text-[9px] font-bold uppercase tracking-widest mb-0.5" style={{ color: "var(--text-muted)" }}>Weight</p>
+                        <p className="text-sm font-extrabold font-mono tabular-nums leading-none" style={{ color: "var(--text-primary)" }}>{paddle.weight}</p>
+                      </div>
+                    )}
+                    {paddle.swingWeight > 0 && (
+                      <div className="flex-1 rounded-xl p-2 text-center" style={{ background: "rgba(90,157,249,0.06)", border: "1px solid rgba(90,157,249,0.10)" }}>
+                        <p className="text-[9px] font-bold uppercase tracking-widest mb-0.5" style={{ color: "var(--text-muted)" }}>Swing Wt</p>
+                        <p className="text-sm font-extrabold font-mono tabular-nums leading-none" style={{ color: "var(--text-primary)" }}>{paddle.swingWeight.toFixed(1)}</p>
+                      </div>
+                    )}
+                    {paddle.twistWeight > 0 && (
+                      <div className="flex-1 rounded-xl p-2 text-center" style={{ background: "rgba(90,157,249,0.06)", border: "1px solid rgba(90,157,249,0.10)" }}>
+                        <p className="text-[9px] font-bold uppercase tracking-widest mb-0.5" style={{ color: "var(--text-muted)" }}>Twist Wt</p>
+                        <p className="text-sm font-extrabold font-mono tabular-nums leading-none" style={{ color: "var(--text-primary)" }}>{paddle.twistWeight.toFixed(2)}</p>
+                      </div>
+                    )}
+                    {paddle.balancePoint && (
+                      <div className="flex-1 rounded-xl p-2 text-center" style={{ background: "rgba(90,157,249,0.06)", border: "1px solid rgba(90,157,249,0.10)" }}>
+                        <p className="text-[9px] font-bold uppercase tracking-widest mb-0.5" style={{ color: "var(--text-muted)" }}>Bal Pt</p>
+                        <p className="text-sm font-extrabold font-mono tabular-nums leading-none" style={{ color: "var(--text-primary)" }}>
+                          {paddle.balancePoint.toFixed(1)}<span className="text-[9px] font-semibold ml-0.5" style={{ color: "var(--text-muted)" }}>cm</span>
+                        </p>
+                      </div>
+                    )}
+                  </div>
+                </Link>
               );
             })}
           </div>

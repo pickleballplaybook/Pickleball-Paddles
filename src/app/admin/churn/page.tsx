@@ -64,7 +64,7 @@ const WINDOWS: Record<string, { label: string; days: number | null }> = {
 };
 
 const KIND_META: Record<ChurnKind, { label: string; color: string; bg: string; border: string }> = {
-  canceled: { label: "Canceled (trial)", color: "#f59e0b", bg: "rgba(245,158,11,0.10)", border: "rgba(245,158,11,0.35)" },
+  canceled: { label: "Canceled (trial)", color: "#fff800", bg: "rgba(255,248,0,0.10)", border: "rgba(255,248,0,0.35)" },
   churned:  { label: "Churned (paid)",   color: "#ef4444", bg: "rgba(239,68,68,0.10)",  border: "rgba(239,68,68,0.35)" },
   unknown:  { label: "Unknown",          color: "#94a3b8", bg: "rgba(148,163,184,0.10)", border: "rgba(148,163,184,0.30)" },
 };
@@ -355,9 +355,9 @@ export default async function ChurnAdminPage({
           <HeroStat
             label="Canceled during trial"
             value={countByKind.canceled}
-            color="#f59e0b"
+            color="#fff800"
             icon={<Clock />}
-            iconColor="#f59e0b"
+            iconColor="#fff800"
             subtitle="Never paid — pre-paywall objections"
             highlight={filterKind === "canceled"}
             href={`/admin/churn?window=${winKey}&kind=canceled`}
@@ -384,7 +384,7 @@ export default async function ChurnAdminPage({
         >
           {([
             { key: "all",      label: "All",      color: "var(--text-primary)" },
-            { key: "canceled", label: "Canceled · trial", color: "#f59e0b" },
+            { key: "canceled", label: "Canceled · trial", color: "#fff800" },
             { key: "churned",  label: "Churned · paid",   color: "#ef4444" },
           ] as const).map((tab) => {
             const isActive = filterKind === tab.key;
@@ -456,7 +456,7 @@ export default async function ChurnAdminPage({
           <ReasonsChart
             title="Why they canceled (trial)"
             subtitle="Pre-paywall objections · never paid"
-            color="#f59e0b"
+            color="#fff800"
             rows={allRows.filter((r) => r.kind === "canceled")}
             emptyMessage="No trial cancellations in this window."
           />

@@ -1,12 +1,13 @@
-import { paddles, getJustAdded, getLatestPaddles, reviewDates, getPaddleBySlug } from "@/data/paddles";
+import { paddles, getJustAdded, getLatestPaddles, reviewDates, getPaddleBySlug, getTrending } from "@/data/paddles";
 import { gearProducts } from "@/data/products";
 import { getReviewGroups } from "@/lib/youtube";
 import { siteConfig } from "@/config/site";
-import { getPaddleCountLabel, getReviewedCount, getBrandCount } from "@/lib/catalogStats";
+import { getPaddleCountLabel, getReviewedCount, getBrandCount, getCatalogStats } from "@/lib/catalogStats";
 import { Paddle, ReviewGroup } from "@/types";
 import { Smartphone, GraduationCap, Play } from "lucide-react";
 
 import LabHero          from "@/components/lab/LabHero";
+import HomeCompare, { PaddleSummary } from "@/components/HomeCompare";
 import LatestPaddles    from "@/components/LatestPaddles";
 import Link           from "next/link";
 import HottestPaddle  from "@/components/HottestPaddle";
@@ -132,6 +133,7 @@ function computeAnnouncements(allPaddles: Paddle[], groups: ReviewGroup[]): Anno
   return items;
 }
 
+
 export default async function HomePage() {
   const justAdded = getJustAdded(siteConfig.justAddedCount);
   const latestPaddles = getLatestPaddles(12);
@@ -141,8 +143,32 @@ export default async function HomePage() {
   const totalPaddles  = paddles.length;
   const reviewedCount = getReviewedCount();
   const brandCount    = getBrandCount();
+  const catalogStats  = getCatalogStats();
   // Featured paddle for HUD readout chips — uses the configured hottest paddle
   const featuredPaddle = getPaddleBySlug(siteConfig.hottestPaddleSlug) ?? null;
+
+  const paddleSummaries: PaddleSummary[] = paddles.map((p) => ({
+    slug: p.slug,
+    brand: p.brand,
+    name: p.name,
+    image: p.image,
+    shape: p.shape,
+    thickness: p.thickness,
+    playStyle: p.playStyle,
+    swingWeight: p.swingWeight,
+    twistWeight: p.twistWeight,
+    weight: p.weight,
+    balancePoint: p.balancePoint,
+    feelX: p.feelX,
+    feelY: p.feelY,
+    price: p.price,
+    ratings: p.ratings,
+  }));
+
+  // Auto-populate compare widget with the top 2 trending paddles
+  const trendingTop2 = getTrending(2);
+  const initialA = paddleSummaries.find((p) => p.slug === trendingTop2[0]?.slug);
+  const initialB = paddleSummaries.find((p) => p.slug === trendingTop2[1]?.slug);
 
   // Per-video exclusions for the home page Latest Reviews surface only.
   // The /reviews page still shows everything. Used for older or off-brand
@@ -151,7 +177,10 @@ export default async function HomePage() {
     "gbTkuJsu_08",  // Paddletek Honeyfoam — older review, intentionally off home
   ]);
   const homeEligible = allGroups.filter((g) => !HOME_REVIEWS_EXCLUDE.has(g.videoId));
-  const latestReviewItems = spreadGroups(homeEligible, siteConfig.latestReviewsCount);
+  const pinnedId = siteConfig.pinnedFeaturedVideoId;
+  const pinnedGroup = pinnedId ? homeEligible.find((g) => g.videoId === pinnedId) ?? null : null;
+  const baseItems = pinnedGroup ? homeEligible.filter((g) => g.videoId !== pinnedId) : homeEligible;
+  const latestReviewItems = spreadGroups(baseItems, siteConfig.latestReviewsCount);
   const announcements = computeAnnouncements(paddles, allGroups);
 
   // Pick 3 distinct products from the full gear pool, changing each day
@@ -170,10 +199,12 @@ export default async function HomePage() {
 
       <div id="paddles"><HottestPaddle /></div>
 
+      <HomeCompare paddles={paddleSummaries} catalogStats={catalogStats} initialA={initialA} initialB={initialB} />
+
       <div id="latest-reviews">
         <LatestReviews
-          featuredGroup={latestReviewItems[0]}
-          items={latestReviewItems.slice(1)}
+          featuredGroup={pinnedGroup ?? latestReviewItems[0]}
+          items={(pinnedGroup ? latestReviewItems : latestReviewItems.slice(1)).slice(0, 2)}
         />
       </div>
 

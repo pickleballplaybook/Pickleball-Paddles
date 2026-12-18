@@ -94,7 +94,7 @@ export async function GET(req: NextRequest) {
       });
       savedPages.push(page.name);
 
-      // Subscribe the Page to comment webhooks
+      // Subscribe the FB Page to `feed` webhooks (Facebook post comments)
       await subscribePageToWebhooks(page.id, page.access_token);
 
       // Look up linked IG Business Account
@@ -121,6 +121,9 @@ export async function GET(req: NextRequest) {
             linked_page_id: page.id,
           },
         });
+        // Subscribe the IG Business Account to `comments` webhooks so Instagram
+        // comment events are delivered to our webhook endpoint.
+        await subscribeIgToWebhooks(igAccount.id, page.access_token);
         savedIg.push(`@${igAccount.username || igAccount.id}`);
       }
     }
@@ -236,9 +239,6 @@ async function fetchPageInstagramAccount(
 }
 
 async function subscribePageToWebhooks(pageId: string, pageToken: string) {
-  // Subscribe Page to feed events (covers Page comments).
-  // For IG, the comments subscription is at the app level (already done in
-  // the Meta dashboard).
   const url = `${GRAPH}/${pageId}/subscribed_apps`;
   const body = new URLSearchParams({
     subscribed_fields: "feed",
@@ -252,7 +252,26 @@ async function subscribePageToWebhooks(pageId: string, pageToken: string) {
   if (!res.ok) {
     const data = await res.json().catch(() => ({}));
     console.warn("[meta oauth] page webhook subscribe failed:", data);
-    // don't throw - the connection itself still works for sending replies
+  }
+}
+
+async function subscribeIgToWebhooks(igBusinessAccountId: string, pageToken: string) {
+  // Subscribe the IG Business Account to `comments` and `messages` webhooks.
+  // Without this, Instagram comment events stop being delivered after a
+  // token rotation or account reconnect.
+  const url = `${GRAPH}/${igBusinessAccountId}/subscribed_apps`;
+  const body = new URLSearchParams({
+    subscribed_fields: "comments,messages",
+    access_token: pageToken,
+  });
+  const res = await fetch(url, {
+    method: "POST",
+    headers: { "Content-Type": "application/x-www-form-urlencoded" },
+    body: body.toString(),
+  });
+  if (!res.ok) {
+    const data = await res.json().catch(() => ({}));
+    console.warn("[meta oauth] IG webhook subscribe failed:", data);
   }
 }
 

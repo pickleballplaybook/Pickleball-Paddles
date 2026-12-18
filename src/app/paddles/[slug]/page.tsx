@@ -23,12 +23,19 @@ import DiscountCodeBox from "@/components/DiscountCodeBox";
 import PaddleStarRating from "@/components/PaddleStarRating";
 import ExternalReviewBadge from "@/components/ExternalReviewBadge";
 import { getReviewSource } from "@/lib/externalReviews";
+import RatePromptBar from "@/components/RatePromptBar";
+import PaddleVideoStrip from "@/components/PaddleVideoStrip";
 import ViewCounter from "@/components/ViewCounter";
 import { getBlogPostForPaddle, BlogSection } from "@/data/blogPosts";
 import { canonicalMatchup } from "@/app/compare/[matchup]/helpers";
 import RelatedGuidesBlock from "@/components/RelatedGuidesBlock";
 import RelatedDrillsBlock, { drillsForPaddle } from "@/components/RelatedDrillsBlock";
 import BalancePointSpec from "@/components/BalancePointSpec";
+import PaddleFeelMap from "@/components/PaddleFeelMap";
+import XraySlider from "@/components/XraySlider";
+import PaddleFeatureImages from "@/components/PaddleFeatureImages";
+import PaddleGallery from "@/components/PaddleGallery";
+import WeightBalanceSection from "@/components/WeightBalanceSection";
 import type { Paddle } from "@/types";
 
 // Pick 4 guides that contextually match a given paddle. Internal links
@@ -57,11 +64,14 @@ function guidesForPaddle(paddle: Paddle): string[] {
   return Array.from(new Set(out)).slice(0, 4);
 }
 import { getBrandByName } from "@/data/brands";
+import { supabase } from "@/lib/supabaseClient";
+import { PRO_PLAYER_IMAGES } from "@/data/proPlayers";
 import TestingMethodologyBlock from "@/components/TestingMethodologyBlock";
 import AffiliateBuyButton from "@/components/AffiliateBuyButton";
 import { buyAtLabel } from "@/lib/buyAtLabel";
 import FeaturedGearPanel from "@/components/FeaturedGearPanel";
-import { isPreLaunch, formatLaunchDate } from "@/lib/launchStatus";
+import { isPreLaunch, formatLaunchDate, isTempSaleActive } from "@/lib/launchStatus";
+import LaunchCountdown from "@/components/LaunchCountdown";
 
 interface Props {
   params: { slug: string };
@@ -202,17 +212,38 @@ export default async function PaddleDetailPage({ params }: Props) {
   const videoId        = videoEmbargoed ? null : videoIdRaw;
 
   const blogPost       = getBlogPostForPaddle(params.slug);
-  const code           = getDiscountCode(paddle.brand, paddle.discountLink);
-  const giftCard       = isSelkirkGiftCard(paddle.brand, paddle.amountOff, paddle.discountLink);
-  const savings        = savingsDisplay(paddle.amountOff);
+
+  // Per-paddle accent color — drives button, card border, and highlight colors
+  const accent = paddle.accentColor ?? "#e11d48";
+  const accentTextColor = (() => {
+    const r = parseInt(accent.slice(1, 3), 16);
+    const g = parseInt(accent.slice(3, 5), 16);
+    const b = parseInt(accent.slice(5, 7), 16);
+    return (0.299 * r + 0.587 * g + 0.114 * b) / 255 > 0.5 ? "#000000" : "#ffffff";
+  })();
+
+  const tempSale = isTempSaleActive(paddle);
+  const effectiveAmountOff    = (tempSale && paddle.tempSaleAmountOff) ? paddle.tempSaleAmountOff : paddle.amountOff;
+  const effectiveDiscountLink = (tempSale && paddle.tempSaleLink) ? paddle.tempSaleLink : paddle.discountLink;
+
+  const code           = (tempSale && paddle.tempSaleCode) ? paddle.tempSaleCode : getDiscountCode(paddle.brand, effectiveDiscountLink);
+  const giftCard       = isSelkirkGiftCard(paddle.brand, effectiveAmountOff, effectiveDiscountLink);
+  const savings        = savingsDisplay(effectiveAmountOff);
   const preLaunch      = isPreLaunch(paddle);
   const launchDateLong = formatLaunchDate(paddle.launchAt);
-  const hasLink        = !!paddle.discountLink?.trim();
+  const hasLink        = !!effectiveDiscountLink?.trim();
   // No code applies when there's no discount AND it's not a Selkirk gift card
-  const noCode         = (!paddle.amountOff || paddle.amountOff === "$0" || paddle.amountOff === "") && !giftCard;
-  const discountedPrice = paddle.price && paddle.amountOff
-    ? calcDiscountedPrice(paddle.price, paddle.amountOff)
+  const noCode         = (!effectiveAmountOff || effectiveAmountOff === "$0" || effectiveAmountOff === "") && !giftCard;
+  const discountedPrice = paddle.price && effectiveAmountOff
+    ? calcDiscountedPrice(paddle.price, effectiveAmountOff)
     : null;
+
+  // Merge additionalImages + featureImages into a single gallery strip.
+  // Skip the first featureImage — it's the same angle as the main paddle image.
+  const galleryImages = [
+    ...(paddle.additionalImages ?? []),
+    ...(paddle.featureImages?.slice(1).map(f => f.image) ?? []),
+  ].filter(Boolean);
 
   const catalog = getCatalogStats();
 
@@ -339,11 +370,52 @@ export default async function PaddleDetailPage({ params }: Props) {
   const starRating = (paddle.trendingScore ?? 60) >= 70 ? "4.8"
     : (paddle.trendingScore ?? 60) >= 60 ? "4.5" : "4.3";
 
+  // Fetch community ratings to build a richer AggregateRating for Google rich results.
+  const { data: communityRatings } = await supabase
+    .from("paddle_ratings")
+    .select("stars")
+    .eq("paddle_id", paddle.id);
+  const communityCount = communityRatings?.length ?? 0;
+  const communityAvg = communityCount > 0
+    ? (communityRatings as { stars: number }[]).reduce((sum, r) => sum + r.stars, 0) / communityCount
+    : 0;
+  const austinStars = parseFloat(starRating);
+  const totalReviewCount = communityCount + 1; // +1 for Austin's expert review
+  const combinedRating = communityCount > 0
+    ? ((communityAvg * communityCount) + austinStars) / totalReviewCount
+    : austinStars;
+  const aggregateRatingValue = Math.round(combinedRating * 10) / 10;
+
   const reviewSummary = blogPost
     ? (blogPost.sections.find((s) => s.type === "verdict")?.text
       ?? blogPost.sections.find((s) => s.type === "p")?.text
       ?? "")
     : `The ${paddle.brand} ${paddle.name} is a ${paddle.shape.toLowerCase()} ${paddle.thickness} paddle${paddle.swingWeight ? ` with a swing weight of ${paddle.swingWeight}` : ""}.`;
+
+  // additionalProperty — machine-readable spec facts. Each entry maps to a
+  // PropertyValue that Google's AI can extract and cite verbatim in overviews.
+  // The more properties we expose here, the more data points Google can pull.
+  const additionalProperties = [
+    paddle.swingWeight > 0      ? { "@type": "PropertyValue", "name": "Swing Weight",   "value": String(paddle.swingWeight) } : null,
+    paddle.twistWeight > 0      ? { "@type": "PropertyValue", "name": "Twist Weight",   "value": String(paddle.twistWeight) } : null,
+    paddle.balancePoint         ? { "@type": "PropertyValue", "name": "Balance Point",  "value": `${paddle.balancePoint} cm` } : null,
+    paddle.weight               ? { "@type": "PropertyValue", "name": "Weight",         "value": paddle.weight } : null,
+    paddle.thickness            ? { "@type": "PropertyValue", "name": "Thickness",      "value": paddle.thickness } : null,
+    paddle.shape                ? { "@type": "PropertyValue", "name": "Shape",          "value": paddle.shape } : null,
+    paddle.paddleLength         ? { "@type": "PropertyValue", "name": "Paddle Length",  "value": paddle.paddleLength } : null,
+    paddle.paddleWidth          ? { "@type": "PropertyValue", "name": "Paddle Width",   "value": paddle.paddleWidth } : null,
+    paddle.handleLength         ? { "@type": "PropertyValue", "name": "Handle Length",  "value": paddle.handleLength } : null,
+    paddle.gripSize             ? { "@type": "PropertyValue", "name": "Grip Size",      "value": paddle.gripSize } : null,
+    paddle.surface              ? { "@type": "PropertyValue", "name": "Surface",        "value": paddle.surface } : null,
+    paddle.coreType             ? { "@type": "PropertyValue", "name": "Core Type",      "value": paddle.coreType } : null,
+    paddle.manufacturing        ? { "@type": "PropertyValue", "name": "Manufacturing",  "value": paddle.manufacturing } : null,
+    paddle.spinRpm              ? { "@type": "PropertyValue", "name": "Spin RPM",       "value": `${paddle.spinRpm} RPM` } : null,
+    paddle.exitSpeedMph         ? { "@type": "PropertyValue", "name": "Exit Speed",     "value": `${paddle.exitSpeedMph} mph` } : null,
+    paddle.resetAbsorption      ? { "@type": "PropertyValue", "name": "Reset Absorption", "value": `${paddle.resetAbsorption}/100` } : null,
+    paddle.usapApproved !== undefined ? { "@type": "PropertyValue", "name": "USAP Approved", "value": paddle.usapApproved ? "Yes" : "No" } : null,
+    priceNum                    ? { "@type": "PropertyValue", "name": "Price",          "value": `$${priceNum.toFixed(2)} USD` } : null,
+    (effectiveAmountOff && effectiveAmountOff !== "$0") ? { "@type": "PropertyValue", "name": "Discount Code", "value": `${code} — saves ${effectiveAmountOff}` } : null,
+  ].filter(Boolean) as { "@type": string; name: string; value: string }[];
 
   const productSchema = {
     "@context": "https://schema.org",
@@ -351,21 +423,22 @@ export default async function PaddleDetailPage({ params }: Props) {
     "name": `${paddle.brand} ${paddle.name}`,
     "brand": { "@type": "Brand", "name": paddle.brand },
     "image": `${siteConfig.siteUrl}${paddle.image ?? ""}`,
-    "description": `${paddle.brand} ${paddle.name} — ${paddle.shape} shape, ${paddle.thickness} core, ${paddle.weight}. Swing weight ${paddle.swingWeight}. Independently reviewed by Austin Hardy at Pickleball Playbook.`,
+    "description": `${paddle.brand} ${paddle.name} — ${paddle.shape} shape, ${paddle.thickness} core, ${paddle.weight}. Swing weight ${paddle.swingWeight}${paddle.twistWeight > 0 ? `, twist weight ${paddle.twistWeight}` : ""}${paddle.balancePoint ? `, balance point ${paddle.balancePoint} cm` : ""}. Independently reviewed by Austin Hardy at Pickleball Playbook.`,
+    ...(additionalProperties.length > 0 ? { "additionalProperty": additionalProperties } : {}),
     ...(priceNum ? {
       "offers": {
         "@type": "Offer",
         "priceCurrency": "USD",
         "price": priceNum.toFixed(2),
         "availability": "https://schema.org/InStock",
-        "url": paddle.discountLink || `${siteConfig.siteUrl}/paddles/${paddle.slug}`,
+        "url": effectiveDiscountLink || `${siteConfig.siteUrl}/paddles/${paddle.slug}`,
         "priceValidUntil": "2027-01-01",
         "seller": { "@type": "Organization", "name": paddle.brand },
       },
     } : {}),
     "review": {
       "@type": "Review",
-      "reviewRating": { "@type": "Rating", "ratingValue": starRating, "bestRating": "5", "worstRating": "1" },
+      "reviewRating": { "@type": "Rating", "ratingValue": austinStars, "bestRating": 5, "worstRating": 1 },
       // Reference the @id'd Person entity defined on /about — this resolves
       // every per-paddle review's author back to the same Person, which is
       // the E-E-A-T signal Google uses to consolidate authorship.
@@ -386,10 +459,10 @@ export default async function PaddleDetailPage({ params }: Props) {
     },
     "aggregateRating": {
       "@type": "AggregateRating",
-      "ratingValue": starRating,
-      "reviewCount": "1",
-      "bestRating": "5",
-      "worstRating": "1",
+      "ratingValue": aggregateRatingValue,
+      "reviewCount": totalReviewCount,
+      "bestRating": 5,
+      "worstRating": 1,
     },
   };
 
@@ -458,8 +531,8 @@ export default async function PaddleDetailPage({ params }: Props) {
         "name": `Is there a discount code for the ${paddle.brand} ${paddle.name}?`,
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": paddle.amountOff && paddle.amountOff !== "$0"
-            ? `Yes! Use code ${code} at checkout to save ${paddle.amountOff} on the ${paddle.brand} ${paddle.name}.`
+          "text": effectiveAmountOff && effectiveAmountOff !== "$0"
+            ? `Yes! Use code ${code} at checkout to save ${effectiveAmountOff} on the ${paddle.brand} ${paddle.name}.`
             : `Check Pickleball Playbook for the latest deals on the ${paddle.brand} ${paddle.name}.`,
         },
       },
@@ -503,6 +576,88 @@ export default async function PaddleDetailPage({ params }: Props) {
           "text": `The ${paddle.brand} ${paddle.name} is a ${paddle.shape.toLowerCase()} shape paddle with a ${paddle.thickness} core. ${paddle.shape === "Elongated" ? "Elongated paddles provide extra reach and leverage for drives." : paddle.shape === "Widebody" ? "Widebody paddles offer a larger sweet spot and more forgiveness on off-center hits." : "Hybrid paddles balance reach and sweet spot size for versatile all-court play."}`,
         },
       },
+      {
+        "@type": "Question",
+        "name": `How much does the ${paddle.brand} ${paddle.name} cost?`,
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": priceNum
+            ? effectiveAmountOff && effectiveAmountOff !== "$0"
+              ? `The ${paddle.brand} ${paddle.name} retails for ${paddle.price}. Use code ${code} at checkout to save ${effectiveAmountOff}, bringing it down to $${(priceNum - parseFloat(effectiveAmountOff.replace(/[^0-9.]/g, ""))).toFixed(2)}.`
+              : `The ${paddle.brand} ${paddle.name} retails for ${paddle.price}. Check Pickleball Playbook for the latest deals and discount codes.`
+            : `Check Pickleball Playbook for current pricing on the ${paddle.brand} ${paddle.name}.`,
+        },
+      },
+      ...(paddle.balancePoint ? [{
+        "@type": "Question",
+        "name": `What is the balance point of the ${paddle.brand} ${paddle.name}?`,
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": `The ${paddle.brand} ${paddle.name} has a balance point of ${paddle.balancePoint} cm. ${paddle.balancePoint >= 24.5 ? "This is a head-heavy balance that boosts power on drives and overheads." : paddle.balancePoint <= 23 ? "This is a head-light balance that improves maneuverability and control at the net." : "This is a neutral balance point, offering a good mix of power and control."}`,
+        },
+      }] : []),
+      ...(paddle.paddleLength || paddle.paddleWidth || paddle.handleLength ? [{
+        "@type": "Question",
+        "name": `What are the dimensions of the ${paddle.brand} ${paddle.name}?`,
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": [
+            paddle.paddleLength ? `Paddle length: ${paddle.paddleLength}` : null,
+            paddle.paddleWidth  ? `width: ${paddle.paddleWidth}` : null,
+            paddle.handleLength ? `handle length: ${paddle.handleLength}` : null,
+          ].filter(Boolean).join(", ") + `. These dimensions give the ${paddle.brand} ${paddle.name} its characteristic feel and reach.`,
+        },
+      }] : []),
+      ...(paddle.surface ? [{
+        "@type": "Question",
+        "name": `What surface does the ${paddle.brand} ${paddle.name} use?`,
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": `The ${paddle.brand} ${paddle.name} uses a ${paddle.surface} surface. This directly affects spin generation and ball dwell time.`,
+        },
+      }] : []),
+      ...(paddle.coreType ? [{
+        "@type": "Question",
+        "name": `What core does the ${paddle.brand} ${paddle.name} have?`,
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": `The ${paddle.brand} ${paddle.name} features a ${paddle.coreType} core with a ${paddle.thickness} thickness. ${paddle.coreType.toLowerCase().includes("polymer") ? "Polymer honeycomb cores are the most common — they dampen vibration and offer a soft, controlled feel." : paddle.coreType.toLowerCase().includes("foam") ? "Foam cores offer a unique combination of power and pop-reduction for a quieter, controlled game." : `The ${paddle.coreType} core is engineered for optimal performance characteristics.`}`,
+        },
+      }] : []),
+      ...(paddle.spinRpm ? [{
+        "@type": "Question",
+        "name": `What is the spin RPM of the ${paddle.brand} ${paddle.name}?`,
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": `The ${paddle.brand} ${paddle.name} generates ${paddle.spinRpm} RPM of topspin in lab testing. ${paddle.spinRpm >= 2000 ? "This is an elite spin rating — the textured surface excels at creating heavy topspin and slice." : paddle.spinRpm >= 1700 ? "This is an above-average spin rating, offering solid spin potential for attacking players." : "This is a moderate spin rating suitable for all-court play."}`,
+        },
+      }] : []),
+      ...(paddle.exitSpeedMph ? [{
+        "@type": "Question",
+        "name": `What is the exit speed of the ${paddle.brand} ${paddle.name}?`,
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": `The ${paddle.brand} ${paddle.name} has a lab-measured exit speed of ${paddle.exitSpeedMph} mph. ${paddle.exitSpeedMph >= 42 ? "This is a high exit speed — expect a lively, powerful response on drives." : paddle.exitSpeedMph >= 38 ? "This is a moderate exit speed, well-suited to all-court play." : "This is a lower exit speed, favoring control and touch over raw power."}`,
+        },
+      }] : []),
+      ...(paddle.usapApproved !== undefined ? [{
+        "@type": "Question",
+        "name": `Is the ${paddle.brand} ${paddle.name} USAP approved?`,
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": paddle.usapApproved
+            ? `Yes, the ${paddle.brand} ${paddle.name} is USAP approved and legal for sanctioned tournament play.`
+            : `The ${paddle.brand} ${paddle.name} is not currently listed as USAP approved. Check the official USAP paddle list before entering a sanctioned event.`,
+        },
+      }] : []),
+      ...(paddle.manufacturing ? [{
+        "@type": "Question",
+        "name": `How is the ${paddle.brand} ${paddle.name} manufactured?`,
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": `The ${paddle.brand} ${paddle.name} uses ${paddle.manufacturing} manufacturing. This process directly affects the consistency, durability, and performance characteristics of the paddle.`,
+        },
+      }] : []),
     ],
   };
 
@@ -569,94 +724,29 @@ export default async function PaddleDetailPage({ params }: Props) {
       </nav>
 
       {/* ── HERO ──────────────────────────────────────────────────────────── */}
-      <section className="container-xl pb-10">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-start">
+      <section className="container-xl pb-10" style={{
+        "--paddle-accent": accent,
+        "--btn-buy-bg": accent,
+        "--btn-buy-bg-hover": accent,
+        "--btn-buy-text": accentTextColor,
+        "--btn-buy-border": `2px solid ${accentTextColor === "#000000" ? "rgba(0,0,0,0.12)" : "rgba(255,255,255,0.15)"}`,
+        "--btn-buy-shadow": `0 0 0 1px ${accent}66, 0 4px 24px ${accent}44`,
+      } as React.CSSProperties}>
+        {/*
+          Responsive 2-col layout:
+          Mobile  → single column: [top-info] → [image] → [bottom-info]
+          Desktop → 2 columns: image left (spans both rows) | info right
+          Achieved with explicit lg:col-start / lg:row-start placement.
+        */}
+        <div className="grid grid-cols-1 lg:grid-cols-2 lg:gap-x-16 lg:items-start">
 
-          {/* Left — image */}
-          <div
-            className="relative rounded-3xl aspect-square flex flex-col items-center justify-center border"
-            style={{
-              background: "var(--flip-bg-card)",
-              borderColor: "var(--flip-card-border)",
-            }}
-          >
-            {/* Shape + Thickness + PlayStyle badges */}
-            <div className="absolute top-4 left-4 flex flex-wrap gap-2 z-10">
-              <span
-                className="text-xs font-bold uppercase tracking-wider px-3 py-1.5 rounded-full"
-                style={{
-                  background: "var(--flip-bg-card)",
-                  color: "var(--flip-text-head)",
-                  border: "1px solid var(--flip-card-border)",
-                  backdropFilter: "blur(8px)",
-                }}
-              >
-                {paddle.shape}
-              </span>
-              <span
-                className="text-xs font-bold uppercase tracking-wider px-3 py-1.5 rounded-full"
-                style={{
-                  background: "var(--flip-bg-card)",
-                  color: "var(--flip-text-head)",
-                  border: "1px solid var(--flip-card-border)",
-                  backdropFilter: "blur(8px)",
-                }}
-              >
-                {paddle.thickness}
-              </span>
-              {paddle.playStyle && (
-                <span
-                  className="text-xs font-bold uppercase tracking-wider px-3 py-1.5 rounded-full"
-                  style={{
-                    background: paddle.playStyle === "power"
-                      ? "rgba(251,146,60,0.15)"
-                      : paddle.playStyle === "control"
-                      ? "rgba(99,102,241,0.15)"
-                      : "rgba(34,197,94,0.15)",
-                    color: paddle.playStyle === "power"
-                      ? "#fb923c"
-                      : paddle.playStyle === "control"
-                      ? "#818cf8"
-                      : "#4ade80",
-                    border: paddle.playStyle === "power"
-                      ? "1px solid rgba(251,146,60,0.35)"
-                      : paddle.playStyle === "control"
-                      ? "1px solid rgba(99,102,241,0.35)"
-                      : "1px solid rgba(34,197,94,0.35)",
-                    backdropFilter: "blur(8px)",
-                  }}
-                >
-                  {STYLE_LABELS[paddle.playStyle] ?? paddle.playStyle}
-                </span>
-              )}
-            </div>
-
-            {paddle.image ? (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img src={paddle.image} alt={`${paddle.brand} ${paddle.name} ${paddle.shape} ${paddle.thickness} pickleball paddle`} className="w-full h-full object-contain p-10" />
-            ) : (
-              <>
-                <svg viewBox="0 0 120 160" fill="none" className="w-32 h-auto mb-4 opacity-20" aria-hidden="true">
-                  <rect x="5" y="5" width="110" height="115" rx="55" fill="#60a5fa" />
-                  <rect x="45" y="116" width="30" height="40" rx="15" fill="#11295f" />
-                </svg>
-                <p className="text-sm font-medium" style={{ color: "var(--flip-text-muted)" }}>
-                  Image coming soon
-                </p>
-              </>
-            )}
-            {paddle.badge && (
-              <span className="mt-4 badge badge-amber text-sm px-3 py-1">{paddle.badge}</span>
-            )}
-          </div>
-
-          {/* Right — info panel */}
-          <div className="lg:pt-2">
+          {/* ── TOP INFO (mobile: 1st, desktop: right col row 1) ── */}
+          <div className="lg:col-start-2 lg:row-start-1 mb-5 lg:mb-0 lg:pt-2">
 
             {/* Reviewer line */}
             <Link
               href="/about"
-              className="flex items-center gap-3 mb-4 group"
+              className="flex items-center gap-3 mb-5 group"
               aria-label="About Austin Hardy"
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -664,11 +754,11 @@ export default async function PaddleDetailPage({ params }: Props) {
                 src="/images/Austin-head-shot.png"
                 alt="Austin Hardy"
                 className="w-9 h-9 rounded-full object-cover flex-shrink-0"
-                style={{ border: "2px solid rgba(10, 100, 188,0.4)" }}
+                style={{ border: `2px solid ${accent}66` }}
               />
               <div>
-                <p className="text-sm font-semibold group-hover:text-[#5a9df9] transition-colors" style={{ color: "var(--flip-text-head)" }}>
-                  Tested by <span style={{ color: "#60a5fa" }}>Austin Hardy</span>
+                <p className="text-sm font-semibold transition-colors" style={{ color: "var(--flip-text-head)" }}>
+                  Tested by <span style={{ color: accent }}>Austin Hardy</span>
                 </p>
                 <p className="text-xs" style={{ color: "var(--flip-text-muted)" }}>
                   PPR Certified Coach &middot; Pro Player &middot; 12+ years coaching
@@ -676,10 +766,11 @@ export default async function PaddleDetailPage({ params }: Props) {
               </div>
             </Link>
 
-            <div className="flex items-center gap-2 flex-wrap mb-2">
+            {/* Brand + pre-launch badges */}
+            <div className="flex items-center gap-2 flex-wrap mb-3">
               <p
                 className="inline-block text-[11px] font-extrabold uppercase tracking-widest px-2.5 py-1 rounded"
-                style={{ background: "#DC2626", color: "#ffffff", border: "2px solid #ffffff", boxShadow: "0 0 0 1px #DC2626" }}
+                style={{ background: "transparent", color: "var(--flip-text-muted)", border: "1px solid var(--flip-card-border)" }}
               >
                 {paddle.brand}
               </p>
@@ -696,153 +787,260 @@ export default async function PaddleDetailPage({ params }: Props) {
                 </span>
               )}
             </div>
+
+            {/* H1 */}
             <h1
-              className="text-4xl md:text-5xl font-extrabold tracking-tight leading-[1.05] mb-1"
+              className="text-4xl md:text-5xl font-extrabold tracking-tight leading-[1.05] mb-2"
               style={{ color: "var(--flip-text-head)" }}
             >
               {paddle.name} Pickleball Paddle Review + Discount Code
             </h1>
 
             {paddle.tagline && (
-              <p className="text-lg font-light mb-4" style={{ color: "var(--flip-text-body)" }}>
+              <p className="text-lg font-light mb-3" style={{ color: "var(--flip-text-body)" }}>
                 {paddle.tagline}
               </p>
             )}
 
-            {/* Star ratings + views */}
-            <div className="flex items-center gap-4 mb-1 flex-wrap">
-              {getReviewSource(paddle.slug) ? (
-                <ExternalReviewBadge paddleSlug={paddle.slug} />
-              ) : (
-                <PaddleStarRating paddleId={paddle.id} />
+            {/* Shape + Thickness + PlayStyle badges */}
+            <div className="flex flex-wrap gap-2">
+              <span
+                className="text-xs font-bold uppercase tracking-wider px-3 py-1.5 rounded-full"
+                style={{ background: "var(--flip-bg-card)", color: "var(--flip-text-head)", border: "1px solid var(--flip-card-border)" }}
+              >
+                {paddle.shape}
+              </span>
+              <span
+                className="text-xs font-bold uppercase tracking-wider px-3 py-1.5 rounded-full"
+                style={{ background: "var(--flip-bg-card)", color: "var(--flip-text-head)", border: "1px solid var(--flip-card-border)" }}
+              >
+                {paddle.thickness}
+              </span>
+              {paddle.playStyle && (
+                <span
+                  className="text-xs font-bold uppercase tracking-wider px-3 py-1.5 rounded-full"
+                  style={{
+                    background: paddle.playStyle === "power" ? "rgba(251,146,60,0.15)" : paddle.playStyle === "control" ? "rgba(99,102,241,0.15)" : "rgba(34,197,94,0.15)",
+                    color: paddle.playStyle === "power" ? "#fb923c" : paddle.playStyle === "control" ? "#818cf8" : "#4ade80",
+                    border: paddle.playStyle === "power" ? "1px solid rgba(251,146,60,0.35)" : paddle.playStyle === "control" ? "1px solid rgba(99,102,241,0.35)" : "1px solid rgba(34,197,94,0.35)",
+                  }}
+                >
+                  {STYLE_LABELS[paddle.playStyle] ?? paddle.playStyle}
+                </span>
               )}
+            </div>
+
+            {/* ── Overall Rating ─────────────────────────────────────── */}
+            {paddle.overallRating !== undefined && (
+              <div
+                className="mt-5 rounded-2xl p-4"
+                style={{
+                  background: "rgba(74,222,128,0.06)",
+                  border: "1px solid rgba(74,222,128,0.2)",
+                }}
+              >
+                <div className="flex items-start gap-4">
+                  <div className="flex-shrink-0">
+                    <div
+                      style={{
+                        fontFamily: "var(--font-jetbrains-mono)",
+                        fontSize: "clamp(2.2rem, 5vw, 2.8rem)",
+                        fontWeight: 800,
+                        lineHeight: 1,
+                        color: "#4ade80",
+                        letterSpacing: "-0.02em",
+                      }}
+                    >
+                      {paddle.overallRating.toFixed(1)}
+                      <span style={{ fontSize: "1rem", fontWeight: 600, color: "rgba(74,222,128,0.6)" }}>/10</span>
+                    </div>
+                    <p
+                      style={{
+                        fontFamily: "var(--font-jetbrains-mono)",
+                        fontSize: "9px",
+                        fontWeight: 600,
+                        letterSpacing: "0.14em",
+                        textTransform: "uppercase",
+                        color: "rgba(74,222,128,0.5)",
+                        marginTop: 3,
+                      }}
+                    >
+                      Expert Score · Scale 6–8.5
+                    </p>
+                  </div>
+                  {paddle.verdict && (
+                    <div
+                      className="border-l pl-4"
+                      style={{ borderColor: "rgba(74,222,128,0.2)" }}
+                    >
+                      <p
+                        className="text-xs font-extrabold uppercase tracking-widest mb-1"
+                        style={{ color: "rgba(74,222,128,0.7)" }}
+                      >
+                        Why we recommend it
+                      </p>
+                      <p
+                        className="text-sm leading-relaxed"
+                        style={{ color: "var(--flip-text-body)" }}
+                      >
+                        {paddle.verdict}
+                      </p>
+                    </div>
+                  )}
+                </div>
+              </div>
+            )}
+
+            {/* Pro Players */}
+            {paddle.proPlayers && paddle.proPlayers.length > 0 && (
+              <div className="mt-4">
+                <p className="text-[10px] font-bold uppercase tracking-widest mb-2" style={{ color: "var(--flip-text-muted)" }}>
+                  Played by
+                </p>
+                <div className="flex flex-wrap gap-2">
+                  {paddle.proPlayers.map((name) => {
+                    const img = PRO_PLAYER_IMAGES[name];
+                    return (
+                      <span
+                        key={name}
+                        className="inline-flex items-center gap-2 text-xs font-semibold pl-1 pr-3 py-1 rounded-full"
+                        style={{
+                          background: "rgba(90,157,249,0.1)",
+                          color: "#5a9df9",
+                          border: "1px solid rgba(90,157,249,0.25)",
+                        }}
+                      >
+                        {img ? (
+                          // eslint-disable-next-line @next/next/no-img-element
+                          <img
+                            src={img}
+                            alt={name}
+                            className="w-6 h-6 rounded-full object-cover flex-shrink-0"
+                            style={{ border: "1.5px solid rgba(90,157,249,0.4)" }}
+                          />
+                        ) : (
+                          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true" className="rounded-full flex-shrink-0" style={{ background: "rgba(90,157,249,0.2)" }}>
+                            <circle cx="12" cy="12" r="12" fill="rgba(90,157,249,0.15)" />
+                            <circle cx="12" cy="9" r="3.5" fill="#5a9df9" opacity="0.7" />
+                            <path d="M5 20c0-3.866 3.134-7 7-7s7 3.134 7 7" stroke="#5a9df9" strokeWidth="1.5" strokeLinecap="round" opacity="0.7" />
+                          </svg>
+                        )}
+                        {name}
+                      </span>
+                    );
+                  })}
+                </div>
+              </div>
+            )}
+
+            {/* Stars + external review badge — placed here so they sit immediately below tags with no grid-row gap */}
+            <div className="flex items-center gap-x-4 gap-y-2 flex-wrap mt-4 mb-2">
+              <PaddleStarRating paddleId={paddle.id} paddleName={`${paddle.brand} ${paddle.name}`} />
+              {getReviewSource(paddle.slug) && <ExternalReviewBadge paddleSlug={paddle.slug} />}
+            </div>
+
+            {/* Thumbs + views */}
+            <div className="flex items-center gap-x-4 gap-y-2 flex-wrap mb-4">
+              <ReactionButtons paddleId={paddle.id} />
               <ViewCounter slug={paddle.slug} type="paddle" />
             </div>
 
-            {/* Thumbs up / thumbs down — live counts, one vote per browser.
-                Sits directly below the star rating per the spec. */}
-            <div className="mb-5">
-              <ReactionButtons paddleId={paddle.id} />
+            {/* Mobile-only paddle image — sits between thumbs and buy card */}
+            <div className="block lg:hidden mb-5">
+              {paddle.image ? (
+                <PaddleGallery
+                  mainImage={paddle.image}
+                  alt={`${paddle.brand} ${paddle.name} ${paddle.shape} ${paddle.thickness} pickleball paddle`}
+                  additionalImages={galleryImages}
+                  badge={paddle.badge}
+                  heroName={paddle.name}
+                  accentColor={accent}
+                />
+              ) : null}
             </div>
 
-            {/* Price + promo code box — premium card treatment */}
-            {/* Layered teal-tinted gradient + soft drop shadow give it a */}
-            {/* "floating editorial card" feel instead of the flat panel it was. */}
+            {/* Price + promo code card */}
             <div
-              className="rounded-2xl p-6 mb-5 relative overflow-hidden"
+              className="rounded-2xl p-4 mb-5 relative overflow-hidden"
               style={{
-                background:
-                  "linear-gradient(135deg, rgba(10, 100, 188,0.23) 0%, var(--flip-bg-card) 50%, var(--flip-bg-card) 100%)",
-                border: "1px solid rgba(10, 100, 188,0.30)",
-                boxShadow:
-                  "0 12px 40px rgba(10, 100, 188,0.23), 0 2px 8px rgba(15,23,42,0.06), inset 0 1px 0 rgba(255,255,255,0.04)",
+                background: `linear-gradient(135deg, ${accent}22 0%, var(--flip-bg-card) 50%, var(--flip-bg-card) 100%)`,
+                border: `1px solid ${accent}44`,
+                boxShadow: `0 8px 24px ${accent}22, inset 0 1px 0 rgba(255,255,255,0.04)`,
               }}
             >
-              {/* Price row with code on the right — stacks on mobile */}
-              <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3 mb-4">
-                {/* Left: price */}
-                <div>
-                  {/* Label was previously "Retail Price" for both the discounted and non-discounted */}
-                  {/* state — which read as a contradiction next to a green post-discount number. */}
-                  {/* Now the label matches what's actually being shown. */}
-                  <p className="text-xs font-bold uppercase tracking-widest font-mono mb-1" style={{ color: "var(--flip-text-muted)" }}>
-                    {discountedPrice ? "Discount Price" : "Retail Price"}
-                  </p>
+              <div className="flex items-center justify-between gap-4 mb-4">
+                <div className="flex items-baseline gap-2 flex-wrap">
                   {paddle.price && (
-                    <div className="flex items-baseline gap-2">
+                    <>
                       {discountedPrice ? (
                         <>
-                          {/* Bumped to text-4xl + subtle teal glow for editorial-grade emphasis. */}
-                          {/* Uses --code-text so it pops in both themes (deeper teal in light, */}
-                          {/* bright teal in dark — same value drove the prev hardcoded #0a64bc). */}
-                          <span
-                            className="text-3xl sm:text-4xl font-extrabold tracking-tight"
-                            style={{
-                              color: "var(--code-text)",
-                              textShadow: "0 0 24px rgba(10, 100, 188,0.35)",
-                            }}
-                          >
+                          <span className="text-2xl font-extrabold tracking-tight" style={{ color: "var(--code-text)" }}>
                             {discountedPrice}
                           </span>
-                          <span className="text-xl sm:text-2xl font-semibold line-through" style={{ color: "var(--flip-text-muted)" }}>
+                          <span className="text-base font-semibold line-through" style={{ color: "var(--flip-text-muted)" }}>
                             {paddle.price}
                           </span>
                         </>
                       ) : (
-                        <span className="text-3xl sm:text-4xl font-extrabold tracking-tight" style={{ color: "var(--flip-text-head)" }}>
+                        <span className="text-2xl font-extrabold tracking-tight" style={{ color: "var(--flip-text-head)" }}>
                           {paddle.price}
                         </span>
                       )}
-                    </div>
+                    </>
                   )}
-                  {/* "You save $X" — Walmart-style savings reinforcement. Always shows */}
-                  {/* the dollar amount even when the discount is expressed as a % in the */}
-                  {/* CSV (e.g. amountOff = "15%"), since $ savings read as more concrete. */}
-                  {/* Color uses --flip-text-head (theme-responsive: near-white in dark, */}
-                  {/* near-black in light) — the bold weight is what makes it stand out. */}
-                  {/* Previously used brand lime #0a64bc, which was invisible in light */}
-                  {/* mode and clashed with the teal price in dark. */}
                   {discountedPrice && paddle.price && (() => {
                     const retail = parseFloat(paddle.price.replace(/[^0-9.]/g, ""));
                     const sale   = parseFloat(discountedPrice.replace(/[^0-9.]/g, ""));
                     if (isNaN(retail) || isNaN(sale) || retail <= sale) return null;
                     const saved = retail - sale;
                     return (
-                      <p className="text-sm font-bold mt-1.5" style={{ color: "var(--flip-text-head)" }}>
-                        You save ${saved.toFixed(2)}
-                      </p>
+                      <span className="text-xs font-bold px-1.5 py-0.5 rounded" style={{ background: "rgba(74,222,128,0.12)", color: "#4ade80" }}>
+                        Save ${saved.toFixed(0)}
+                      </span>
                     );
                   })()}
                 </div>
-
-                {/* Right: promo code */}
                 <div className="text-right flex-shrink-0">
-                  <p className="text-xs font-bold uppercase tracking-widest font-mono mb-1" style={{ color: "var(--flip-text-muted)" }}>
-                    Promo Code
+                  <p className="text-[10px] font-bold uppercase tracking-widest font-mono mb-1" style={{ color: "var(--flip-text-muted)" }}>
+                    Code
                   </p>
                   {noCode ? (
                     <div
-                      className="inline-flex items-center px-3 py-2 rounded-lg"
+                      className="inline-flex items-center px-3 py-1.5 rounded-lg"
                       style={{ border: "2px dashed var(--flip-card-border)", background: "var(--flip-bg)" }}
                     >
-                      <span className="font-mono font-bold text-sm tracking-wide" style={{ color: "var(--flip-text-muted)" }}>
-                        No Code Use Link
+                      <span className="font-mono font-bold text-xs tracking-wide" style={{ color: "var(--flip-text-muted)" }}>
+                        Use Link
                       </span>
                     </div>
                   ) : (
-                    <DiscountCodeBox code={code} giftCard={giftCard} savings={savings} compact />
+                    <DiscountCodeBox code={code} giftCard={giftCard} giftCardAmount={paddle.giftCardAmount} savings={savings} compact />
                   )}
                 </div>
               </div>
 
-              {/* Buy button — three states: */}
-              {/*   1. preLaunch  → disabled "Coming Soon" + launch date */}
-              {/*   2. hasLink    → real AffiliateBuyButton (the normal path) */}
-              {/*   3. otherwise  → "Link Coming Soon" placeholder (no URL yet) */}
               {preLaunch ? (
-                <button
-                  disabled
-                  className="flex items-center justify-center gap-2 w-full font-bold text-base py-4 rounded-2xl cursor-not-allowed"
-                  style={{
-                    background: "var(--flip-bg-card)",
-                    color: "var(--flip-text-muted)",
-                    border: "1px dashed var(--code-border)",
-                  }}
-                  aria-label={`${paddle.brand} ${paddle.name} launches ${launchDateLong ?? "soon"}`}
-                >
-                  Coming Soon{launchDateLong ? ` · ${launchDateLong}` : ""}
-                </button>
+                <>
+                  <button
+                    disabled
+                    className="flex items-center justify-center gap-2 w-full font-bold text-base py-4 rounded-2xl cursor-not-allowed"
+                    style={{ background: "var(--flip-bg-card)", color: "var(--flip-text-muted)", border: "1px dashed var(--code-border)" }}
+                    aria-label={`${paddle.brand} ${paddle.name} launches ${launchDateLong ?? "soon"}`}
+                  >
+                    Coming Soon{launchDateLong ? ` · ${launchDateLong}` : ""}
+                  </button>
+                  {paddle.launchAt && (
+                    <div className="mt-4">
+                      <LaunchCountdown launchAt={paddle.launchAt} />
+                    </div>
+                  )}
+                </>
               ) : hasLink ? (
                 <AffiliateBuyButton
-                  href={paddle.discountLink}
+                  href={effectiveDiscountLink}
                   code={noCode ? undefined : code}
                   className="flex items-center justify-between w-full font-bold text-base py-4 px-6 rounded-2xl transition-all duration-200 active:scale-[0.98]"
-                  style={{
-                    background: "var(--btn-buy-bg)",
-                    color: "var(--btn-buy-text)",
-                    border: "var(--btn-buy-border)",
-                    boxShadow: "var(--btn-buy-shadow)",
-                  }}
+                  style={{ background: "var(--btn-buy-bg)", color: "var(--btn-buy-text)", border: "var(--btn-buy-border)", boxShadow: "var(--btn-buy-shadow)" }}
                   ariaLabel={noCode ? `Buy ${paddle.brand} ${paddle.name}` : `Buy ${paddle.brand} ${paddle.name} with discount code ${code}`}
                 >
                   {buyAtLabel(paddle.brand)}
@@ -852,26 +1050,16 @@ export default async function PaddleDetailPage({ params }: Props) {
                 <button
                   disabled
                   className="flex items-center justify-center gap-2 w-full font-bold text-base py-4 rounded-2xl cursor-not-allowed"
-                  style={{
-                    background: "var(--flip-bg-card)",
-                    color: "var(--flip-text-muted)",
-                    border: "1px solid var(--flip-card-border)",
-                  }}
+                  style={{ background: "var(--flip-bg-card)", color: "var(--flip-text-muted)", border: "1px solid var(--flip-card-border)" }}
                 >
                   Link Coming Soon
                 </button>
               )}
-              {/* For no-code paddles only — a small "support us" line. The previous */}
-              {/* "Enter code X at checkout to get this price" was removed per request: */}
-              {/* the new subtitle under the promo code badge ("$X off at checkout" / */}
-              {/* "Free eGift Card after purchase") already communicates the same info. */}
               {hasLink && noCode && (
                 <p className="text-xs mt-3 text-center leading-relaxed" style={{ color: "var(--flip-text-muted)" }}>
                   Click link to <strong style={{ color: "var(--code-text)" }}>support Playbook Reviews</strong>
                 </p>
               )}
-              {/* Affiliate disclaimer — uses --flip-text-faint so it stays visible */}
-              {/* in light mode (was hardcoded to a dark-mode-only blue tint before). */}
               <p className="text-[11px] mt-1.5 text-center" style={{ color: "var(--flip-text-faint)" }}>
                 Affiliate links. We may earn a commission — it never affects our ratings.
               </p>
@@ -886,34 +1074,79 @@ export default async function PaddleDetailPage({ params }: Props) {
               >
                 Compare
               </Link>
-              {videoId && (
-                <button
-                  onClick={undefined}
-                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-sm font-semibold border transition-colors"
-                  style={{ borderColor: "var(--flip-card-border)", color: "var(--flip-text-head)" }}
-                >
-                  Watch Review
-                </button>
-              )}
               {paddle.seriesSlug && (
                 <Link
                   href={`/series/${paddle.seriesSlug}`}
                   className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-sm font-semibold transition-colors"
-                  style={{ background: "rgba(10, 100, 188,0.30)", color: "#60a5fa", border: "1px solid rgba(10, 100, 188,0.30)" }}
+                  style={{ background: `${accent}22`, color: accent, border: `1px solid ${accent}44` }}
                 >
                   View All Shapes <ArrowRight className="w-3.5 h-3.5" />
                 </Link>
               )}
             </div>
+
           </div>
+
+          {/* ── IMAGE (desktop: left col sticky; hidden on mobile — mobile copy is inside TOP INFO above) ── */}
+          <div className="hidden lg:block lg:col-start-1 lg:row-start-1 lg:sticky lg:top-[calc(var(--topbar-h,72px)+16px)] lg:self-start">
+            {paddle.image ? (
+              <PaddleGallery
+                mainImage={paddle.image}
+                alt={`${paddle.brand} ${paddle.name} ${paddle.shape} ${paddle.thickness} pickleball paddle`}
+                additionalImages={galleryImages}
+                badge={paddle.badge}
+                heroName={paddle.name}
+                accentColor={accent}
+              />
+            ) : (
+              /* No image placeholder */
+              <div
+                className="rounded-3xl flex flex-col items-center justify-center border w-full"
+                style={{
+                  background: "var(--flip-bg-card)",
+                  borderColor: "var(--flip-card-border)",
+                  aspectRatio: "1 / 1",
+                }}
+              >
+                <svg viewBox="0 0 120 160" fill="none" className="w-32 h-auto mb-4 opacity-20" aria-hidden="true">
+                  <rect x="5" y="5" width="110" height="115" rx="55" fill="#60a5fa" />
+                  <rect x="45" y="116" width="30" height="40" rx="15" fill="#11295f" />
+                </svg>
+                <p className="text-sm font-medium" style={{ color: "var(--flip-text-muted)" }}>
+                  Image coming soon
+                </p>
+              </div>
+            )}
+          </div>
+
         </div>
       </section>
+
+      {/* ── VIDEO STRIP — immediately below buy button ────────────────────── */}
+      {(() => {
+        const videos: { id: string; label: string }[] = [];
+        if (videoId) videos.push({ id: videoId, label: "Full Review" });
+        [
+          ...(paddle.featuredReviewUrl ? [paddle.featuredReviewUrl] : []),
+          ...(paddle.featuredReviewUrls ?? []),
+        ].forEach((url, i) => {
+          const m = url.match(/(?:youtu\.be\/|v=|embed\/)([A-Za-z0-9_-]{11})/);
+          if (m?.[1]) videos.push({ id: m[1], label: i === 0 && !videoId ? "Full Review" : "Also Reviewed" });
+        });
+        return videos.length > 0 ? (
+          <PaddleVideoStrip
+            videos={videos}
+            paddleName={`${paddle.brand} ${paddle.name}`}
+            paddleSlug={paddle.slug}
+          />
+        ) : null;
+      })()}
 
       {/* ── TAB NAVIGATION ─────────────────────────────────────────────── */}
       <PaddleDetailTabs />
 
       {/* ── PERFORMANCE & SPECS (tab: specs) ───────────────────────────── */}
-      <section id="specs" className="py-16">
+      <section id="specs" className="py-8">
         <div className="container-xl">
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-10">
 
@@ -992,99 +1225,71 @@ export default async function PaddleDetailPage({ params }: Props) {
                 </div>
               )}
 
+              {/* Weight & Balance, Feel Map, Specifications — blurred until specsComingSoon clears */}
+              <div className={paddle.specsComingSoon ? "relative pointer-events-none select-none" : undefined}>
+                {paddle.specsComingSoon && (
+                  <div
+                    className="absolute inset-0 z-10 flex flex-col items-center justify-center gap-2 rounded-2xl"
+                    style={{
+                      backdropFilter: "blur(10px)",
+                      WebkitBackdropFilter: "blur(10px)",
+                      background: "rgba(6,14,31,0.65)",
+                      border: "1px solid rgba(90,157,249,0.18)",
+                    }}
+                  >
+                    <p className="text-xs font-bold uppercase tracking-widest" style={{ color: "#5a9df9" }}>
+                      Pickleball Apes
+                    </p>
+                    <p className="text-xl font-extrabold text-center px-6" style={{ color: "var(--flip-text-head)" }}>
+                      More Information Coming Soon
+                    </p>
+                  </div>
+                )}
+
               {/* Weight & Balance — spec bars vs catalog avg */}
-              <div
-                className="rounded-2xl p-6 md:p-8"
-                style={{ background: "var(--flip-bg-card)", border: "1px solid var(--flip-card-border)" }}
-              >
-                <h2 className="text-xl font-extrabold mb-2" style={{ color: "var(--flip-text-head)" }}>
-                  Weight & Balance
-                </h2>
-                <p className="text-xs mb-4" style={{ color: "var(--flip-text-muted)" }}>
-                  How this paddle compares to {paddles.length}+ paddles in our database.
-                </p>
+              <WeightBalanceSection
+                paddle={paddle}
+                catalogSwingWeight={catalog.swingWeight}
+                catalogTwistWeight={catalog.twistWeight}
+                catalogWeight={catalog.weight}
+                paddleCount={paddles.length}
+              />
 
-                {paddle.swingWeight > 0 ? (
-                  <SpecBar
-                    label="Swing Weight"
-                    kind="swing-weight"
-                    value={paddle.swingWeight}
-                    min={catalog.swingWeight.min}
-                    max={catalog.swingWeight.max}
-                    avg={catalog.swingWeight.avg}
-                  />
-                ) : (
-                  <div className="flex items-center justify-between py-4">
-                    <span className="text-sm font-semibold" style={{ color: "var(--flip-text-head)" }}>Swing Weight</span>
-                    <span className="text-sm font-bold" style={{ color: "var(--flip-text-muted)" }}>TBD</span>
-                  </div>
-                )}
-                {paddle.twistWeight > 0 ? (
-                  <SpecBar
-                    label="Twist Weight"
-                    kind="twist-weight"
-                    value={paddle.twistWeight}
-                    min={catalog.twistWeight.min}
-                    max={catalog.twistWeight.max}
-                    avg={catalog.twistWeight.avg}
-                  />
-                ) : (
-                  <div className="flex items-center justify-between py-4">
-                    <span className="text-sm font-semibold" style={{ color: "var(--flip-text-head)" }}>Twist Weight</span>
-                    <span className="text-sm font-bold" style={{ color: "var(--flip-text-muted)" }}>TBD</span>
-                  </div>
-                )}
-                {parseFloat(paddle.weight) > 0 && (
-                  <SpecBar
-                    label="Static Weight"
-                    kind="static-weight"
-                    value={parseFloat(paddle.weight)}
-                    unit="oz"
-                    min={catalog.weight.min}
-                    max={catalog.weight.max}
-                    avg={catalog.weight.avg}
-                  />
-                )}
-
-                {/* Play style */}
-                {paddle.playStyle && (
-                  <div className="flex items-center justify-between pt-4 mt-2 border-t" style={{ borderColor: "var(--flip-divider)" }}>
-                    <span className="text-sm font-semibold" style={{ color: "var(--flip-text-head)" }}>Play Style</span>
-                    <span
-                      className="text-xs font-bold uppercase tracking-wider px-3 py-1.5 rounded-full"
-                      style={{
-                        background: paddle.playStyle === "power" ? "rgba(251,146,60,0.15)" : paddle.playStyle === "control" ? "rgba(99,102,241,0.15)" : "rgba(34,197,94,0.15)",
-                        color: paddle.playStyle === "power" ? "#fb923c" : paddle.playStyle === "control" ? "#818cf8" : "#4ade80",
-                      }}
-                    >
-                      {STYLE_LABELS[paddle.playStyle] ?? paddle.playStyle}
-                    </span>
-                  </div>
-                )}
-              </div>
-
-              {/* Balance Point — sits directly above the Specifications
-                  card, immediately after the Weight specs block. This puts
-                  it visually in line with the "weight and balance" section
-                  on the right side of the layout. Only renders when
-                  paddle.balancePoint is set. */}
+              {/* Balance Point */}
               {typeof paddle.balancePoint === "number" && (
                 <BalancePointSpec paddle={paddle} />
               )}
 
-              {/* Specifications card — manufacturer/brand-page data that
-                  isn't covered by the Weight & Balance card above. Every
-                  row is optional; if no extended dimensions or category
-                  data is populated for this paddle, the whole card
-                  silently doesn't render so we don't show an empty box. */}
+              {/* Feel Map */}
+              {typeof paddle.feelX === "number" && typeof paddle.feelY === "number" && (
+                <PaddleFeelMap
+                  feelX={paddle.feelX}
+                  feelY={paddle.feelY}
+                  paddleName={`${paddle.brand} ${paddle.name}`}
+                />
+              )}
+
+              {/* X-ray slider */}
+              {paddle.xrayImage && paddle.image && (
+                <XraySlider
+                  compact
+                  exteriorImage={paddle.image}
+                  xrayImage={paddle.xrayImage}
+                  alt={`${paddle.brand} ${paddle.name}`}
+                  exteriorScale={paddle.xrayExteriorScale ?? 1.9}
+                />
+              )}
+
+              {/* Specifications card */}
               {(() => {
                 const dimensionRows = [
                   paddle.shape         && { label: "Shape",         value: paddle.shape },
-                  paddle.paddleLength  && { label: "Paddle Length", value: paddle.paddleLength },
-                  paddle.paddleWidth   && { label: "Paddle Width",  value: paddle.paddleWidth },
-                  paddle.handleLength  && { label: "Handle Length", value: paddle.handleLength },
                   paddle.gripSize      && { label: "Grip Size",     value: paddle.gripSize },
                   paddle.thickness     && { label: "Core Thickness", value: paddle.thickness },
+                  paddle.surface       && { label: "Surface",       value: paddle.surface },
+                  paddle.coreType      && { label: "Core Type",     value: paddle.coreType },
+                  paddle.manufacturing && { label: "Manufacturing", value: paddle.manufacturing },
+                  paddle.deflection    && { label: "Deflection",    value: paddle.deflection },
                 ].filter(Boolean) as { label: string; value: string }[];
 
                 const categoryRows = [
@@ -1094,10 +1299,7 @@ export default async function PaddleDetailPage({ params }: Props) {
                   paddle.usapApproved !== undefined && { label: "USAP Approved", value: paddle.usapApproved ? "Yes" : "Pending" },
                 ].filter(Boolean) as { label: string; value: string }[];
 
-                // No data beyond what's already shown elsewhere — skip
-                // the whole card. The two duplicate-only rows (Shape +
-                // Core Thickness) don't count as a card-worth of content
-                // on their own.
+                // Skip the card if only Shape + Core Thickness with no categories.
                 if (dimensionRows.length <= 2 && categoryRows.length === 0) return null;
 
                 return (
@@ -1127,6 +1329,39 @@ export default async function PaddleDetailPage({ params }: Props) {
                       </>
                     )}
 
+                    {/* Edge view — paddle held sideways, shows core thickness + grip profile */}
+                    {paddle.edgeImage && (
+                      <div className="mb-6 flex items-start gap-5">
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img
+                          src={paddle.edgeImage}
+                          alt={`${paddle.brand} ${paddle.name} side view showing core thickness`}
+                          className="object-contain flex-shrink-0"
+                          style={{
+                            height: 480,
+                            width: "auto",
+                            filter: "drop-shadow(0 12px 32px rgba(0,0,0,0.35))",
+                          }}
+                        />
+                        <div className="flex flex-col justify-center gap-2 py-2">
+                          <p className="text-[10px] font-extrabold uppercase tracking-[0.2em]" style={{ color: "var(--flip-text-muted)" }}>
+                            Core Thickness
+                          </p>
+                          {paddle.thickness && (
+                            <span
+                              className="text-2xl font-extrabold"
+                              style={{ color: "var(--flip-text-head)" }}
+                            >
+                              {paddle.thickness}
+                            </span>
+                          )}
+                          <p className="text-xs leading-relaxed mt-1" style={{ color: "var(--flip-text-muted)" }}>
+                            Side profile shows core depth &amp; grip taper
+                          </p>
+                        </div>
+                      </div>
+                    )}
+
                     {categoryRows.length > 0 && (
                       <>
                         <p className="text-xs font-bold uppercase tracking-widest mb-3" style={{ color: "var(--flip-text-muted)" }}>
@@ -1147,15 +1382,14 @@ export default async function PaddleDetailPage({ params }: Props) {
                   </div>
                 );
               })()}
+              </div>{/* end specsComingSoon wrapper */}
             </div>
 
             {/* Sidebar — sticky, hidden on mobile (price already in hero) */}
             <div className="hidden lg:block space-y-6 lg:sticky lg:top-[140px] self-start">
 
               {/* Rotating featured paddle thumbnails */}
-              {featuredForDetail.length > 0 && (
-                <PaddleAdSidebar paddles={featuredForDetail} />
-              )}
+              <PaddleAdSidebar excludeSlug={paddle.slug} />
 
               {/* Featured gear panel — replaces the old duplicate price/buy card. */}
               {/* Weighted toward the Titan Ball Machine (60% of paddles); other 40% */}
@@ -1232,8 +1466,19 @@ export default async function PaddleDetailPage({ params }: Props) {
         </div>
       </section>
 
-      {/* ── WHO IT'S FOR (tab: who) ──────────────────────────────────────── */}
-      <section id="who" className="py-16" style={{ background: "var(--flip-bg-card)" }}>
+
+      {/* ── FEATURE IMAGES (MOI weights, Shark Tooth, etc.) — only shown when features have body text ─────────────── */}
+      {paddle.featureImages && paddle.featureImages.some(f => f.body?.trim()) && (
+        <PaddleFeatureImages
+          features={paddle.featureImages}
+          brand={paddle.brand}
+          name={paddle.name}
+        />
+      )}
+
+      {/* ── WHO IT'S FOR — only shown when real review-sourced reasons exist ── */}
+      {paddle.buyReasons && paddle.buyReasons.length > 0 && (
+      <section id="who" className="py-8" style={{ background: "var(--flip-bg-card)" }}>
         <div className="container-xl max-w-3xl mx-auto">
           <WhoItsFor paddle={paddle} />
 
@@ -1249,7 +1494,7 @@ export default async function PaddleDetailPage({ params }: Props) {
                   : <>Ready to buy? Use code <strong style={{ color: "#60a5fa" }}>{code}</strong> for a discount.</>}
               </p>
               <a
-                href={paddle.discountLink}
+                href={effectiveDiscountLink}
                 target="_blank"
                 rel="noopener noreferrer sponsored"
                 className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl text-sm font-bold text-white transition-all active:scale-[0.97]"
@@ -1261,6 +1506,7 @@ export default async function PaddleDetailPage({ params }: Props) {
           )}
         </div>
       </section>
+      )}
 
       {/* ── FEATURED GEAR ──────────────────────────────────────────────── */}
       <section className="py-16">
@@ -1336,82 +1582,42 @@ export default async function PaddleDetailPage({ params }: Props) {
       <TestingMethodologyBlock brand={paddle.brand} name={paddle.name} />
 
       {/* ── HOW IT COMPARES ───────────────────────────────────────────────── */}
-      <section className="py-16">
+      <section className="py-8">
         <div className="container-xl">
-          <h2 className="text-2xl font-extrabold mb-2" style={{ color: "var(--flip-text-head)" }}>
+          <h2 className="text-2xl font-extrabold mb-1" style={{ color: "var(--flip-text-head)" }}>
             How {paddle.name} Compares
           </h2>
-          <p className="text-sm mb-8" style={{ color: "var(--flip-text-muted)" }}>
-            Paddles in the same category and price range.
+          <p className="text-sm mb-6" style={{ color: "var(--flip-text-muted)" }}>
+            Click any paddle for a full head-to-head spec breakdown.
           </p>
           <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
-            {related.map((p) => (
-              <PaddleMiniCard key={p.id} paddle={p} />
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ── COMPARE HEAD-TO-HEAD ──────────────────────────────────────────── */}
-      {/* Direct internal links into the /compare/[matchup] graph. Each link is */}
-      {/* a permanent SEO asset — it routes crawlers from this detail page into */}
-      {/* a programmatic comparison page targeting "{a} vs {b}" search queries. */}
-      <section className="py-16" style={{ background: "var(--flip-bg-card)" }}>
-        <div className="container-xl">
-          <div className="flex items-center gap-3 mb-2">
-            <BarChart2 size={22} style={{ color: "#60a5fa" }} />
-            <h2 className="text-2xl font-extrabold" style={{ color: "var(--flip-text-head)" }}>
-              Compare {paddle.brand} {paddle.name} Head-to-Head
-            </h2>
-          </div>
-          <p className="text-sm mb-8" style={{ color: "var(--flip-text-muted)" }}>
-            Side-by-side spec breakdowns against the closest alternatives — drill into specs, price, feel, and who each one is for.
-          </p>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-            {compareLinks.map((p) => {
+            {related.map((p) => {
               const matchup = canonicalMatchup(paddle.slug, p.slug);
               return (
-                <Link
+                <PaddleMiniCard
                   key={p.id}
+                  paddle={p}
                   href={`/compare/${matchup}`}
-                  className="group flex items-center justify-between gap-3 rounded-xl px-4 py-3 transition-all hover:border-[#5a9df9]/50"
-                  style={{
-                    background: "var(--flip-bg)",
-                    border: "1px solid var(--flip-card-border)",
-                  }}
-                >
-                  <div className="min-w-0">
-                    <p className="text-[11px] uppercase tracking-wider mb-0.5" style={{ color: "var(--flip-text-muted)" }}>
-                      vs.
-                    </p>
-                    <p className="text-sm font-bold truncate group-hover:text-[#5a9df9] transition-colors" style={{ color: "var(--flip-text-head)" }}>
-                      {p.brand} {p.name}
-                    </p>
-                    <p className="text-[11px] truncate" style={{ color: "var(--flip-text-muted)" }}>
-                      {p.shape} · {p.thickness}{p.price ? ` · ${p.price}` : ""}
-                    </p>
-                  </div>
-                  <ArrowRight size={16} className="shrink-0 group-hover:translate-x-0.5 transition-transform" style={{ color: "#60a5fa" }} />
-                </Link>
+                  actionLabel="Compare →"
+                />
               );
             })}
           </div>
-          <div className="mt-6 flex flex-wrap gap-4 text-sm" style={{ color: "var(--flip-text-muted)" }}>
-            <span>See all <Link href="/compare" className="font-bold hover:text-[#5a9df9]" style={{ color: "#60a5fa" }}>head-to-head paddle comparisons →</Link></span>
-            <span>Or browse <Link href={`/paddles/${paddle.slug}/alternatives`} className="font-bold hover:text-[#5a9df9]" style={{ color: "#60a5fa" }}>all alternatives to the {paddle.name} →</Link></span>
+          <div className="mt-5 flex flex-wrap gap-4 text-sm" style={{ color: "var(--flip-text-muted)" }}>
+            <span>See all <Link href="/compare" className="font-bold hover:text-[#5a9df9]" style={{ color: "#60a5fa" }}>head-to-head comparisons →</Link></span>
+            <span>Or browse <Link href={`/paddles/${paddle.slug}/alternatives`} className="font-bold hover:text-[#5a9df9]" style={{ color: "#60a5fa" }}>all {paddle.name} alternatives →</Link></span>
           </div>
         </div>
       </section>
 
       {/* ── ALSO FROM THIS BRAND ──────────────────────────────────────────── */}
-      {/* Brand-family cross-shopping. Only renders if the brand has 2+ other paddles in the catalog. */}
       {sameBrandPaddles.length >= 2 && (
-        <section className="py-16">
+        <section className="py-8" style={{ background: "var(--flip-bg-card)" }}>
           <div className="container-xl">
             <h2 className="text-2xl font-extrabold mb-2" style={{ color: "var(--flip-text-head)" }}>
               Also From {paddle.brand}
             </h2>
-            <p className="text-sm mb-8" style={{ color: "var(--flip-text-muted)" }}>
+            <p className="text-sm mb-6" style={{ color: "var(--flip-text-muted)" }}>
               Other paddles in the {paddle.brand} lineup — different shapes, cores, and price points to consider.
             </p>
             <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4">
@@ -1428,17 +1634,10 @@ export default async function PaddleDetailPage({ params }: Props) {
         </section>
       )}
 
-      {/* ── TRENDING PADDLES ─────────────────────────────────────────────── */}
-      <TrendingPaddlesSection
-        excludeSlug={paddle.slug}
-        title="Trending Paddles Right Now"
-        subtitle="The most popular paddles in the catalog — sorted by demand, exclusive deals for Playbook readers."
-      />
-
       {/* ── FEEL (tab: feel) ──────────────────────────────────────────────── */}
-      <section id="feel" className="py-16" style={{ background: "var(--flip-bg-card)" }}>
+      <section id="feel" className="py-8" style={{ background: "var(--flip-bg-card)" }}>
         <div className="container-xl max-w-4xl mx-auto">
-          <h2 className="text-2xl font-extrabold mb-8" style={{ color: "var(--flip-text-head)" }}>
+          <h2 className="text-2xl font-extrabold mb-5" style={{ color: "var(--flip-text-head)" }}>
             Playing Feel
           </h2>
           <div
@@ -1491,114 +1690,15 @@ export default async function PaddleDetailPage({ params }: Props) {
                   </p>
                 )}
 
-                {/* Mini spec summary */}
-                <div className="space-y-3 pt-3 border-t" style={{ borderColor: "var(--flip-divider)" }}>
-                  {paddle.swingWeight > 0 && (
-                    <SpecBar
-                      label="Swing Weight"
-                      value={paddle.swingWeight}
-                      min={catalog.swingWeight.min}
-                      max={catalog.swingWeight.max}
-                      avg={catalog.swingWeight.avg}
-                    />
-                  )}
-                  {paddle.twistWeight > 0 && (
-                    <SpecBar
-                      label="Twist Weight"
-                      value={paddle.twistWeight}
-                      min={catalog.twistWeight.min}
-                      max={catalog.twistWeight.max}
-                      avg={catalog.twistWeight.avg}
-                    />
-                  )}
-                </div>
-
-                {/* Key feel attributes */}
-                <div className="flex flex-wrap gap-2 pt-2">
-                  <span className="text-xs font-semibold px-3 py-1.5 rounded-full" style={{ background: "var(--flip-bg-card)", color: "var(--flip-text-head)", border: "1px solid var(--flip-card-border)" }}>
-                    {paddle.thickness} Core
-                  </span>
-                  <span className="text-xs font-semibold px-3 py-1.5 rounded-full" style={{ background: "var(--flip-bg-card)", color: "var(--flip-text-head)", border: "1px solid var(--flip-card-border)" }}>
-                    {paddle.shape}
-                  </span>
-                  <span className="text-xs font-semibold px-3 py-1.5 rounded-full" style={{ background: "var(--flip-bg-card)", color: "var(--flip-text-head)", border: "1px solid var(--flip-card-border)" }}>
-                    {paddle.weight}
-                  </span>
-                </div>
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* ── VIDEO REVIEW (tab: video) ──────────────────────────────────── */}
-      <section id="video" className="py-16">
-        <div className="container-xl max-w-3xl mx-auto">
-          <h2 className="text-2xl font-extrabold mb-6" style={{ color: "var(--flip-text-head)" }}>
-            Video Review
-          </h2>
-          <div
-            className="rounded-2xl overflow-hidden"
-            style={{ border: "1px solid var(--flip-card-border)" }}
-          >
-            <YouTubeEmbed
-              videoId={videoId ?? ""}
-              title={`${paddle.brand} ${paddle.name} — Full Review`}
-            />
-          </div>
-          {!videoId && (
-            <p className="text-sm mt-4 text-center" style={{ color: "var(--flip-text-muted)" }}>
-              Video review coming soon. Subscribe to be notified.
-            </p>
-          )}
-
-          {/* Featured review — used for crossover/head-to-head videos that
-              compare this paddle against another. Appears in addition to
-              the main review (does NOT replace it). The video ID parser
-              accepts youtu.be/<id>, youtube.com/watch?v=<id>, and embed
-              URLs equally — anything Selkirk Boomstik vs Omni–style. */}
-          {[
-            ...(paddle.featuredReviewUrl ? [paddle.featuredReviewUrl] : []),
-            ...(paddle.featuredReviewUrls ?? []),
-          ].map((url) => {
-            const m = url.match(/(?:youtu\.be\/|v=|embed\/)([A-Za-z0-9_-]{11})/);
-            const featuredId = m?.[1];
-            if (!featuredId) return null;
-            return (
-              <div key={featuredId} className="mt-10">
-                <div className="flex items-center gap-2 mb-4">
-                  <span
-                    className="text-[10px] font-extrabold uppercase tracking-widest px-2 py-1 rounded-full"
-                    style={{
-                      background: "rgba(251,146,60,0.15)",
-                      color: "#fb923c",
-                      border: "1px solid rgba(251,146,60,0.30)",
-                    }}
-                  >
-                    Featured
-                  </span>
-                  <h3 className="text-lg font-extrabold" style={{ color: "var(--flip-text-head)" }}>
-                    Head-to-Head Review
-                  </h3>
-                </div>
-                <div
-                  className="rounded-2xl overflow-hidden"
-                  style={{ border: "1px solid var(--flip-card-border)" }}
-                >
-                  <YouTubeEmbed
-                    videoId={featuredId}
-                    title={`${paddle.brand} ${paddle.name} — Head-to-Head Review`}
-                  />
-                </div>
-              </div>
-            );
-          })}
-        </div>
-      </section>
-
       {/* ── BLOG REVIEW (full) ──────────────────────────────────────────── */}
       {blogPost && (
-        <section className="py-16" style={{ background: "var(--flip-bg-card)" }}>
+        <section className="py-8" style={{ background: "var(--flip-bg-card)" }}>
           <div className="container-xl max-w-3xl mx-auto">
 
             <div className="flex items-center gap-2 mb-8">
@@ -1665,32 +1765,13 @@ export default async function PaddleDetailPage({ params }: Props) {
         </section>
       )}
 
-      {/* ── DISCUSSION (tab: discussion) ──────────────────────────────── */}
-      <section id="discussion" className="py-16">
-        <div className="container-xl max-w-3xl mx-auto">
-          <h2 className="text-2xl font-extrabold mb-6" style={{ color: "var(--flip-text-head)" }}>
-            Discussion
-          </h2>
-
-          {/* Community reviews portal target */}
-          <div id="community-reviews" className="mb-6" />
-
-          <div
-            className="rounded-2xl p-6 text-center"
-            style={{ background: "var(--flip-bg-card)", border: "1px solid var(--flip-card-border)" }}
-          >
-            <p className="text-sm mb-4" style={{ color: "var(--flip-text-body)" }}>
-              Have questions or thoughts about the {paddle.brand} {paddle.name}? Join the conversation.
-            </p>
-            <ReactionButtons paddleId={paddle.id} />
-          </div>
-        </div>
-      </section>
-
       {/* ── FAQ SECTION (SEO) ──────────────────────────────────────────── */}
-      <section className="py-16" style={{ background: "var(--flip-bg-card)" }}>
+      <section id="discussion" className="py-8" style={{ background: "var(--flip-bg-card)" }}>
         <div className="container-xl max-w-3xl mx-auto">
-          <h2 className="text-2xl font-extrabold mb-8" style={{ color: "var(--flip-text-head)" }}>
+          {/* Portal target for CommunityReviews — rendered by PaddleStarRating */}
+          <div id="community-reviews" className="mb-8" style={{ scrollMarginTop: "160px" }} />
+
+          <h2 className="text-2xl font-extrabold mb-6" style={{ color: "var(--flip-text-head)" }}>
             Frequently Asked Questions
           </h2>
           <div className="space-y-6">
@@ -1717,8 +1798,8 @@ export default async function PaddleDetailPage({ params }: Props) {
                 Is there a discount code for the {paddle.brand} {paddle.name}?
               </h3>
               <p className="text-sm leading-relaxed" style={{ color: "var(--flip-text-body)" }}>
-                {paddle.amountOff && paddle.amountOff !== "$0"
-                  ? `Yes! Use code ${code} at checkout to save ${paddle.amountOff} on the ${paddle.brand} ${paddle.name}. This code is verified and active.`
+                {effectiveAmountOff && effectiveAmountOff !== "$0"
+                  ? `Yes! Use code ${code} at checkout to save ${effectiveAmountOff} on the ${paddle.brand} ${paddle.name}. This code is verified and active.`
                   : `Check Pickleball Playbook regularly for the latest deals and discount codes for the ${paddle.brand} ${paddle.name}.`}
               </p>
             </div>
@@ -1727,10 +1808,7 @@ export default async function PaddleDetailPage({ params }: Props) {
       </section>
 
       {/* ── RELATED GUIDES ────────────────────────────────────────────────── */}
-      {/* Contextually-chosen guides for this paddle's shape + thickness +
-          two evergreens. Internal links from every paddle page into the
-          informational guides is the biggest SEO lift we can give them. */}
-      <section className="py-12">
+      <section className="py-8">
         <div className="container-xl max-w-5xl mx-auto">
           <RelatedGuidesBlock
             slugs={guidesForPaddle(paddle)}
@@ -1740,19 +1818,8 @@ export default async function PaddleDetailPage({ params }: Props) {
         </div>
       </section>
 
-      {/* ── DRILLS & TRAINING ─────────────────────────────────────────────── */}
-      {/* Drill/training blog posts contextually picked by the paddle's
-          play style. Adds ~4 inbound links per paddle into the drill hub. */}
-      <section className="py-12">
-        <div className="container-xl max-w-5xl mx-auto">
-          <RelatedDrillsBlock
-            slugs={drillsForPaddle({ playStyle: paddle.playStyle, shape: paddle.shape })}
-          />
-        </div>
-      </section>
-
       {/* ── NEWSLETTER ────────────────────────────────────────────────────── */}
-      <section className="py-10">
+      <section className="py-8">
         <div className="container-xl max-w-3xl mx-auto">
           <SubstackCard variant="banner" />
         </div>
@@ -1765,12 +1832,14 @@ export default async function PaddleDetailPage({ params }: Props) {
       name={paddle.name}
       brand={paddle.brand}
       price={discountedPrice ?? paddle.price}
-      discountLink={paddle.discountLink}
+      discountLink={effectiveDiscountLink}
       slug={paddle.slug}
       code={noCode ? undefined : code}
       preLaunch={preLaunch}
       launchAt={paddle.launchAt}
+      paddleId={paddle.id}
     />
+    <RatePromptBar paddleId={paddle.id} paddleName={`${paddle.brand} ${paddle.name}`} />
     </>
   );
 }

@@ -13,7 +13,7 @@ export const siteConfig = {
   // Drop your logo file into /public/ and update the path below.
   // Supported formats: .svg (recommended), .png, .webp
   // To swap the logo: replace /public/logo.svg with your file, update path here.
-  logoPath: "/images/Logo.png",
+  logoPath: "/images/Logo.svg",
   logoWidth: 36,   // px — display width in nav
   logoHeight: 36,  // px — display height in nav
 
@@ -64,6 +64,12 @@ export const siteConfig = {
 
   // ── Homepage — Latest Reviews ────────────────────────────────────────────────
   latestReviewsCount: 9,
+
+  // ── Homepage — Pinned Featured Review ───────────────────────────────────────
+  // Set to a YouTube video ID to lock that review in the hero/featured slot.
+  // Leave "" to auto-feature the most recent review by date.
+  // Example: "eUP1SoMcO1I"  → Gherkin vs Enhance comparison stays pinned until changed.
+  pinnedFeaturedVideoId: "d0CUbPa1sJQ",
 
   // ── Newsletter / Substack ────────────────────────────────────────────────────
   // Primary newsletter destination. Used by the popup and SubstackCard.

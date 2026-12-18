@@ -16,7 +16,7 @@ const CONFIG: AudienceConfig = {
   intro:
     "Grip surface is the most overlooked spec in pickleball — it degrades faster than any other part of the paddle, and a worn-out surface costs you spin, control, and consistency. These 12 paddles are ranked for how long their face texture actually lasts under real-world play. #12 opens the list; #1 is the most durable grip on the market right now.",
   trustSignals: ["Lab-Tested Surface Grit", "Ranked by Longevity", "Real-World Play Testing", "Discount Codes Included"],
-  accent: "#f59e0b",
+  accent: "#fff800",
   picks: [
     {
       slug: "luzz-inferno-2-m1-elongated",
@@ -98,9 +98,9 @@ const CONFIG: AudienceConfig = {
       </p>,
       <p key="5">
         Looking for paddles optimized for a different performance trait? Browse{" "}
-        <a href="/best-pickleball-paddles/spin" style={{ color: "#f59e0b" }}>best pickleball paddles for spin</a>{" "}
+        <a href="/best-pickleball-paddles/spin" style={{ color: "#fff800" }}>best pickleball paddles for spin</a>{" "}
         or{" "}
-        <a href="/best-pickleball-paddles/power" style={{ color: "#f59e0b" }}>best paddles for power</a>.
+        <a href="/best-pickleball-paddles/power" style={{ color: "#fff800" }}>best paddles for power</a>.
       </p>,
     ],
   },

@@ -23,7 +23,7 @@ const CONFIG: AudienceConfig = {
   intro:
     "13mm is the thinnest production core thickness in pickleball — and the most polarizing. Stiffer, louder, livelier off the face. Maximum pop on drives, almost no dwell time on dinks. Best for advanced power players who play singles, drive every third shot, and value pace over plush feel. Below are the best 13mm paddles in the catalog, ranked by power-leaning score.",
   trustSignals: ["Lab-Measured Specs", "Max Pop · Min Dwell", "Power-Player Geometry", "Discount Codes Included"],
-  accent: "#dc2626",
+  accent: "#fff800",
   picks: TOP_13MM.map((p, i) => paddleToPick(p, {
     label: i === 0 ? "Best Overall 13mm" : i === 1 ? "Best 13mm Power" : `#${i + 1} Best 13mm`,
     angle: "power",
@@ -49,13 +49,13 @@ const CONFIG: AudienceConfig = {
       </p>,
       <p key="4">
         <strong style={{ color: "var(--text-primary)" }}>Skip 13mm if: you&apos;re developing your stroke, you have arm pain, or you play touch-heavy doubles.</strong>{" "}
-        See our <a href="/best-pickleball-paddles/16mm" style={{ color: "#dc2626" }}>16mm paddle picks</a> (default
-        thickness) or <a href="/best-pickleball-paddles/14mm" style={{ color: "#dc2626" }}>14mm paddle picks</a>{" "}
+        See our <a href="/best-pickleball-paddles/16mm" style={{ color: "#fff800" }}>16mm paddle picks</a> (default
+        thickness) or <a href="/best-pickleball-paddles/14mm" style={{ color: "#fff800" }}>14mm paddle picks</a>{" "}
         (lively without going extreme).
       </p>,
       <p key="5">
-        Browse all paddles in our <a href="/paddles" style={{ color: "#dc2626" }}>full paddle database</a> or compare
-        13mm options directly with our <a href="/compare" style={{ color: "#dc2626" }}>comparison tool</a>.
+        Browse all paddles in our <a href="/paddles" style={{ color: "#fff800" }}>full paddle database</a> or compare
+        13mm options directly with our <a href="/compare" style={{ color: "#fff800" }}>comparison tool</a>.
       </p>,
     ],
   },

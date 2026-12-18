@@ -49,23 +49,46 @@ function calcDiscountedPrice(price: string, amountOff: string): string | null {
 function PaddleCard({ paddle, className }: { paddle: Paddle; className?: string }) {
   const age = daysAgo(paddle.addedAt);
   const isNew = age <= NEW_DAYS;
-  const newLabel = age === 0 ? "Today" : age === 1 ? "Yesterday" : `${age}d ago`;
+  const newLabel = age === 0 ? "Today" : `${age}d ago`;
+
+  const isSelkirk = paddle.brand === "Selkirk" || paddle.brand === "SLK";
+  const code = isSelkirk && !paddle.discountLink?.includes("lockerroompickleball.com") ? "INF-PLAYBOOK" : "PLAYBOOK";
+
+  const hasReview = !!(paddle.reviewUrl || paddle.manualVideoId || (paddle.featuredReviewUrls && paddle.featuredReviewUrls.length > 0));
+
+  const starRating = (() => {
+    if (!paddle.ratings) return null;
+    const avg = (paddle.ratings.power + paddle.ratings.spin + paddle.ratings.control + paddle.ratings.pop + paddle.ratings.handSpeed) / 5;
+    return Math.min(5, Math.max(1, Math.round(avg / 2)));
+  })();
+
+  const savePct = (() => {
+    if (!paddle.price || !paddle.amountOff || paddle.amountOff === "$0" || paddle.amountOff === "") return null;
+    const base = parseFloat(paddle.price.replace(/[^0-9.]/g, ""));
+    if (isNaN(base) || base <= 0) return null;
+    if (paddle.amountOff.endsWith("%")) {
+      const pct = parseFloat(paddle.amountOff);
+      return isNaN(pct) ? null : `${Math.round(pct)}% off`;
+    }
+    if (paddle.amountOff.startsWith("$")) return `${paddle.amountOff} off`;
+    const off = parseFloat(paddle.amountOff.replace(/[^0-9.]/g, ""));
+    if (isNaN(off) || off <= 0) return null;
+    return `${Math.round((off / base) * 100)}% off`;
+  })();
+
   return (
     <Link
       href={`/paddles/${paddle.slug}`}
-      className={`group flex-shrink-0 rounded-2xl overflow-hidden flex flex-col transition-transform duration-200 hover:-translate-y-1 ${className ?? ""}`}
-      style={{
-        background: "var(--bg-card)",
-        border: "1px solid var(--border)",
-        boxShadow: "0 4px 24px rgba(0,0,0,0.18)",
-      }}
+      className={`group flex-shrink-0 flex flex-col transition-transform duration-200 hover:-translate-y-1 ${className ?? ""}`}
     >
       {/* Image area */}
       <div
-        className="relative w-full flex items-center justify-center p-3 flex-shrink-0 overflow-hidden"
+        className="relative w-full flex items-center justify-center flex-shrink-0 overflow-hidden rounded-2xl"
         style={{
           background: "var(--bg-alt)",
-          aspectRatio: "1 / 1",
+          border: "1px solid var(--border)",
+          boxShadow: "0 4px 24px rgba(0,0,0,0.18)",
+          aspectRatio: "3 / 4",
         }}
       >
         {/* subtle teal glow */}
@@ -86,89 +109,128 @@ function PaddleCard({ paddle, className }: { paddle: Paddle; className?: string 
         )}
         {/* NEW badge */}
         {isNew && (
-          <span
-            className="absolute top-3 right-3 z-20 text-[9px] font-extrabold uppercase tracking-widest px-2 py-1 rounded-full"
-            style={{ background: "#5a9df9", color: "#fff", boxShadow: "0 2px 8px rgba(90,157,249,0.45)" }}
+          <div
+            className="absolute z-20"
+            style={{ top: "12px", left: "14px", transform: "rotate(-4deg)", transformOrigin: "top left" }}
           >
-            NEW · {newLabel}
-          </span>
+            <span
+              style={{
+                display: "block",
+                background: "#ffffff",
+                color: "#000000",
+                fontSize: "14px",
+                fontWeight: 900,
+                textTransform: "uppercase" as const,
+                letterSpacing: "0.08em",
+                padding: "4px 10px 5px",
+                border: "2.5px solid #000000",
+                fontFamily: "var(--font-jetbrains-mono)",
+                lineHeight: 1.3,
+              }}
+            >
+              NEW
+            </span>
+            <span
+              style={{
+                display: "block",
+                color: "rgba(0,0,0,0.55)",
+                fontSize: "9px",
+                fontWeight: 700,
+                textTransform: "uppercase" as const,
+                letterSpacing: "0.12em",
+                marginTop: 5,
+                paddingLeft: 2,
+                fontFamily: "var(--font-jetbrains-mono)",
+              }}
+            >
+              {newLabel}
+            </span>
+          </div>
         )}
 
-        {/* PlayStyle badge */}
-        {paddle.playStyle && (
-          <span
-            className="absolute bottom-3 left-3 z-20 text-[10px] font-bold uppercase tracking-wider px-2 py-1 rounded-full"
-            style={{
-              background: paddle.playStyle === "power"
-                ? "rgba(251,146,60,0.18)" : paddle.playStyle === "control"
-                ? "rgba(99,102,241,0.18)" : "rgba(34,197,94,0.18)",
-              color: paddle.playStyle === "power" ? "#fb923c"
-                : paddle.playStyle === "control" ? "#818cf8" : "#4ade80",
-              border: paddle.playStyle === "power"
-                ? "1px solid rgba(251,146,60,0.35)" : paddle.playStyle === "control"
-                ? "1px solid rgba(99,102,241,0.35)" : "1px solid rgba(34,197,94,0.35)",
-              backdropFilter: "blur(6px)",
-            }}
-          >
-            {paddle.playStyle === "all-court" ? "All-Court" : paddle.playStyle === "power" ? "Power" : "Control"}
-          </span>
+        {/* Reviewed badge — bottom of image */}
+        {hasReview && (
+          <div className="absolute z-20 bottom-0 inset-x-0 flex justify-center pb-2.5">
+            <span
+              style={{
+                fontFamily: "var(--font-jetbrains-mono)",
+                fontSize: "9px",
+                fontWeight: 700,
+                letterSpacing: "0.14em",
+                textTransform: "uppercase",
+                background: "var(--badge-yellow-bg)",
+                color: "var(--badge-yellow-text)",
+                border: "1px solid var(--badge-yellow-border)",
+                backdropFilter: "blur(6px)",
+                padding: "4px 10px 5px",
+                borderRadius: 20,
+              }}
+            >
+              {starRating ? `${"★".repeat(starRating)}${"☆".repeat(5 - starRating)}` : "★ Reviewed"}
+            </span>
+          </div>
         )}
+
       </div>
 
       {/* Content */}
-      <div className="p-4 flex flex-col flex-1">
-        <p className="text-[10px] font-bold uppercase tracking-widest mb-1" style={{ color: "#60a5fa" }}>
-          {paddle.brand}
-        </p>
-        <p className="font-bold text-sm leading-snug mb-1" style={{ color: "var(--text-primary)" }}>
-          {paddle.name}
-        </p>
-        <p className="text-xs mb-2" style={{ color: "var(--text-muted)" }}>
-          {paddle.shape} · {paddle.thickness}
-        </p>
+      <div className="px-1 pt-3 pb-2 flex flex-col" style={{ minHeight: 148 }}>
+        {/* Top section grows to push code row down */}
+        <div className="flex-1">
+          <p className="text-[10px] font-bold uppercase tracking-widest mb-0.5" style={{ color: "#60a5fa" }}>
+            {paddle.brand}
+          </p>
+          <p className="font-bold text-sm leading-snug" style={{ color: "var(--text-primary)" }}>
+            {paddle.name}
+          </p>
+        </div>
 
-        {/* Price + discount */}
-        <div className="mb-3 flex flex-col gap-1">
+        {/* Price + discount — always at the bottom */}
+        <div className="flex flex-col gap-0.5 mt-2">
           {paddle.price && (() => {
             const discounted = calcDiscountedPrice(paddle.price!, paddle.amountOff);
             return (
               <div className="flex items-baseline gap-2">
                 <span
-                  className="text-sm font-bold"
+                  className="text-base font-bold"
                   style={{ color: discounted ? "var(--text-muted)" : "var(--text-primary)", textDecoration: discounted ? "line-through" : "none" }}
                 >
                   {paddle.price}
                 </span>
                 {discounted && (
-                  <span className="text-sm font-bold" style={{ color: "#60a5fa" }}>
+                  <span className="text-base font-bold" style={{ color: "var(--discount-text)" }}>
                     {discounted}
+                  </span>
+                )}
+                {savePct && (
+                  <span className="text-[11px] font-semibold" style={{ color: "var(--text-muted)" }}>
+                    {savePct}
                   </span>
                 )}
               </div>
             );
           })()}
-          {(() => {
-            const isSelkirk = paddle.brand === "Selkirk" || paddle.brand === "SLK";
-            const code = isSelkirk && !paddle.discountLink?.includes("lockerroompickleball.com") ? "INF-PLAYBOOK" : "PLAYBOOK";
-            return (
-              <p className="text-[11px] font-semibold" style={{ color: "var(--discount-text)" }}>
-                Code <span className="font-mono tracking-wider">{code}</span>
-              </p>
-            );
-          })()}
-        </div>
-
-        <div className="mt-auto">
-          <span
-            className="inline-flex items-center text-xs font-semibold px-3 py-1.5 rounded-lg transition-colors"
-            style={{
-              background: "rgba(10, 100, 188,0.30)",
-              color: "#60a5fa",
-              border: "1px solid rgba(10, 100, 188,0.30)",
-            }}
-          >
-            View Paddle
-          </span>
+          <div className="flex items-center gap-1.5 mt-0.5">
+            <span className="text-[13px] font-semibold" style={{ color: "var(--text-primary)" }}>Code</span>
+            <span
+              style={{
+                fontFamily: "var(--font-jetbrains-mono)",
+                fontSize: "12px",
+                fontWeight: 800,
+                letterSpacing: "0.06em",
+                background: "#fff800",
+                color: "#000000",
+                padding: "3px 8px 4px",
+                borderRadius: 3,
+                lineHeight: 1.4,
+              }}
+            >
+              {code}
+            </span>
+          </div>
+          <div className="mt-2 flex items-center gap-1 text-xs font-semibold opacity-0 group-hover:opacity-100 transition-opacity duration-200" style={{ color: "#60a5fa" }}>
+            View Deal <span>→</span>
+          </div>
         </div>
       </div>
     </Link>
@@ -195,7 +257,7 @@ export default function LatestPaddles({ paddles }: { paddles: Paddle[] }) {
         <div className="flex items-center justify-between mb-5">
           <h2
             className="font-extrabold tracking-tight leading-none"
-            style={{ color: "var(--text-primary)", fontSize: "clamp(1.4rem, 2.4vw, 2rem)" }}
+            style={{ color: "var(--text-primary)", fontSize: "clamp(1.6rem, 3vw, 2.4rem)" }}
           >
             Latest Paddles
           </h2>
@@ -223,7 +285,7 @@ export default function LatestPaddles({ paddles }: { paddles: Paddle[] }) {
               <PaddleCard
                 key={p.id}
                 paddle={p}
-                className="w-[calc(50%-10px)] sm:w-[calc(25%-15px)]"
+                className="w-[calc(100%-0px)] sm:w-[calc(25%-15px)]"
               />
             ))}
           </div>

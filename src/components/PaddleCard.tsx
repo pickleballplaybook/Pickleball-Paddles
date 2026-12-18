@@ -2,49 +2,50 @@
 
 import Link from "next/link";
 import { Paddle } from "@/types";
-import { buyAtLabel } from "@/lib/buyAtLabel";
-import { isPreLaunch, formatLaunchButtonLabel } from "@/lib/launchStatus";
-import VotePill from "@/components/VotePill";
-import CopyableCode from "@/components/CopyableCode";
+import PaddleCardMeta from "@/components/PaddleCardMeta";
 
-interface PaddleCardProps {
-  paddle: Paddle;
-  priority?: boolean;
-  index?: number;
-  /** Renamed in usage to upCount but kept this name to avoid touching callers. */
-  heartCount?: number;
-  /** Live thumbs-down count. Defaults to 0 if not passed. */
-  dislikeCount?: number;
-  /** Compact mode for narrow grid contexts (4-col, 6-col). Hides bars, vote pill, discount code, tagline. */
-  compact?: boolean;
-}
+const NEW_DAYS = 14;
 
-const BADGE_STYLES: Record<string, string> = {
-  "Best for Power": "badge-amber",
-  "Most Popular":   "badge-blue",
-  "Power Beast":    "badge-amber",
-  "Pro Endorsed":   "badge-green",
+// Per-brand accent colors — matches each brand's visual identity.
+// Individual paddles can override with paddle.accentColor.
+const BRAND_ACCENT: Record<string, string> = {
+  "Gherkin":        "#22c55e",  // green
+  "Selkirk":        "#3b82f6",  // blue
+  "SLK":            "#3b82f6",  // blue (Selkirk sub-brand)
+  "JOOLA":          "#ef4444",  // red
+  "Engage":         "#f97316",  // orange
+  "11SIX24":        "#f59e0b",  // amber/gold (hex grit color)
+  "Volair":         "#7c3aed",  // purple
+  "Friday":         "#2dd4bf",  // teal
+  "Witness":        "#06b6d4",  // cyan
+  "Enhance":        "#06b6d4",  // cyan
+  "Gearbox":        "#ea580c",  // orange-red
+  "Bread & Butter": "#ec4899",  // pink
+  "Six Zero":       "#6366f1",  // indigo
+  "unMARKed":       "#a3e635",  // lime
+  "Paddletek":      "#14b8a6",  // teal
+  "Head":           "#f59e0b",  // amber
+  "Prokennex":      "#ef4444",  // red
+  "Gamma":          "#22d3ee",  // cyan
+  "Franklin":       "#84cc16",  // lime
+  "Electrum":       "#8b5cf6",  // violet
+  "Diadem":         "#f97316",  // orange
+  "Vulcan":         "#10b981",  // emerald
+  "Crbn":           "#64748b",  // slate
+  "Luzz":           "#f43f5e",  // rose
+  "Gruvn":          "#0ea5e9",  // sky blue
+  "Honolulu":       "#2dd4bf",  // teal
+  "Pickle Poppers": "#f97316",  // orange
+  "Thrive":         "#a3e635",  // lime
+  "Pakle":          "#c084fc",  // purple
+  "Warping Point":  "#38bdf8",  // sky
+  "RPM":            "#fb923c",  // orange
+  "Scoop":          "#34d399",  // emerald
+  "Fang":           "#c8fa1f",  // lime (Fang 1 colorway)
 };
 
-const SHAPE_COLORS: Record<string, string> = {
-  Elongated: "bg-navy-50 text-navy-700 border-navy-200",
-  Hybrid:    "bg-brand-50 text-brand-700 border-brand-200",
-  Widebody:  "bg-blue-50 text-blue-700 border-blue-200",
-  Sweetspot: "bg-amber-50 text-amber-700 border-amber-200",
-};
-
-const BARS = [
-  { key: "power"   as const, label: "Power"   },
-  { key: "spin"    as const, label: "Spin"    },
-  { key: "control" as const, label: "Control" },
-];
-
-function YouTubeIcon({ className }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 24 24" className={className} fill="currentColor" aria-hidden>
-      <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" />
-    </svg>
-  );
+function daysAgo(iso: string): number {
+  return Math.floor((Date.now() - new Date(iso).getTime()) / 86400000);
 }
 
 function calcDiscountedPrice(price: string, amountOff: string): string | null {
@@ -65,278 +66,256 @@ function calcDiscountedPrice(price: string, amountOff: string): string | null {
   return `$${discounted.toFixed(2)}`;
 }
 
-export default function PaddleCard({ paddle, index = 0, heartCount = 0, dislikeCount = 0, compact = false }: PaddleCardProps) {
-  const hasDiscount = !!paddle.discountLink?.trim();
-  const reviewLink  = paddle.reviewUrl ?? (paddle.manualVideoId ? `https://youtu.be/${paddle.manualVideoId}` : null);
-  const hasReview   = !!reviewLink;
-  const preLaunch   = isPreLaunch(paddle);
+interface PaddleCardProps {
+  paddle: Paddle;
+  priority?: boolean;
+  index?: number;
+  heartCount?: number;
+  dislikeCount?: number;
+  compact?: boolean;
+}
 
-  const staggerDelay = `${Math.min(index, 10) * 50}ms`;
+export default function PaddleCard({ paddle, index = 0, heartCount = 0, dislikeCount = 0 }: PaddleCardProps) {
+  const accent = paddle.accentColor || BRAND_ACCENT[paddle.brand] || "#e11d48";
+  const age = daysAgo(paddle.addedAt);
+  const isNew = age <= NEW_DAYS;
+  const newLabel = age === 0 ? "Today" : `${age}d ago`;
+
+  const isSelkirk = paddle.brand === "Selkirk" || paddle.brand === "SLK";
+  const code = isSelkirk && !paddle.discountLink?.includes("lockerroompickleball.com")
+    ? "INF-PLAYBOOK"
+    : "PLAYBOOK";
+
+  const hasReview = !!(paddle.reviewUrl || paddle.manualVideoId || (paddle.featuredReviewUrls && paddle.featuredReviewUrls.length > 0));
+
+  const starRating = (() => {
+    if (!paddle.ratings) return null;
+    const avg = (paddle.ratings.power + paddle.ratings.spin + paddle.ratings.control + paddle.ratings.pop + paddle.ratings.handSpeed) / 5;
+    return Math.min(5, Math.max(1, Math.round(avg / 2)));
+  })();
+
+  const savePct = (() => {
+    if (!paddle.price || !paddle.amountOff || paddle.amountOff === "$0" || paddle.amountOff === "") return null;
+    const base = parseFloat(paddle.price.replace(/[^0-9.]/g, ""));
+    if (isNaN(base) || base <= 0) return null;
+    if (paddle.amountOff.endsWith("%")) {
+      const pct = parseFloat(paddle.amountOff);
+      return isNaN(pct) ? null : `${Math.round(pct)}% off`;
+    }
+    if (paddle.amountOff.startsWith("$")) return `${paddle.amountOff} off`;
+    const off = parseFloat(paddle.amountOff.replace(/[^0-9.]/g, ""));
+    if (isNaN(off) || off <= 0) return null;
+    return `${Math.round((off / base) * 100)}% off`;
+  })();
 
   return (
-    <article
-      className="paddle-card animate-slide-up card group flex flex-col overflow-hidden transition-all duration-200 hover:-translate-y-0.5"
-      style={{ animationDelay: staggerDelay }}
+    <Link
+      href={`/paddles/${paddle.slug}`}
+      className="group flex-shrink-0 flex flex-col paddle-card card-premium"
     >
-
-      {/* Image */}
-      <Link href={`/paddles/${paddle.slug}`} tabIndex={-1} className="block">
+      {/* Image area */}
+      <div
+        className="relative w-full flex items-center justify-center flex-shrink-0 overflow-hidden"
+        style={{
+          background: "#0f0f0f",
+          borderBottom: "1px solid rgba(255,255,255,0.06)",
+          aspectRatio: "1 / 1",
+        }}
+      >
+        {/* accent glow */}
         <div
-          className="relative aspect-[4/5] overflow-hidden rounded-t-2xl flex flex-col items-center justify-center"
-          style={{ background: "var(--bg-section)" }}
-        >
-          {paddle.image ? (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img
-              src={paddle.image}
-              alt={paddle.name}
-              className="w-full h-full object-contain p-6 transition-transform duration-500 group-hover:scale-105"
-            />
-          ) : (
-            <>
-              <svg viewBox="0 0 120 160" fill="none" className="w-20 h-auto mb-2 opacity-15" aria-hidden>
-                <rect x="5" y="5" width="110" height="115" rx="55" fill="#5a9df9" />
-                <rect x="45" y="116" width="30" height="40" rx="15" fill="#1e3a6e" />
-              </svg>
-              <p className="text-[10px] font-medium tracking-wide" style={{ color: "var(--text-muted)" }}>
-                Image coming soon
-              </p>
-            </>
-          )}
+          className="absolute inset-0 pointer-events-none"
+          style={{ background: `radial-gradient(ellipse at 50% 110%, ${accent}18 0%, transparent 70%)` }}
+        />
+        {/* subtle bottom fade */}
+        <div
+          className="absolute bottom-0 left-0 right-0 pointer-events-none"
+          style={{ height: "30%", background: "linear-gradient(to top, rgba(10,10,10,0.5) 0%, transparent 100%)" }}
+        />
 
-          {paddle.badge && (
-            <div className="absolute top-3 left-3">
-              <span className={BADGE_STYLES[paddle.badge] ?? "badge-green"}>{paddle.badge}</span>
-            </div>
-          )}
-          {/* Shape + play-style chips moved out of the image and into the
-              content block below — they no longer crowd the paddle. */}
-        </div>
-      </Link>
-
-      {/* Content */}
-      <div className="flex flex-col flex-1 p-5">
-
-        <p
-          className="inline-block self-start text-[10px] font-extrabold uppercase tracking-widest mb-2 px-2 py-0.5 rounded"
-          style={{ background: "linear-gradient(135deg,#e52222 0%,#b81b1b 100%)", color: "#fff", boxShadow: "0 2px 8px rgba(190,10,10,0.45), 0 1px 2px rgba(0,0,0,0.3)" }}
-        >
-          {paddle.brand}
-        </p>
-
-        <Link href={`/paddles/${paddle.slug}`}>
-          <h3
-            className="text-lg font-bold leading-snug mb-2 hover:text-brand-500 transition-colors"
-            style={{ color: "var(--text-primary)" }}
-          >
-            {paddle.name}
-          </h3>
-        </Link>
-
-        {/* Shape + play-style chips — small inline classifiers under the
-            paddle name. Moved out of the image so the paddle photo reads
-            cleanly without overlapping decoration. */}
-        <div className="flex items-center gap-1.5 flex-wrap mb-3">
-          <span
-            className={`text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full border ${
-              SHAPE_COLORS[paddle.shape] ?? "bg-slate-50 text-slate-500 border-slate-200"
-            }`}
-          >
-            {paddle.shape}
-          </span>
-          {paddle.playStyle && (
-            <span
-              className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full"
-              style={{
-                background: paddle.playStyle === "power"
-                  ? "rgba(251,146,60,0.18)" : paddle.playStyle === "control"
-                  ? "rgba(99,102,241,0.18)" : "rgba(34,197,94,0.18)",
-                color: paddle.playStyle === "power" ? "#fb923c"
-                  : paddle.playStyle === "control" ? "#818cf8" : "#4ade80",
-                border: paddle.playStyle === "power"
-                  ? "1px solid rgba(251,146,60,0.35)" : paddle.playStyle === "control"
-                  ? "1px solid rgba(99,102,241,0.35)" : "1px solid rgba(34,197,94,0.35)",
-              }}
-            >
-              {paddle.playStyle === "all-court" ? "All-Court" : paddle.playStyle === "power" ? "Power" : "Control"}
-            </span>
-          )}
-        </div>
-
-        {!compact && paddle.tagline && (
-          <p className="text-sm leading-relaxed mb-2 line-clamp-2" style={{ color: "var(--text-muted)" }}>
-            {paddle.tagline}
-          </p>
+        {paddle.image ? (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img
+            src={paddle.image}
+            alt={`${paddle.brand} ${paddle.name}`}
+            className="relative z-10 w-full h-full object-contain transition-transform duration-500 group-hover:scale-[1.03]"
+            style={{ filter: `drop-shadow(0 8px 24px rgba(0,0,0,0.5)) drop-shadow(0 2px 8px ${accent}22)` }}
+          />
+        ) : (
+          <div className="w-16 h-16 rounded-full bg-[#5a9df9]/10" />
         )}
 
-        {/* Price row */}
+        {/* NEW badge */}
+        {isNew && (
+          <div
+            className="absolute z-20"
+            style={{ top: "12px", left: "14px", transform: "rotate(-4deg)", transformOrigin: "top left" }}
+          >
+            <span
+              style={{
+                display: "block",
+                background: "#ffffff",
+                color: "#000000",
+                fontSize: "13px",
+                fontWeight: 900,
+                textTransform: "uppercase" as const,
+                letterSpacing: "0.1em",
+                padding: "3px 10px 4px",
+                border: "2px solid #000000",
+                fontFamily: "var(--font-jetbrains-mono)",
+                lineHeight: 1.3,
+                boxShadow: "2px 2px 0 rgba(0,0,0,0.25)",
+              }}
+            >
+              NEW
+            </span>
+            <span
+              style={{
+                display: "block",
+                color: "rgba(0,0,0,0.55)",
+                fontSize: "9px",
+                fontWeight: 700,
+                textTransform: "uppercase" as const,
+                letterSpacing: "0.12em",
+                marginTop: 5,
+                paddingLeft: 2,
+                fontFamily: "var(--font-jetbrains-mono)",
+              }}
+            >
+              {newLabel}
+            </span>
+          </div>
+        )}
+
+        {/* Shape badge — top right */}
+        {paddle.shape && (
+          <div className="absolute z-20" style={{ top: 10, right: 10 }}>
+            <span
+              style={{
+                display: "block",
+                fontFamily: "var(--font-jetbrains-mono)",
+                fontSize: "8px",
+                fontWeight: 700,
+                letterSpacing: "0.14em",
+                textTransform: "uppercase",
+                color: "#171717",
+                background: "rgba(255,255,255,0.90)",
+                backdropFilter: "blur(12px)",
+                WebkitBackdropFilter: "blur(12px)",
+                padding: "3px 8px 3px",
+                borderRadius: 5,
+                border: "1px solid rgba(23,23,23,0.12)",
+              }}
+            >
+              {paddle.shape}
+            </span>
+          </div>
+        )}
+
+        {/* Reviewed badge — bottom of image */}
+        {hasReview && (
+          <div className="absolute z-20 bottom-0 inset-x-0 flex justify-center pb-2.5">
+            <span
+              className="flex items-center gap-1"
+              style={{
+                fontFamily: "var(--font-jetbrains-mono)",
+                fontSize: "9px",
+                fontWeight: 700,
+                letterSpacing: "0.14em",
+                textTransform: "uppercase",
+                color: "#171717",
+                background: "rgba(255,255,255,0.88)",
+                borderRadius: 4,
+                padding: "2px 7px",
+                border: "1px solid rgba(23,23,23,0.10)",
+              }}
+            >
+              {/* YouTube logo */}
+              <svg width="14" height="10" viewBox="0 0 24 17" fill="none" aria-hidden="true">
+                <rect x="0" y="0" width="24" height="17" rx="4" fill="#FF0000" />
+                <polygon points="10,4.5 10,12.5 17,8.5" fill="#ffffff" />
+              </svg>
+              Reviewed
+            </span>
+          </div>
+        )}
+      </div>
+
+      {/* Content */}
+      <div className="px-1 pt-3 pb-2 flex flex-col" style={{ minHeight: 148 }}>
+        {/* Top section grows to keep code row aligned at bottom */}
+        <div className="flex-1 flex items-start justify-between gap-2">
+          <div className="min-w-0">
+            <p className="text-[9px] font-bold uppercase mb-0.5" style={{ color: accent, letterSpacing: "0.18em" }}>
+              {paddle.brand}
+            </p>
+            <p className="font-bold text-sm leading-tight" style={{ color: "var(--text-primary)", letterSpacing: "-0.01em" }}>
+              {paddle.name}
+            </p>
+          </div>
+          <PaddleCardMeta
+            slug={paddle.slug}
+            paddleId={paddle.id}
+            heartCount={heartCount}
+            dislikeCount={dislikeCount}
+          />
+        </div>
+
+        {/* Price — always at bottom */}
         {paddle.price && (() => {
           const discounted = calcDiscountedPrice(paddle.price!, paddle.amountOff);
-          const hasSavings = !compact && !!paddle.amountOff && paddle.amountOff !== "$0" && paddle.amountOff !== "";
           return (
-            <div className={`flex ${compact ? "flex-col items-start gap-0.5" : "items-baseline justify-between gap-2"} mb-3`}>
-              <div className="flex items-baseline gap-1.5 min-w-0 flex-wrap">
-                <span
-                  className={discounted ? "text-xs font-semibold" : compact ? "text-base font-extrabold" : "text-2xl font-extrabold"}
-                  style={{
-                    color: discounted ? "var(--text-muted)" : "var(--text-primary)",
-                    textDecoration: discounted ? "line-through" : "none",
-                  }}
-                >
-                  {paddle.price}
+            <div className="flex items-baseline gap-2 mb-1">
+              <span
+                className="text-base font-bold"
+                style={{
+                  color: discounted ? "var(--text-muted)" : "var(--text-primary)",
+                  textDecoration: discounted ? "line-through" : "none",
+                }}
+              >
+                {paddle.price}
+              </span>
+              {discounted && (
+                <span className="text-base font-bold" style={{ color: "var(--discount-text)" }}>
+                  {discounted}
                 </span>
-                {discounted && (
-                  <span className={`${compact ? "text-base" : "text-2xl"} font-extrabold tabular-nums`} style={{ color: "var(--flip-text-head)" }}>
-                    {discounted}
-                  </span>
-                )}
-              </div>
-              {hasSavings && (
-                <span
-                  className="text-[10px] font-extrabold uppercase tracking-wider px-2 py-1 rounded-full flex-shrink-0"
-                  style={{
-                    background: "var(--flip-bg-card)",
-                    color: "var(--flip-text-head)",
-                    border: "1px solid var(--flip-card-border)",
-                  }}
-                >
-                  Save {paddle.amountOff}
+              )}
+              {savePct && (
+                <span className="text-[11px] font-semibold" style={{ color: "var(--text-muted)" }}>
+                  {savePct}
                 </span>
               )}
             </div>
           );
         })()}
 
-        {/* Performance bars */}
-        {!compact && paddle.ratings && (
-          <div className="space-y-2.5 mb-4">
-            {BARS.map(({ key, label }) => {
-              const val = paddle.ratings![key];
-              return (
-                <div key={key}>
-                  <div className="flex justify-between items-center mb-1">
-                    <span className="text-xs font-medium" style={{ color: "var(--text-secondary)" }}>{label}</span>
-                    <span className="text-xs font-bold"   style={{ color: "var(--text-secondary)" }}>{val.toFixed(1)}</span>
-                  </div>
-                  <div className="perf-track">
-                    <div className="perf-fill" style={{ width: `${(val / 10) * 100}%`, transition: "none" }} />
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-        )}
-
-        {/* Specs — hidden in compact mode */}
-        {!compact && (paddle.weight || paddle.swingWeight || paddle.thickness) && (() => {
-          const bits: string[] = [];
-          if (paddle.weight && paddle.weight.trim()) bits.push(paddle.weight);
-          if (paddle.swingWeight && paddle.swingWeight > 0) {
-            bits.push(`SW ${paddle.swingWeight.toFixed(1)}`);
-          } else if (paddle.twistWeight && paddle.twistWeight > 0) {
-            bits.push(`TW ${paddle.twistWeight.toFixed(2)}`);
-          }
-          if (paddle.thickness) bits.push(paddle.thickness);
-          if (bits.length === 0) return null;
-          return (
-            <p
-              className="text-xs font-medium mb-3 mt-auto pt-3"
-              style={{ color: "var(--text-muted)", borderTop: "1px solid var(--border)" }}
-            >
-              {bits.join(" · ")}
-            </p>
-          );
-        })()}
-
-        {/* Vote pill — hidden in compact mode */}
-        {!compact && (
-          <div className="mb-3">
-            <VotePill paddleId={paddle.id} upCount={heartCount} downCount={dislikeCount} size="sm" />
-          </div>
-        )}
-
-        {/* Discount code chip — hidden in compact mode */}
-        {!compact && (() => {
-          const hasRealDiscount = !!paddle.amountOff && paddle.amountOff !== "$0" && paddle.amountOff !== "";
-          const isSelkirk = paddle.brand === "Selkirk" || paddle.brand === "SLK";
-          const isSelkirkGiftCard = isSelkirk && !hasRealDiscount && !!paddle.discountLink?.trim() && !paddle.discountLink.includes("lockerroompickleball.com");
-          if (!hasRealDiscount && !isSelkirkGiftCard) return null;
-          const code = isSelkirk && !paddle.discountLink?.includes("lockerroompickleball.com") ? "INF-PLAYBOOK" : "PLAYBOOK";
-          return (
-            <div className="mb-3">
-              <CopyableCode code={code} />
-            </div>
-          );
-        })()}
-
-        {/* ── CTAs ──────────────────────────────────────────────────────────── */}
-        <div className="space-y-2">
-
-          {/* Primary CTA — full-width now that the reactions live above
-              instead of competing for the same row. */}
-          {preLaunch ? (
-            <span
-              className="block w-full inline-flex items-center justify-center gap-1.5 font-semibold rounded-xl text-sm py-2.5"
-              style={{
-                background: "var(--flip-bg-card)",
-                color: "var(--flip-text-muted)",
-                border: "1px dashed var(--code-border)",
-              }}
-            >
-              {/* "Coming June 14th" — date formatted in ET (anchored to
-                  the paddle.launchAt timezone) with English ordinal. Falls
-                  back to "Coming Soon" when no launchAt is set. */}
-              {formatLaunchButtonLabel(paddle.launchAt) ?? "Coming Soon"}
-            </span>
-          ) : hasDiscount ? (
-            <a
-              href={paddle.discountLink}
-              target="_blank"
-              rel="noopener noreferrer sponsored"
-              className="block w-full inline-flex items-center justify-center gap-1.5 font-semibold rounded-xl text-sm py-2.5 transition-all active:scale-[0.98]"
-              style={{ background: "var(--btn-buy-bg)", color: "var(--btn-buy-text)", border: "var(--btn-buy-border)", boxShadow: "var(--btn-buy-shadow)" }}
-            >
-              {buyAtLabel(paddle.brand)}
-            </a>
-          ) : hasReview ? (
-            <a
-              href={reviewLink!}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="block w-full inline-flex items-center justify-center gap-2 text-sm py-2.5 rounded-xl font-medium transition-colors"
-              style={{ background: "var(--bg-alt)", color: "var(--text-secondary)", border: "1px solid var(--border)" }}
-            >
-              <span style={{ color: "#dc2626" }}><YouTubeIcon className="w-4 h-4" /></span>
-              Watch Review
-            </a>
-          ) : (
-            <button
-              disabled
-              className="block w-full inline-flex items-center justify-center text-sm py-2.5 rounded-xl font-semibold cursor-not-allowed opacity-40"
-              style={{ background: "var(--bg-alt)", color: "var(--text-muted)" }}
-            >
-              Link Coming Soon
-            </button>
-          )}
-
-          {/* Secondary — Watch Review */}
-          {hasDiscount && hasReview && (
-            <a
-              href={reviewLink!}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 text-sm font-medium transition-colors hover:opacity-80"
-              style={{ color: "var(--text-secondary)" }}
-            >
-              <span style={{ color: "#dc2626" }}><YouTubeIcon className="w-3.5 h-3.5" /></span>
-              Watch Review
-            </a>
-          )}
-          {/* 'No review yet' text removed — empty state added more noise
-              than signal. Paddles without a review just show nothing. */}
-
+        {/* Code badge — always shown */}
+        <div className="flex items-center gap-1.5 mt-0.5">
+          <span
+            className="text-[9px] font-bold uppercase tracking-widest"
+            style={{ color: "rgba(255,255,255,0.3)", fontFamily: "var(--font-jetbrains-mono)" }}
+          >Code</span>
+          <span
+            style={{
+              fontFamily: "var(--font-jetbrains-mono)",
+              fontSize: "11px",
+              fontWeight: 900,
+              letterSpacing: "0.1em",
+              background: `${accent}18`,
+              color: accent,
+              padding: "2px 8px 3px",
+              borderRadius: 4,
+              lineHeight: 1.4,
+              border: `1px solid ${accent}33`,
+            }}
+          >
+            {code}
+          </span>
+        </div>
+        <div className="mt-2 flex items-center gap-1 text-xs font-semibold opacity-40 group-hover:opacity-100 transition-all duration-300 group-hover:translate-x-0.5" style={{ color: accent, letterSpacing: "0.02em" }}>
+          View Deal <span className="transition-transform duration-300 group-hover:translate-x-1">→</span>
         </div>
       </div>
-    </article>
+    </Link>
   );
 }

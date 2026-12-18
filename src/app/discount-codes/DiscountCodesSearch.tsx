@@ -174,7 +174,7 @@ export default function DiscountCodesSearch({ deals }: Props) {
                     </p>
                   </Link>
                   <p className="text-xs truncate" style={{ color: "var(--text-muted)" }}>
-                    {d.shape} · {d.thickness} · <span style={{ color: d.isGiftCard ? "#facc15" : "#4ade80" }}>{discountLabel(d)}</span>
+                    {d.shape} · {d.thickness} · <span style={{ color: d.isGiftCard ? "#fff800" : "#4ade80" }}>{discountLabel(d)}</span>
                   </p>
                 </div>
 

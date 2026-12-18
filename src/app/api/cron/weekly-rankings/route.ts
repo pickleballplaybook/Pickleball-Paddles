@@ -34,10 +34,11 @@ export async function GET(req: NextRequest) {
     // all-time totals, so a paddle with stale-but-high lifetime views can't
     // dominate the weekly snapshot.
     const sevenDaysAgo = new Date(Date.now() - 7 * 86400000).toISOString();
-    const [heartsRes, ratingsRes, viewsRes] = await Promise.all([
+    const [heartsRes, ratingsRes, viewsRes, dislikesRes] = await Promise.all([
       supabase.from("paddle_hearts").select("paddle_id").gte("created_at", sevenDaysAgo),
       supabase.from("paddle_ratings").select("paddle_id, stars").gte("created_at", sevenDaysAgo),
       supabase.from("page_views").select("slug").eq("page_type", "paddle").gte("created_at", sevenDaysAgo),
+      supabase.from("paddle_dislikes").select("paddle_id").gte("created_at", sevenDaysAgo),
     ]);
 
     // Aggregate hearts by paddle_id
@@ -61,18 +62,22 @@ export async function GET(req: NextRequest) {
       viewCounts.set(row.slug, (viewCounts.get(row.slug) ?? 0) + 1);
     }
 
+    // Aggregate dislikes by paddle_id
+    const dislikeCounts = new Map<string, number>();
+    for (const row of dislikesRes.data ?? []) {
+      dislikeCounts.set(row.paddle_id, (dislikeCounts.get(row.paddle_id) ?? 0) + 1);
+    }
+
     // ── 2. Compute composite scores ──────────────────────────────────────
+    // Priority: views (most) → hearts (2nd) → star ratings (3rd). Dislikes subtract.
     const scored = paddles.map((p) => {
       const hearts = heartCounts.get(p.id) ?? 0;
+      const dislikes = dislikeCounts.get(p.id) ?? 0;
       const rating = ratingAgg.get(p.id);
       const ratings = rating?.count ?? 0;
       const avgRating = rating ? Math.round((rating.sum / rating.count) * 100) / 100 : 0;
       const views = viewCounts.get(p.slug) ?? 0;
-      // Trending composite: thumbs-up votes + recent views only. Ratings
-      // are still recorded in the snapshot below for transparency, but
-      // they no longer influence the ranking — see src/lib/trending.ts
-      // for rationale.
-      const composite = engagementScore(hearts, views);
+      const composite = engagementScore(hearts, views, { dislikes, avgRating, ratingCount: ratings });
       return { paddle: p, hearts, ratings, avgRating, views, composite };
     });
 

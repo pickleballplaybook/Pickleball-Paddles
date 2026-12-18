@@ -250,7 +250,7 @@ const STYLE_LABELS_EXPLAINER = [
   },
   {
     label: "All-Court",
-    color: "#fbbf24",
+    color: "#fff800",
     body:
       "Balanced specs across the board, no glaring strength or weakness. Best for players who want to grow into one paddle and play every style. The right answer for most buyers.",
   },

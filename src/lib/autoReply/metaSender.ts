@@ -80,6 +80,7 @@ export async function sendInstagramPrivateReply(opts: {
   accessToken: string;
 }): Promise<SendResult> {
   const body: any = {
+    messaging_product: "instagram",
     recipient: { comment_id: opts.commentId },
     message: {
       text: opts.ctaLink ? `${opts.message}\n\n${opts.ctaLink}` : opts.message,

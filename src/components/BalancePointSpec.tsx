@@ -49,23 +49,37 @@ interface BalanceCategory {
 const TEAL_RGB = "90, 157, 249"; // brand blue
 
 function categorize(bp: number): BalanceCategory {
+  if (bp < 22.5) {
+    return {
+      label: "Lightning Fast",
+      tagline: "Extremely head-light — exceptional hand speed at the kitchen line.",
+      accentRgb: TEAL_RGB,
+    };
+  }
   if (bp < 23.5) {
     return {
-      label: "HEAD-LIGHT",
-      tagline: "Faster hand speed — quicker through the air.",
+      label: "Quick & Nimble",
+      tagline: "Head-light — faster swing, easier to maneuver in fast exchanges.",
       accentRgb: TEAL_RGB,
     };
   }
   if (bp <= 24.5) {
     return {
-      label: "AVERAGE",
+      label: "Versatile Balance",
       tagline: "Sits in the typical balance band — versatile across the court.",
       accentRgb: TEAL_RGB,
     };
   }
+  if (bp <= 25.5) {
+    return {
+      label: "Plow-Through Power",
+      tagline: "Head-heavy — extra momentum through the ball on drives.",
+      accentRgb: TEAL_RGB,
+    };
+  }
   return {
-    label: "HEAD-HEAVY",
-    tagline: "More plow-through — extra mass behind the ball.",
+    label: "Elite Plow-Through",
+    tagline: "Very head-heavy — maximum drive momentum and plow-through on power shots.",
     accentRgb: TEAL_RGB,
   };
 }
@@ -142,13 +156,9 @@ export default function BalancePointSpec({ paddle }: Props) {
           How heavy the paddle feels and where the mass sits.
         </p>
 
-        {/* Paddle image with overlaid balance + center lines.
-            Sized larger now that the section lives inside the left column
-            of the specs grid — the column is narrower than a full-width
-            section, so the image needs to fill more of its container to
-            stay visually prominent. */}
+        {/* Paddle image with overlaid balance + center lines. */}
         <div className="flex justify-center my-4 md:my-6">
-          <div className="relative" style={{ width: 320, maxWidth: "78%" }}>
+          <div className="relative" style={{ width: 600, maxWidth: "98%" }}>
             {paddle.image ? (
               // eslint-disable-next-line @next/next/no-img-element
               <img
@@ -185,15 +195,13 @@ export default function BalancePointSpec({ paddle }: Props) {
               }}
             />
 
-            {/* Value chip — pinned to the right end of the balance line so
-                the actual number sits right where the action is happening
-                instead of forcing the reader to look at the bottom row. */}
+            {/* Value chip — right-aligned inside the image bounds */}
             <div
               className="absolute pointer-events-none text-xs font-extrabold tabular-nums px-2.5 py-1 rounded-md"
               style={{
                 bottom: `calc(${balanceLineFromBottomPct}% - 13px)`,
-                right: "-46%",
-                background: "rgba(0,0,0,0.65)",
+                right: "3%",
+                background: "rgba(0,0,0,0.70)",
                 color: accent,
                 border: `1px solid rgba(${rgb}, 0.40)`,
                 whiteSpace: "nowrap",
@@ -212,12 +220,12 @@ export default function BalancePointSpec({ paddle }: Props) {
                 borderTop: "1px dashed rgba(255,255,255,0.45)",
               }}
             />
-            {/* CENTER label chip — pinned to the right end of the dashed line */}
+            {/* CENTER label chip — right-aligned inside the image bounds */}
             <div
               className="absolute pointer-events-none text-[9px] font-extrabold uppercase tracking-[0.18em] px-2 py-1 rounded-md"
               style={{
                 bottom: `calc(${centerLineFromBottomPct}% - 11px)`,
-                right: "-46%",
+                right: "3%",
                 background: "var(--flip-bg-card)",
                 color: "var(--flip-text-head)",
                 border: "1px solid var(--flip-card-border)",
@@ -282,23 +290,23 @@ export default function BalancePointSpec({ paddle }: Props) {
         </div>
 
         {/* Verdict row */}
-        <div className="flex flex-col md:flex-row items-start md:items-end justify-between gap-4 mt-8 pt-6" style={{ borderTop: "1px solid var(--flip-divider)" }}>
+        <div className="flex flex-col md:flex-row items-start md:items-end justify-between gap-3 mt-6 pt-5" style={{ borderTop: "1px solid var(--flip-divider)" }}>
           <div className="min-w-0">
-            <p className="text-xl md:text-2xl font-extrabold tracking-tight" style={{ color: accent }}>
+            <p className="text-lg font-extrabold tracking-tight" style={{ color: accent }}>
               {cat.label}
             </p>
-            <p className="text-sm mt-1" style={{ color: "var(--flip-text-body)" }}>
+            <p className="text-xs mt-0.5" style={{ color: "var(--flip-text-body)" }}>
               {cat.tagline}
             </p>
           </div>
           <div className="text-left md:text-right flex-shrink-0">
             <p className="font-extrabold tabular-nums" style={{ color: "var(--flip-text-head)" }}>
-              <span className="text-3xl md:text-4xl">{bp.toFixed(1)} cm</span>
-              <span className="text-sm ml-2" style={{ color: "var(--flip-text-muted)" }}>
+              <span className="text-2xl md:text-3xl">{bp.toFixed(1)} cm</span>
+              <span className="text-xs ml-1.5" style={{ color: "var(--flip-text-muted)" }}>
                 ({offsetLabel})
               </span>
             </p>
-            <p className="text-[10px] font-bold uppercase tracking-[0.20em] mt-1" style={{ color: "var(--flip-text-muted)" }}>
+            <p className="text-[10px] font-bold uppercase tracking-[0.20em] mt-0.5" style={{ color: "var(--flip-text-muted)" }}>
               {cat.label}
             </p>
           </div>

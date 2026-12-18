@@ -29,7 +29,28 @@ export default function GuidesHubPage() {
   };
   for (const g of guides) byCategory[g.category].push(g);
 
+  const itemListSchema = {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    name: PAGE_TITLE,
+    description: PAGE_DESCRIPTION,
+    url: `${siteConfig.siteUrl}/guides`,
+    numberOfItems: guides.length,
+    itemListElement: guides.map((g, i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      name: g.title,
+      url: `${siteConfig.siteUrl}/guides/${g.slug}`,
+      description: g.excerpt,
+    })),
+  };
+
   return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(itemListSchema) }}
+      />
     <div className="min-h-screen pt-[156px] pb-20">
       <div className="max-w-5xl mx-auto px-4">
 
@@ -91,5 +112,6 @@ export default function GuidesHubPage() {
         </div>
       </div>
     </div>
+    </>
   );
 }

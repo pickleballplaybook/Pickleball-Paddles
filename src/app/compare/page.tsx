@@ -9,6 +9,11 @@ export const metadata: Metadata = {
   alternates: { canonical: `${siteConfig.siteUrl}/compare` },
 };
 
-export default function ComparePageWrapper() {
-  return <ComparePage paddles={paddles} />;
+interface Props {
+  searchParams: { a?: string; b?: string; c?: string };
+}
+
+export default function ComparePageWrapper({ searchParams }: Props) {
+  const initialSlugs = [searchParams.a, searchParams.b, searchParams.c].filter(Boolean) as string[];
+  return <ComparePage paddles={paddles} initialSlugs={initialSlugs} />;
 }

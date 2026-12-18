@@ -21,6 +21,8 @@ async function loadDrill(id: string): Promise<DrillFormInitial | null> {
     description_intermediate: d.description_intermediate ?? "",
     description_advanced: d.description_advanced ?? "",
     category: d.category ?? "",
+    drill_style: d.drill_style ?? d.drillStyle ?? "",
+    drill_types: Array.isArray(d.drill_types) ? d.drill_types : [],
     video_url: d.video_url ?? "",
     image: d.image ?? null,
     scheduled_publish_at: d.scheduled_publish_at ?? null,

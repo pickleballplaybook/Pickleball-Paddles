@@ -254,7 +254,7 @@ export default function GearProductPage({ params }: Props) {
               <div className="flex items-center gap-2 flex-wrap mb-2">
                 <p
                   className="inline-block text-[11px] font-extrabold uppercase tracking-widest px-2.5 py-1 rounded"
-                  style={{ background: "#DC2626", color: "#ffffff", border: "2px solid #ffffff", boxShadow: "0 0 0 1px #DC2626" }}
+                  style={{ background: "transparent", color: "var(--flip-text-muted)", border: "1px solid var(--flip-card-border)" }}
                 >
                   {product.brand}
                 </p>

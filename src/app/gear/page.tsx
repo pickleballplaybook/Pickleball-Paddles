@@ -1,4 +1,4 @@
-import { Star, ArrowRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { Metadata } from "next";
 import Link from "next/link";
 import { gearProducts, GearProduct } from "@/data/products";
@@ -28,13 +28,7 @@ function EditorPickCard({ p }: { p: GearProduct }) {
     >
       <div className="flex flex-col md:flex-row">
         <div className="relative md:w-[42%] flex-shrink-0">
-          <div
-            className="absolute top-4 left-4 z-10 flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold text-white"
-            style={{ background: "#f59e0b" }}
-          >
-            <Star className="w-3 h-3 fill-white" />
-            Editor&apos;s Pick
-          </div>
+
           <div
             className="w-full flex items-center justify-center p-8"
             style={{ minHeight: "300px", height: "100%" }}

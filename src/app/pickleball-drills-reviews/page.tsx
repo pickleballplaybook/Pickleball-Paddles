@@ -84,7 +84,7 @@ export default async function DrillsReviewsPage() {
             style={{ background: "rgba(90,157,249,0.12)", border: "1px solid rgba(90,157,249,0.3)" }}
           >
             {[...Array(5)].map((_, i) => (
-              <Star key={i} className="w-4 h-4 fill-current" style={{ color: "#f59e0b" }} />
+              <Star key={i} className="w-4 h-4 fill-current" style={{ color: "#fff800" }} />
             ))}
             <span className="text-sm font-bold ml-1" style={{ color: "#5a9df9" }}>
               Thousands of 5-Star Reviews
@@ -137,7 +137,7 @@ export default async function DrillsReviewsPage() {
                 {/* Stars */}
                 <div className="flex items-center gap-0.5 mb-3">
                   {[...Array(5)].map((_, i) => (
-                    <Star key={i} className="w-3.5 h-3.5 fill-current" style={{ color: "#f59e0b" }} />
+                    <Star key={i} className="w-3.5 h-3.5 fill-current" style={{ color: "#fff800" }} />
                   ))}
                 </div>
 
@@ -193,7 +193,7 @@ export default async function DrillsReviewsPage() {
         >
           <div className="flex items-center justify-center gap-1.5 mb-4">
             {[...Array(5)].map((_, i) => (
-              <Star key={i} className="w-5 h-5 fill-current" style={{ color: "#f59e0b" }} />
+              <Star key={i} className="w-5 h-5 fill-current" style={{ color: "#fff800" }} />
             ))}
           </div>
           <h2

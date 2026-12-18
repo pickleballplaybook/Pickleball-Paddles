@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, ArrowUp, ArrowDown, Bookmark, Star, Eye, ExternalLink } from "lucide-react";
+import { ArrowRight, ArrowUp, ArrowDown, Bookmark, Eye, ExternalLink } from "lucide-react";
 import { siteConfig } from "@/config/site";
 import { generateNarrative, RankedPaddle } from "@/lib/weeklyNarrative";
 
@@ -186,18 +186,13 @@ export default function WeeklyRankingsView({ rankings, heading, subheading }: Pr
                       )}
                     </div>
 
-                    {/* Engagement — readable breakdown (composite stays in the DB, not shown) */}
-                    <div className="flex items-center flex-wrap gap-1.5 text-[11px]" style={{ color: "var(--text-muted)" }}>
-                      <Bookmark className="w-3 h-3 flex-shrink-0" style={{ color: "#5a9df9" }} fill="currentColor" />
-                      <span>
-                        {plural(r.hearts, "save")} · {plural(r.ratings, "rating")} · {plural(r.views, "view")} this week
-                      </span>
-                      {r.ratings > 0 && (
-                        <span className="inline-flex items-center gap-0.5 ml-1" style={{ color: "#facc15" }}>
-                          <Star className="w-3 h-3" fill="currentColor" strokeWidth={0} /> {r.avgRating.toFixed(1)}
-                        </span>
-                      )}
-                    </div>
+                    {/* Engagement — views only */}
+                    {r.views > 0 && (
+                      <div className="flex items-center gap-1.5 text-[11px]" style={{ color: "var(--text-muted)" }}>
+                        <Bookmark className="w-3 h-3 flex-shrink-0" style={{ color: "#5a9df9" }} fill="currentColor" />
+                        <span>{plural(r.views, "view")} this week</span>
+                      </div>
+                    )}
 
                     {/* Price + CTA */}
                     <div className="flex items-center gap-2 sm:ml-auto">

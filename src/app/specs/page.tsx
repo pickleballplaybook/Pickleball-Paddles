@@ -57,13 +57,13 @@ export default function SpecsPage() {
   }, [sortKey]);
 
   const filtered = useMemo(() => {
-    const q = searchQuery.trim().toLowerCase();
-    if (!q) return sorted;
-    return sorted.filter((p) =>
-      `${p.brand} ${p.name}`.toLowerCase().includes(q) ||
-      p.brand.toLowerCase().includes(q) ||
-      p.name.toLowerCase().includes(q)
-    );
+    const normalize = (s: string) => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+    const tokens = normalize(searchQuery.trim()).split(/\s+/).filter(Boolean);
+    if (!tokens.length) return sorted;
+    return sorted.filter((p) => {
+      const hay = normalize(`${p.brand} ${p.name}`);
+      return tokens.every((t) => hay.includes(t));
+    });
   }, [sorted, searchQuery]);
 
   const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));

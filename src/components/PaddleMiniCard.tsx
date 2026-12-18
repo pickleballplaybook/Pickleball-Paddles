@@ -3,14 +3,16 @@ import { Paddle } from "@/types";
 
 interface Props {
   paddle: Paddle;
+  href?: string;
+  actionLabel?: string;
 }
 
-export default function PaddleMiniCard({ paddle }: Props) {
+export default function PaddleMiniCard({ paddle, href, actionLabel }: Props) {
   const hasDiscount = !!paddle.discountLink?.trim();
 
   return (
     <Link
-      href={`/paddles/${paddle.slug}`}
+      href={href ?? `/paddles/${paddle.slug}`}
       className="group flex flex-col rounded-2xl overflow-hidden transition-all duration-200 hover:-translate-y-0.5 hover:shadow-lg"
       style={{
         background: "var(--flip-bg-card)",
@@ -61,7 +63,7 @@ export default function PaddleMiniCard({ paddle }: Props) {
             border: hasDiscount ? "1px solid rgba(90,157,249,0.30)" : "1px solid var(--flip-card-border)",
           }}
         >
-          {hasDiscount ? "View Deal" : "View Paddle"}
+          {actionLabel ?? (hasDiscount ? "View Deal" : "View Paddle")}
         </div>
       </div>
     </Link>

@@ -26,6 +26,9 @@ export async function middleware(request: NextRequest) {
   // Video dubbing — same shorts_auth cookie gating.
   const isDubApi  = pathname.startsWith("/api/admin/dub");
   const isDubPage = pathname.startsWith("/admin/dub");
+  // Cal Mitchell Series — AI script generator for the 30-day short-form video series.
+  const isCalApi  = pathname.startsWith("/api/admin/cal");
+  const isCalPage = pathname.startsWith("/admin/cal");
   // Email automation — trial signup CSV export, drip log, FAQ auto-reply.
   const isEmailApi  = pathname.startsWith("/api/admin/email");
   const isEmailPage = pathname.startsWith("/admin/email");
@@ -55,7 +58,7 @@ export async function middleware(request: NextRequest) {
     pathname.startsWith("/api/admin/winback-diagnostic") ||
     pathname.startsWith("/api/admin/send-test-comeback-email") ||
     pathname.startsWith("/api/admin/sync-substack");
-  const isApiGated = isShortsApi || isPublishApi || isNewsletterApi || isDrillsApi || isEmailApi || isChurnApi || isAcquisitionApi || isChallengesApi || isAdminMaintenanceApi || isBundlesApi || isDubApi;
+  const isApiGated = isShortsApi || isPublishApi || isNewsletterApi || isDrillsApi || isEmailApi || isChurnApi || isAcquisitionApi || isChallengesApi || isAdminMaintenanceApi || isBundlesApi || isDubApi || isCalApi;
   const isGated =
     isShortsPage || isShortsApi || isPublishPage || isPublishApi || isPublishOAuth ||
     isNewsletterApi || isNewsletterPage || isDrillsApi || isDrillsPage ||
@@ -66,7 +69,8 @@ export async function middleware(request: NextRequest) {
     isScheduledPage ||
     isAdminMaintenanceApi ||
     isBundlesApi || isBundlesPage ||
-    isDubApi || isDubPage;
+    isDubApi || isDubPage ||
+    isCalApi || isCalPage;
 
   if (isGated) {
     const isLoginPage = pathname === "/admin/shorts/login";

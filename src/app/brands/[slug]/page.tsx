@@ -223,6 +223,50 @@ export default function BrandPage({ params }: Props) {
             </div>
           </div>
 
+          {/* ── Video Reviews ────────────────────────────────────────────── */}
+          {brand.videos && brand.videos.length > 0 && (
+            <section className="mb-16">
+              <p className="text-xs font-bold uppercase tracking-widest mb-4" style={{ color: "#5a9df9" }}>
+                Video Reviews
+              </p>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                {brand.videos.map((v) => (
+                  <a
+                    key={v.id}
+                    href={`https://www.youtube.com/watch?v=${v.id}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="group block rounded-2xl overflow-hidden transition-all hover:scale-[1.01]"
+                    style={{ background: "var(--bg-card)", border: "1px solid var(--border)" }}
+                  >
+                    <div className="relative aspect-video overflow-hidden">
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img
+                        src={`https://img.youtube.com/vi/${v.id}/maxresdefault.jpg`}
+                        alt={v.label}
+                        className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
+                      />
+                      <div className="absolute inset-0 flex items-center justify-center" style={{ background: "rgba(0,0,0,0.3)" }}>
+                        <div
+                          className="w-14 h-14 rounded-full flex items-center justify-center transition-transform group-hover:scale-110"
+                          style={{ background: "rgba(255,255,255,0.95)" }}
+                        >
+                          <svg viewBox="0 0 24 24" className="w-6 h-6 ml-1" fill="#ff0000">
+                            <path d="M8 5v14l11-7z" />
+                          </svg>
+                        </div>
+                      </div>
+                    </div>
+                    <div className="px-4 py-3">
+                      <p className="text-sm font-bold" style={{ color: "var(--text-primary)" }}>{v.label}</p>
+                      <p className="text-xs mt-0.5" style={{ color: "var(--text-muted)" }}>Watch on YouTube</p>
+                    </div>
+                  </a>
+                ))}
+              </div>
+            </section>
+          )}
+
           {/* ── Featured paddle(s) ──────────────────────────────────────── */}
 
           {/* Two-paddle featured grid */}

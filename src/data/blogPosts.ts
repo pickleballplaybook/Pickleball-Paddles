@@ -4257,6 +4257,349 @@ export const blogPosts: BlogPost[] = [
     ],
   },
 
+  // ── Gherkin Draco vs Enhance Echo Comparison ─────────────────────────────────
+  {
+    slug: "gherkin-draco-vs-enhance-echo-review",
+    title: "Gherkin Draco Hybrid & Widebody vs Enhance Echo Hybrid & Elongated — Full Comparison",
+    metaDescription: "Gherkin Draco Hybrid & Widebody vs Enhance Echo Hybrid & Elongated — lab-measured spin, power, and control comparison. Which is the better all-court paddle? Use code PLAYBOOK to save.",
+    publishDate: "2026-11-16",
+    videoId: "eUP1SoMcO1I",
+    brand: "Gherkin",
+    paddleName: "Draco vs Enhance Echo",
+    thumbnail: "/images/paddles/Gherkin-Draco-Hybrid-16mm.png",
+    excerpt: "Four paddles head to head: Gherkin Draco Hybrid and Widebody vs Enhance Echo Hybrid and Elongated. Lab specs, feel, and a final pick for each player type.",
+    paddleSlugs: ["gherkin-draco-hybrid", "gherkin-draco-widebody", "enhance-echo-hybrid", "enhance-echo-elongated"],
+    sections: [
+      { type: "quick-take", text: "Two of the best all-court brands in pickleball go head to head — Gherkin Draco (Hybrid and Widebody) versus Enhance Echo (Hybrid and Elongated). Both brands live at the intersection of power and control, but their approaches are very different. This video breaks down the lab numbers and real-court feel so you can find the right fit." },
+      { type: "h2", text: "The Paddles" },
+      { type: "ul", items: [
+        "Gherkin Draco Hybrid — SW 109.60, TW 6.47, $179.99 (save 10% with PLAYBOOK)",
+        "Gherkin Draco Widebody — SW 105.94, TW 6.74, $179.99 (save 10% with PLAYBOOK)",
+        "Enhance Echo Hybrid — SW 110.74, TW 6.42, $222 (save $20 with PLAYBOOK)",
+        "Enhance Echo Elongated — SW 112.75, TW 6.27, $222 (save $20 with PLAYBOOK)",
+      ]},
+      { type: "h2", text: "Power and Spin" },
+      { type: "p", text: "The Enhance Echo Elongated leads the group in swing weight at 112.75 — the best option here if raw power is the priority. The Draco Hybrid and Echo Hybrid are nearly identical at ~110, making them interchangeable on paper for mid-court drives. The Draco Widebody sits lowest at 105.94, trading power for the most forgiving, control-oriented feel of the four. Gherkin's gritty surface is exceptional for spin — one of the best grit surfaces in the catalog. Enhance's Armor Grit Plus is in the same tier for durability and bite." },
+      { type: "h2", text: "Feel and Control" },
+      { type: "p", text: "The Draco Widebody is the softest, most control-friendly option — dinks and resets feel planted and reliable. The Echo Hybrid and Echo Elongated have an airy, poppy feel from the MPPP floating foam core with internal voids; it's livelier than the Draco but still controllable in skilled hands. The Draco Hybrid splits the difference — slightly more pop than the Widebody without going full power-paddle." },
+      { type: "h2", text: "Which Paddle Is Right for You?" },
+      { type: "ul", items: [
+        "Best all-court control: Gherkin Draco Widebody — largest sweet spot, softest feel, most forgiving",
+        "Best balanced hybrid: Gherkin Draco Hybrid or Enhance Echo Hybrid — nearly identical swing weights, different feel profiles",
+        "Best power of the group: Enhance Echo Elongated — SW 112.75 with Armor Grit Plus durability",
+        "Best for beginners/intermediate players: Draco Widebody — it rewards sound mechanics without punishing off-center contact",
+      ]},
+      { type: "verdict", text: "Both brands earn their place at the top of the catalog. If control and touch are your foundation, start with the Draco Widebody. If you want more pop and can handle a livelier feel, the Echo Elongated or either Hybrid is excellent. Use code PLAYBOOK to save on both." },
+    ],
+  },
+
+  // ── Witness Rival Review ──────────────────────────────────────────────────────
+  {
+    slug: "witness-rival-review",
+    title: "Witness Rival Elongated Review — SW 121.96, TW 6.13, $239",
+    metaDescription: "Witness Rival Elongated review — SW 121.96, TW 6.13, 16mm, $239. One of the highest swing weights in the catalog. Save $20 with code PLAYBOOK.",
+    publishDate: "2026-12-09",
+    videoId: "8urxlS5ASRo",
+    brand: "Witness",
+    paddleName: "Rival",
+    thumbnail: "/images/paddles/Witness-Rival-Elongated-16mm.png",
+    excerpt: "The Witness Rival comes in at SW 121.96 — elite power territory. Full review of real-court performance, control ceiling, and who it's built for.",
+    paddleSlugs: ["witness-rival-elongated"],
+    sections: [
+      { type: "quick-take", text: "SW 121.96. That number puts the Witness Rival in the top tier of swing weights in the entire catalog — only a handful of paddles measure higher. If you're a power-first player who wins by pace and needs every ounce of that at the baseline, the Rival is worth a close look at $239." },
+      { type: "spec-line", text: "Elongated | 16mm | 8.2 oz | $239 | Save $20 with PLAYBOOK" },
+      { type: "h2", text: "Specs at a Glance" },
+      { type: "ul", items: [
+        "Shape: Elongated",
+        "Thickness: 16mm",
+        "Weight: 8.2 oz",
+        "Swing Weight: 121.96",
+        "Twist Weight: 6.13",
+        "Balance Point: 23.9 cm",
+        "Price: $239 — use code PLAYBOOK to save $20",
+      ]},
+      { type: "h2", text: "Power Profile" },
+      { type: "p", text: "SW 121.96 is not a beginner number. It sits alongside paddles like the Luzz Tornazo and significantly above the typical ~115 that most elongated power paddles land at. Drives are fast, overheads are decisive, and third-shot attacks from mid-court put real pressure on opponents. The elongated shape gives you extra reach on wide balls and a longer dwell path that generates topspin on groundstrokes from both wings." },
+      { type: "h2", text: "Control and Stability" },
+      { type: "p", text: "TW 6.13 is on the lower end for a paddle at this price point, which means off-center hits — especially near the edges — will deflect more than a TW 7+ widebody would. At the kitchen, the Rival requires precise, compact mechanics. It's not forgiving at the net; it's built for players who live at the baseline and attack rather than defend. If you can keep your dinks small and your drops dialed in, the Rival rewards an aggressive game." },
+      { type: "h2", text: "Who Should Buy the Witness Rival?" },
+      { type: "ul", items: [
+        "4.5+ players who win by generating pace from the baseline",
+        "Anyone who thrives on drives, counters, and overhead finishes",
+        "Players who are willing to invest an adjustment period to unlock elite power",
+        "Competitive players who want a paddle that sets the pace of every rally",
+      ]},
+      { type: "verdict", text: "The Witness Rival is a specialist's paddle — high swing weight, elongated shape, and built for aggression. If your game is built around pace and you can manage the control demands at the kitchen, SW 121.96 is a serious weapon. Use code PLAYBOOK to save $20 at checkout." },
+    ],
+  },
+
+  // ── 11SIX24 Ultré Power 2 vs Volair CMD HYB ──────────────────────────────────
+  {
+    slug: "11six24-ultre-power-2-vs-volair-cmd-hyb-review",
+    title: "11SIX24 Ultré Power 2 vs Volair CMD HYB — Which Hybrid Power Paddle Wins?",
+    metaDescription: "11SIX24 Ultré Power 2 vs Volair CMD HYB comparison — swing weight, spin, control, and real-court feel. Save with code PLAYBOOK on both paddles.",
+    publishDate: "2026-12-09",
+    videoId: "NGAkr7I4B9g",
+    brand: "11SIX24",
+    paddleName: "Ultré Power 2 vs Volair CMD HYB",
+    thumbnail: "/images/paddles/11SIX24-Ultre-Power-2-Elongated-16mm.png",
+    excerpt: "Two of the best hybrid power paddles head to head — 11SIX24 Ultré Power 2 vs Volair CMD HYB. Same hex grit license, different feel profiles.",
+    paddleSlugs: ["11six24-ultre-power-2-hybrid", "volair-cmd-hyb-hybrid"],
+    sections: [
+      { type: "quick-take", text: "These two paddles share something unusual: they both use the same hex grit surface, licensed from 11SIX24 to Volair. Same bite, same durability, same spin tier. So what separates them? The core feel, shape geometry, and how they play at the kitchen." },
+      { type: "h2", text: "The Paddles" },
+      { type: "ul", items: [
+        "11SIX24 Ultré Power 2 — SW 114.12, TW 6.36, Hybrid, $129.99 (save $10 with PLAYBOOK)",
+        "Volair CMD HYB — SW 110.66, TW 6.32, Hybrid, $179.99 (save 10% with PLAYBOOK)",
+      ]},
+      { type: "h2", text: "Shared Hex Grit — Same Surface, Different Paddle" },
+      { type: "p", text: "Both paddles use 11SIX24's hex grit technology — the most durable spin surface in the catalog, holding 98% spin retention across 300+ games. Topspin from the baseline is consistent on both. If surface longevity has been a pain point with other paddles, either of these is a step up." },
+      { type: "h2", text: "Power: Ultré Has the Edge" },
+      { type: "p", text: "SW 114.12 vs 110.66 — the Ultré Power 2 is noticeably heavier through the air. Drives are faster, attacks more decisive. The CMD HYB trades that raw pace for a faster swing and quicker recovery in hands battles. If you want maximum pop, the Ultré wins. If you want speed and agility, CMD HYB is the pick." },
+      { type: "h2", text: "Kitchen Performance" },
+      { type: "p", text: "The CMD HYB is the better kitchen paddle of the two. Zero resets missed in control testing, offensive drops are reliable from position, and the aerodynamic hybrid shape cuts through the air quickly when transitioning from baseline to net. The Ultré at SW 114 can feel heavy in fast exchanges and puts more strain on the wrist during extended hands battles." },
+      { type: "h2", text: "Value" },
+      { type: "p", text: "The Ultré Power 2 at $129.99 is one of the best values in the power paddle category — elite hex grit and SW 114 at a price that undercuts most competitors by $50–$100. The CMD HYB at $179.99 justifies the premium with better kitchen feel and the aerodynamic shape, but the Ultré is the better value-per-dollar." },
+      { type: "verdict", text: "Same grit, different identities. Buy the Ultré Power 2 if you want maximum power at the best price. Buy the CMD HYB if you want the full package — elite attack ability plus a paddle that holds up in hands battles and at the kitchen. Both use code PLAYBOOK." },
+    ],
+  },
+
+  // ── Friday Aura Pro Tour MPP & EPP Review ─────────────────────────────────────
+  {
+    slug: "friday-aura-pro-tour-review",
+    title: "Friday Aura Pro Tour MPP & EPP Review — SW 115.73 / 115.75, $189",
+    metaDescription: "Friday Aura Pro Tour MPP and EPP review — SW 115.73 (MPP) and 115.75 (EPP), 16mm elongated, $189. Full power, spin, and control breakdown. Save $10 with PLAYBOOK.",
+    publishDate: "2026-12-09",
+    videoId: "HPZwK9ly8XY",
+    brand: "Friday",
+    paddleName: "Aura Pro Tour",
+    thumbnail: "/images/paddles/Friday-Aura-Pro-Tour-MPP-Elongated-16mm.png",
+    excerpt: "Friday's Aura Pro Tour comes in MPP and EPP foam variants — nearly identical swing weights, different feel profiles. Full review of both.",
+    paddleSlugs: ["friday-aura-pro-tour-mpp-elongated", "friday-aura-pro-tour-epp-elongated"],
+    sections: [
+      { type: "quick-take", text: "Friday is one of the best-designed paddle brands in pickleball — their site is beautiful, their products are premium, and the Aura Pro Tour is their flagship elongated. It comes in two foam variants: MPP (Micro-Porous Polymer) and EPP (Expanded Polypropylene). Nearly identical swing weights, same grit surface, different core feel." },
+      { type: "h2", text: "The Paddles" },
+      { type: "ul", items: [
+        "Friday Aura Pro Tour MPP — SW 115.73, TW 6.21, 8.11 oz, $189 (save $10 with PLAYBOOK)",
+        "Friday Aura Pro Tour EPP — SW 115.75, TW 6.07, 8.15 oz, $189 (save $10 with PLAYBOOK)",
+      ]},
+      { type: "h2", text: "MPP vs EPP: What's the Difference?" },
+      { type: "p", text: "The swing weights are functionally identical — 115.73 vs 115.75 is within measurement noise. The difference is in feel. MPP foam has a more traditional polymer response: controlled, predictable, and familiar to players coming from standard thermoformed paddles. EPP foam is springier and livelier — it generates more pop off the face, which helps on drives and attacks but requires more precision on soft shots. If you're a touch player, MPP. If you attack first, EPP." },
+      { type: "h2", text: "Power and Spin" },
+      { type: "p", text: "SW 115 is squarely in the competitive power range — not the highest in the catalog but more than capable of winning baseline exchanges. The elongated shape gives reach on wide balls and a longer dwell path for topspin generation. The grit surface is consistent and durable — in line with Friday's premium positioning." },
+      { type: "h2", text: "Value" },
+      { type: "p", text: "At $189 with $10 off using PLAYBOOK ($179 net), the Aura Pro Tour is priced competitively against paddles like the Enhance Echo ($222) and the Volair CMD series ($179.99). You're getting a premium feel, a well-thought-out design, and a brand that has earned real traction in the market." },
+      { type: "verdict", text: "The Friday Aura Pro Tour is a premium elongated that earns its price. MPP for touch players, EPP for power players — both are excellent at $189. Use code PLAYBOOK to save $10." },
+    ],
+  },
+
+  // ── Gearbox GBX Power V2 Elongated Review ────────────────────────────────────
+  {
+    slug: "gearbox-gbx-power-v2-elongated-review",
+    title: "Gearbox GBX Power V2 Elongated Review — SW 115.12, TW 6.33, $149.99",
+    metaDescription: "Gearbox GBX Power V2 Elongated review — SW 115.12, TW 6.33, 16mm, $149.99. One of the best value power paddles in the catalog. Save 10% with code PLAYBOOK.",
+    publishDate: "2026-12-09",
+    videoId: "TOd6ZvKTGTI",
+    brand: "Gearbox",
+    paddleName: "GBX Power V2",
+    thumbnail: "/images/paddles/Gearbox-GBX-Power-V2-Elongated-16mm.png",
+    excerpt: "The Gearbox GBX Power V2 hits SW 115.12 at $149.99 — one of the strongest value propositions in the power paddle category.",
+    paddleSlugs: ["gearbox-gbx-power-v2-elongated"],
+    sections: [
+      { type: "quick-take", text: "Gearbox builds paddles with solid craftsmanship at prices that undercut the premium tier. The GBX Power V2 is their current elongated power flagship — SW 115.12, TW 6.33, and priced at $149.99 before the PLAYBOOK discount. At that swing weight and price, there are very few paddles that compete." },
+      { type: "spec-line", text: "Elongated | 16mm | 8.01 oz | $149.99 | Save 10% with PLAYBOOK" },
+      { type: "h2", text: "Specs at a Glance" },
+      { type: "ul", items: [
+        "Shape: Elongated",
+        "Thickness: 16mm",
+        "Weight: 8.01 oz",
+        "Swing Weight: 115.12",
+        "Twist Weight: 6.33",
+        "Balance Point: 23.9 cm",
+        "Price: $149.99 — use code PLAYBOOK for 10% off → ~$135",
+      ]},
+      { type: "h2", text: "Power Profile" },
+      { type: "p", text: "SW 115.12 sits in a productive range — powerful enough for effective drives and baseline attacks, not so heavy that recovery in hands battles becomes a liability. The elongated shape contributes to both reach on wide balls and topspin generation on groundstrokes. At 8.01 oz it's a medium-heavy paddle that most players will swing comfortably." },
+      { type: "h2", text: "Stability: TW 6.33" },
+      { type: "p", text: "TW 6.33 is solid for an elongated paddle. Off-center hits are manageable — not as forgiving as a widebody, but significantly better than paddles in the 5.8–6.0 range. Edge contact remains playable, and players who make occasional mishits won't be punished as harshly as they would be with an ultra-low TW paddle." },
+      { type: "h2", text: "Value" },
+      { type: "p", text: "This is where the GBX Power V2 wins outright. At $149.99 (or ~$135 with PLAYBOOK), you're getting SW 115 and TW 6.33 at a price that most power paddles charge $50–$100 more for. Gearbox's build quality is legitimate — these aren't budget paddles that play cheap; they're well-made paddles that happen to cost less." },
+      { type: "verdict", text: "The Gearbox GBX Power V2 Elongated is one of the best value buys in the power paddle category. SW 115.12 and TW 6.33 at $149.99 is hard to argue with. Use code PLAYBOOK for an additional 10% off." },
+    ],
+  },
+
+  // ── Volair CMD Widebody & Elongated Review ────────────────────────────────────
+  {
+    slug: "volair-cmd-widebody-elongated-review",
+    title: "Volair CMD Widebody & Elongated Review — WB SW 105.61 / EL SW 115.84, $179.99",
+    metaDescription: "Volair CMD Widebody and Elongated review — WB SW 105.61, EL SW 115.84, both 16mm, $179.99. Same hex grit as the CMD HYB. Save 10% with code PLAYBOOK.",
+    publishDate: "2026-12-09",
+    videoId: "ZiYrXiijZag",
+    brand: "Volair",
+    paddleName: "CMD Widebody & Elongated",
+    thumbnail: "/images/paddles/Volair-CMD-WB-Widebody-16mm.png",
+    excerpt: "Volair expands the CMD family with Widebody and Elongated variants. Same hex grit surface as the CMD HYB, two completely different power profiles.",
+    paddleSlugs: ["volair-cmd-wb-widebody", "volair-cmd-el-elongated"],
+    sections: [
+      { type: "quick-take", text: "The CMD HYB was already one of the best hybrid power paddles in the catalog. Volair has now added a Widebody and an Elongated — same hex grit surface from 11SIX24, same price point, two completely different swing weight profiles. Here's how they compare and who each is built for." },
+      { type: "h2", text: "The Paddles" },
+      { type: "ul", items: [
+        "Volair CMD WB (Widebody) — SW 105.61, TW 6.95, 7.8 oz, $179.99 (save 10% with PLAYBOOK)",
+        "Volair CMD EL (Elongated) — SW 115.84, TW 5.86, 7.7 oz, $179.99 (save 10% with PLAYBOOK)",
+      ]},
+      { type: "h2", text: "Shared Surface: 11SIX24 Hex Grit" },
+      { type: "p", text: "Both paddles carry the same hex grit licensed from 11SIX24 — 98% spin retention across 300+ games, tier-1 durability. This is one of the best surfaces in pickleball and it's on both paddles at the same $179.99 price. If spin longevity is a priority, the CMD family is a consistent choice across all three shapes." },
+      { type: "h2", text: "CMD Widebody: Control-First" },
+      { type: "p", text: "SW 105.61 and TW 6.95 — the Widebody is the most control-oriented paddle in the CMD family. The massive twist weight means off-center hits are remarkably stable, and the lower swing weight makes it fast and maneuverable. This is the CMD for players who want the hex grit spin and Volair construction but prefer a softer, more forgiving feel at the kitchen. TW 6.95 is exceptional for doubles players who reset constantly." },
+      { type: "h2", text: "CMD Elongated: Power-First" },
+      { type: "p", text: "SW 115.84 is the highest in the CMD family — more than 5 points above the HYB and 10 above the Widebody. This is a power weapon. TW 5.86 is on the lower side, so off-center contact will be noticeable, but the elongated reach, top-of-frame topspin path, and 115+ swing weight make it the best driver in the CMD lineup. It suits baseline attackers who want the elite hex grit surface on a pure power platform." },
+      { type: "verdict", text: "Same grit, same price, opposite profiles. CMD Widebody for doubles players who need control and stability. CMD Elongated for singles and baseline attackers who want to generate pace. Both use code PLAYBOOK for 10% off." },
+    ],
+  },
+
+  // ── Top 10 Best Pickleball Paddles — November 2026 ───────────────────────────
+  {
+    slug: "best-pickleball-paddles-november-2026",
+    title: "Best Pickleball Paddles — November 2026 (Top 10 Ranked)",
+    metaDescription:
+      "The top 10 best pickleball paddles for November 2026, ranked by real player votes. Austin Hardy breaks down spin, power, control, pop, and playability of each paddle — from the Honolulu J6CR M105 at #1 to the just-launched Enhance Echo at #10.",
+    publishDate: "2026-11-24",
+    videoId: "d0CUbPa1sJQ",
+    category: "guide",
+    guideTag: "Monthly Roundup",
+    targetKeyword: "best pickleball paddles november 2026",
+    paddleSlugs: [
+      "honolulu-j6cr-m105-crystal-blue-elongated",
+      "selkirk-boomstik-st-elongated",
+      "bread-and-butter-loco-2-hybrid",
+      "11six24-ultre-power-2-hybrid",
+      "luzz-cannon-xpp-elongated",
+      "6-0-coral-pro-hybrid",
+      "gherkin-draco-op-widebody",
+      "gruvn-muvn-16hd-pro-hybrid",
+      "pickle-poppers-pop-n-rush-elongated",
+      "enhance-echo-elongated",
+    ],
+    excerpt:
+      "The November 2026 top 10 pickleball paddles as voted by the Playbook community — real player views, likes, and star ratings. Austin Hardy breaks down what makes each paddle tick: spin, power, control, pop, and exactly who should be playing each one.",
+    faqs: [
+      {
+        q: "What is the best pickleball paddle in November 2026?",
+        a: "The Honolulu J6CR M105 Crystal Blue Endurance Surface is the #1 paddle for November 2026. It has an enormous sweet spot, elite control at the kitchen, and enough pop to put balls away from the baseline — without the volatility of the original J6CR.",
+      },
+      {
+        q: "What is the best budget pickleball paddle right now?",
+        a: "The Gruvn MUVN-16HD Pro at $80 (after 10% off with code PLAYBOOK: ~$72) is the best budget pick. It has tier-1 grit, one of the biggest sweet spots in pickleball, and the same powerful core as the Gruvn Lazr 16HD. You can literally buy two for the price of a single mid-range paddle.",
+      },
+      {
+        q: "What pickleball paddle should a 4.5 player use?",
+        a: "For 4.5 players, the top recommendations from November 2026 are the Honolulu J6CR M105 (#1 overall), the Bread & Butter Loco 2 Hybrid (#3), and the 11SIX24 Ultré Power 2 (#4). All offer a balance of power and control appropriate for that skill level.",
+      },
+      {
+        q: "Is the Enhance Echo a good paddle?",
+        a: "Yes — Austin calls it S-tier in every single way. It has MPPP foam for effortless power, tier-1 Armor Grit Plus that lasts, and a massive sweet spot. It ranks #10 in November only because it just launched on November 20. Expect it much higher in December.",
+      },
+      {
+        q: "How does the community vote for the best pickleball paddles?",
+        a: "Visit PlaybookPaddles.com, go to the Paddles tab, find any paddle you've played with, and click the thumbs-up. The rankings are computed from a combination of page views (most weight), likes/hearts (second), and star ratings (third). Rankings refresh weekly.",
+      },
+    ],
+    sections: [
+      {
+        type: "quick-take",
+        text: "The Honolulu J6CR M105 Crystal Blue is #1 in November 2026 — massive sweet spot, elite soft-game control, and enough put-away power to end points. The Gruvn MUVN-16HD Pro at $80 is the month's best value: tier-1 grit, enormous sweet spot, and power for under $75 after code PLAYBOOK.",
+      },
+      {
+        type: "p",
+        text: "These are the top 10 pickleball paddles for November 2026 as voted by the Playbook community. Rankings are weighted by page views (most important), likes (second), and star ratings (third) — so the list reflects what players are actually engaging with and rating highly, not just what's new.",
+      },
+      {
+        type: "h2",
+        text: "#1 — Honolulu J6CR M105 Crystal Blue Endurance Surface",
+      },
+      {
+        type: "p",
+        text: "If you want more control in your game without giving up power, the J6CR M105 is the paddle. The sweet spot is so large you can hit the frame and the ball still goes in — in where you were aiming. The M105 solves the original J6CR's one problem: on the standard J6CR, the explosive feel made dinks pop up consistently. The M105 adds dwell that keeps soft shots low and short. Crystal Blue Endurance Surface grit has been shown to increase in RPMs the more you use it, not decrease. At $195 after code PLAYBOOK (~$175), it's exceptional value for a #1 paddle.",
+      },
+      {
+        type: "h2",
+        text: "#2 — Selkirk Boomstik ST",
+      },
+      {
+        type: "p",
+        text: "The most polarizing paddle of the month. The Shark Tooth Groove frame pockets the ball and launches it like a tennis string bed — powerful on drives, buttery on finesse shots when you commit to your stroke. Removable MOI tuning weights (7.5g each) let you shift the balance point: Austin's sweet spot is four and eight o'clock. Every tennis player who has tested this paddle calls it their favorite they've ever played. At $350 with code INF-PLAYBOOK for $40 in store credit, the price is genuinely hard to defend — but the feel is unlike anything else in pickleball.",
+      },
+      {
+        type: "h2",
+        text: "#3 — Bread & Butter Loco 2",
+      },
+      {
+        type: "p",
+        text: "One of the biggest sweet spots in pickleball. Shank it and it doesn't just go in — it goes in where you were aiming. The Loco 2 carries the same powerful core as the original Loco but upgrades to Space Dust Grit that actually lasts where the original carbon surface wore down. The hybrid shape is Austin's pick: big, aerodynamic, and easy to keep the ball in. Austin says this is likely his next main paddle and praises the light feel combined with unusual stability. Available in Hybrid, Elongated, and Widebody at $220 (10% off with PLAYBOOK).",
+      },
+      {
+        type: "h2",
+        text: "#4 — 11SIX24 Ultré Power 2",
+      },
+      {
+        type: "p",
+        text: "Austin has been gaming this paddle for four or five months. Stiff and hollow feel like a boomstick — pumped up and full of air. Insane power, rock-solid stability, and Hex Grit that everyone knows holds up. The control is surprisingly good given the power ceiling, though speed-ups off the bounce require taking significant pace off or the ball sails long. Available in four shapes: Pegasus (widebody), Vapor (hybrid), Hurache X (elongated), and the Ultré. At $209 (~$200 with PLAYBOOK), it belongs in the top five.",
+      },
+      {
+        type: "h2",
+        text: "#5 — Luzz Cannon XPP",
+      },
+      {
+        type: "p",
+        text: "The most aggressive grit of any paddle tested this month. Play it out of the bag — zero adjustment period. The XPOP foam core feels plush and full on contact, the complete opposite of the original Cannon's deflated feel. Resets are effortless, transitions are clean, and counter-attacking is a joy because it's more poppy than powerful. The original Cannon fans will recognize the name but not the feel. At $179 (15% off with PLAYBOOK: ~$152), it's one of the best value plays in the top five.",
+      },
+      {
+        type: "h2",
+        text: "#6 — Six Zero Coral Pro",
+      },
+      {
+        type: "p",
+        text: "The Coral Pro has been in the top 10 since it launched and it earns its spot every month. What sets it apart is its soft and dense feel — a stark contrast to the stiff and hollow paddles that dominate the market. That means a lower launch angle than you're used to, so plan on a few sessions to recalibrate your aim. Double Diamond Grit is tier-1 and delivers serious spin. The hybrid shape is significantly better than the elongated — bigger sweet spot, same length. At $220 (~$200 with PLAYBOOK), the Coral Pro is a premium all-court paddle for players who want something genuinely different.",
+      },
+      {
+        type: "h2",
+        text: "#7 — Gherkin Draco OP",
+      },
+      {
+        type: "p",
+        text: "One of the most powerful paddles on the market. The OP (Original Paddle) texture is chalky and unlike any other durable grit — smooth yet extremely resistant, and it's their own proprietary formula rather than a copy of anyone else's surface. The big news with the OP: soft shots are noticeably improved over the original Draco. Austin used to pop up dinks and drops on the original; the OP version fixed that. Corner cutoffs on all three shapes keep hand speed fast. Austin's shape ranking: Widebody > Elongated > Hybrid. At $189 (~$170 with PLAYBOOK).",
+      },
+      {
+        type: "h2",
+        text: "#8 — Gruvn MUVN-16HD Pro",
+      },
+      {
+        type: "p",
+        text: "The month's best value pick — full stop. At $80 (~$72 after 10% with PLAYBOOK), the MUVN-16HD Pro has one of the biggest sweet spots in pickleball (consistent edge to edge), tier-1 grit, and the same powerful core as the Gruvn Lazr 16HD with a more buttery, dwelly feel. The arrow-curve top makes it fast in the hand. Austin says he has nothing negative to say about this paddle — it's extremely underpriced and the owner has mentioned price increases are coming with the next production run. Buy it now.",
+      },
+      {
+        type: "h2",
+        text: "#9 — Pickle Poppers Pop N Rush",
+      },
+      {
+        type: "p",
+        text: "An absolute rocket. When opponents pop the ball up or drive at you, the point is instantly over — it fires back harder than it arrived. Magma Grit is tier-1 and looks as good as it performs (shimmering red, similar to Honolulu's Crystal Blue but in magma red). The only real weakness is the sweet spot: solid throughout the face but dead on frame contact — unlike most top paddles where the edge still produces usable shots. Takes a couple games to dial in dinks and resets. Best for 5.0+ players who play aggressive baseline games.",
+      },
+      {
+        type: "h2",
+        text: "#10 — Enhance Echo",
+      },
+      {
+        type: "p",
+        text: "Just launched November 20, so it enters the rankings at #10 fresh. Austin says don't let that ranking fool you — expect it much higher in December. Available in Hybrid, Widebody, and Elongated at $222 ($20 off with PLAYBOOK). The MPPP foam floating core with internal voids gives it an airy, powerful feel without the erratic pop of some power paddles. Tier-1 Armor Grit Plus is as durable as it gets. Austin's recommendation: go with the Elongated — it grabs the ball better and the sweet spot is already so massive you don't need the extra width of the Hybrid or Widebody.",
+      },
+      {
+        type: "verdict",
+        text: "November 2026 is an exceptional month for pickleball paddles. The Honolulu J6CR M105 earns #1 by solving a real problem — control at the kitchen without sacrificing power. The Gruvn MUVN-16HD Pro at $80 is the most surprising find of the month: tier-1 quality at budget pricing. And the Enhance Echo just launched — catch it at #10 now and check back in December. Want to vote for next month? Go to PlaybookPaddles.com, find the paddles you've been playing, and leave a thumbs up.",
+      },
+    ],
+  },
+
 ];
 
 export function getBlogPostBySlug(slug: string): BlogPost | undefined {

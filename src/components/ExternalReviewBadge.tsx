@@ -37,7 +37,7 @@ function StarDisplay({ rating }: { rating: number }) {
                 <Star
                   className="w-5 h-5"
                   strokeWidth={1.5}
-                  style={{ fill: "#facc15", color: "#facc15" }}
+                  style={{ fill: "#fff800", color: "#fff800" }}
                 />
               </div>
             )}

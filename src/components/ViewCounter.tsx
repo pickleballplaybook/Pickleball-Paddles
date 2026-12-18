@@ -39,12 +39,7 @@ export default function ViewCounter({ slug, type = "paddle" }: Props) {
       });
   }, [slug, type]);
 
-  if (count === null) return (
-    <div className="flex items-center gap-1.5" style={{ color: "var(--flip-text-muted)", opacity: 0.4 }}>
-      <Eye className="w-4 h-4 flex-shrink-0" strokeWidth={1.75} />
-      <span className="text-sm font-medium">— views</span>
-    </div>
-  );
+  if (count === null || count < 200) return null;
 
   return (
     <div className="flex items-center gap-1.5" style={{ color: "var(--flip-text-muted)" }}>

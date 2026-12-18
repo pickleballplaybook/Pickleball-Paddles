@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { paddles } from "@/data/paddles";
+import { getTrending } from "@/data/paddles";
+import { isTrendingExcluded, takeTopBySeriesDedup } from "@/lib/trending";
 import PaddleMiniCard from "@/components/PaddleMiniCard";
 
 interface Props {
@@ -8,23 +9,18 @@ interface Props {
   subtitle?: string;
 }
 
-const CUTOFF = "2025-04-01"; // exclude paddles older than ~18 months
-
 export default function TrendingPaddlesSection({
   excludeSlug,
   title = "Trending Paddles Right Now",
-  subtitle = "The most popular paddles in the catalog — sorted by demand, all with exclusive deals.",
+  subtitle = "The most popular paddles in the catalog — sorted by demand, exclusive deals for Playbook readers.",
 }: Props) {
-  const trending = paddles
-    .filter(
-      (p) =>
-        p.slug !== excludeSlug &&
-        p.image &&
-        p.discountLink?.trim() &&
-        (p.addedAt ?? "") >= CUTOFF
-    )
-    .sort((a, b) => (b.trendingScore ?? 0) - (a.trendingScore ?? 0))
-    .slice(0, 8);
+  const candidates = getTrending(100).filter(
+    (p) => p.image && !isTrendingExcluded(p.slug) && p.slug !== excludeSlug
+  );
+  const trending = takeTopBySeriesDedup(
+    candidates.map((p) => ({ paddle: p })),
+    8
+  ).map((t) => t.paddle);
 
   if (trending.length === 0) return null;
 

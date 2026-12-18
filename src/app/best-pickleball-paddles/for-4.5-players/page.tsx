@@ -15,7 +15,7 @@ const CONFIG: AudienceConfig = {
   intro:
     "At the 4.5 level, you've outgrown beginner-friendly forgiveness — you need a paddle that rewards fast hands, generates consistent spin, and holds up under full-swing power rallies. Swing weight is the defining spec: 4.5 players benefit from paddles in the SW 117–122 range, where there's enough mass behind the head to drive through contact without losing control. Every pick below was chosen for its ability to compete in hard-rallying 4.5 and 5.0 environments with lab-measured specs to back it up.",
   trustSignals: ["Lab-Measured Swing Weight", "4.5+ Level Tested", "Spin-Surface Verified", "Discount Codes Included"],
-  accent: "#f59e0b",
+  accent: "#fff800",
   picks: [
     {
       slug: "bread-and-butter-loco-2-elongated",
@@ -72,7 +72,7 @@ const CONFIG: AudienceConfig = {
       </p>,
       <p key="4">
         See the{" "}
-        <a href="/best-pickleball-paddles/for-competitive-players" style={{ color: "#f59e0b" }}>best paddles for competitive players</a>{" "}
+        <a href="/best-pickleball-paddles/for-competitive-players" style={{ color: "#fff800" }}>best paddles for competitive players</a>{" "}
         if you&apos;re playing 5.0+ level or open tournament brackets — that list skews higher on swing weight
         and premium build quality.
       </p>,

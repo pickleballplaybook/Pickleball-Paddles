@@ -39,6 +39,20 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // Use latest weekly ranking date for best-paddles pages, fallback to now
   const bestPaddlesLastMod = latestWeekDate ?? now;
 
+  // ── Pro player slugs (for /pros/[player] pages) ─────────────────────────────
+  const allProNames = new Set<string>();
+  for (const p of paddles) {
+    for (const name of p.proPlayers ?? []) {
+      allProNames.add(name);
+    }
+  }
+  const proPlayerPages: MetadataRoute.Sitemap = Array.from(allProNames).map((name) => ({
+    url: `${siteConfig.siteUrl}/pros/${name.toLowerCase().replace(/\s+/g, "-").replace(/[^a-z0-9-]/g, "")}`,
+    lastModified: now,
+    changeFrequency: "monthly" as const,
+    priority: 0.75,
+  }));
+
   // Static pages
   const staticPages: MetadataRoute.Sitemap = [
     { url: siteConfig.siteUrl, lastModified: now, changeFrequency: "daily", priority: 1 },
@@ -113,6 +127,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${siteConfig.siteUrl}/trending`, lastModified: now, changeFrequency: "daily", priority: 0.7 },
     { url: `${siteConfig.siteUrl}/discounts`, lastModified: now, changeFrequency: "weekly", priority: 0.85 },
     { url: `${siteConfig.siteUrl}/discount-codes`, lastModified: now, changeFrequency: "weekly", priority: 0.85 },
+    { url: `${siteConfig.siteUrl}/locker-room`, lastModified: now, changeFrequency: "weekly", priority: 0.8 },
     { url: `${siteConfig.siteUrl}/newsletter`, lastModified: now, changeFrequency: "monthly", priority: 0.6 },
     { url: `${siteConfig.siteUrl}/pickleball-drills-reviews`, lastModified: now, changeFrequency: "weekly", priority: 0.75 },
     { url: `${siteConfig.siteUrl}/brands`, lastModified: now, changeFrequency: "weekly", priority: 0.8 },
@@ -121,6 +136,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     // and methodology with every review on the site.
     { url: `${siteConfig.siteUrl}/about`, lastModified: now, changeFrequency: "monthly", priority: 0.7 },
     { url: `${siteConfig.siteUrl}/how-we-test`, lastModified: now, changeFrequency: "monthly", priority: 0.7 },
+    { url: `${siteConfig.siteUrl}/quiz`, lastModified: now, changeFrequency: "monthly", priority: 0.8 },
+    { url: `${siteConfig.siteUrl}/pros`, lastModified: now, changeFrequency: "weekly", priority: 0.8 },
   ];
 
   // All paddle pages
@@ -167,13 +184,24 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   // Programmatic head-to-head comparison pages — shares the exact same builder
   // as /compare/[matchup]/generateStaticParams so sitemap stays in sync.
-  const { buildStaticMatchups } = await import("./compare/[matchup]/helpers");
-  const comparePages: MetadataRoute.Sitemap = buildStaticMatchups().map((matchup) => ({
-    url: `${siteConfig.siteUrl}/compare/${matchup}`,
-    lastModified: now,
-    changeFrequency: "monthly" as const,
-    priority: 0.7,
-  }));
+  const { buildStaticMatchups, parseMatchup } = await import("./compare/[matchup]/helpers");
+  const comparePages: MetadataRoute.Sitemap = buildStaticMatchups().map((matchup) => {
+    const parsed = parseMatchup(matchup);
+    let lastMod = now;
+    if (parsed) {
+      const pa = paddles.find((p) => p.slug === parsed[0]);
+      const pb = paddles.find((p) => p.slug === parsed[1]);
+      if (pa && pb) {
+        lastMod = new Date(Math.max(new Date(pa.addedAt).getTime(), new Date(pb.addedAt).getTime()));
+      }
+    }
+    return {
+      url: `${siteConfig.siteUrl}/compare/${matchup}`,
+      lastModified: lastMod,
+      changeFrequency: "weekly" as const,
+      priority: 0.7,
+    };
+  });
 
   // Brand vs Brand comparison pages
   const { buildBrandMatchups } = await import("./compare-brands/[matchup]/helpers");
@@ -223,5 +251,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...comparePages,
     ...guidesHub,
     ...guidePages,
+    ...proPlayerPages,
   ];
 }

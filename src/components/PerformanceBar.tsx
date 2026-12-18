@@ -82,7 +82,7 @@ function getRatingWord(label: string, value: number): string {
 
 // ── Bar gradient — green (control) → yellow (balanced) → red (power/spin) ────
 const BAR_GRADIENT =
-  "linear-gradient(to right, #10b981 0%, #84cc16 28%, #f59e0b 62%, #ef4444 100%)";
+  "linear-gradient(to right, #10b981 0%, #84cc16 28%, #fff800 62%, #ef4444 100%)";
 
 // ─────────────────────────────────────────────────────────────────────────────
 

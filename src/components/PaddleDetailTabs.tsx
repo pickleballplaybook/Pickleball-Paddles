@@ -49,7 +49,10 @@ export default function PaddleDetailTabs() {
 
   const scrollTo = (id: TabId) => {
     setActive(id);
-    const el = document.getElementById(id);
+    // For Discussion, scroll to community-reviews (top of the section's visible
+    // content) rather than the section wrapper — avoids overshooting past reviews.
+    const targetId = id === "discussion" ? "community-reviews" : id;
+    const el = document.getElementById(targetId);
     if (el) {
       const y = el.getBoundingClientRect().top + window.scrollY - 160;
       window.scrollTo({ top: y, behavior: "smooth" });

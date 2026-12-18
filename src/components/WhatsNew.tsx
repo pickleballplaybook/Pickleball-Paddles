@@ -12,7 +12,7 @@ export interface AnnouncementItem {
 const TAG_META: Record<string, { color: string; icon: React.ReactNode }> = {
   "New Arrival":   { color: "#60a5fa", icon: <Zap  className="w-3.5 h-3.5" /> },
   "Latest Review": { color: "#818cf8", icon: <Play className="w-3.5 h-3.5" /> },
-  "Deal Alert":    { color: "#f59e0b", icon: <Star className="w-3.5 h-3.5" /> },
+  "Deal Alert":    { color: "var(--brand-yellow-on-bg)", icon: <Star className="w-3.5 h-3.5" /> },
 };
 
 export default function WhatsNew({

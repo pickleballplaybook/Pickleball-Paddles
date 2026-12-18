@@ -27,7 +27,7 @@ const CONFIG: AudienceConfig = {
   intro:
     "The under-$150 tier is the sweet spot for serious paddles that don't break the bank. Below this price the build quality starts dropping fast; above it you're paying for spec tuning most players can't yet take advantage of. Every paddle below sits under $150 after our discount code — and every one is a legitimate competitive paddle, not a beginner toy. Ranked by trending engagement and measured specs.",
   trustSignals: ["After-Code Pricing", "All Under $150", "Real Foam Cores", "Discount Codes Included"],
-  accent: "#facc15",
+  accent: "#fff800",
   picks: TOP_UNDER_150.map((p, i) => paddleToPick(p, {
     label: i === 0 ? "Best Overall Under $150" : i === 1 ? "Best Value" : `#${i + 1} Under $150`,
     angle: "value",
@@ -52,12 +52,12 @@ const CONFIG: AudienceConfig = {
       </p>,
       <p key="4">
         <strong style={{ color: "var(--text-primary)" }}>Going cheaper?</strong> See our{" "}
-        <a href="/best-pickleball-paddles/under-125" style={{ color: "#facc15" }}>under $125 guide</a> —
+        <a href="/best-pickleball-paddles/under-125" style={{ color: "#fff800" }}>under $125 guide</a> —
         the tier where you start trading off build quality for price, so know what you&apos;re giving up.
       </p>,
       <p key="5">
-        Going higher? See <a href="/best-pickleball-paddles/under-200" style={{ color: "#facc15" }}>under $200</a> or
-        the <a href="/best-pickleball-paddles" style={{ color: "#facc15" }}>full best-paddles guide</a> for the
+        Going higher? See <a href="/best-pickleball-paddles/under-200" style={{ color: "#fff800" }}>under $200</a> or
+        the <a href="/best-pickleball-paddles" style={{ color: "#fff800" }}>full best-paddles guide</a> for the
         premium tier.
       </p>,
     ],

@@ -1,10 +1,11 @@
 "use client";
 
-import { useState, useEffect } from "react";
-import { Star, Send } from "lucide-react";
+import { useState, useEffect, useRef } from "react";
+import { Star, Send, CheckCircle2 } from "lucide-react";
 
 interface Props {
   paddleId: string;
+  paddleName?: string;
 }
 
 interface Review {
@@ -20,7 +21,6 @@ interface RatingSummary {
   reviews: Review[];
 }
 
-// Persistent anonymous ID per device
 function getUserKey(): string {
   const key = "ppb_user_key";
   let id = localStorage.getItem(key);
@@ -47,183 +47,227 @@ function timeAgo(date: string): string {
   return `${Math.floor(days / 30)}mo ago`;
 }
 
-// ── Compact rating box for the hero ──────────────────────────────────────────
-export default function PaddleStarRating({ paddleId }: Props) {
+export default function PaddleStarRating({ paddleId, paddleName }: Props) {
   const [summary, setSummary] = useState<RatingSummary>({ average: 0, count: 0, userRating: null, reviews: [] });
   const [hovered, setHovered] = useState(0);
   const [submitting, setSubmitting] = useState(false);
+  const [justRated, setJustRated] = useState(false);
   const [showCommentBox, setShowCommentBox] = useState(false);
   const [comment, setComment] = useState("");
-  const [pendingStars, setPendingStars] = useState(0);
+  const hideCommentTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   useEffect(() => {
     const stored = localStorage.getItem(getRatingKey(paddleId));
     const userRating = stored ? parseInt(stored, 10) : null;
 
     fetch(`/api/paddle-ratings?paddleId=${encodeURIComponent(paddleId)}&_t=${Date.now()}`, { cache: "no-store" })
-      .then((r) => {
-        if (!r.ok) throw new Error(`HTTP ${r.status}`);
-        return r.json();
-      })
+      .then((r) => r.ok ? r.json() : null)
       .then((data) => {
-        if (typeof data.count === "number") {
+        if (data && typeof data.count === "number") {
           setSummary({ average: data.average ?? 0, count: data.count, userRating, reviews: data.reviews ?? [] });
         }
       })
-      .catch((err) => {
-        console.error("[PaddleStarRating] fetch failed:", err);
-      });
+      .catch(() => null);
   }, [paddleId]);
 
-  function handleStarClick(stars: number) {
-    setPendingStars(stars);
-    setShowCommentBox(true);
-  }
-
-  async function submitRating() {
-    if (submitting || !pendingStars) return;
+  async function handleStarClick(stars: number) {
+    if (submitting) return;
     setSubmitting(true);
 
     const userKey = getUserKey();
-    localStorage.setItem(getRatingKey(paddleId), String(pendingStars));
+    localStorage.setItem(getRatingKey(paddleId), String(stars));
 
+    // Optimistic update
     setSummary((prev) => ({
-      average: prev.count === 0 ? pendingStars : prev.average,
+      average: prev.count === 0 ? stars : ((prev.average * prev.count) + stars) / (prev.userRating ? prev.count : prev.count + 1),
       count: prev.userRating ? prev.count : prev.count + 1,
-      userRating: pendingStars,
+      userRating: stars,
       reviews: prev.reviews,
     }));
+
+    setJustRated(true);
+    // Show optional comment offer
+    setShowCommentBox(true);
+    // Auto-dismiss comment offer after 10s if untouched
+    if (hideCommentTimer.current) clearTimeout(hideCommentTimer.current);
+    hideCommentTimer.current = setTimeout(() => {
+      setShowCommentBox(false);
+      setJustRated(false);
+    }, 10000);
 
     try {
       const res = await fetch("/api/paddle-ratings", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ paddleId, stars: pendingStars, userKey, comment: comment.trim() }),
+        body: JSON.stringify({ paddleId, stars, userKey, comment: "" }),
       });
       const data = await res.json();
       if (res.ok) {
-        setSummary({ average: data.average, count: data.count, userRating: pendingStars, reviews: data.reviews ?? [] });
+        setSummary((prev) => ({ ...prev, average: data.average, count: data.count, userRating: stars, reviews: data.reviews ?? prev.reviews }));
       }
     } catch {}
 
     setSubmitting(false);
-    setShowCommentBox(false);
-    setComment("");
-    setPendingStars(0);
   }
 
-  const displayStars = hovered || pendingStars || summary.userRating || 0;
+  async function submitComment() {
+    if (!comment.trim() || !summary.userRating) return;
+    if (hideCommentTimer.current) clearTimeout(hideCommentTimer.current);
+
+    const userKey = getUserKey();
+    try {
+      const res = await fetch("/api/paddle-ratings", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ paddleId, stars: summary.userRating, userKey, comment: comment.trim() }),
+      });
+      const data = await res.json();
+      if (res.ok) {
+        setSummary((prev) => ({ ...prev, average: data.average, count: data.count, reviews: data.reviews ?? prev.reviews }));
+      }
+    } catch {}
+
+    setComment("");
+    setShowCommentBox(false);
+    setJustRated(false);
+  }
+
+  const defaultDisplay = summary.count > 0 ? Math.round(summary.average) : 5;
+  const displayStars = hovered || summary.userRating || defaultDisplay;
   const reviewCount = summary.reviews.length;
+  const hasRated = !!summary.userRating;
+  const isDefaultState = !hasRated && !hovered;
 
   return (
     <>
-      {/* ── Inline rating row ─────────────────────────── */}
-      <div>
-        {/* Stars row */}
-        <div className="flex items-center gap-0.5">
-          {[1, 2, 3, 4, 5].map((star) => (
-            <button
-              key={star}
-              onClick={() => handleStarClick(star)}
-              onMouseEnter={() => setHovered(star)}
-              onMouseLeave={() => setHovered(0)}
-              disabled={submitting}
-              className="transition-transform hover:scale-110 active:scale-95 disabled:opacity-50"
-              aria-label={`Rate ${star} star${star > 1 ? "s" : ""}`}
-            >
-              <Star
-                className="w-5 h-5"
-                strokeWidth={1.5}
-                style={{
-                  fill: star <= displayStars ? "#facc15" : "none",
-                  color: star <= displayStars ? "#facc15" : "var(--flip-text-muted)",
-                  opacity: star <= displayStars ? 1 : 0.3,
-                  transition: "fill 0.1s, color 0.1s, opacity 0.1s",
-                }}
-              />
-            </button>
-          ))}
+      {/* ── Star row ─────────────────────────────────────── */}
+      <div id="paddle-star-rating">
+        <div className="flex items-center gap-1">
+          {[1, 2, 3, 4, 5].map((star) => {
+            const filled = star <= displayStars;
+            // Always use the CSS variable so dark mode stays white and light mode stays yellow.
+            // No yellow override on hover/rated — the variable handles both modes correctly.
+            const starFill = filled ? "var(--star-idle-fill)" : "none";
+            const starColor = filled ? "var(--star-idle-stroke)" : "var(--flip-text-muted)";
+            const starOpacity = filled ? 1 : 0.25;
+            return (
+              <button
+                key={star}
+                onClick={() => handleStarClick(star)}
+                onMouseEnter={() => setHovered(star)}
+                onMouseLeave={() => setHovered(0)}
+                disabled={submitting}
+                className="transition-transform active:scale-90 disabled:cursor-default"
+                aria-label={`Rate ${star} star${star > 1 ? "s" : ""}`}
+              >
+                <Star
+                  className="w-6 h-6 md:w-7 md:h-7"
+                  strokeWidth={1.5}
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  style={{
+                    fill: starFill,
+                    color: starColor,
+                    opacity: starOpacity,
+                    transition: "fill 0.1s, color 0.1s, opacity 0.1s",
+                  }}
+                />
+              </button>
+            );
+          })}
 
-          {/* Summary inline */}
-          {summary.count > 0 || summary.userRating ? (
-            <div className="flex items-center gap-1.5 ml-2">
-              <span className="font-extrabold text-sm" style={{ color: "var(--flip-text-head)" }}>
-                {(summary.average > 0 ? summary.average : (summary.userRating ?? 0)).toFixed(1)}
+          {/* Count / prompt */}
+          <div className="flex items-center gap-1.5 ml-2">
+            {summary.count > 0 ? (
+              <>
+                <span className="font-extrabold text-sm" style={{ color: "var(--flip-text-head)" }}>
+                  {summary.average.toFixed(1)}
+                </span>
+                <span className="text-xs" style={{ color: "var(--flip-text-muted)" }}>
+                  ({summary.count} {summary.count === 1 ? "rating" : "ratings"})
+                </span>
+                {reviewCount > 0 && (
+                  <a href="#community-reviews" className="text-xs font-semibold transition-colors hover:opacity-80 ml-0.5" style={{ color: "#60a5fa" }}>
+                    · {reviewCount} written
+                  </a>
+                )}
+              </>
+            ) : hasRated ? (
+              <span className="text-xs font-medium" style={{ color: "var(--flip-text-muted)" }}>
+                Your rating
               </span>
-              <span className="text-xs" style={{ color: "var(--flip-text-muted)" }}>
-                ({Math.max(summary.count, summary.userRating ? 1 : 0)} {Math.max(summary.count, summary.userRating ? 1 : 0) === 1 ? "review" : "reviews"})
-              </span>
-              {reviewCount > 0 && (
-                <a
-                  href="#discussion"
-                  className="text-xs font-semibold ml-1 transition-colors hover:text-[#5a9df9]"
-                  style={{ color: "#60a5fa" }}
-                >
-                  Read reviews &darr;
-                </a>
-              )}
-            </div>
-          ) : (
-            <span className="ml-2 text-xs" style={{ color: "var(--flip-text-muted)" }}>
-              {summary.userRating ? "Your rating" : "Rate this paddle"}
-            </span>
-          )}
+            ) : null}
+          </div>
         </div>
 
-        {/* Comment box (expands below when clicked) */}
+        {/* ── Optional comment box (slides in after rating) ── */}
         {showCommentBox && (
-          <div className="mt-3 space-y-2">
+          <div
+            className="mt-3 rounded-xl p-4 space-y-3"
+            style={{ background: "rgba(255,248,0,0.07)", border: "1px solid rgba(255,248,0,0.2)" }}
+          >
+            {justRated && !comment && (
+              <div className="flex items-center gap-2">
+                <CheckCircle2 className="w-4 h-4 text-green-400 flex-shrink-0" />
+                <span className="text-sm font-semibold" style={{ color: "var(--flip-text-head)" }}>
+                  Thanks for rating{paddleName ? ` the ${paddleName}` : ""}!
+                </span>
+              </div>
+            )}
+            <p className="text-xs" style={{ color: "var(--flip-text-muted)" }}>
+              Want to add a written review? (optional)
+            </p>
             <textarea
               value={comment}
-              onChange={(e) => setComment(e.target.value)}
-              placeholder="Leave a written review (optional)"
+              onChange={(e) => {
+                setComment(e.target.value);
+                // Reset auto-dismiss timer when user types
+                if (hideCommentTimer.current) clearTimeout(hideCommentTimer.current);
+              }}
+              placeholder="How does it play? What level are you? Would you buy it again?"
               maxLength={500}
               rows={3}
-              className="w-full rounded-xl px-4 py-3 text-sm resize-none focus:outline-none focus:ring-2 focus:ring-[#5a9df9]"
+              className="w-full rounded-xl px-3 py-2.5 text-sm resize-none focus:outline-none focus:ring-2 focus:ring-yellow-400"
               style={{ background: "var(--flip-bg)", color: "var(--flip-text-head)", border: "1px solid var(--flip-card-border)" }}
             />
             <div className="flex items-center gap-2">
               <button
-                onClick={submitRating}
-                disabled={submitting}
-                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-sm font-bold text-white transition-all active:scale-95 disabled:opacity-50"
-                style={{ background: "#0a64bc" }}
+                onClick={submitComment}
+                disabled={!comment.trim()}
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-sm font-bold transition-all active:scale-95 disabled:opacity-30"
+                style={{ background: "#0a64bc", color: "#fff" }}
               >
                 <Send className="w-3.5 h-3.5" />
-                {comment.trim() ? "Submit Review" : "Submit Rating"}
+                Submit Review
               </button>
               <button
-                onClick={() => { setShowCommentBox(false); setPendingStars(0); }}
-                className="px-4 py-2 rounded-xl text-sm font-medium"
+                onClick={() => { setShowCommentBox(false); setJustRated(false); }}
+                className="px-3 py-2 rounded-xl text-sm font-medium transition-opacity hover:opacity-70"
                 style={{ color: "var(--flip-text-muted)" }}
               >
-                Cancel
+                Skip
               </button>
             </div>
           </div>
         )}
       </div>
 
-      {/* ── Written reviews portal — rendered into #community-reviews via effect ── */}
+      {/* ── Written reviews portal ── */}
       <CommunityReviews reviews={summary.reviews} />
     </>
   );
 }
 
-// ── Community reviews — renders into #community-reviews element if it exists ──
 function CommunityReviews({ reviews }: { reviews: Review[] }) {
   const [page, setPage] = useState(0);
   const perPage = 3;
   const totalPages = Math.ceil(reviews.length / perPage);
   const visible = reviews.slice(page * perPage, (page + 1) * perPage);
 
-  useEffect(() => {
-    setPage(0);
-  }, [reviews.length]);
+  useEffect(() => { setPage(0); }, [reviews.length]);
 
   if (reviews.length === 0) return null;
 
-  // Render into the #community-reviews container lower on the page
   const container = typeof document !== "undefined" ? document.getElementById("community-reviews") : null;
   if (!container) return null;
 
@@ -238,7 +282,8 @@ function CommunityReviews({ reviews }: { reviews: Review[] }) {
           <div className="flex items-center gap-2 mb-2">
             <div className="flex gap-0.5">
               {[1, 2, 3, 4, 5].map((s) => (
-                <Star key={s} className="w-3.5 h-3.5" strokeWidth={0} style={{ fill: s <= review.stars ? "#facc15" : "var(--flip-divider)", color: s <= review.stars ? "#facc15" : "var(--flip-divider)" }} />
+                <Star key={s} className="w-3.5 h-3.5" strokeWidth={0}
+                  style={{ fill: s <= review.stars ? "var(--star-idle-fill)" : "var(--flip-divider)", color: s <= review.stars ? "var(--star-idle-fill)" : "var(--flip-divider)" }} />
               ))}
             </div>
             <span className="text-xs" style={{ color: "var(--flip-text-muted)" }}>{timeAgo(review.date)}</span>
@@ -248,23 +293,15 @@ function CommunityReviews({ reviews }: { reviews: Review[] }) {
       ))}
       {totalPages > 1 && (
         <div className="flex items-center justify-center gap-3 pt-2">
-          <button
-            onClick={() => setPage((p) => Math.max(0, p - 1))}
-            disabled={page === 0}
-            className="px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors disabled:opacity-30"
-            style={{ background: "var(--flip-bg-card)", color: "var(--flip-text-head)", border: "1px solid var(--flip-card-border)" }}
-          >
+          <button onClick={() => setPage((p) => Math.max(0, p - 1))} disabled={page === 0}
+            className="px-3 py-1.5 rounded-lg text-xs font-semibold disabled:opacity-30"
+            style={{ background: "var(--flip-bg-card)", color: "var(--flip-text-head)", border: "1px solid var(--flip-card-border)" }}>
             Prev
           </button>
-          <span className="text-xs" style={{ color: "var(--flip-text-muted)" }}>
-            {page + 1} / {totalPages}
-          </span>
-          <button
-            onClick={() => setPage((p) => Math.min(totalPages - 1, p + 1))}
-            disabled={page >= totalPages - 1}
-            className="px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors disabled:opacity-30"
-            style={{ background: "var(--flip-bg-card)", color: "var(--flip-text-head)", border: "1px solid var(--flip-card-border)" }}
-          >
+          <span className="text-xs" style={{ color: "var(--flip-text-muted)" }}>{page + 1} / {totalPages}</span>
+          <button onClick={() => setPage((p) => Math.min(totalPages - 1, p + 1))} disabled={page >= totalPages - 1}
+            className="px-3 py-1.5 rounded-lg text-xs font-semibold disabled:opacity-30"
+            style={{ background: "var(--flip-bg-card)", color: "var(--flip-text-head)", border: "1px solid var(--flip-card-border)" }}>
             Next
           </button>
         </div>

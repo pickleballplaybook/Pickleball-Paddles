@@ -50,6 +50,15 @@ const CATEGORIES = new Set([
   "Wall",
   "Serves",
   "Resets",
+  "Warm Up",
+  "Hand Eye",
+]);
+
+const DRILL_STYLES = new Set([
+  "",
+  "Cooperative",
+  "Cooperative Competitive",
+  "Competitive",
 ]);
 
 export async function POST(req: NextRequest) {
@@ -72,6 +81,8 @@ export async function POST(req: NextRequest) {
   const description_advanced = (formData.get("description_advanced") ?? "").toString();
   const description = description_mode === "single" ? description_single : "";
   const category = (formData.get("category") ?? "").toString().trim();
+  const drill_types = formData.getAll("drill_types").map((v) => v.toString()).filter(Boolean);
+  const drill_style = (formData.get("drill_style") ?? "").toString().trim();
   const video_url = (formData.get("video_url") ?? "").toString().trim();
   const is_published = formData.get("is_published") === "true";
   const scheduled_publish_at_raw = (formData.get("scheduled_publish_at") ?? "")
@@ -106,6 +117,13 @@ export async function POST(req: NextRequest) {
   if (!CATEGORIES.has(category)) {
     return NextResponse.json(
       { error: `Unknown category "${category}".` },
+      { status: 400 }
+    );
+  }
+
+  if (!DRILL_STYLES.has(drill_style)) {
+    return NextResponse.json(
+      { error: `Unknown drill style "${drill_style}".` },
       { status: 400 }
     );
   }
@@ -173,6 +191,10 @@ export async function POST(req: NextRequest) {
     description_advanced,
     level: "All",
     category,
+    subLevel: category,
+    drill_style,
+    drillStyle: drill_style || null,
+    drill_types,
     week_number,
     image: imageUrl ?? "",
     scheduled_publish_at,

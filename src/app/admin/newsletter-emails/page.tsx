@@ -77,7 +77,7 @@ export default async function NewsletterEmailsAdminPage() {
                 <p className="text-3xl font-extrabold tabular-nums" style={{ color: "var(--text-primary)" }}>{confirmed}</p>
               </div>
               <div className="rounded-2xl p-5" style={{ background: "var(--flip-bg-card)", border: "1px solid var(--flip-card-border)" }}>
-                <Mail className="w-4 h-4 mb-2" style={{ color: "#f59e0b" }} />
+                <Mail className="w-4 h-4 mb-2" style={{ color: "#fff800" }} />
                 <p className="text-[10px] font-bold uppercase tracking-widest mb-1" style={{ color: "var(--text-muted)" }}>
                   Awaiting import
                 </p>

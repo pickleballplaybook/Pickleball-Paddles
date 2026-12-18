@@ -3,23 +3,36 @@ import { Paddle } from "@/types";
 // ── Engagement scoring ─────────────────────────────────────────────────────────
 // Single source of truth for the weekly/trending "top paddles" score, shared by
 // the weekly cron, the /trending page, and the homepage Trending section so they
-// can never drift. Hearts and ratings are weighted up so they aren't drowned out
-// by raw view counts (1 heart ≈ 50 views of weight; 1 rating ≈ 30).
-// Trending is intentionally computed from JUST thumbs-up votes and views
-// — ratings are deliberately excluded because they reflect long-term paddle
-// quality, not momentum. A 12-month-old paddle with great ratings shouldn't
-// crowd out a freshly-launched paddle people are actively voting up.
-export const ENGAGEMENT_WEIGHTS = { heart: 5, viewDivisor: 10 } as const;
+// can never drift.
+//
+// Priority order: views (most important) → hearts/likes (second) → star ratings (third).
+// Dislikes subtract from the score. At typical traffic scales, raw view count is
+// the dominant signal; hearts matter paddle-for-paddle but views swamp them at
+// 100+ per day. Ratings provide a quality signal on top.
+export const ENGAGEMENT_WEIGHTS = {
+  heart: 15,        // 2nd priority — meaningful per-unit but views dominate at scale
+  viewDivisor: 1,   // 1st priority — each page view = 1 point (views are primary)
+  dislike: 7,       // dislikes reduce score (roughly half of a heart's weight)
+  ratingWeight: 8,  // per-review quality bonus above/below the 3★ neutral baseline
+} as const;
 
-// Minimum engagement score required to appear in any trending list. A paddle
-// with one heart and zero views scores exactly 5, which is "trending" only
-// in the most generous sense — the floor at >5 means it takes either two
-// hearts, a heart + meaningful views, or 60+ views to qualify. Keeps the
-// list honest when site-wide engagement is low.
-export const MIN_TRENDING_ENGAGEMENT = 6;
+// Minimum engagement score for a paddle to appear in any trending list.
+// With viewDivisor=1, 1 heart = 15 pts and 15 raw views = 15 pts — so the
+// threshold of 15 means a paddle needs at least one heart or ~15 page views.
+export const MIN_TRENDING_ENGAGEMENT = 15;
 
-export function engagementScore(hearts: number, views: number): number {
-  return hearts * ENGAGEMENT_WEIGHTS.heart + Math.floor(views / ENGAGEMENT_WEIGHTS.viewDivisor);
+export function engagementScore(
+  hearts: number,
+  views: number,
+  opts?: { dislikes?: number; avgRating?: number; ratingCount?: number },
+): number {
+  const viewScore    = Math.floor(views / ENGAGEMENT_WEIGHTS.viewDivisor);
+  const heartScore   = Math.floor(hearts * ENGAGEMENT_WEIGHTS.heart);
+  const dislikePen   = Math.floor((opts?.dislikes ?? 0) * ENGAGEMENT_WEIGHTS.dislike);
+  const ratingBonus  = (opts?.avgRating && opts?.ratingCount)
+    ? Math.floor((opts.avgRating - 3) * opts.ratingCount * ENGAGEMENT_WEIGHTS.ratingWeight)
+    : 0;
+  return viewScore + heartScore - dislikePen + ratingBonus;
 }
 
 // Paddle slugs that should never appear on any trending surface (homepage

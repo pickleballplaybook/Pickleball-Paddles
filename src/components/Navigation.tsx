@@ -3,13 +3,13 @@
 import { useState, useEffect, useRef, useMemo } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { Menu, X, Search, Sun, Moon, BookOpen, FileText, Tag } from "lucide-react";
+import { Menu, X, Search, BookOpen, FileText, Tag } from "lucide-react";
 import { siteConfig } from "@/config/site";
-import { useTheme } from "@/components/ThemeProvider";
 import { paddles } from "@/data/paddles";
 import { blogPosts } from "@/data/blogPosts";
 import { guides, GUIDE_CATEGORIES } from "@/data/guides";
 import { brands } from "@/data/brands";
+import { rackets } from "@/data/rackets";
 import PaddleQuiz from "@/components/PaddleQuiz";
 
 // Primary nav — high-intent, conversion-driving destinations only. Compare
@@ -18,9 +18,10 @@ import PaddleQuiz from "@/components/PaddleQuiz";
 const navLinks = [
   { label: "Paddles",        href: "/paddles" },
   { label: "Best Paddles",   href: "/best-pickleball-paddles" },
-  { label: "Reviews",        href: "/reviews" },
-  { label: "Pickleball 101", href: "/pickleball-101" },
-  { label: "Gear",           href: "/gear"    },
+  { label: "Compare",        href: "/compare" },
+  { label: "Paddle Reviews", href: "/reviews" },
+  { label: "Gear",           href: "/gear" },
+  { label: "Rally Rackets",  href: "/typti" },
   { label: "Discount Codes", href: "/discount-codes" },
 ];
 
@@ -32,21 +33,26 @@ const navLinks = [
 // concatenated. So the brand match on "selkirk" + name match on "omni"
 // counts as a hit even though no single field contains the full phrase.
 // This is the fix for the "I can only search one word at a time" bug.
+// Strip diacritics so "ultre" matches "Ultré", "ultra" matches "Ultré", etc.
+function norm(s: string): string {
+  return s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+}
+
 function matchesAllTerms(haystack: string, terms: string[]): boolean {
+  const h = norm(haystack);
   for (const t of terms) {
-    if (!haystack.includes(t)) return false;
+    if (!h.includes(norm(t))) return false;
   }
   return true;
 }
 
-// Optional ranking helper — paddles that match in the brand or name get
-// a small boost over paddles that only match in the slug. Keeps the
-// most-obviously-relevant results at the top of each section.
 function termScore(primary: string, secondary: string, terms: string[]): number {
+  const p = norm(primary), s = norm(secondary);
   let score = 0;
   for (const t of terms) {
-    if (primary.includes(t)) score += 2;
-    else if (secondary.includes(t)) score += 1;
+    const nt = norm(t);
+    if (p.includes(nt)) score += 2;
+    else if (s.includes(nt)) score += 1;
   }
   return score;
 }
@@ -56,6 +62,7 @@ interface SearchResults {
   reviewResults: typeof blogPosts;
   guideResults: typeof guides;
   brandResults: typeof brands;
+  racketResults: typeof rackets;
   totalCount: number;
 }
 
@@ -120,8 +127,20 @@ function GlobalSearch({ onClose }: { onClose: () => void }) {
       .filter((b) => matchesAllTerms(`${b.name} ${b.slug.replace(/-/g, " ")}`.toLowerCase(), terms))
       .slice(0, 3);
 
-    const totalCount = paddleResults.length + reviewResults.length + guideResults.length + brandResults.length;
-    return { paddleResults, reviewResults, guideResults, brandResults, totalCount };
+    // ── Rackets (Typti) ─────────────────────────────────────────────
+    const racketResults = rackets
+      .map((r) => {
+        const primary = `${r.brand} ${r.name} typti racket`.toLowerCase();
+        const all = `${primary} ${r.slug.replace(/-/g, " ")} ${(r.subtitle ?? "").toLowerCase()}`;
+        return { r, hit: matchesAllTerms(all, terms), s: termScore(primary, all, terms) };
+      })
+      .filter((r) => r.hit)
+      .sort((a, b) => b.s - a.s)
+      .slice(0, 6)
+      .map((r) => r.r);
+
+    const totalCount = paddleResults.length + reviewResults.length + guideResults.length + brandResults.length + racketResults.length;
+    return { paddleResults, reviewResults, guideResults, brandResults, racketResults, totalCount };
   }, [query]);
 
   function go(href: string) {
@@ -166,7 +185,7 @@ function GlobalSearch({ onClose }: { onClose: () => void }) {
           {results === null ? (
             <div className="px-4 py-6 text-center">
               <p className="text-sm" style={{ color: "var(--text-muted)" }}>
-                Try a brand and a name together — like &ldquo;selkirk omni&rdquo; or &ldquo;honolulu j6cr&rdquo;.
+                Try a brand and name — like &ldquo;selkirk omni&rdquo;, &ldquo;grüvn flux&rdquo;, or &ldquo;typti racket&rdquo;.
               </p>
             </div>
           ) : results.totalCount === 0 ? (
@@ -183,7 +202,7 @@ function GlobalSearch({ onClose }: { onClose: () => void }) {
                     <button
                       key={`paddle-${p.id}`}
                       onClick={() => go(`/paddles/${p.slug}`)}
-                      className="w-full flex items-center gap-3 px-4 py-3 text-left transition-colors hover:text-brand-500"
+                      className="w-full flex items-center gap-3 px-4 py-3 text-left transition-colors hover:text-[#e11d48]"
                       style={{ borderBottom: "1px solid var(--border)", color: "var(--text-primary)" }}
                     >
                       {p.image && (
@@ -193,7 +212,7 @@ function GlobalSearch({ onClose }: { onClose: () => void }) {
                         </div>
                       )}
                       <div className="flex-1 min-w-0">
-                        <p className="text-[10px] font-bold uppercase tracking-widest" style={{ color: "#5a9df9" }}>{p.brand}</p>
+                        <p className="text-[10px] font-bold uppercase tracking-widest" style={{ color: "#e11d48" }}>{p.brand}</p>
                         <p className="text-sm font-bold truncate">{p.name}</p>
                       </div>
                       <p className="text-xs flex-shrink-0" style={{ color: "var(--text-muted)" }}>
@@ -212,14 +231,14 @@ function GlobalSearch({ onClose }: { onClose: () => void }) {
                     <button
                       key={`review-${b.slug}`}
                       onClick={() => go(`/blog/${b.slug}`)}
-                      className="w-full flex items-center gap-3 px-4 py-3 text-left transition-colors hover:text-brand-500"
+                      className="w-full flex items-center gap-3 px-4 py-3 text-left transition-colors hover:text-[#e11d48]"
                       style={{ borderBottom: "1px solid var(--border)", color: "var(--text-primary)" }}
                     >
                       <div
                         className="w-9 h-9 flex-shrink-0 rounded-lg flex items-center justify-center"
-                        style={{ background: "rgba(90,157,249,0.15)" }}
+                        style={{ background: "rgba(225,29,72,0.08)" }}
                       >
-                        <FileText className="w-4 h-4" style={{ color: "#5a9df9" }} />
+                        <FileText className="w-4 h-4" style={{ color: "#e11d48" }} />
                       </div>
                       <div className="flex-1 min-w-0">
                         <p className="text-[10px] font-bold uppercase tracking-widest" style={{ color: "#5a9df9" }}>
@@ -240,14 +259,14 @@ function GlobalSearch({ onClose }: { onClose: () => void }) {
                     <button
                       key={`guide-${g.slug}`}
                       onClick={() => go(`/guides/${g.slug}`)}
-                      className="w-full flex items-center gap-3 px-4 py-3 text-left transition-colors hover:text-brand-500"
+                      className="w-full flex items-center gap-3 px-4 py-3 text-left transition-colors hover:text-[#e11d48]"
                       style={{ borderBottom: "1px solid var(--border)", color: "var(--text-primary)" }}
                     >
                       <div
                         className="w-9 h-9 flex-shrink-0 rounded-lg flex items-center justify-center"
-                        style={{ background: "rgba(90,157,249,0.15)" }}
+                        style={{ background: "rgba(225,29,72,0.08)" }}
                       >
-                        <BookOpen className="w-4 h-4" style={{ color: "#5a9df9" }} />
+                        <BookOpen className="w-4 h-4" style={{ color: "#e11d48" }} />
                       </div>
                       <div className="flex-1 min-w-0">
                         <p className="text-[10px] font-bold uppercase tracking-widest" style={{ color: "#5a9df9" }}>
@@ -268,19 +287,46 @@ function GlobalSearch({ onClose }: { onClose: () => void }) {
                     <button
                       key={`brand-${b.slug}`}
                       onClick={() => go(`/brands/${b.slug}`)}
-                      className="w-full flex items-center gap-3 px-4 py-3 text-left transition-colors hover:text-brand-500"
+                      className="w-full flex items-center gap-3 px-4 py-3 text-left transition-colors hover:text-[#e11d48]"
                       style={{ borderBottom: "1px solid var(--border)", color: "var(--text-primary)" }}
                     >
                       <div
                         className="w-9 h-9 flex-shrink-0 rounded-lg flex items-center justify-center"
-                        style={{ background: "rgba(90,157,249,0.15)" }}
+                        style={{ background: "rgba(225,29,72,0.08)" }}
                       >
-                        <Tag className="w-4 h-4" style={{ color: "#5a9df9" }} />
+                        <Tag className="w-4 h-4" style={{ color: "#e11d48" }} />
                       </div>
                       <div className="flex-1 min-w-0">
                         <p className="text-[10px] font-bold uppercase tracking-widest" style={{ color: "#5a9df9" }}>Brand</p>
                         <p className="text-sm font-bold truncate">{b.name}</p>
                       </div>
+                    </button>
+                  ))}
+                </>
+              )}
+
+              {/* ── Rally Rackets ───────────────────────────────────── */}
+              {results.racketResults.length > 0 && (
+                <>
+                  <SectionHeader label="Rally Rackets" count={results.racketResults.length} />
+                  {results.racketResults.map((r) => (
+                    <button
+                      key={`racket-${r.id}`}
+                      onClick={() => go(`/typti/${r.slug}`)}
+                      className="w-full flex items-center gap-3 px-4 py-3 text-left transition-colors hover:text-[#e11d48]"
+                      style={{ borderBottom: "1px solid var(--border)", color: "var(--text-primary)" }}
+                    >
+                      {r.image && (
+                        <div className="w-9 h-9 flex-shrink-0 relative">
+                          {/* eslint-disable-next-line @next/next/no-img-element */}
+                          <img src={r.image} alt={r.name} className="w-full h-full object-contain" />
+                        </div>
+                      )}
+                      <div className="flex-1 min-w-0">
+                        <p className="text-[10px] font-bold uppercase tracking-widest" style={{ color: "#e11d48" }}>{r.brand}</p>
+                        <p className="text-sm font-bold truncate">{r.name}</p>
+                      </div>
+                      <p className="text-xs flex-shrink-0" style={{ color: "var(--text-muted)" }}>Rally</p>
                     </button>
                   ))}
                 </>
@@ -303,10 +349,10 @@ function SectionHeader({ label, count }: { label: string; count: number }) {
         borderBottom: "1px solid var(--border)",
       }}
     >
-      <p className="text-[10px] font-extrabold uppercase tracking-widest" style={{ color: "rgba(255,255,255,0.45)" }}>
+      <p className="text-[10px] font-extrabold uppercase tracking-widest" style={{ color: "var(--text-muted)" }}>
         {label}
       </p>
-      <p className="text-[10px] font-bold" style={{ color: "rgba(255,255,255,0.3)" }}>{count}</p>
+      <p className="text-[10px] font-bold" style={{ color: "var(--text-muted)", opacity: 0.6 }}>{count}</p>
     </div>
   );
 }
@@ -318,7 +364,6 @@ export default function Navigation() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const [quizOpen,   setQuizOpen]   = useState(false);
-  const { theme, toggle } = useTheme();
 
   useEffect(() => {
     const onScroll = () => setIsScrolled(window.scrollY > 12);
@@ -332,7 +377,7 @@ export default function Navigation() {
         className="relative transition-all duration-300"
         style={{
           background: isScrolled ? "var(--nav-bg-blur)" : "var(--nav-bg)",
-          borderBottom: isScrolled ? "1px solid var(--nav-border)" : "1px solid transparent",
+          borderBottom: "1px solid var(--nav-border)",
           boxShadow: isScrolled ? "var(--nav-shadow)" : "none",
           backdropFilter: isScrolled ? "blur(12px)" : "none",
           WebkitBackdropFilter: isScrolled ? "blur(12px)" : "none",
@@ -367,10 +412,10 @@ export default function Navigation() {
                 />
               </div>
               <div className="flex flex-col leading-none">
-                <span className="font-extrabold text-[14px] tracking-tight leading-tight" style={{ color: "var(--nav-text)" }}>
+                <span className="font-extrabold text-[14px] tracking-tight leading-tight" style={{ color: "#ffffff" }}>
                   Pickleball
                 </span>
-                <span className="font-extrabold text-[14px] tracking-tight leading-tight" style={{ color: "#5a9df9" }}>
+                <span className="font-extrabold text-[14px] tracking-tight leading-tight" style={{ color: "#ffffff" }}>
                   Playbook
                 </span>
               </div>
@@ -406,10 +451,10 @@ export default function Navigation() {
                 />
               </div>
               <div className="flex flex-col leading-none">
-                <span className="font-extrabold text-[14px] tracking-tight leading-tight" style={{ color: "var(--nav-text)" }}>
+                <span className="font-extrabold text-[14px] tracking-tight leading-tight" style={{ color: "#ffffff" }}>
                   Pickleball
                 </span>
-                <span className="font-extrabold text-[14px] tracking-tight leading-tight" style={{ color: "#5a9df9" }}>
+                <span className="font-extrabold text-[14px] tracking-tight leading-tight" style={{ color: "#ffffff" }}>
                   Playbook
                 </span>
               </div>
@@ -421,7 +466,7 @@ export default function Navigation() {
                 <Link
                   key={link.href}
                   href={link.href}
-                  className="text-sm font-medium px-3 py-2 rounded-lg transition-colors hover:text-[#5a9df9]"
+                  className="text-sm font-medium px-3 py-2 rounded-lg transition-colors hover:text-[#e11d48]"
                   style={{ color: "var(--nav-text)" }}
                 >
                   {link.label}
@@ -429,32 +474,15 @@ export default function Navigation() {
               ))}
             </nav>
 
-            {/* Right actions: search + theme + quiz CTA */}
+            {/* Right actions: search + theme */}
             <div className="flex items-center gap-1 flex-shrink-0">
               <button
                 onClick={() => setSearchOpen(true)}
                 aria-label="Search paddles"
-                className="w-9 h-9 flex items-center justify-center rounded-lg transition-all hover:text-[#5a9df9]"
+                className="w-9 h-9 flex items-center justify-center rounded-lg transition-all hover:text-[#e11d48]"
                 style={{ color: "var(--text-muted)" }}
               >
                 <Search className="w-4 h-4" strokeWidth={2} />
-              </button>
-              <button
-                onClick={toggle}
-                aria-label="Toggle theme"
-                className="w-9 h-9 flex items-center justify-center rounded-lg transition-all hover:text-[#5a9df9]"
-                style={{ color: "var(--text-muted)" }}
-              >
-                {theme === "dark"
-                  ? <Sun className="w-4 h-4" strokeWidth={2} />
-                  : <Moon className="w-4 h-4" strokeWidth={2} />}
-              </button>
-              <button
-                onClick={() => { setIsMenuOpen(false); setQuizOpen(true); }}
-                className="ml-2 inline-flex items-center gap-1.5 font-semibold text-sm px-4 py-2 rounded-xl transition-all duration-200 hover:scale-[1.02] active:scale-[0.98]"
-                style={{ background: "#5a9df9", color: "#ffffff" }}
-              >
-                Find My Paddle
               </button>
             </div>
           </div>
@@ -480,24 +508,6 @@ export default function Navigation() {
                 {link.label}
               </Link>
             ))}
-            <div className="mt-3 pt-3 flex flex-col gap-2" style={{ borderTop: "1px solid var(--border)" }}>
-              <button
-                onClick={toggle}
-                className="flex items-center gap-2 text-sm font-medium px-4 py-3 rounded-xl transition-all hover:text-brand-500"
-                style={{ color: "var(--nav-text)" }}
-              >
-                {theme === "dark"
-                  ? <><Sun className="w-4 h-4" strokeWidth={2} /> Light Mode</>
-                  : <><Moon className="w-4 h-4" strokeWidth={2} /> Dark Mode</>}
-              </button>
-              <button
-                onClick={() => { setIsMenuOpen(false); setQuizOpen(true); }}
-                className="inline-flex items-center justify-center gap-2 font-semibold text-sm py-3 px-5 rounded-xl transition-all duration-200"
-                style={{ background: "#5a9df9", color: "#ffffff" }}
-              >
-                Find My Paddle Quiz
-              </button>
-            </div>
           </div>
 
         </div>

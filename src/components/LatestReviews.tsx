@@ -39,10 +39,10 @@ export default function LatestReviews({ items, featuredGroup }: LatestReviewsPro
   if (!items.length && !featuredGroup) return null;
 
   return (
-    <section className="section-y" style={{ background: "var(--bg-section)" }}>
+    <section className="py-10 md:py-14" style={{ background: "var(--bg-section)" }}>
       <div className="container-xl">
         {/* Header */}
-        <div className="flex items-end justify-between mb-10">
+        <div className="flex items-end justify-between mb-8">
           <div>
             <div className="flex items-center gap-2 mb-2">
               <Youtube className="w-4 h-4 text-red-500" />
@@ -274,13 +274,16 @@ export default function LatestReviews({ items, featuredGroup }: LatestReviewsPro
           })}
         </div>
 
-        {/* Mobile CTAs */}
-        <div className="mt-8 sm:hidden flex flex-col gap-3">
+        {/* View All + YouTube CTAs */}
+        <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3">
+          <Link href="/reviews" className="btn-primary text-sm px-8 py-3 flex items-center gap-2">
+            View All Reviews <ArrowRight className="w-4 h-4" />
+          </Link>
           <a
             href={siteConfig.youtubeChannelUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="btn-secondary justify-center"
+            className="btn-secondary text-sm flex items-center gap-2"
           >
             <Youtube className="w-4 h-4 text-red-500" />
             @playbookpaddles

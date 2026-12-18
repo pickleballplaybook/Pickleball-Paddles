@@ -1,6 +1,24 @@
 import type { Paddle } from "@/types";
 
 /**
+ * isTempSaleActive
+ * ----------------
+ * Returns true when the current server time falls within a paddle's
+ * tempSaleStartAt / tempSaleEndsAt window. Used by ISR pages (revalidate=3600)
+ * — the sale display flips automatically within one hour of start/end.
+ */
+export function isTempSaleActive(
+  paddle: Pick<Paddle, "tempSaleStartAt" | "tempSaleEndsAt">,
+): boolean {
+  if (!paddle.tempSaleStartAt || !paddle.tempSaleEndsAt) return false;
+  const now   = Date.now();
+  const start = new Date(paddle.tempSaleStartAt).getTime();
+  const end   = new Date(paddle.tempSaleEndsAt).getTime();
+  if (Number.isNaN(start) || Number.isNaN(end)) return false;
+  return now >= start && now < end;
+}
+
+/**
  * isPreLaunch
  * -----------
  * Returns true if the paddle has a future launch date — meaning the buy

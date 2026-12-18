@@ -434,7 +434,7 @@ export default function MatchAnalysisPage() {
             subtitle="Errors caused by opponent pressure."
             items={FE_ITEMS}
             data={feData}
-            accent="#f59e0b"
+            accent="#fff800"
             onInc={mkInc(setFeData)}
             onDec={mkDec(setFeData)}
           />
@@ -459,7 +459,7 @@ export default function MatchAnalysisPage() {
           </p>
           <div className="grid grid-cols-2 md:grid-cols-5 gap-4">
             <SummaryStat label="Unforced"     value={ueTotal}      accent="#ef4444" />
-            <SummaryStat label="Forced"       value={feTotal}      accent="#f59e0b" />
+            <SummaryStat label="Forced"       value={feTotal}      accent="#fff800" />
             <SummaryStat label="Total Errors" value={totalErrors} />
             <SummaryStat label="Winners"      value={winnersTotal} accent="#22c55e" />
             <SummaryStat label="W : E Ratio"  value={ratio}        accent="#0a64bc" />

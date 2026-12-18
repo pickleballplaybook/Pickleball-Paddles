@@ -92,21 +92,20 @@ export default function CategoryPage({ category, accent, headline, intro, picks,
                 {/* Rank label */}
                 <div className="flex items-center gap-3 mb-5">
                   <span
-                    className="text-xs font-bold uppercase tracking-widest px-3 py-1.5 rounded-full"
-                    style={{ background: `${accent}20`, color: accent, border: `1px solid ${accent}50` }}
+                    className="text-[11px] font-bold uppercase tracking-widest px-3 py-1.5 rounded-full"
+                    style={{ background: `${accent}20`, color: accent }}
                   >
-                    #{i + 1} Pick
+                    No. {i + 1}
                   </span>
                   <div className="h-px flex-1" style={{ background: "var(--border)" }} />
                 </div>
 
                 {/* Card */}
                 <div
-                  className="rounded-3xl overflow-hidden"
+                  className="rounded-3xl overflow-hidden card-premium"
                   style={{
                     background: "var(--bg-card)",
-                    border: "1px solid var(--border)",
-                    boxShadow: i === 0 ? "0 16px 48px rgba(0,0,0,0.3)" : undefined,
+                    borderLeft: `3px solid ${accent}66`,
                   }}
                 >
                   <div className="flex flex-col md:flex-row">
@@ -162,52 +161,41 @@ export default function CategoryPage({ category, accent, headline, intro, picks,
 
                     {/* Content */}
                     <div className="flex-1 p-8 md:p-10 flex flex-col justify-center">
-                      <p className="text-[11px] font-bold uppercase tracking-[0.22em] mb-1" style={{ color: "var(--text-muted)" }}>
+                      <p className="text-xs font-bold uppercase tracking-widest mb-3" style={{ color: accent }}>
                         {paddle.brand}
                       </p>
-                      <h2 className="text-2xl font-extrabold mb-1" style={{ color: "var(--text-primary)" }}>
+                      <h2
+                        className="font-extrabold mb-2 tracking-tight"
+                        style={{
+                          color: "var(--text-primary)",
+                          fontSize: "clamp(1.375rem, 3vw, 1.875rem)",
+                          lineHeight: 1.1,
+                        }}
+                      >
                         {seriesPaddles ? `${paddle.brand} ${paddle.name.split(" ").slice(0, -1).join(" ") || paddle.name}` : paddle.name}
                       </h2>
-                      <p className="text-sm mb-4" style={{ color: "var(--text-muted)" }}>
+                      <p className="text-sm mb-5" style={{ color: "var(--text-muted)" }}>
                         {seriesPaddles
                           ? `${seriesPaddles.map((sp) => sp.shape).join(", ")} · ${paddle.thickness}`
                           : `${paddle.shape} · ${paddle.thickness}`}
                         {priceNum ? ` · $${priceNum.toFixed(2)}` : ""}
-                        {!noDiscount ? ` (${paddle.amountOff} off)` : ""}
+                        {!noDiscount ? ` · ${paddle.amountOff} off` : ""}
                       </p>
                       <p
-                        className="text-base leading-relaxed mb-6"
-                        style={{ color: "var(--text-muted)", maxWidth: "52ch" }}
+                        className="text-base leading-relaxed mb-7"
+                        style={{ color: "var(--text-muted)", maxWidth: "50ch" }}
                       >
                         {pick.why}
                       </p>
-
-                      {/* Spec pills */}
-                      <div className="flex flex-wrap gap-2 mb-6">
-                        {[
-                          paddle.swingWeight ? `SW ${paddle.swingWeight}` : null,
-                          paddle.twistWeight ? `TW ${paddle.twistWeight}` : null,
-                          paddle.weight || null,
-                        ].filter(Boolean).map((s) => (
-                          <span
-                            key={s}
-                            className="text-xs font-bold px-3 py-1.5 rounded-full font-mono"
-                            style={{
-                              background: "var(--bg-section)",
-                              border: "1px solid var(--border)",
-                              color: "var(--text-muted)",
-                            }}
-                          >
-                            {s}
-                          </span>
-                        ))}
-                      </div>
 
                       <div className="flex flex-wrap gap-3">
                         <Link
                           href={seriesPaddles && paddle.seriesSlug ? `/series/${paddle.seriesSlug}` : `/paddles/${pick.slug}`}
                           className="inline-flex items-center gap-2 font-bold text-sm px-6 py-3 rounded-xl text-white transition-all duration-200 hover:scale-[1.02]"
-                          style={{ background: accent }}
+                          style={{
+                            background: accent,
+                            color: "#fff",
+                          }}
                         >
                           {seriesPaddles ? "View Series" : "Full Review"}
                           <ArrowRight className="w-4 h-4" />
@@ -218,9 +206,12 @@ export default function CategoryPage({ category, accent, headline, intro, picks,
                             target="_blank"
                             rel="noopener noreferrer sponsored"
                             className="inline-flex items-center gap-2 font-bold text-sm px-6 py-3 rounded-xl transition-all duration-200 hover:scale-[1.02]"
-                            style={{ border: `1.5px solid ${accent}66`, color: accent }}
+                            style={{
+                              border: `1.5px solid ${accent}66`,
+                              color: accent,
+                            }}
                           >
-                            Buy at {paddle.brand}
+                            {noDiscount ? `Buy at ${paddle.brand}` : `Buy — Code ${code}`}
                             <ExternalLink className="w-3.5 h-3.5" />
                           </a>
                         )}

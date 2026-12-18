@@ -20,6 +20,7 @@ const SORT_OPTIONS: { value: SortOption; label: string }[] = [
   { value: "spin",          label: "Highest Spin"        },
   { value: "twist-weight",  label: "Best Twist Weight"   },
   { value: "most-hearts",   label: "Most Saved"          },
+  { value: "best-deal",    label: "Best Deal"           },
 ];
 
 const PRICE_RANGES = [
@@ -122,7 +123,7 @@ export default function FilterSystem({
   };
 
   return (
-    <div className="mb-8">
+    <div className="mb-4">
 
       {/* ── Toolbar row ─────────────────────────────────────────────────────── */}
       <div className="flex items-center flex-wrap gap-3">

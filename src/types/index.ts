@@ -43,6 +43,8 @@ export interface Paddle {
   price?: string;
   badge?: string;
   ratings?: PaddleRatings;
+  overallRating?: number;  // Austin's expert score, e.g. 7.5 (scale ~6–8.5)
+  verdict?: string;        // "Why we recommend it" — 1–2 sentence summary
   reviewUrl?: string;        // CSV: Review column — full YouTube URL
   // Optional secondary featured review — used for head-to-head or special
   // crossover videos that should appear ALONGSIDE the primary review, not
@@ -70,6 +72,16 @@ export interface Paddle {
   paddleWidth?: string;
   handleLength?: string;
   gripSize?: string;
+  surface?: string;        // e.g. "Infinigrit Ultra", "Raw Carbon Fiber T700"
+  coreType?: string;       // e.g. "Full-Foam (EPP with EVA border)", "Polypropylene Honeycomb"
+  manufacturing?: string;  // e.g. "Thermoformed", "Cold-Pressed"
+  deflection?: string;     // e.g. "Medium", "Stiff", "Soft"
+  giftCardAmount?: string; // e.g. "$40" — shown in DiscountCodeBox when giftCard treatment is active
+
+  // ── Feel map coordinates ──────────────────────────────────────────────────
+  // Subjective feel placement. X: -1 (dense) → 1 (hollow). Y: -1 (soft) → 1 (stiff).
+  feelX?: number;
+  feelY?: number;
 
   // ── Categories / certifications ───────────────────────────────────────────
   // Free-form so brands' inconsistent generation labels still fit
@@ -94,8 +106,33 @@ export interface Paddle {
   // (e.g. "2026-06-15T00:00:00-04:00" for midnight ET). Helper: isPreLaunch().
   launchAt?: string;
 
+  // Temporary sale window. When server time is within [tempSaleStartAt, tempSaleEndsAt),
+  // these values override amountOff, discountLink, and the shown discount code.
+  // Pages revalidate hourly (ISR), so the override flips on/off within ~1 hour.
+  tempSaleAmountOff?: string;   // e.g. "$70" — replaces amountOff during sale
+  tempSaleCode?: string;        // e.g. "PLAYBOOK-BF" — replaces shown code
+  tempSaleLink?: string;        // e.g. "https://brand.com/PLAYBOOK-BF" — replaces discountLink
+  tempSaleStartAt?: string;     // ISO date string — sale window start
+  tempSaleEndsAt?: string;      // ISO date string — sale window end
+
   // When true, paddle is no longer sold — exclude from auto-generated compare pages.
   discontinued?: boolean;
+
+  // When true, blur the specs section and show "More Information Coming Soon".
+  specsComingSoon?: boolean;
+
+  // Locker Room–specific product URL. When set, this paddle appears on
+  // /locker-room using PBLR code, independent of discountLink on paddle pages.
+  lockerRoomLink?: string;
+
+  // ── Video-sourced editorial content ──────────────────────────────────────
+  // Filled in after watching Austin's review video. Used by WhoItsFor to
+  // display specific, non-generic buy/skip reasons instead of auto-generated
+  // spec bullets. buyReasons can be as many as needed; skipReason is always
+  // a single most-important trade-off.
+  buyReasons?: string[];
+  skipReason?: string;
+  proPlayers?: string[];
 
   // ── Lab measurement fields ────────────────────────────────────────────────
   // Physical measurements from on-court testing. All are optional — gauges
@@ -105,6 +142,31 @@ export interface Paddle {
   spinRpm?: number;         // ball spin from topspin test, in RPM
   resetAbsorption?: number; // 0–100 dampening score
   testedDate?: string;      // ISO date when physical lab measurements were taken
+
+  // ── Video-sourced editorial long-form sections ───────────────────────────
+  // Extracted from Austin's review video transcript. Paragraphs separated by \n\n.
+  courtNotes?: string;    // On-court performance — dinks, drives, serves, etc.
+  finalVerdict?: string;  // Closing summary / final thoughts
+
+  // ── Brand / colorway accent color ────────────────────────────────────────
+  // Optional hex color (e.g. "#22c55e") used to tint UI highlights —
+  // brand label, card border, buy button glow — to match the paddle's
+  // visual identity. Falls back to brand-level defaults in PaddleCard.
+  accentColor?: string;
+
+  // ── Visual content ────────────────────────────────────────────────────────
+  // X-ray / internal cross-section image for the slide-to-reveal section.
+  xrayImage?: string;
+  // Per-paddle exterior scale override for the x-ray slider. Default is 1.9.
+  xrayExteriorScale?: number;
+  // Edge-on image of the paddle (paddle held sideways) — shows core thickness
+  // and grip profile. Displayed in the Specifications section when present.
+  edgeImage?: string;
+  // Alternating feature rows on the detail page (image + headline + copy).
+  featureImages?: { image: string; headline: string; body: string }[];
+  // Additional product images displayed as a small horizontal row below the main paddle image.
+  // Paths relative to /public (e.g. "/images/paddles/extras/selkirk-boomstik-st-02.webp")
+  additionalImages?: string[];
 }
 
 // ── Filter types ──────────────────────────────────────────────────────────────
@@ -120,7 +182,8 @@ export type SortOption =
   | "power"
   | "control"
   | "spin"
-  | "twist-weight";
+  | "twist-weight"
+  | "best-deal";
 
 // ── Price cache — populated by server-side sync ────────────────────────────────
 

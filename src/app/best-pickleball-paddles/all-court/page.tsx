@@ -23,7 +23,7 @@ const CONFIG: AudienceConfig = {
   intro:
     "All-court paddles don't specialize — they handle every part of the game without weakness. Power drives, kitchen dinks, transition exchanges, reset shots — none of them feel like a compromise. This is the right play-style category for the majority of players, especially anyone who plays both singles and doubles or hasn't settled into a dominant style yet. Below are the 10 best all-court paddles, ranked by measured twist weight and balanced swing weight.",
   trustSignals: ["Lab-Measured Specs", "No Weaknesses", "Singles + Doubles Ready", "Discount Codes Included"],
-  accent: "#fbbf24",
+  accent: "#fff800",
   picks: TOP_ALL_COURT.map((p, i) => paddleToPick(p, {
     label: i === 0 ? "Best Overall All-Court" : i === 1 ? "Most Balanced" : `#${i + 1} All-Court`,
     angle: "forgiveness",
@@ -48,13 +48,13 @@ const CONFIG: AudienceConfig = {
       </p>,
       <p key="4">
         <strong style={{ color: "var(--text-primary)" }}>Pick a specialist if: your style is clear.</strong>{" "}
-        Heavy hitter? See <a href="/best-pickleball-paddles/power" style={{ color: "#fbbf24" }}>best power paddles</a>.
-        Touch-first? See <a href="/best-pickleball-paddles/control" style={{ color: "#fbbf24" }}>best control paddles</a>.
-        Spin-heavy topspin player? See <a href="/best-pickleball-paddles/spin" style={{ color: "#fbbf24" }}>best spin paddles</a>.
+        Heavy hitter? See <a href="/best-pickleball-paddles/power" style={{ color: "#fff800" }}>best power paddles</a>.
+        Touch-first? See <a href="/best-pickleball-paddles/control" style={{ color: "#fff800" }}>best control paddles</a>.
+        Spin-heavy topspin player? See <a href="/best-pickleball-paddles/spin" style={{ color: "#fff800" }}>best spin paddles</a>.
       </p>,
       <p key="5">
-        Browse all paddles in our <a href="/paddles" style={{ color: "#fbbf24" }}>full paddle database</a>, or take
-        the <a href="/" style={{ color: "#fbbf24" }}>Find My Paddle Quiz</a> to get matched to a specific paddle in 60 seconds.
+        Browse all paddles in our <a href="/paddles" style={{ color: "#fff800" }}>full paddle database</a>, or take
+        the <a href="/" style={{ color: "#fff800" }}>Find My Paddle Quiz</a> to get matched to a specific paddle in 60 seconds.
       </p>,
     ],
   },

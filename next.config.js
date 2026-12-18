@@ -1,5 +1,12 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  experimental: {
+    serverActions: {
+      // Default is 1MB — 6 background-removed paddle images as base64 exceed that
+      bodySizeLimit: "20mb",
+    },
+  },
+
   // Expose VERCEL_ENV (a Vercel system env, server-only by default) to the
   // client bundle so hooks like useReactions can skip writes on preview deploys.
   env: {
@@ -34,6 +41,27 @@ const nextConfig = {
     }
 
     return rules;
+  },
+
+  webpack(config) {
+    // @imgly/background-removal uses onnxruntime-web which ships pre-minified
+    // ESM bundles containing `import.meta`. Exclude them from webpack bundling
+    // so the browser loads them directly from the CDN the library points to.
+    const existing = Array.isArray(config.externals)
+      ? config.externals
+      : config.externals
+      ? [config.externals]
+      : [];
+    config.externals = [
+      ...existing,
+      function (ctx, callback) {
+        if (ctx.request && ctx.request.startsWith('onnxruntime-web')) {
+          return callback(null, 'commonjs ' + ctx.request);
+        }
+        callback();
+      },
+    ];
+    return config;
   },
 
   // ── 301 redirects ────────────────────────────────────────────────────────

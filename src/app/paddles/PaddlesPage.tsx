@@ -1,9 +1,8 @@
 "use client";
 
-import { useState, useMemo, useEffect, Suspense } from "react";
+import { useState, useMemo, useEffect, useRef, Suspense } from "react";
 import { useSearchParams } from "next/navigation";
 import PaddleCard        from "@/components/PaddleCard";
-import PaddleAdSidebar  from "@/components/PaddleAdSidebar";
 import FilterSystem      from "@/components/FilterSystem";
 import DiscountBanner    from "@/components/DiscountBanner";
 import PromoBar          from "@/components/PromoBar";
@@ -106,7 +105,15 @@ function PaddlesInner({ paddles, priceCache }: { paddles: Paddle[]; priceCache: 
   const [displayDislikeCounts, setDisplayDislikeCounts] = useState<HeartCountMap>({});
   const [loadingHearts, setLoadingHearts] = useState(true);
   const [pageSize,  setPageSize]  = useState(20);
-  const [page,      setPage]      = useState(1);
+  const [page,      setPage]      = useState(() => {
+    if (typeof window === "undefined") return 1;
+    // Restore page only when returning via browser back/forward — history.state
+    // is tied to this specific history entry, so a fresh nav link creates a new
+    // entry with no __ppb_paddles key and always starts at page 1.
+    const saved = (window.history.state as Record<string, unknown> | null)?.__ppb_paddles as { page?: number } | undefined;
+    return saved?.page ? Math.max(1, saved.page) : 1;
+  });
+  const scrollRestored = useRef(false);
 
   // Load aggregated heart + dislike counts directly from Supabase. Hearts
   // and dislikes are independent — the dislike fetch fails-soft so a missing
@@ -166,17 +173,77 @@ function PaddlesInner({ paddles, priceCache }: { paddles: Paddle[]; priceCache: 
     };
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
+  // Save page into this history entry — merged so we don't clobber Next.js's own state
+  useEffect(() => {
+    try {
+      const cur = (window.history.state ?? {}) as Record<string, unknown>;
+      const ppb = (cur.__ppb_paddles ?? {}) as Record<string, unknown>;
+      history.replaceState({ ...cur, __ppb_paddles: { ...ppb, page } }, "");
+    } catch { /* rate-limit exceeded — skip */ }
+  }, [page]);
+
+  // Continuously save scroll into this history entry.
+  // Uses a 1-second trailing debounce instead of rAF — mobile momentum
+  // scrolling fires ~60 scroll events/sec and would exhaust the browser's
+  // 100-replaceState-per-30s rate limit (SecurityError on Safari/Firefox).
+  useEffect(() => {
+    let timer = 0;
+    const onScroll = () => {
+      clearTimeout(timer);
+      timer = window.setTimeout(() => {
+        try {
+          const cur = (window.history.state ?? {}) as Record<string, unknown>;
+          const ppb = (cur.__ppb_paddles ?? {}) as Record<string, unknown>;
+          history.replaceState({ ...cur, __ppb_paddles: { ...ppb, scroll: Math.round(window.scrollY) } }, "");
+        } catch { /* rate-limit exceeded — skip this save */ }
+      }, 1000);
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => { window.removeEventListener("scroll", onScroll); clearTimeout(timer); };
+  }, []);
+
+  // Take over scroll restoration so the browser doesn't fight us
+  useEffect(() => {
+    history.scrollRestoration = "manual";
+    return () => { history.scrollRestoration = "auto"; };
+  }, []);
+
+  // Restore scroll once cards are painted. Only fires when history.state has
+  // our scroll marker — meaning the user navigated back to this entry.
+  useEffect(() => {
+    if (loadingHearts) return;
+    if (scrollRestored.current) return;
+    scrollRestored.current = true;
+    const ppb = ((window.history.state ?? {}) as Record<string, unknown>).__ppb_paddles as { scroll?: number } | undefined;
+    const target = ppb?.scroll ?? 0;
+    if (target <= 0) return;
+
+    let attempts = 0;
+    const MAX = 20;
+    function tryScroll() {
+      window.scrollTo(0, target);
+      attempts++;
+      const reached = Math.abs(window.scrollY - target) < 10;
+      const atBottom = window.scrollY + window.innerHeight >= document.body.scrollHeight - 10;
+      if (!reached && !atBottom && attempts < MAX) setTimeout(tryScroll, 50);
+    }
+    requestAnimationFrame(() => { requestAnimationFrame(tryScroll); });
+  }, [loadingHearts]);
+
   // Slice [5,6] from the shared hourly shuffle — unique across homepage [0,1,2] and reviews [3,4]
   const promos = useMemo(() => { const s = hourSeededShuffle(gearProducts); return [s[5], s[6]]; }, []);
 
   // Persist applied filters to URL (no server re-render — uses replaceState)
   function handleFiltersChange(newFilters: ActiveFilters) {
     setFilters(newFilters);
-    setPage(1); // reset to first page on filter change
+    setPage(1);
     const params = filtersToSearchParams(newFilters);
     const qs     = params.toString();
     const url    = qs ? `${window.location.pathname}?${qs}` : window.location.pathname;
-    window.history.replaceState({}, "", url);
+    // Preserve __ppb_paddles so scroll/page stay tracked after a filter change
+    try {
+      window.history.replaceState({ ...(window.history.state ?? {}) }, "", url);
+    } catch { /* rate-limit exceeded — URL update skipped */ }
   }
 
   const filtered = useMemo(
@@ -194,7 +261,12 @@ function PaddlesInner({ paddles, priceCache }: { paddles: Paddle[]; priceCache: 
 
   function handlePage(p: number) {
     setPage(Math.max(1, Math.min(totalPages, p)));
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    try {
+      const cur = (window.history.state ?? {}) as Record<string, unknown>;
+      const ppb = (cur.__ppb_paddles ?? {}) as Record<string, unknown>;
+      history.replaceState({ ...cur, __ppb_paddles: { ...ppb, scroll: 0 } }, "");
+    } catch { /* rate-limit exceeded — scroll state lost but page still changes */ }
+    window.scrollTo(0, 0);
   }
 
   // Build interleaved segments: chunks of PROMO_EVERY paddles with a promo between each
@@ -208,7 +280,7 @@ function PaddlesInner({ paddles, priceCache }: { paddles: Paddle[]; priceCache: 
   // 3-column max — gives each card real estate to breathe and lets the
   // paddle image + specs read at a glance. Was 4-up at xl; the tradeoff is
   // we trade scan density for clearer hierarchy on each card.
-  const GRID = "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6";
+  const GRID = "grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4";
   const isHeartSort = ["most-hearts", "popular-month", "default"].includes(filters.sort);
 
   return (
@@ -224,13 +296,12 @@ function PaddlesInner({ paddles, priceCache }: { paddles: Paddle[]; priceCache: 
       {loadingHearts && isHeartSort ? (
         <div className={`${GRID} mb-8`}>
           {Array.from({ length: 8 }).map((_, i) => (
-            <div key={i} className="card overflow-hidden">
-              <div className="aspect-[4/5] animate-pulse rounded-t-2xl" style={{ background: "var(--bg-section)" }} />
-              <div className="p-5 space-y-3">
-                <div className="h-2.5 w-14 rounded animate-pulse" style={{ background: "var(--bg-section)" }} />
-                <div className="h-4 w-3/4 rounded animate-pulse" style={{ background: "var(--bg-section)" }} />
-                <div className="h-3 w-full rounded animate-pulse" style={{ background: "var(--bg-section)" }} />
-                <div className="h-3 w-2/3 rounded animate-pulse" style={{ background: "var(--bg-section)" }} />
+            <div key={i} className="rounded-2xl overflow-hidden" style={{ background: "var(--bg-card)", border: "1px solid var(--border)" }}>
+              <div className="aspect-[3/4] animate-pulse" style={{ background: "var(--bg-section)" }} />
+              <div className="px-3 py-3 space-y-2">
+                <div className="h-2 w-12 rounded animate-pulse" style={{ background: "var(--bg-section)" }} />
+                <div className="h-3.5 w-3/4 rounded animate-pulse" style={{ background: "var(--bg-section)" }} />
+                <div className="h-3 w-1/2 rounded animate-pulse" style={{ background: "var(--bg-section)" }} />
               </div>
             </div>
           ))}
@@ -238,7 +309,7 @@ function PaddlesInner({ paddles, priceCache }: { paddles: Paddle[]; priceCache: 
       ) : filtered.length > 0 ? (
         <>
           {/* Per-page selector + count */}
-          <div className="flex items-center justify-between mb-4">
+          <div className="flex items-center justify-between mb-3">
             <p className="text-sm" style={{ color: "var(--text-muted)" }}>
               Showing {(page - 1) * pageSize + 1}–{Math.min(page * pageSize, filtered.length)} of {filtered.length}
             </p>
@@ -330,19 +401,16 @@ export default function PaddlesPage({
   paddles:    Paddle[];
   priceCache: PriceCache;
 }) {
-  // Paddles with affiliate links + images — shown in the rotating sidebar
-  const featuredPaddles = paddles.filter(p => p.discountLink?.trim() && p.image).slice(0, 10);
-
   return (
-    <div className="min-h-screen pt-[168px]" style={{ background: "var(--bg-page)" }}>
+    <div className="min-h-screen" style={{ background: "var(--bg-page)", paddingTop: "calc(var(--topbar-h, 72px) + 20px)" }}>
       <div className="container-xl">
 
-        <div className="pt-10 pb-12 mb-10" style={{ borderBottom: "1px solid var(--border)" }}>
-          <p className="text-xs font-bold uppercase tracking-widest mb-2 text-brand-500">
+        <div className="pt-6 pb-5 mb-5" style={{ borderBottom: "1px solid var(--border)" }}>
+          <p className="text-xs font-bold uppercase tracking-widest mb-1.5 text-brand-500">
             {paddles.length} Paddles Listed
           </p>
           <h1
-            className="text-5xl md:text-6xl font-extrabold tracking-tight mb-3"
+            className="text-5xl md:text-6xl font-extrabold tracking-tight mb-2"
             style={{ color: "var(--text-primary)" }}
           >
             Paddle Database
@@ -354,32 +422,19 @@ export default function PaddlesPage({
           </p>
         </div>
 
-        {/* Two-column layout on XL: main grid + sticky sidebar */}
-        <div className="xl:grid xl:grid-cols-[1fr_284px] xl:gap-10 xl:items-start">
+        {/* Full-width single column */}
+        <div className="min-w-0">
+          <Suspense fallback={
+            <div className="h-12 mb-8 rounded-xl animate-pulse" style={{ background: "var(--bg-section)" }} />
+          }>
+            <PaddlesInner paddles={paddles} priceCache={priceCache} />
+          </Suspense>
 
-          {/* Main content */}
-          <div className="min-w-0">
-            {/* Suspense boundary required for useSearchParams */}
-            <Suspense fallback={
-              <div className="h-12 mb-8 rounded-xl animate-pulse" style={{ background: "var(--bg-section)" }} />
-            }>
-              <PaddlesInner paddles={paddles} priceCache={priceCache} />
-            </Suspense>
-
-            <div className="mb-20">
-              <DiscountBanner variant="large" />
-            </div>
+          <div className="mb-20">
+            <DiscountBanner variant="large" />
           </div>
-
-          {/* Sticky sidebar — hidden below XL */}
-          {featuredPaddles.length > 0 && (
-            <aside className="hidden xl:block flex-shrink-0">
-              <div className="sticky top-[104px]">
-                <PaddleAdSidebar paddles={featuredPaddles} />
-              </div>
-            </aside>
-          )}
         </div>
+
       </div>
     </div>
   );

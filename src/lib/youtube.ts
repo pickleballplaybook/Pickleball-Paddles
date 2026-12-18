@@ -205,8 +205,23 @@ export async function fetchVideoPublishDates(
 }
 
 // ── Build a combined review title for paddles sharing one video ────────────────
-function buildGroupTitle(brand: string, names: string[]): string {
+function buildGroupTitle(brand: string, names: string[], brandsByName?: Map<string, string>): string {
   if (names.length === 1) return names[0];
+
+  // For cross-brand "vs" videos, show "Paddle1 vs Paddle2 Review"
+  if (brandsByName) {
+    const brandMap = new Map<string, string>(); // brand → first paddle name in that brand
+    for (const name of names) {
+      const b = brandsByName.get(name) ?? brand;
+      if (!brandMap.has(b)) brandMap.set(b, name);
+    }
+    if (brandMap.size > 1) {
+      const titles = Array.from(brandMap.values()).slice(0, 2);
+      return `${titles.join(" vs ")} Review`;
+    }
+  }
+
+  // Same brand: find common words
   const wordSets = names.map((n) => new Set(n.toLowerCase().split(/\s+/)));
   const common = Array.from(wordSets[0]).filter((w) => wordSets.every((s) => s.has(w)));
   if (common.length > 0) {
@@ -216,23 +231,21 @@ function buildGroupTitle(brand: string, names: string[]): string {
   return `${brand} Paddle Review`;
 }
 
-// ── Group paddles by video, fetch real publish dates, sort newest-first ────────
+// ── One review card per paddle, fetch real publish dates, sort newest-first ────
 // manualDates  = reviewDates map from paddles.ts (fallback / manual corrections)
 // API dates override manual dates when youtubeApiKey is configured
 export async function getReviewGroups(
   paddles: Paddle[],
   manualDates: Record<string, string>
 ): Promise<ReviewGroup[]> {
-  // Collect unique video IDs across all paddles with a review or comparison video
+  // Collect unique video IDs for API calls
   const videoIds = Array.from(
-    new Set([
-      ...paddles
+    new Set(
+      paddles
         .filter((p) => p.reviewUrl || p.manualVideoId)
-        .map((p) => (p.reviewUrl ? extractYouTubeId(p.reviewUrl) : null) ?? p.manualVideoId ?? ""),
-      ...paddles.flatMap((p) =>
-        (p.featuredReviewUrls ?? []).map((u) => extractYouTubeId(u) ?? "")
-      ),
-    ].filter(Boolean) as string[])
+        .map((p) => (p.reviewUrl ? extractYouTubeId(p.reviewUrl) : null) ?? p.manualVideoId ?? "")
+        .filter(Boolean) as string[]
+    )
   );
 
   const [apiDates, viewCounts] = await Promise.all([
@@ -245,50 +258,34 @@ export async function getReviewGroups(
     if (d) dates[id] = d;
   }
 
-  // Group: videoId → { brand, name→slug map, top paddle, latest addedAt }
-  type Entry = { brand: string; paddleMap: Map<string, string>; topSlug: string; topScore: number; latestAddedAt: string };
-  const map = new Map<string, Entry>();
-
+  // Build videoId → all paddles map so the detail page can show "Also reviewed" links
+  const videoToPaddles = new Map<string, { name: string; slug: string }[]>();
   for (const p of paddles) {
-    const allVids: string[] = [
-      ...((p.reviewUrl || p.manualVideoId) ? [(p.reviewUrl ? extractYouTubeId(p.reviewUrl) : null) ?? p.manualVideoId ?? ""] : []),
-      ...(p.featuredReviewUrls ?? []).map((u) => extractYouTubeId(u) ?? ""),
-    ].filter((v): v is string => Boolean(v));
-
-    for (const vid of allVids) {
-      if (!map.has(vid)) {
-        map.set(vid, { brand: p.brand, paddleMap: new Map(), topSlug: p.slug, topScore: -1, latestAddedAt: "" });
-      }
-      const entry = map.get(vid)!;
-      entry.paddleMap.set(p.name, p.slug);
-      if (p.trendingScore > entry.topScore) {
-        entry.topScore = p.trendingScore;
-        entry.topSlug = p.slug;
-      }
-      if (p.addedAt && p.addedAt > entry.latestAddedAt) {
-        entry.latestAddedAt = p.addedAt;
-      }
-    }
+    const vid = ((p.reviewUrl ? extractYouTubeId(p.reviewUrl) : null) ?? p.manualVideoId) || "";
+    if (!vid) continue;
+    if (!videoToPaddles.has(vid)) videoToPaddles.set(vid, []);
+    videoToPaddles.get(vid)!.push({ name: p.name, slug: p.slug });
   }
 
+  // One group (card) per paddle — paddles sharing a video each get their own card
   const nowMs = Date.now();
-  return Array.from(map.entries())
-    .map(([videoId, { brand, paddleMap, topSlug, latestAddedAt }]) => {
-      const paddleList = Array.from(paddleMap.entries()).map(([name, slug]) => ({ name, slug }));
-      // Priority: YouTube API date > manual reviewDates entry > paddle's addedAt (automatic fallback)
-      const reviewDate = dates[videoId] || latestAddedAt;
+  return paddles
+    .filter((p) => p.reviewUrl || p.manualVideoId)
+    .map((p) => {
+      const vid = ((p.reviewUrl ? extractYouTubeId(p.reviewUrl) : null) ?? p.manualVideoId) || "";
+      // Priority: YouTube API date > manual reviewDates entry > paddle's addedAt
+      const reviewDate = dates[vid] || p.addedAt || "";
       return {
-        videoId,
-        brand,
-        title: buildGroupTitle(brand, paddleList.map((p) => p.name)),
-        paddles: paddleList,
-        primarySlug: topSlug,
+        videoId: vid,
+        brand: p.brand,
+        title: p.name,
+        paddles: videoToPaddles.get(vid) || [{ name: p.name, slug: p.slug }],
+        primarySlug: p.slug,
         reviewDate,
-        viewCount: viewCounts[videoId],
+        viewCount: viewCounts[vid],
       };
     })
-    // Embargo: skip videos whose reviewDate parses to a future moment. ISR
-    // revalidate=3600 means these flip live within an hour of publish.
+    // Embargo: skip paddles whose video date is in the future
     .filter((g) => {
       if (!g.reviewDate) return true;
       const t = Date.parse(g.reviewDate);

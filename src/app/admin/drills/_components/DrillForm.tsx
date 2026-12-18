@@ -13,7 +13,17 @@ const CATEGORIES = [
   "Wall",
   "Serves",
   "Resets",
+  "Warm Up",
+  "Hand Eye",
 ] as const;
+
+const DRILL_STYLES = [
+  "Cooperative",
+  "Cooperative Competitive",
+  "Competitive",
+] as const;
+
+const SHOT_TYPES = ["Drive", "Dink", "Volley", "Drop", "Reset", "Serve"] as const;
 
 export type DrillFormInitial = {
   id?: string;
@@ -24,6 +34,8 @@ export type DrillFormInitial = {
   description_intermediate?: string;
   description_advanced?: string;
   category?: string;
+  drill_style?: string;
+  drill_types?: string[];
   video_url?: string;
   image?: string | null;
   scheduled_publish_at?: string | null;
@@ -76,6 +88,8 @@ export default function DrillForm(props: Props) {
     initial.description_advanced ?? ""
   );
   const [category, setCategory] = useState(initial.category ?? "");
+  const [drillTypes, setDrillTypes] = useState<string[]>(initial.drill_types ?? []);
+  const [drillStyle, setDrillStyle] = useState(initial.drill_style ?? "");
   const [videoUrl, setVideoUrl] = useState(initial.video_url ?? "");
   const [image, setImage] = useState<File | null>(null);
   const [existingImageUrl, setExistingImageUrl] = useState<string | null>(
@@ -114,6 +128,8 @@ export default function DrillForm(props: Props) {
         fd.append("description_advanced", descAdvanced);
       }
       fd.append("category", category);
+      for (const t of drillTypes) fd.append("drill_types", t);
+      fd.append("drill_style", drillStyle);
       fd.append("video_url", videoUrl);
       if (scheduledPublishAt) {
         fd.append(
@@ -231,7 +247,7 @@ export default function DrillForm(props: Props) {
           </button>
           <button
             type="button"
-            onClick={() => setDescMode("single")}
+            onClick={() => { setDescMode("single"); setDescSingle(descAdvanced); }}
             className={`px-4 py-2 text-sm font-medium transition-colors ${
               descMode === "single"
                 ? "bg-accent-500 text-black"
@@ -292,6 +308,67 @@ export default function DrillForm(props: Props) {
           ))}
         </select>
       </FieldLabel>
+
+      {(category === "Wall" || category === "Ball Machine") && (
+        <div className="block">
+          <div className="text-sm text-gray-300 mb-1">Shot Focus</div>
+          <div className="text-xs text-gray-500 mb-2">Select all shot types practiced in this drill.</div>
+          <div className="flex flex-wrap gap-3">
+            {SHOT_TYPES.map((t) => (
+              <label key={t} className="inline-flex items-center gap-2 text-sm cursor-pointer">
+                <input
+                  type="checkbox"
+                  checked={drillTypes.includes(t)}
+                  onChange={(e) =>
+                    setDrillTypes((prev) =>
+                      e.target.checked ? [...prev, t] : prev.filter((x) => x !== t)
+                    )
+                  }
+                  className="accent-accent-500"
+                />
+                {t}
+              </label>
+            ))}
+          </div>
+          {drillTypes.length > 0 && (
+            <p className="mt-2 text-xs text-gray-500">
+              Selected: {drillTypes.join(", ")}
+            </p>
+          )}
+        </div>
+      )}
+
+      <div className="block">
+        <div className="text-sm text-gray-300 mb-2">Drill Style</div>
+        <div className="flex flex-wrap gap-4">
+          {DRILL_STYLES.map((s) => (
+            <label key={s} className="inline-flex items-center gap-2 text-sm cursor-pointer">
+              <input
+                type="radio"
+                name="drill_style"
+                value={s}
+                checked={drillStyle === s}
+                onChange={() => setDrillStyle(s)}
+                className="accent-accent-500"
+              />
+              <span className={
+                s === "Cooperative" ? "text-green-400" :
+                s === "Competitive" ? "text-red-400" :
+                "text-yellow-400"
+              }>{s}</span>
+            </label>
+          ))}
+          {drillStyle && (
+            <button
+              type="button"
+              onClick={() => setDrillStyle("")}
+              className="text-xs text-gray-500 hover:text-gray-300 underline"
+            >
+              Clear
+            </button>
+          )}
+        </div>
+      </div>
 
       <FieldLabel label="Video URL">
         <input

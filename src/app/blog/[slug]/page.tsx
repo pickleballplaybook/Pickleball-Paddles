@@ -217,9 +217,9 @@ function RenderSection({ section }: { section: BlogSection }) {
               className="inline-block text-[10px] font-bold uppercase tracking-widest mb-1 px-2 py-0.5 rounded"
               style={{
                 color: "#fff",
-                background: "#DC2626",
+                background: "#fff800",
                 border: "2px solid #ffffff",
-                boxShadow: "0 0 0 1px #DC2626",
+                boxShadow: "0 0 0 1px #fff800",
               }}
             >
               {other.brand}
@@ -417,20 +417,9 @@ export default function BlogPostPage({ params }: Props) {
         </filter>
       </defs>
     </svg>
-    <div className="min-h-screen pt-[156px] pb-24 md:pb-16" style={{ background: "var(--bg-page)" }}>
+    <div className="min-h-screen pb-24 md:pb-16" style={{ background: "var(--bg-page)", paddingTop: "calc(var(--topbar-h, 72px) + 20px)" }}>
 
-      {/* Brand strip — distinctive horizontal band that signals the brand
-          and frames the hero. Brand red+white outline matches the brand
-          badges throughout the page and the YouTube thumbnail palette. */}
-      <div className="w-full" style={{ background: "#DC2626" }}>
-        <div className="container-xl">
-          <p className="text-[11px] md:text-xs font-extrabold uppercase tracking-[0.2em] py-2.5" style={{ color: "#fff" }}>
-            {post.brand} Review · Pickleball Playbook
-          </p>
-        </div>
-      </div>
-
-      <div className="container-xl py-10 md:py-14">
+<div className="container-xl py-10 md:py-14">
 
         {/* Back link */}
         <div className="max-w-6xl mx-auto mb-6">
@@ -450,7 +439,7 @@ export default function BlogPostPage({ params }: Props) {
           <div className="flex items-center gap-2 mb-3 flex-wrap">
             <span
               className="inline-block text-[11px] font-extrabold uppercase tracking-widest px-2.5 py-1 rounded"
-              style={{ background: "#DC2626", color: "#fff", border: "2px solid #fff", boxShadow: "0 0 0 1px #DC2626" }}
+              style={{ background: "transparent", color: "var(--flip-text-muted)", border: "1px solid var(--flip-card-border)" }}
             >
               {post.brand}
             </span>
@@ -500,7 +489,7 @@ export default function BlogPostPage({ params }: Props) {
                   color: "var(--flip-text-head)",
                 }}
               >
-                <span className="w-2 h-2 rounded-full" style={{ background: "#DC2626" }} />
+                <span className="w-2 h-2 rounded-full" style={{ background: "#fff800" }} />
                 {paddlesTestedCount}+ paddles tested
               </div>
               <div
@@ -588,8 +577,8 @@ export default function BlogPostPage({ params }: Props) {
               <div
                 className="rounded-3xl p-6 md:p-8 mb-10 grid grid-cols-1 md:grid-cols-[1fr_auto] items-center gap-6"
                 style={{
-                  background: "linear-gradient(135deg, #DC2626 0%, #B91C1C 100%)",
-                  color: "#fff",
+                  background: "linear-gradient(135deg, #fff800 0%, #e6e000 100%)",
+                  color: "#000",
                 }}
               >
                 <div className="flex items-center gap-5">
@@ -625,7 +614,7 @@ export default function BlogPostPage({ params }: Props) {
                   className="inline-flex items-center justify-center gap-2 text-base font-extrabold px-6 py-3.5 rounded-xl whitespace-nowrap"
                   style={{
                     background: "#fff",
-                    color: "#DC2626",
+                    color: "#fff800",
                     border: "2px solid #fff",
                   }}
                 >
@@ -650,7 +639,7 @@ export default function BlogPostPage({ params }: Props) {
                     <div
                       className="flex items-center justify-center p-6"
                       style={{
-                        background: "linear-gradient(135deg, rgba(220,38,38,0.05) 0%, var(--bg-alt) 100%)",
+                        background: "linear-gradient(135deg, rgba(255,248,0,0.05) 0%, var(--bg-alt) 100%)",
                       }}
                     >
                       {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -664,7 +653,7 @@ export default function BlogPostPage({ params }: Props) {
                   <div className="p-5">
                     <p
                       className="inline-block text-[10px] font-extrabold uppercase tracking-widest mb-2 px-2 py-0.5 rounded"
-                      style={{ background: "#DC2626", color: "#fff", border: "2px solid #fff", boxShadow: "0 0 0 1px #DC2626" }}
+                      style={{ background: "transparent", color: "var(--flip-text-muted)", border: "1px solid var(--flip-card-border)" }}
                     >
                       {mainPaddle.brand}
                     </p>
@@ -772,7 +761,7 @@ export default function BlogPostPage({ params }: Props) {
           <div className="flex-1 min-w-0">
             <p
               className="inline-block text-[10px] font-extrabold uppercase tracking-widest px-1.5 py-0.5 rounded"
-              style={{ background: "#DC2626", color: "#fff", border: "2px solid #fff", boxShadow: "0 0 0 1px #DC2626" }}
+              style={{ background: "transparent", color: "var(--flip-text-muted)", border: "1px solid var(--flip-card-border)" }}
             >
               {mainPaddle.brand}
             </p>
@@ -982,7 +971,7 @@ function InlineGearCallout({ gear }: { gear: GearProduct }) {
     <div
       className="my-10 rounded-2xl overflow-hidden grid grid-cols-1 sm:grid-cols-[140px_1fr]"
       style={{
-        background: "linear-gradient(135deg, rgba(220,38,38,0.05) 0%, var(--flip-bg-card) 100%)",
+        background: "linear-gradient(135deg, rgba(255,248,0,0.05) 0%, var(--flip-bg-card) 100%)",
         border: "1px solid var(--flip-card-border)",
       }}
     >
@@ -996,7 +985,7 @@ function InlineGearCallout({ gear }: { gear: GearProduct }) {
         </div>
       )}
       <div className="p-5">
-        <p className="text-[10px] font-extrabold uppercase tracking-widest mb-1" style={{ color: "#DC2626" }}>
+        <p className="text-[10px] font-extrabold uppercase tracking-widest mb-1" style={{ color: "#fff800" }}>
           {eyebrow}
         </p>
         <p className="font-extrabold text-base mb-1.5" style={{ color: "var(--flip-text-head)" }}>
@@ -1012,7 +1001,7 @@ function InlineGearCallout({ gear }: { gear: GearProduct }) {
           target="_blank"
           rel="noopener noreferrer"
           className="inline-flex items-center gap-1.5 text-sm font-extrabold px-4 py-2 rounded-lg"
-          style={{ background: "#DC2626", color: "#fff", border: "2px solid #fff", boxShadow: "0 0 0 1px #DC2626" }}
+          style={{ background: "transparent", color: "var(--flip-text-muted)", border: "1px solid var(--flip-card-border)" }}
         >
           {gear.ctaText || "Shop now"} <ArrowRight className="w-4 h-4" />
         </Link>

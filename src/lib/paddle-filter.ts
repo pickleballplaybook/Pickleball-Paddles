@@ -152,6 +152,18 @@ export function sortPaddles(
         return (b.twistWeight ?? 0) - (a.twistWeight ?? 0)
           || b.trendingScore - a.trendingScore;
 
+      case "best-deal": {
+        const getDiscountPct = (p: Paddle) => {
+          if (!p.price || !p.amountOff || p.amountOff === "$0" || p.amountOff === "") return -1;
+          const base = parseFloat(p.price.replace(/[^0-9.]/g, "")) || 0;
+          if (base === 0) return -1;
+          if (p.amountOff.endsWith("%")) return parseFloat(p.amountOff) || 0;
+          const off = parseFloat(p.amountOff.replace(/[^0-9.]/g, "")) || 0;
+          return (off / base) * 100;
+        };
+        return getDiscountPct(b) - getDiscountPct(a) || b.trendingScore - a.trendingScore;
+      }
+
       case "popular-month":
       case "default":
       default: {
@@ -191,7 +203,7 @@ export const DEFAULT_FILTERS: ActiveFilters = {
 
 const VALID_SORTS: SortOption[] = [
   "default", "price-high", "price-low", "newest", "oldest",
-  "most-hearts", "popular-month", "power", "control", "spin", "twist-weight",
+  "most-hearts", "popular-month", "power", "control", "spin", "twist-weight", "best-deal",
 ];
 
 export function parseSearchParams(

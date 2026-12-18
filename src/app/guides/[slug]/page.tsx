@@ -157,7 +157,7 @@ function RenderSection({ section }: { section: GuideSection }) {
       const colors = {
         info:    { bg: "rgba(90,157,249,0.15)", border: "rgba(90,157,249,0.15)", label: "Note" },
         tip:     { bg: "rgba(90,157,249,0.15)", border: "rgba(90,157,249,0.15)", label: "Tip" },
-        warning: { bg: "rgba(245,158,11,0.10)", border: "rgba(245,158,11,0.30)", label: "Heads up" },
+        warning: { bg: "rgba(255,248,0,0.10)", border: "rgba(255,248,0,0.30)", label: "Heads up" },
       }[v];
       return (
         <div

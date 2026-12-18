@@ -25,6 +25,15 @@ const CATEGORIES = new Set([
   "Wall",
   "Serves",
   "Resets",
+  "Warm Up",
+  "Hand Eye",
+]);
+
+const DRILL_STYLES = new Set([
+  "",
+  "Cooperative",
+  "Cooperative Competitive",
+  "Competitive",
 ]);
 
 type RouteCtx = { params: Promise<{ id: string }> };
@@ -76,6 +85,8 @@ export async function PUT(req: NextRequest, { params }: RouteCtx) {
   // the Flutter model derives it from the level fields as usual.
   const description = description_mode === "single" ? description_single : "";
   const category = (formData.get("category") ?? "").toString().trim();
+  const drill_types = formData.getAll("drill_types").map((v) => v.toString()).filter(Boolean);
+  const drill_style = (formData.get("drill_style") ?? "").toString().trim();
   const video_url = (formData.get("video_url") ?? "").toString().trim();
   const is_published = formData.get("is_published") === "true";
   const scheduled_publish_at_raw = (
@@ -103,6 +114,13 @@ export async function PUT(req: NextRequest, { params }: RouteCtx) {
   if (!CATEGORIES.has(category)) {
     return NextResponse.json(
       { error: `Unknown category "${category}".` },
+      { status: 400 }
+    );
+  }
+
+  if (!DRILL_STYLES.has(drill_style)) {
+    return NextResponse.json(
+      { error: `Unknown drill style "${drill_style}".` },
       { status: 400 }
     );
   }
@@ -162,7 +180,7 @@ export async function PUT(req: NextRequest, { params }: RouteCtx) {
     imageUrl = existing_image_url;
   }
 
-  const update = {
+  const update: Record<string, unknown> = {
     id,
     name,
     summary,
@@ -173,6 +191,12 @@ export async function PUT(req: NextRequest, { params }: RouteCtx) {
     description_advanced,
     level: "All",
     category,
+    // Mirror to subLevel so the Flutter app reads the same field.
+    subLevel: category,
+    drill_style,
+    // Mirror to drillStyle for the Flutter session-building queries.
+    drillStyle: drill_style || null,
+    drill_types,
     image: imageUrl ?? "",
     scheduled_publish_at,
     is_published,

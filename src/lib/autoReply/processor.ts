@@ -60,8 +60,15 @@ export async function processPendingLog(
     return { replyOk: false, dmOk: false, reason: "youtube goes through poller" };
   }
 
-  // 2) Resolve the connection (access token)
-  const conn = await getConnection(supabase, platform);
+  // 2) Resolve the connection (access token).
+  // For Facebook, the page ID is the first segment of post_id (e.g. "102823_620766" → "102823").
+  // For Instagram, the IG business account ID is in the connection metadata; we pass the
+  // account_id stored on the log's campaign so getConnection can filter to the right account.
+  let pageAccountId: string | undefined;
+  if (platform === "facebook" && log.post_id) {
+    pageAccountId = log.post_id.split("_")[0];
+  }
+  const conn = await getConnection(supabase, platform, pageAccountId);
   if (!conn) {
     await supabase
       .from("auto_reply_logs")

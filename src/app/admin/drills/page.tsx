@@ -18,6 +18,8 @@ const CATEGORY_TABS = [
   "Wall",
   "Serves",
   "Resets",
+  "Warm Up",
+  "Hand Eye",
 ] as const;
 
 type CategoryTab = (typeof CATEGORY_TABS)[number];
@@ -104,12 +106,20 @@ export default async function DrillsListPage({
                 : `${drills.length} drill${drills.length === 1 ? "" : "s"} uploaded.`}
             </p>
           </div>
-          <Link
-            href="/admin/drills/new"
-            className="bg-accent-500 hover:opacity-90 text-black font-medium px-4 py-2 rounded text-sm"
-          >
-            + New drill
-          </Link>
+          <div className="flex items-center gap-3">
+            <Link
+              href="/admin/drills/sessions"
+              className="text-sm text-gray-400 hover:text-white border border-gray-700 hover:border-gray-500 px-4 py-2 rounded transition"
+            >
+              Sessions →
+            </Link>
+            <Link
+              href="/admin/drills/new"
+              className="bg-accent-500 hover:opacity-90 text-black font-medium px-4 py-2 rounded text-sm"
+            >
+              + New drill
+            </Link>
+          </div>
         </div>
 
         <div className="mb-6 flex flex-wrap gap-2 border-b border-gray-800 pb-3">

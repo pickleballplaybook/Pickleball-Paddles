@@ -8,6 +8,13 @@ import type { Paddle } from "@/types";
 import { extractYouTubeId } from "@/lib/youtube";
 import YouTubeEmbed from "@/components/YouTubeEmbed";
 import { buyAtLabel } from "@/lib/buyAtLabel";
+import DiscountCodeBox from "@/components/DiscountCodeBox";
+import SeriesFeelMap from "@/components/SeriesFeelMap";
+import BalancePointSpec from "@/components/BalancePointSpec";
+import PaddleMeasurementsCard from "@/components/PaddleMeasurementsCard";
+import LaunchCountdown from "@/components/LaunchCountdown";
+import { isPreLaunch, formatLaunchButtonLabel, isTempSaleActive } from "@/lib/launchStatus";
+
 
 interface Props {
   params: { slug: string };
@@ -145,6 +152,20 @@ export default function SeriesPage({ params }: Props) {
         </p>
       </section>
 
+      {/* Pre-launch countdown — only when any paddle in the series is not yet live */}
+      {(() => {
+        const prelaunchPaddle = sorted.find((p) => isPreLaunch(p));
+        if (!prelaunchPaddle?.launchAt) return null;
+        return (
+          <section className="container-xl pb-8">
+            <LaunchCountdown
+              launchAt={prelaunchPaddle.launchAt}
+              paddleName={`${series.brand} ${series.paddles[0].name}`}
+            />
+          </section>
+        );
+      })()}
+
       {/* Shape cards */}
       <section className="container-xl">
         <div className={`grid grid-cols-1 ${sorted.length === 2 ? "md:grid-cols-2" : "md:grid-cols-3"} gap-6`}>
@@ -198,57 +219,161 @@ export default function SeriesPage({ params }: Props) {
                 {/* Price + Buy */}
                 <div className="mt-auto">
                   {paddle.price && (() => {
-                    const discounted = paddle.amountOff ? calcDiscountedPrice(paddle.price, paddle.amountOff) : null;
+                    const tempSale = isTempSaleActive(paddle);
+                    const effAmountOff    = (tempSale && paddle.tempSaleAmountOff) ? paddle.tempSaleAmountOff : paddle.amountOff;
+                    const effDiscountLink = (tempSale && paddle.tempSaleLink) ? paddle.tempSaleLink : paddle.discountLink;
+                    const paddleCode      = (tempSale && paddle.tempSaleCode) ? paddle.tempSaleCode : getCode(paddle.brand, effDiscountLink);
+                    const discounted = effAmountOff ? calcDiscountedPrice(paddle.price, effAmountOff) : null;
+                    const noCode = (!effAmountOff || effAmountOff === "$0" || effAmountOff === "");
                     return (
-                      <div className="flex items-baseline gap-2 mb-3">
-                        {discounted ? (
-                          <>
-                            <span className="text-lg font-semibold line-through" style={{ color: "var(--flip-text-muted)" }}>
-                              {paddle.price}
+                      <>
+                        <div className="flex items-center justify-between gap-3 mb-3">
+                          <div className="flex items-baseline gap-2">
+                            {discounted ? (
+                              <>
+                                <span className="text-lg font-semibold line-through" style={{ color: "var(--flip-text-muted)" }}>
+                                  {paddle.price}
+                                </span>
+                                <span className="text-2xl font-extrabold" style={{ color: "#60a5fa" }}>
+                                  {discounted}
+                                </span>
+                              </>
+                            ) : (
+                              <span className="text-2xl font-extrabold" style={{ color: "var(--flip-text-head)" }}>
+                                {paddle.price}
+                              </span>
+                            )}
+                          </div>
+                          <div className="flex-shrink-0 text-right">
+                            <p className="text-[10px] font-bold uppercase tracking-widest font-mono mb-1" style={{ color: "var(--flip-text-muted)" }}>
+                              Code
+                            </p>
+                            {noCode ? (
+                              <div
+                                className="inline-flex items-center px-3 py-1.5 rounded-lg"
+                                style={{ border: "2px dashed var(--flip-card-border)", background: "var(--flip-bg)" }}
+                              >
+                                <span className="font-mono font-bold text-xs tracking-wide" style={{ color: "var(--flip-text-muted)" }}>
+                                  Use Link
+                                </span>
+                              </div>
+                            ) : (
+                              <DiscountCodeBox code={paddleCode} savings={effAmountOff} compact />
+                            )}
+                          </div>
+                        </div>
+                        <div className="flex gap-2">
+                          {effDiscountLink && !isPreLaunch(paddle) ? (
+                            <a
+                              href={effDiscountLink}
+                              target="_blank"
+                              rel="noopener noreferrer sponsored"
+                              className="flex-1 flex items-center justify-center gap-2 font-bold text-sm py-3 rounded-xl transition-all active:scale-[0.98]"
+                              style={{ background: "var(--btn-buy-bg)", color: "var(--btn-buy-text)", border: "var(--btn-buy-border)", boxShadow: "var(--btn-buy-shadow)" }}
+                            >
+                              {buyAtLabel(paddle.brand)}
+                              <ExternalLink className="w-3.5 h-3.5" />
+                            </a>
+                          ) : (
+                            <span className="flex-1 flex items-center justify-center text-sm py-3 rounded-xl font-bold" style={{ background: "var(--flip-bg)", color: "var(--flip-text-muted)", border: "1px dashed rgba(90,157,249,0.3)" }}>
+                              {formatLaunchButtonLabel(paddle.launchAt) ?? "Coming Soon"}
                             </span>
-                            <span className="text-2xl font-extrabold" style={{ color: "#60a5fa" }}>
-                              {discounted}
-                            </span>
-                          </>
-                        ) : (
-                          <span className="text-2xl font-extrabold" style={{ color: "var(--flip-text-head)" }}>
-                            {paddle.price}
-                          </span>
-                        )}
-                      </div>
+                          )}
+                          <Link
+                            href={`/paddles/${paddle.slug}`}
+                            className="flex items-center justify-center gap-1 px-4 py-3 rounded-xl text-sm font-semibold border transition-colors hover:border-[#5a9df9]"
+                            style={{ borderColor: "var(--flip-card-border)", color: "var(--flip-text-head)" }}
+                          >
+                            Full Review <ArrowRight className="w-3.5 h-3.5" />
+                          </Link>
+                        </div>
+                      </>
                     );
                   })()}
-                  <div className="flex gap-2">
-                    {paddle.discountLink ? (
-                      <a
-                        href={paddle.discountLink}
-                        target="_blank"
-                        rel="noopener noreferrer sponsored"
-                        className="flex-1 flex items-center justify-center gap-2 font-bold text-sm py-3 rounded-xl transition-all active:scale-[0.98]"
-                        style={{ background: "var(--btn-buy-bg)", color: "var(--btn-buy-text)", border: "var(--btn-buy-border)", boxShadow: "var(--btn-buy-shadow)" }}
-                      >
-                        {buyAtLabel(paddle.brand)}
-                        <ExternalLink className="w-3.5 h-3.5" />
-                      </a>
-                    ) : (
-                      <span className="flex-1 flex items-center justify-center text-sm py-3 rounded-xl" style={{ background: "var(--flip-bg)", color: "var(--flip-text-muted)", border: "1px solid var(--flip-card-border)" }}>
-                        Coming Soon
-                      </span>
-                    )}
-                    <Link
-                      href={`/paddles/${paddle.slug}`}
-                      className="flex items-center justify-center gap-1 px-4 py-3 rounded-xl text-sm font-semibold border transition-colors hover:border-[#5a9df9]"
-                      style={{ borderColor: "var(--flip-card-border)", color: "var(--flip-text-head)" }}
-                    >
-                      Full Review <ArrowRight className="w-3.5 h-3.5" />
-                    </Link>
-                  </div>
                 </div>
               </div>
             </div>
           ))}
         </div>
       </section>
+
+      {/* Balance Point — one card per shape */}
+      {(() => {
+        const bpPaddles = sorted.filter((p) => typeof p.balancePoint === "number");
+        if (bpPaddles.length === 0) return null;
+        return (
+          <section className="container-xl pt-10">
+            <p className="text-xs font-bold uppercase tracking-widest mb-2" style={{ color: "#60a5fa" }}>
+              Balance Point
+            </p>
+            <h2 className="text-2xl font-extrabold mb-6" style={{ color: "var(--flip-text-head)" }}>
+              Where the Mass Sits — by Shape
+            </h2>
+            <div
+              className={`grid grid-cols-1 gap-6 ${
+                bpPaddles.length === 2 ? "md:grid-cols-2" : "md:grid-cols-3"
+              }`}
+            >
+              {bpPaddles.map((p) => (
+                <div key={p.id}>
+                  <p
+                    className="text-xs font-bold uppercase tracking-widest mb-3"
+                    style={{ color: "var(--flip-text-muted)" }}
+                  >
+                    {p.shape}
+                  </p>
+                  <BalancePointSpec paddle={p} />
+                </div>
+              ))}
+            </div>
+          </section>
+        );
+      })()}
+
+      {/* Measurements — annotated paddle image per shape */}
+      {sorted.some((p) => p.paddleLength || p.paddleWidth || p.handleLength) && (
+        <section className="container-xl pt-10">
+          <p className="text-xs font-bold uppercase tracking-widest mb-2" style={{ color: "#60a5fa" }}>
+            Measurements
+          </p>
+          <h2 className="text-2xl font-extrabold mb-6" style={{ color: "var(--flip-text-head)" }}>
+            Dimensions — by Shape
+          </h2>
+          <div className={`grid grid-cols-1 gap-6 ${sorted.length === 2 ? "md:grid-cols-2" : "md:grid-cols-3"}`}>
+            {sorted.map((p) => (
+              <div key={p.id}>
+                <p
+                  className="text-xs font-bold uppercase tracking-widest mb-3"
+                  style={{ color: "var(--flip-text-muted)" }}
+                >
+                  {p.shape}
+                </p>
+                <PaddleMeasurementsCard paddle={p} />
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
+
+      {/* Combined Feel Map */}
+      {(() => {
+        const feelPaddles = sorted.filter(
+          (p) => typeof p.feelX === "number" && typeof p.feelY === "number"
+        );
+        if (feelPaddles.length < 2) return null;
+        return (
+          <section className="container-xl pt-10">
+            <SeriesFeelMap
+              paddles={feelPaddles.map((p) => ({
+                name: p.name,
+                shape: p.shape,
+                feelX: p.feelX!,
+                feelY: p.feelY!,
+              }))}
+            />
+          </section>
+        );
+      })()}
 
       {/* Video review — show if any paddle in the series has a review */}
       {(() => {

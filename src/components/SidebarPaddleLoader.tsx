@@ -31,5 +31,5 @@ export default function SidebarPaddleLoader({ candidates, count = 12 }: Props) {
   }, [candidates, count]);
 
   if (!sorted.length) return null;
-  return <PaddleAdSidebar paddles={sorted} showProgress={false} />;
+  return <PaddleAdSidebar fallback={sorted} />;
 }

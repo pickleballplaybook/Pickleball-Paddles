@@ -311,7 +311,7 @@ export default async function AcquisitionAdminPage({
                 <p className="text-3xl font-extrabold tabular-nums" style={{ color: "var(--text-primary)" }}>{total}</p>
               </div>
               <div className="rounded-2xl p-5" style={{ background: "var(--flip-bg-card)", border: "1px solid var(--flip-card-border)" }}>
-                <MessageSquare className="w-4 h-4 mb-2" style={{ color: "#f59e0b" }} />
+                <MessageSquare className="w-4 h-4 mb-2" style={{ color: "#fff800" }} />
                 <p className="text-[10px] font-bold uppercase tracking-widest mb-1" style={{ color: "var(--text-muted)" }}>With detail</p>
                 <p className="text-3xl font-extrabold tabular-nums" style={{ color: "var(--text-primary)" }}>{withDetail.length}</p>
               </div>
@@ -478,8 +478,8 @@ export default async function AcquisitionAdminPage({
               />
               <BreakdownCard
                 title="Sessions per week goal"
-                icon={<Zap className="w-4 h-4" style={{ color: "#facc15" }} />}
-                color="#facc15"
+                icon={<Zap className="w-4 h-4" style={{ color: "#fff800" }} />}
+                color="#fff800"
                 total={sessionsDist.total}
                 sorted={sessionsDist.sorted}
                 max={sessionsDist.max}

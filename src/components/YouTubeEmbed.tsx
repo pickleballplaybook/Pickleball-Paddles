@@ -2,7 +2,6 @@
 
 import { useState } from "react";
 import { Play, ExternalLink } from "lucide-react";
-import Image from "next/image";
 import { siteConfig } from "@/config/site";
 
 interface YouTubeEmbedProps {
@@ -17,6 +16,9 @@ export default function YouTubeEmbed({
   customThumbnail,
 }: YouTubeEmbedProps) {
   const [isPlaying, setIsPlaying] = useState(false);
+  const [thumbSrc, setThumbSrc] = useState(
+    customThumbnail ?? `https://img.youtube.com/vi/${videoId}/maxresdefault.jpg`
+  );
 
   const isPlaceholder = !videoId || videoId === "REPLACE_WITH_REAL_ID";
 
@@ -54,7 +56,6 @@ export default function YouTubeEmbed({
     );
   }
 
-  const thumbnailUrl = customThumbnail ?? `https://img.youtube.com/vi/${videoId}/maxresdefault.jpg`;
   const embedUrl = `https://www.youtube.com/embed/${videoId}?autoplay=1&rel=0&modestbranding=1`;
 
   if (isPlaying) {
@@ -80,13 +81,18 @@ export default function YouTubeEmbed({
       tabIndex={0}
       onKeyDown={(e) => e.key === "Enter" && setIsPlaying(true)}
     >
-      {/* Thumbnail */}
-      <Image
-        src={thumbnailUrl}
+      {/* Thumbnail — plain img bypasses Next.js image cache so YouTube thumbnail
+          updates propagate immediately. Falls back to hqdefault if maxres isn't ready. */}
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        src={thumbSrc}
         alt={title}
-        fill
-        className="object-cover transition-transform duration-500 group-hover:scale-105"
-        sizes="(max-width: 1024px) 100vw, 800px"
+        className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+        onError={() => {
+          if (thumbSrc.includes("maxresdefault")) {
+            setThumbSrc(`https://img.youtube.com/vi/${videoId}/hqdefault.jpg`);
+          }
+        }}
       />
 
       {/* Dark overlay */}

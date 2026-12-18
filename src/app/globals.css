@@ -28,90 +28,136 @@
 
 :root {
   --font-inter: "Inter", system-ui, sans-serif;
-  --teal:      #5a9df9;    /* brand blue — matches logo paddle fills */
-  --teal-text: #0a64bc;    /* darker blue for legible text on white bg */
-  --navy:      #163a6a;
-  --grid-line: rgba(0,0,0,0.05);
+  --teal:      #e11d48;    /* Friday accent — sale/CTA red-pink */
+  --teal-text: #e11d48;
+  --navy:      #171717;
+  --grid-line: rgba(23,23,23,0.05);
 
   /* ── Page backgrounds ──────────────────────────────────────────────────── */
-  --bg-page:    #f8fafc;
-  --bg-section: #f1f5f9;
-  --bg-alt:     #e8edf5;
+  --bg-page:    #ffffff;
+  --bg-section: #fafafa;
+  --bg-alt:     #f3f3f3;
 
   /* ── "Flip" tokens ─────────────────────────────────────────────────────── */
-  --flip-bg:          #f1f5f9;
-  --flip-bg-alt:      #e8edf5;
+  --flip-bg:          #fafafa;
+  --flip-bg-alt:      #f3f3f3;
   --flip-bg-card:     #ffffff;
-  --flip-card-border: rgba(15,23,42,0.07);
-  --flip-divider:     rgba(15,23,42,0.06);
-  --flip-text-head:   #0f172a;
-  --flip-text-body:   #334155;
-  --flip-text-muted:  #64748b;
-  --flip-text-faint:  #94a3b8;
+  --flip-card-border: rgba(23,23,23,0.07);
+  --flip-divider:     rgba(23,23,23,0.06);
+  --flip-text-head:   #171717;
+  --flip-text-body:   #404040;
+  --flip-text-muted:  #737373;
+  --flip-text-faint:  #a3a3a3;
 
   /* ── Cards ─────────────────────────────────────────────────────────────── */
   --bg-card:     #ffffff;
-  --card-border: rgba(15,23,42,0.08);
+  --card-border: rgba(23,23,23,0.08);
 
   /* ── General text ──────────────────────────────────────────────────────── */
-  --text-primary:   #0f172a;
-  --text-secondary: #334155;
-  --text-muted:     #64748b;
+  --text-primary:   #171717;
+  --text-secondary: #404040;
+  --text-muted:     #737373;
 
   /* ── Borders ───────────────────────────────────────────────────────────── */
-  --border:        rgba(15,23,42,0.08);
-  --border-subtle: rgba(15,23,42,0.05);
+  --border:        rgba(23,23,23,0.08);
+  --border-subtle: rgba(23,23,23,0.05);
 
-  /* ── Nav ───────────────────────────────────────────────────────────────── */
+  /* ── Nav — white, Friday-style ──────────────────────────────────────────── */
   --nav-bg:       #ffffff;
   --nav-bg-blur:  rgba(255,255,255,0.97);
-  --nav-border:   rgba(15,23,42,0.07);
-  --nav-shadow:   0 1px 4px rgba(15,23,42,0.06);
-  --nav-text:     #0f172a;
-  --nav-hover-bg: rgba(90,157,249,0.12);
+  --nav-border:   rgba(23,23,23,0.08);
+  --nav-shadow:   0 1px 4px rgba(0,0,0,0.06);
+  --nav-text:     #171717;
+  --nav-hover-bg: rgba(23,23,23,0.04);
 
-  /* ── Discount savings text — dark blue legible on white cards ──────────── */
-  --discount-text: #11295f;
+  /* ── Discount/sale text ─────────────────────────────────────────────────── */
+  --discount-text: #e11d48;
 
-  /* ── Buy button — brand blue, white text ──────────────────────────────── */
-  --btn-buy-bg:       #5a9df9;
-  --btn-buy-bg-hover: #2d7ade;
+  /* ── Badges ─────────────────────────────────────────────────────────────── */
+  --badge-green-bg:     rgba(22,163,74,0.11);
+  --badge-green-text:   #15803d;
+  --badge-green-border: rgba(22,163,74,0.30);
+  --badge-yellow-bg:    rgba(225,29,72,0.08);
+  --badge-yellow-text:  #be123c;
+  --badge-yellow-border: rgba(225,29,72,0.25);
+
+  /* ── Buy button — Friday charcoal, white text ───────────────────────────── */
+  --btn-buy-bg:       #171717;
+  --btn-buy-bg-hover: #404040;
   --btn-buy-text:     #ffffff;
-  --btn-buy-border:   2px solid #ffffff;
-  --btn-buy-shadow:   0 0 0 1px #5a9df9, 0 4px 16px rgba(90,157,249,0.28), 0 2px 4px rgba(90,157,249,0.18);
-  --btn-gear-bg:      #5a9df9;
-  --btn-gear-bg-hover:#2d7ade;
-  --btn-gear-shadow:  0 0 0 1px #5a9df9, 0 4px 16px rgba(90,157,249,0.28), 0 2px 4px rgba(90,157,249,0.18);
+  --btn-buy-border:   2px solid rgba(255,255,255,0.15);
+  --btn-buy-shadow:   0 0 0 1px #171717, 0 4px 16px rgba(23,23,23,0.15);
+  --btn-gear-bg:      #171717;
+  --btn-gear-bg-hover:#404040;
+  --btn-gear-shadow:  0 0 0 1px #171717, 0 4px 16px rgba(23,23,23,0.15);
 
-  /* ── Code chip + price accent ─────────────────────────────────────────── */
-  --code-text:   #11295f;
-  --code-bg:     rgba(90,157,249,0.14);
-  --code-border: rgba(90,157,249,0.40);
-  --code-muted:  #64748b;
+  /* ── Code chip + price ───────────────────────────────────────────────────── */
+  --code-text:   #171717;
+  --code-bg:     rgba(23,23,23,0.07);
+  --code-border: rgba(23,23,23,0.20);
+  --code-muted:  #737373;
 
-  /* ── Product photography background ───────────────────────────────────── */
+  /* ── Product photography ─────────────────────────────────────────────────── */
   --product-bg-spotlight: #ffffff;
-  --product-bg-base:      #eef2f7;
+  --product-bg-base:      #f5f5f5;
 
-  /* ── Sticky bar bg components ─────────────────────────────────────────── */
+  /* ── Sticky bar ──────────────────────────────────────────────────────────── */
   --sticky-bg-rgb: 255,255,255;
 
-  /* ── TopBar height — JS in TopBar.tsx keeps this in sync ───────────────── */
+  /* ── TopBar height ───────────────────────────────────────────────────────── */
   --topbar-h: 32px;
   --shell-offset: 156px;
+
+  /* ── Star rating idle ────────────────────────────────────────────────────── */
+  --star-idle-fill: #e5e5e5;
+  --star-idle-stroke: #e5e5e5;
+
+  /* ── Misc tokens ─────────────────────────────────────────────────────────── */
+  --brand-yellow-on-bg: #374151;
+  --video-badge-bg: rgba(23,23,23,0.06);
+  --video-badge-text: rgba(23,23,23,0.60);
+  --video-badge-border: rgba(23,23,23,0.12);
+  --feelmap-dot: #e11d48;
+
+  --card-active-fill: #171717;
+  --thumb-flash: #e11d48;
+  --thumb-flash-glow: rgba(225,29,72,0.4);
+
+  /* ── Chart / radar / feel map ────────────────────────────────────────────── */
+  --chart-ring:        rgba(23,23,23,0.08);
+  --chart-ring-mid:    rgba(23,23,23,0.15);
+  --chart-spoke:       rgba(23,23,23,0.06);
+  --chart-fill:        rgba(225,29,72,0.08);
+  --chart-stroke:      #e11d48;
+  --chart-dot:         #e11d48;
+  --chart-dot-border:  rgba(255,255,255,0.8);
+  --chart-value:       #e11d48;
+  --chart-label:       rgba(23,23,23,0.45);
+  --chart-axis-label:  rgba(23,23,23,0.55);
+  --chart-legend-bg:   rgba(23,23,23,0.03);
+  --chart-legend-border: rgba(23,23,23,0.08);
+  --chart-bar:         linear-gradient(90deg,rgba(225,29,72,0.4),rgba(225,29,72,0.8));
+  --chart-idx-bg:      rgba(225,29,72,0.10);
+  --chart-idx-color:   #e11d48;
+  --chart-idx-border:  rgba(225,29,72,0.25);
+  --feelmap-axis:      rgba(23,23,23,0.60);
+  --feelmap-border:    rgba(23,23,23,0.12);
+  --feelmap-grid:      rgba(23,23,23,0.06);
+  --feelmap-cross:     rgba(23,23,23,0.20);
+
 }
 
 html.dark {
-  --teal-text: #5a9df9;    /* bright blue legible on dark bg */
-  --navy:      #163a6a;
+  --teal-text: #fb7185;
+  --navy:      #171717;
   --grid-line: rgba(255,255,255,0.05);
 
-  --bg-page:    #020617;
-  --bg-section: #080f1e;
-  --bg-alt:     #0c1525;
+  --bg-page:    #0a0a0a;
+  --bg-section: #111111;
+  --bg-alt:     #1a1a1a;
 
-  --flip-bg:          #080f1e;
-  --flip-bg-alt:      #0c1525;
+  --flip-bg:          #111111;
+  --flip-bg-alt:      #1a1a1a;
   --flip-bg-card:     rgba(255,255,255,0.03);
   --flip-card-border: rgba(255,255,255,0.08);
   --flip-divider:     rgba(255,255,255,0.06);
@@ -120,43 +166,85 @@ html.dark {
   --flip-text-muted:  rgba(255,255,255,0.62);
   --flip-text-faint:  rgba(255,255,255,0.42);
 
-  --bg-card:     #0f172a;
+  --bg-card:     #1a1a1a;
   --card-border: rgba(255,255,255,0.08);
 
-  --text-primary:   #e2e8f0;
+  --text-primary:   #f5f5f5;
   --text-secondary: rgba(255,255,255,0.78);
   --text-muted:     rgba(255,255,255,0.62);
 
   --border:        rgba(255,255,255,0.08);
   --border-subtle: rgba(255,255,255,0.06);
 
-  --nav-bg:       #080f1e;
-  --nav-bg-blur:  rgba(8,15,30,0.96);
-  --nav-border:   rgba(255,255,255,0.06);
-  --nav-shadow:   0 1px 3px rgba(0,0,0,0.4);
-  --nav-text:     #e2e8f0;
-  --nav-hover-bg: rgba(90,157,249,0.12);
+  --nav-bg:       #0a0a0a;
+  --nav-bg-blur:  rgba(10,10,10,0.97);
+  --nav-border:   rgba(255,255,255,0.08);
+  --nav-shadow:   0 1px 4px rgba(0,0,0,0.5);
+  --nav-text:     #f5f5f5;
+  --nav-hover-bg: rgba(255,255,255,0.06);
 
-  --discount-text: #5a9df9;
+  --discount-text: #fb7185;
 
-  --btn-buy-bg:       #5a9df9;
-  --btn-buy-bg-hover: #2d7ade;
+  --badge-green-bg:     rgba(74,222,128,0.15);
+  --badge-green-text:   #4ade80;
+  --badge-green-border: rgba(74,222,128,0.30);
+  --badge-yellow-bg:    rgba(225,29,72,0.15);
+  --badge-yellow-text:  #fb7185;
+  --badge-yellow-border: rgba(225,29,72,0.35);
+
+  --btn-buy-bg:       #e11d48;
+  --btn-buy-bg-hover: #be123c;
   --btn-buy-text:     #ffffff;
   --btn-buy-border:   2px solid rgba(255,255,255,0.15);
-  --btn-buy-shadow:   0 0 0 1px #5a9df9, 0 4px 24px rgba(90,157,249,0.35);
-  --btn-gear-bg:      #5a9df9;
-  --btn-gear-bg-hover:#2d7ade;
-  --btn-gear-shadow:  0 0 0 1px #5a9df9, 0 4px 24px rgba(90,157,249,0.35);
+  --btn-buy-shadow:   0 0 0 1px #e11d48, 0 4px 24px rgba(225,29,72,0.35);
+  --btn-gear-bg:      #e11d48;
+  --btn-gear-bg-hover:#be123c;
+  --btn-gear-shadow:  0 0 0 1px #e11d48, 0 4px 24px rgba(225,29,72,0.35);
 
-  --code-text:   #5a9df9;
-  --code-bg:     rgba(90,157,249,0.10);
-  --code-border: rgba(90,157,249,0.30);
-  --code-muted:  rgba(255,255,255,0.4);
+  --code-text:   #fb7185;
+  --code-bg:     rgba(225,29,72,0.10);
+  --code-border: rgba(225,29,72,0.28);
+  --code-muted:  rgba(251,113,133,0.55);
 
-  --product-bg-spotlight: #1a2540;
-  --product-bg-base:      #0a1628;
+  --product-bg-spotlight: #1a1a1a;
+  --product-bg-base:      #111111;
 
-  --sticky-bg-rgb: 15,23,42;
+  --sticky-bg-rgb: 10,10,10;
+
+  --star-idle-fill: #fff800;
+  --star-idle-stroke: #fff800;
+
+  --brand-yellow-on-bg: #fff800;
+  --video-badge-bg: rgba(255,248,0,0.12);
+  --video-badge-text: #fff800;
+  --video-badge-border: rgba(255,248,0,0.25);
+  --feelmap-dot: #fb7185;
+
+  --card-active-fill: #ffffff;
+  --thumb-flash: #fff800;
+  --thumb-flash-glow: rgba(255,248,0,0.75);
+
+  --chart-ring:        rgba(255,255,255,0.07);
+  --chart-ring-mid:    rgba(255,255,255,0.18);
+  --chart-spoke:       rgba(255,255,255,0.07);
+  --chart-fill:        rgba(225,29,72,0.14);
+  --chart-stroke:      #fb7185;
+  --chart-dot:         #fb7185;
+  --chart-dot-border:  rgba(0,0,0,0.3);
+  --chart-value:       #fb7185;
+  --chart-label:       rgba(255,255,255,0.38);
+  --chart-axis-label:  rgba(255,255,255,0.55);
+  --chart-legend-bg:   rgba(255,255,255,0.03);
+  --chart-legend-border: rgba(255,255,255,0.07);
+  --chart-bar:         linear-gradient(90deg,rgba(225,29,72,0.5),rgba(225,29,72,0.9));
+  --chart-idx-bg:      rgba(225,29,72,0.15);
+  --chart-idx-color:   #fb7185;
+  --chart-idx-border:  rgba(225,29,72,0.30);
+  --feelmap-axis:      rgba(255,255,255,0.55);
+  --feelmap-border:    rgba(255,255,255,0.10);
+  --feelmap-grid:      rgba(255,255,255,0.05);
+  --feelmap-cross:     rgba(255,255,255,0.18);
+
 }
 
 /* Brand product photos hotlinked from manufacturer pages typically ship on
@@ -174,10 +262,11 @@ html.dark .brand-photo {
     scroll-behavior: smooth;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
-    background-color: #000; /* fills safe-area inset on notched mobile devices */
+    background-color: #0a0a0a;
   }
 
   body {
+    font-family: var(--font-figtree), "Figtree", system-ui, sans-serif;
     font-feature-settings: "cv02", "cv03", "cv04", "cv11";
     background-color: var(--bg-page);
     color: var(--text-primary);
@@ -197,7 +286,11 @@ html.dark .brand-photo {
     border: 1px solid var(--card-border);
   }
   .card:hover {
-    @apply shadow-card-hover -translate-y-1;
+    @apply -translate-y-1;
+    box-shadow:
+      0 0 0 1px rgba(90,157,249,0.15),
+      0 8px 24px rgba(0,0,0,0.18),
+      0 2px 8px rgba(0,0,0,0.10);
   }
 
   /* ── Buttons ──────────────────────────────────────────────────────────── */
@@ -241,7 +334,7 @@ html.dark .brand-photo {
            focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2;
     background-color: var(--teal);
   }
-  .btn-brand:hover { background-color: #2d7ade; }
+  .btn-brand:hover { background-color: #be123c; }
 
   /* Brand red — primary affiliate/buy CTA. Matches the blog button style
      (red bg + white outline + white text) and the YouTube thumbnail palette.
@@ -251,15 +344,15 @@ html.dark .brand-photo {
      (red = money, teal = navigation) stays readable. */
   .btn-cta {
     @apply inline-flex items-center gap-2 font-extrabold px-6 py-3 rounded-xl
-           text-white transition-all duration-200 active:scale-[0.98]
+           text-black transition-all duration-200 active:scale-[0.98]
            focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cta-500 focus-visible:ring-offset-2;
-    background-color: #DC2626;
-    border: 2px solid #ffffff;
-    box-shadow: 0 0 0 1px #DC2626, 0 6px 20px -8px rgba(220,38,38,0.45);
+    background-color: #fff800;
+    border: 2px solid rgba(0,0,0,0.12);
+    box-shadow: 0 0 0 1px #fff800, 0 6px 20px -8px rgba(255,248,0,0.45);
   }
   .btn-cta:hover {
-    background-color: #B91C1C;
-    box-shadow: 0 0 0 1px #B91C1C, 0 8px 24px -8px rgba(220,38,38,0.55);
+    background-color: #e6e000;
+    box-shadow: 0 0 0 1px #e6e000, 0 8px 24px -8px rgba(255,248,0,0.55);
   }
 
   /* ── Layout helpers ───────────────────────────────────────────────────── */
@@ -273,7 +366,7 @@ html.dark .brand-photo {
   }
   .perf-fill  {
     @apply absolute inset-y-0 left-0 rounded-full;
-    background: linear-gradient(to right, #10b981, #f59e0b, #ef4444);
+    background: linear-gradient(to right, #10b981, #fff800, #ef4444);
     transition: width 1.2s cubic-bezier(0.22, 1, 0.36, 1);
   }
 
@@ -304,51 +397,51 @@ html.dark .brand-photo {
   --font-space-grotesk:   "Space Grotesk",   var(--font-inter), system-ui, sans-serif;
   --font-jetbrains-mono:  "JetBrains Mono",  "SF Mono", "Fira Code", monospace;
 
-  /* Lab backgrounds — light mode */
-  --lab-bg:          #f0f6ff;
-  --lab-surface:     #e6f0fb;
-  --lab-elevated:    #dceaf9;
+  /* Lab backgrounds — always dark for hero impact */
+  --lab-bg:          #071a30;
+  --lab-surface:     #0d2240;
+  --lab-elevated:    #122d52;
 
-  /* Lab accent: blue */
-  --lab-green:       #0a64bc;
-  --lab-green-cta:   #0a64bc;
-  --lab-green-dim:   rgba(10,100,188,0.10);
-  --lab-green-glow:  rgba(10,100,188,0.20);
-  --lab-green-rgb:   10,100,188;
+  /* Lab accent: blue (bright, matches dark palette) */
+  --lab-green:       #5a9df9;
+  --lab-green-cta:   #60a5fa;
+  --lab-green-dim:   rgba(90,157,249,0.12);
+  --lab-green-glow:  rgba(90,157,249,0.28);
+  --lab-green-rgb:   90,157,249;
 
   /* Lab secondary: orange */
   --lab-orange:      #fb923c;
   --lab-orange-dim:  rgba(251,146,60,0.12);
   --lab-orange-rgb:  251,146,60;
 
-  /* Lab text — light mode */
-  --lab-text-primary:  #0f172a;
-  --lab-text-body:     #334155;
-  --lab-text-muted:    #64748b;
-  --lab-text-mono:     #0a64bc;
+  /* Lab text — always light (dark background) */
+  --lab-text-primary:  #f0f6ff;
+  --lab-text-body:     #86a0c8;
+  --lab-text-muted:    #6b7fa3;
+  --lab-text-mono:     #60a5fa;
 
-  /* Lab borders — light mode */
-  --lab-border:        rgba(15,23,42,0.08);
-  --lab-border-accent: rgba(10,100,188,0.22);
+  /* Lab borders — translucent white */
+  --lab-border:        rgba(255,255,255,0.05);
+  --lab-border-accent: rgba(90,157,249,0.20);
 
   /* Lab grid/calibration marks */
-  --lab-grid:  rgba(10,100,188,0.04);
-  --lab-tick:  rgba(10,100,188,0.12);
+  --lab-grid:  rgba(90,157,249,0.04);
+  --lab-tick:  rgba(90,157,249,0.12);
 
   /* Lab semantic */
-  --lab-up:    #16a34a;
-  --lab-down:  #dc2626;
-  --lab-new:   #0a64bc;
+  --lab-up:    #4ade80;
+  --lab-down:  #f87171;
+  --lab-new:   #5a9df9;
 
-  /* CTA button text — white on dark-blue in light mode */
-  --lab-cta-text: #ffffff;
+  /* CTA button text — dark on light-blue button */
+  --lab-cta-text: #060a0c;
 }
 
 /* Dark mode lab overrides */
 html.dark {
-  --lab-bg:          #060a12;
-  --lab-surface:     #0c1420;
-  --lab-elevated:    #121e30;
+  --lab-bg:          #071a30;
+  --lab-surface:     #0d2240;
+  --lab-elevated:    #122d52;
 
   --lab-green:       #5a9df9;
   --lab-green-cta:   #60a5fa;
@@ -407,18 +500,15 @@ html.dark {
   color: var(--lab-text-primary);
 }
 
-/* HUD readout chip — light bg in light mode, dark in dark mode */
+/* HUD readout chip — always dark (lab section is always dark) */
 .lab-hud-chip {
   font-family: var(--font-jetbrains-mono);
-  background: rgba(255,255,255,0.90);
+  background: rgba(6,10,18,0.88);
   border: 1px solid var(--lab-border-accent);
   border-radius: 10px;
   padding: 12px 16px;
   backdrop-filter: blur(12px);
   min-width: 110px;
-}
-html.dark .lab-hud-chip {
-  background: rgba(6,10,18,0.88);
 }
 
 /* Lab keyframes */
@@ -603,9 +693,83 @@ html.dark .lab-hud-chip {
    on hover. Pairs with the Tailwind hover:-translate-y-0.5 in PaddleCard
    to signal interactivity at a glance. */
 .paddle-card {
-  transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+  transition: box-shadow 0.2s cubic-bezier(0.6,0,0.4,1), transform 0.2s cubic-bezier(0.6,0,0.4,1);
 }
 .paddle-card:hover {
-  border-color: rgba(90,157,249, 0.35);
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.18);
+  box-shadow:
+    0 2px 8px rgba(0,0,0,0.3),
+    0 8px 32px rgba(0,0,0,0.4);
+}
+
+/* HomeCompare dropdown — solid on mobile so content below doesn't bleed through */
+.compare-dropdown-menu {
+  background: #0c1525 !important;
+}
+@media (min-width: 640px) {
+  .compare-dropdown-menu {
+    background: var(--flip-bg-card) !important;
+  }
+}
+
+/* ── Premium motion system ───────────────────────────────────────────────── */
+
+/* Shimmer sweep — used on buy buttons and CTAs */
+@keyframes shimmer-sweep {
+  0%   { transform: translateX(-100%) skewX(-8deg); }
+  100% { transform: translateX(260%) skewX(-8deg); }
+}
+
+/* PLAYBOOK badge ambient glow */
+@keyframes playbook-pulse {
+  0%, 100% { box-shadow: 0 0 6px 2px rgba(255,248,0,0.20); }
+  50%       { box-shadow: 0 0 16px 6px rgba(255,248,0,0.55); }
+}
+
+/* Floating badge entrance */
+@keyframes badge-float-in {
+  from { opacity: 0; transform: translateY(-6px) rotate(-4deg); }
+  to   { opacity: 1; transform: translateY(0)   rotate(-4deg); }
+}
+
+.btn-shimmer {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+.btn-shimmer::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, transparent 20%, rgba(255,255,255,0.22) 50%, transparent 80%);
+  transform: translateX(-100%) skewX(-8deg);
+  pointer-events: none;
+}
+.btn-shimmer:hover::after {
+  animation: shimmer-sweep 0.55s ease forwards;
+}
+
+/* PLAYBOOK badge — subtle accent pulse */
+.playbook-badge {
+  animation: none;
+}
+
+/* Dark-first card system */
+.card-premium {
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: clamp(12px, 1.578vw, 20px);
+  overflow: hidden;
+  background: #111111;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.3), 0 4px 20px rgba(0,0,0,0.2);
+  transition: box-shadow 0.2s cubic-bezier(0.6,0,0.4,1), transform 0.2s cubic-bezier(0.6,0,0.4,1);
+}
+.card-premium:hover {
+  border-color: rgba(255,255,255,0.14);
+  box-shadow: 0 4px 16px rgba(0,0,0,0.5), 0 8px 32px rgba(0,0,0,0.4);
+  transform: translateY(-2px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card-premium { transition: none; transform: none !important; }
+  .playbook-badge { animation: none; }
+  .btn-shimmer:hover::after { animation: none; }
 }

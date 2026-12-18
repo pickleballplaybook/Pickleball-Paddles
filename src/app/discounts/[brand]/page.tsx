@@ -163,13 +163,18 @@ export default function BrandDiscountPage({ params }: Props) {
         name: `${p.brand} ${p.name}`,
         url: `${siteConfig.siteUrl}/paddles/${p.slug}`,
         image: p.image ? `${siteConfig.siteUrl}${p.image}` : undefined,
-        offers: {
-          "@type": "Offer",
-          priceCurrency: "USD",
-          price: p.price ? parseFloat(p.price.replace(/[^0-9.]/g, "")).toFixed(2) : undefined,
-          availability: "https://schema.org/InStock",
-          url: p.discountLink,
-        },
+        ...(() => {
+          const n = p.price ? parseFloat(p.price.replace(/[^0-9.]/g, "")) : NaN;
+          return !isNaN(n) && n > 0 ? {
+            offers: {
+              "@type": "Offer",
+              priceCurrency: "USD",
+              price: n,
+              availability: "https://schema.org/InStock",
+              url: p.discountLink,
+            },
+          } : {};
+        })(),
       },
     })),
   };

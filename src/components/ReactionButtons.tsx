@@ -58,45 +58,74 @@ export default function ReactionButtons({ paddleId }: { paddleId: string }) {
 
   const isUp   = reaction === "heart";
   const isDown = reaction === "dislike";
+  const [flickered, setFlickered] = useState(false);
+
+  // Flicker the buttons once on first mount to draw attention
+  useEffect(() => {
+    const t = setTimeout(() => setFlickered(true), 600);
+    const t2 = setTimeout(() => setFlickered(false), 1800);
+    return () => { clearTimeout(t); clearTimeout(t2); };
+  }, []);
 
   return (
-    <div
-      className="inline-flex items-stretch rounded-full overflow-hidden text-sm font-bold tabular-nums"
-      style={{
-        border: "1px solid rgba(10, 100, 188,0.32)",
-        background: "rgba(10, 100, 188,0.19)",
-        boxShadow: "inset 0 1px 0 rgba(255,255,255,0.03)",
-      }}
-    >
-      <button
-        onClick={() => toggle("heart")}
-        aria-label={`Thumbs up. ${upCount} ${upCount === 1 ? "vote" : "votes"}.`}
-        aria-pressed={isUp}
-        className="inline-flex items-center gap-2 px-4 py-2.5 transition-colors active:scale-[0.97]"
+    <>
+      <style>{`
+        @keyframes thumb-flicker {
+          0%   { opacity: 1;    transform: scale(1); }
+          20%  { opacity: 0.35; transform: scale(0.88); }
+          50%  { opacity: 1;    transform: scale(1.18); }
+          75%  { opacity: 0.55; transform: scale(0.95); }
+          100% { opacity: 1;    transform: scale(1); }
+        }
+        .thumb-flicker { animation: thumb-flicker 0.55s ease-in-out forwards; }
+      `}</style>
+      <div
+        className="inline-flex items-stretch rounded-full overflow-hidden text-sm font-bold tabular-nums"
         style={{
-          color: isUp ? "#0a64bc" : "var(--flip-text-muted)",
-          background: isUp ? "rgba(10, 100, 188,0.30)" : "transparent",
+          border: "1px solid rgba(10, 100, 188,0.32)",
+          background: "rgba(10, 100, 188,0.19)",
+          boxShadow: "inset 0 1px 0 rgba(255,255,255,0.03)",
         }}
       >
-        <ThumbsUp className="w-4 h-4" strokeWidth={2} fill={isUp ? "currentColor" : "none"} />
-        <span>{upCount}</span>
-      </button>
+        <button
+          onClick={() => toggle("heart")}
+          aria-label={`Thumbs up. ${upCount} ${upCount === 1 ? "vote" : "votes"}.`}
+          aria-pressed={isUp}
+          className="inline-flex items-center gap-2 px-4 py-2.5 transition-colors active:scale-[0.97]"
+          style={{
+            color: isUp ? "#0a64bc" : "var(--flip-text-muted)",
+            background: isUp ? "rgba(10, 100, 188,0.30)" : "transparent",
+          }}
+        >
+          <ThumbsUp
+            className={`w-4 h-4 ${flickered && !isUp && !isDown ? "thumb-flicker" : ""}`}
+            strokeWidth={2}
+            fill={isUp ? "currentColor" : "none"}
+          />
+          <span>{upCount}</span>
+        </button>
 
-      <span aria-hidden style={{ width: 1, background: "rgba(10, 100, 188,0.32)" }} />
+        <span aria-hidden style={{ width: 1, background: "rgba(10, 100, 188,0.32)" }} />
 
-      <button
-        onClick={() => toggle("dislike")}
-        aria-label={`Thumbs down. ${downCount} ${downCount === 1 ? "vote" : "votes"}.`}
-        aria-pressed={isDown}
-        className="inline-flex items-center gap-2 px-4 py-2.5 transition-colors active:scale-[0.97]"
-        style={{
-          color: isDown ? "#fb7185" : "var(--flip-text-muted)",
-          background: isDown ? "rgba(251,113,133,0.12)" : "transparent",
-        }}
-      >
-        <ThumbsDown className="w-4 h-4" strokeWidth={2} fill={isDown ? "currentColor" : "none"} />
-        <span>{downCount}</span>
-      </button>
-    </div>
+        <button
+          onClick={() => toggle("dislike")}
+          aria-label={`Thumbs down. ${downCount} ${downCount === 1 ? "vote" : "votes"}.`}
+          aria-pressed={isDown}
+          className="inline-flex items-center gap-2 px-4 py-2.5 transition-colors active:scale-[0.97]"
+          style={{
+            color: isDown ? "#fb7185" : "var(--flip-text-muted)",
+            background: isDown ? "rgba(251,113,133,0.12)" : "transparent",
+          }}
+        >
+          <ThumbsDown
+            className={`w-4 h-4 ${flickered && !isUp && !isDown ? "thumb-flicker" : ""}`}
+            style={{ animationDelay: flickered ? "150ms" : undefined }}
+            strokeWidth={2}
+            fill={isDown ? "currentColor" : "none"}
+          />
+          <span>{downCount}</span>
+        </button>
+      </div>
+    </>
   );
 }

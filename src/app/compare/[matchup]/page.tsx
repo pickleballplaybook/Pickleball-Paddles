@@ -50,6 +50,29 @@ function winnerByHigher(label: string, aVal: number, bVal: number, unit = ""): W
   return { which, reason: `Higher ${label} (${aVal}${unit} vs ${bVal}${unit}, +${diff})` };
 }
 
+function powerWinner(a: Paddle, b: Paddle): Winner | null {
+  // 1. On-court power ratings are ground truth
+  const ar = a.ratings?.power, br = b.ratings?.power;
+  if (ar && br && ar !== br) {
+    const [win, lose, which] = ar > br ? [a, b, "a" as const] : [b, a, "b" as const];
+    return { which, reason: `Higher on-court power rating (${win.ratings!.power}/10 vs ${lose.ratings!.power}/10)` };
+  }
+  // 2. Play style indicates design intent
+  const styleScore = (p: Paddle) => p.playStyle === "power" ? 2 : p.playStyle === "all-court" ? 1 : 0;
+  const as = styleScore(a), bs = styleScore(b);
+  if (as !== bs) {
+    const [win, lose, which] = as > bs ? [a, b, "a" as const] : [b, a, "b" as const];
+    return { which, reason: `Built as a ${win.playStyle ?? "power"} paddle vs ${lose.playStyle ?? "control"} — different output goals` };
+  }
+  // 3. Balance point: more head-heavy = more power at contact
+  if (a.balancePoint && b.balancePoint && Math.abs(a.balancePoint - b.balancePoint) >= 0.5) {
+    const [win, lose, which] = a.balancePoint > b.balancePoint ? [a, b, "a" as const] : [b, a, "b" as const];
+    return { which, reason: `More head-heavy (${win.balancePoint}cm vs ${lose.balancePoint}cm) — more mass behind contact` };
+  }
+  // 4. Swing weight fallback
+  return winnerByHigher("Swing Weight (power)", a.swingWeight, b.swingWeight);
+}
+
 function winnerByLower(label: string, aVal: number, bVal: number, unit = ""): Winner | null {
   if (!aVal && !bVal) return null;
   if (aVal === bVal) return { which: "tie", reason: `Equal ${label} (${aVal}${unit})` };
@@ -59,50 +82,55 @@ function winnerByLower(label: string, aVal: number, bVal: number, unit = ""): Wi
 
 // ── Content generation ────────────────────────────────────────────────────────
 
-function generateIntro(a: Paddle, b: Paddle, aEff: number, bEff: number): string {
-  const sentences: string[] = [];
+function generateIntro(a: Paddle, b: Paddle, aEff: number, bEff: number): string[] {
+  const paragraphs: string[] = [];
   const swDiff = Math.abs(a.swingWeight - b.swingWeight);
   const [highSW, lowSW] = a.swingWeight >= b.swingWeight ? [a, b] : [b, a];
 
+  // Paragraph 1: swing weight framing + shape
+  let p1: string;
   if (swDiff >= 3) {
-    sentences.push(
-      `The ${highSW.brand} ${highSW.name} carries a clear SW advantage — ${highSW.swingWeight} versus ${lowSW.swingWeight} on the ${lowSW.brand} ${lowSW.name} — a ${swDiff.toFixed(2)}-point gap that means noticeably heavier drives and more power from the ${highSW.name}.`
-    );
+    p1 = `The ${highSW.brand} ${highSW.name} carries a clear swing-weight advantage — ${highSW.swingWeight} versus ${lowSW.swingWeight} on the ${lowSW.brand} ${lowSW.name}, a ${swDiff.toFixed(2)}-point gap that adds measurable power and momentum at contact. Players who rely on drives, resets, or generating pace from the transition zone will feel that difference immediately.`;
   } else if (swDiff >= 0.5) {
-    sentences.push(
-      `The ${a.brand} ${a.name} (SW ${a.swingWeight}) and ${b.brand} ${b.name} (SW ${b.swingWeight}) sit ${swDiff.toFixed(2)} swing-weight points apart — close enough that shape, feel, and price become the real differentiators.`
-    );
+    p1 = `The ${a.brand} ${a.name} (SW ${a.swingWeight}) and ${b.brand} ${b.name} (SW ${b.swingWeight}) are ${swDiff.toFixed(2)} swing-weight points apart — close enough that surface texture, shape, build quality, and price become the real differentiators rather than raw swing numbers.`;
   } else {
-    sentences.push(
-      `The ${a.brand} ${a.name} and ${b.brand} ${b.name} are nearly identical in swing weight (${a.swingWeight} vs ${b.swingWeight}), making build quality, surface feel, and brand preference the deciding factors.`
-    );
+    p1 = `The ${a.brand} ${a.name} and ${b.brand} ${b.name} are virtually identical in swing weight (${a.swingWeight} vs ${b.swingWeight}). At this level of parity, the decision comes down to surface feel, paddle shape, brand ecosystem, and which one fits your hand better.`;
   }
+
+  if (a.shape !== b.shape) {
+    p1 += ` Shape adds another layer to the matchup: the ${a.name} is ${a.shape.toLowerCase()}, while the ${b.name} is ${b.shape.toLowerCase()} — a difference that affects reach, sweet-spot position, and how each plays at the kitchen line.`;
+  }
+  paragraphs.push(p1);
+
+  // Paragraph 2: forgiveness, play style, price (only if meaningful differences exist)
+  const details: string[] = [];
 
   if (a.twistWeight && b.twistWeight) {
     const twDiff = Math.abs(a.twistWeight - b.twistWeight);
     if (twDiff >= 0.3) {
       const [highTW, lowTW] = a.twistWeight >= b.twistWeight ? [a, b] : [b, a];
-      sentences.push(
-        `The ${highTW.brand} ${highTW.name} also has the wider sweet spot — TW ${highTW.twistWeight} versus ${lowTW.twistWeight} — meaning more forgiveness on off-center hits.`
-      );
+      details.push(`The ${highTW.brand} ${highTW.name} has the larger sweet spot — TW ${highTW.twistWeight} versus ${lowTW.twistWeight} on the ${lowTW.name}. For players who dink and reset more than they drive, that extra twist weight reduces the penalty for off-center contact.`);
     }
   }
 
-  if (a.shape !== b.shape) {
-    sentences.push(
-      `Shape adds another dimension: the ${a.name} is ${a.shape.toLowerCase()}, the ${b.name} is ${b.shape.toLowerCase()}, which changes reach, kitchen feel, and sweet-spot position.`
-    );
+  if (a.playStyle && b.playStyle && a.playStyle !== b.playStyle) {
+    const styleLabel = (s: string) =>
+      s === "power" ? "power and pace" : s === "control" ? "the soft game and kitchen control" : "versatility across all zones";
+    details.push(`Play intent also differs: the ${a.name} is built for ${styleLabel(a.playStyle)}, while the ${b.name} leans toward ${styleLabel(b.playStyle)} — meaning the right pick partly depends on how you want to win points.`);
   }
 
   if (aEff !== Infinity && bEff !== Infinity && Math.abs(aEff - bEff) > 10) {
     const cheap = aEff <= bEff ? a : b;
+    const expensive = aEff <= bEff ? b : a;
     const diff = Math.abs(aEff - bEff).toFixed(0);
-    sentences.push(
-      `On price, the ${cheap.brand} ${cheap.name} is $${diff} less expensive after the PLAYBOOK discount.`
-    );
+    details.push(`The ${cheap.brand} ${cheap.name} is $${diff} less expensive than the ${expensive.brand} ${expensive.name} after the PLAYBOOK discount code — a meaningful difference if budget is part of the decision.`);
   }
 
-  return sentences.join(" ");
+  if (details.length > 0) {
+    paragraphs.push(details.join(" "));
+  }
+
+  return paragraphs;
 }
 
 interface FAQ { q: string; a: string }
@@ -206,7 +234,7 @@ export default function CompareMatchupPage({ params }: Props) {
 
   // Programmatic verdicts on each comparable attribute.
   const verdicts: Array<{ label: string; result: Winner } > = [];
-  const swPower = winnerByHigher("Swing Weight (power)", a.swingWeight, b.swingWeight);
+  const swPower = powerWinner(a, b);
   if (swPower) verdicts.push({ label: "Power", result: swPower });
   const swSpeed = winnerByLower("Swing Weight (hand speed)", a.swingWeight, b.swingWeight);
   if (swSpeed) verdicts.push({ label: "Hand Speed", result: swSpeed });
@@ -252,7 +280,7 @@ export default function CompareMatchupPage({ params }: Props) {
     "@context": "https://schema.org",
     "@type": "Article",
     "headline": `${a.brand} ${a.name} vs ${b.brand} ${b.name}: Pickleball Paddle Comparison`,
-    "datePublished": "2026-06-01",
+    "datePublished": new Date(Math.max(new Date(a.addedAt).getTime(), new Date(b.addedAt).getTime())).toISOString().slice(0, 10),
     "dateModified": new Date().toISOString().slice(0, 10),
     "author": { "@type": "Person", "name": "Austin Hardy", "url": siteConfig.siteUrl },
     "publisher": {
@@ -300,9 +328,13 @@ export default function CompareMatchupPage({ params }: Props) {
             <h1 className="text-3xl md:text-5xl font-extrabold tracking-tight mb-4" style={{ color: "var(--text-primary)" }}>
               {a.brand} {a.name} vs {b.brand} {b.name}
             </h1>
-            <p className="text-lg leading-relaxed" style={{ color: "var(--text-muted)" }}>
-              {generateIntro(a, b, aEff, bEff)}
-            </p>
+            <div className="flex flex-col gap-4">
+              {generateIntro(a, b, aEff, bEff).map((para, i) => (
+                <p key={i} className="text-lg leading-relaxed" style={{ color: "var(--text-muted)" }}>
+                  {para}
+                </p>
+              ))}
+            </div>
           </div>
 
           {/* Hero cards — paddle vs paddle */}

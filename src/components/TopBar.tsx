@@ -27,44 +27,29 @@ export default function TopBar() {
       <div
         className="relative overflow-hidden"
         style={{
-          background: "linear-gradient(90deg, #060d18 0%, #0d2240 50%, #060d18 100%)",
-          borderBottom: "1px solid rgba(10, 100, 188,0.30)",
+          background: "#171717",
+          borderBottom: "1px solid rgba(255,255,255,0.08)",
         }}
       >
-        {/* Sweeping teal shimmer */}
-        <div
-          className="banner-shimmer absolute inset-y-0 pointer-events-none"
-          style={{
-            width: "50%",
-            background: "linear-gradient(90deg, transparent, rgba(10, 100, 188,0.25), transparent)",
-          }}
-        />
-
         <div
           className="relative mx-auto text-center"
-          style={{ maxWidth: "900px", padding: "7px 48px 7px" }}
+          style={{ maxWidth: "900px", padding: "11px 48px" }}
         >
-          {/* Line 1 */}
           <p
-            className="md:text-[15px] text-[13px]"
-            style={{ margin: 0, fontWeight: 400, lineHeight: 1.3, color: "rgba(255,255,255,0.85)" }}
+            className="md:text-[13px] text-[12px]"
+            style={{ margin: 0, fontWeight: 500, lineHeight: 1.3, color: "rgba(255,255,255,0.80)" }}
           >
-            The most effective app for leveling up your pickleball game.
-          </p>
-
-          {/* CTA */}
-          <div style={{ marginTop: "7px" }}>
+            The most effective app for leveling up your pickleball game.{" "}
             <a
               href="https://pbdrills.com"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1 md:text-[13px] text-[12px]"
-              style={{ fontWeight: 600, color: "#60a5fa", letterSpacing: "0.01em" }}
+              className="inline-flex items-center gap-0.5"
+              style={{ fontWeight: 700, color: "#ffdddf", textDecoration: "underline", textUnderlineOffset: "2px" }}
             >
-              Try the app
-              <span aria-hidden style={{ fontSize: "0.85em" }}>→</span>
+              Try the app →
             </a>
-          </div>
+          </p>
         </div>
 
         {/* Dismiss */}

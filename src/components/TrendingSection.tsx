@@ -160,7 +160,7 @@ export default function TrendingSection({ paddles }: { paddles: Paddle[] }) {
   const hasViews = Object.values(viewCounts).some((v) => v > 0);
 
   // Primary sort: recency-weighted views this window (already decayed by age
-  // in /api/views/weighted so recent views count more). Hearts break ties.
+  // in /api/views/weighted so recent views count more). Hearts, then ratings, break ties.
   const trendingScored = allTrending
     .map((t) => ({
       ...t,
@@ -170,6 +170,10 @@ export default function TrendingSection({ paddles }: { paddles: Paddle[] }) {
       engagement: engagementScore(
         t.weightedScore < 0 ? 0 : t.weightedScore,
         viewCounts[t.paddle.slug] ?? 0,
+        {
+          avgRating: ratingCounts[t.paddle.id]?.average ?? 0,
+          ratingCount: ratingCounts[t.paddle.id]?.count ?? 0,
+        },
       ),
     }))
     .sort((a, b) => b.views - a.views || b.engagement - a.engagement)

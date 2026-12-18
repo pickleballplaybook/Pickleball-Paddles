@@ -1,11 +1,10 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, Space_Grotesk, JetBrains_Mono } from "next/font/google";
+import { Inter, Space_Grotesk, JetBrains_Mono, Figtree } from "next/font/google";
 import { headers } from "next/headers";
 import "./globals.css";
 import Navigation from "@/components/Navigation";
 import TopBar from "@/components/TopBar";
 import Footer from "@/components/Footer";
-import StickyNewsletterBar from "@/components/StickyNewsletterBar";
 import ThemeProvider from "@/components/ThemeProvider";
 import { siteConfig } from "@/config/site";
 
@@ -13,6 +12,7 @@ const inter = Inter({
   subsets: ["latin"],
   variable: "--font-inter",
   display: "swap",
+  preload: false,
   weight: ["300", "400", "500", "600", "700", "800"],
 });
 
@@ -20,6 +20,7 @@ const spaceGrotesk = Space_Grotesk({
   subsets: ["latin"],
   variable: "--font-space-grotesk",
   display: "swap",
+  preload: false,
   weight: ["300", "400", "500", "600", "700"],
 });
 
@@ -27,7 +28,16 @@ const jetbrainsMono = JetBrains_Mono({
   subsets: ["latin"],
   variable: "--font-jetbrains-mono",
   display: "swap",
+  preload: false,
   weight: ["400", "500", "600", "700"],
+});
+
+const figtree = Figtree({
+  subsets: ["latin"],
+  variable: "--font-figtree",
+  display: "swap",
+  preload: false,
+  weight: ["300", "400", "500", "600", "700", "800", "900"],
 });
 
 export const viewport: Viewport = {
@@ -35,7 +45,7 @@ export const viewport: Viewport = {
   initialScale: 1,
   maximumScale: 1,
   viewportFit: "cover",
-  themeColor: "#000000",
+  themeColor: "#ffffff",
 };
 
 export const metadata: Metadata = {
@@ -64,9 +74,9 @@ export const metadata: Metadata = {
       { url: "/favicon.ico", sizes: "any" },
       { url: "/favicon-32x32.png", type: "image/png", sizes: "32x32" },
       { url: "/favicon-192.png", type: "image/png", sizes: "192x192" },
-      { url: "/og-logo.png", type: "image/png", sizes: "512x512" },
+      { url: "/favicon-512.png", type: "image/png", sizes: "512x512" },
     ],
-    apple: { url: "/favicon-192.png", sizes: "192x192", type: "image/png" },
+    apple: { url: "/favicon-512.png", sizes: "512x512", type: "image/png" },
     shortcut: "/favicon.ico",
   },
   openGraph: {
@@ -100,7 +110,7 @@ export default function RootLayout({
   const isMembers = pathname.startsWith("/members");
 
   return (
-    <html lang="en" className={`${inter.variable} ${spaceGrotesk.variable} ${jetbrainsMono.variable}`}>
+    <html lang="en" className={`${inter.variable} ${spaceGrotesk.variable} ${jetbrainsMono.variable} ${figtree.variable}`}>
       <head>
         {/* Google AdSense — loader script + site-ownership verification
             for pub-1759885338421837. Once AdSense verifies + approves
@@ -143,10 +153,10 @@ export default function RootLayout({
             },
           }) }}
         />
-        <script dangerouslySetInnerHTML={{ __html: `(function(){try{var s=localStorage.getItem('ppb_theme');if(s==='dark'||(!s&&window.matchMedia('(prefers-color-scheme:dark)').matches)){document.documentElement.classList.add('dark');}}catch(e){}})();` }} />
+        <script dangerouslySetInnerHTML={{ __html: `document.documentElement.classList.add('dark');` }} />
         <meta name="apple-mobile-web-app-capable" content="yes" />
         <meta name="apple-mobile-web-app-status-bar-style" content="black" />
-        <meta name="theme-color" content="#000000" />
+        <meta name="theme-color" content="#0a0a0a" />
       </head>
       <body className="font-sans antialiased">
         <ThemeProvider>
@@ -154,7 +164,7 @@ export default function RootLayout({
             <>
               <div
                 className="fixed inset-x-0 top-0 pointer-events-none"
-                style={{ height: "env(safe-area-inset-top, 0px)", background: "#000", zIndex: 200 }}
+                style={{ height: "env(safe-area-inset-top, 0px)", background: "#171717", zIndex: 200 }}
               />
               <div
                 className="fixed inset-x-0 top-0 z-50"
@@ -167,7 +177,6 @@ export default function RootLayout({
           )}
           <main>{children}</main>
           {!isAdmin && !isStandalone && !isMembers && <Footer />}
-          {!isAdmin && !isStandalone && !isMembers && <StickyNewsletterBar />}
         </ThemeProvider>
       </body>
     </html>

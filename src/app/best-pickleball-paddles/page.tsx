@@ -48,7 +48,7 @@ const PICKS: Pick[] = [
     ],
     category: "Best Overall",
     anchor: "best-overall",
-    accent: "#f59e0b",
+    accent: "#fff800",
     why: "The Honolulu Crystal Blue Endurance Surface series is the complete package. The J2CR Hybrid leads the line with a SW of 109.61, TW of 6.57, and an Endurance Surface face that maintains its spin generation long after other paddles degrade. Three shapes cover every preference. At $195 with 10–15% off using PLAYBOOK, the series offers genuine quality at an honest price. This is what a best-overall paddle looks like in 2026.",
     runnerUps: [],
   },
@@ -389,15 +389,15 @@ export default function BestPaddlesPage() {
               { href: "/best-pickleball-paddles/for-intermediate", label: "For Intermediate →", color: "#5a9df9" },
               { href: "/best-pickleball-paddles/for-tennis-players", label: "For Tennis Players →", color: "#ef4444" },
               { href: "/best-pickleball-paddles/for-women", label: "For Women →", color: "#f472b6" },
-              { href: "/best-pickleball-paddles/for-elbow-pain", label: "For Elbow Pain →", color: "#f59e0b" },
+              { href: "/best-pickleball-paddles/for-elbow-pain", label: "For Elbow Pain →", color: "#fff800" },
               { href: "/best-pickleball-paddles/widebody", label: "Widebody →", color: "#22d3ee" },
               { href: "/best-pickleball-paddles/elongated", label: "Elongated →", color: "#ef4444" },
               { href: "/best-pickleball-paddles/hybrid", label: "Hybrid →", color: "#a78bfa" },
               { href: "/best-pickleball-paddles/16mm", label: "16mm →", color: "#10b981" },
               { href: "/best-pickleball-paddles/14mm", label: "14mm →", color: "#f97316" },
-              { href: "/best-pickleball-paddles/13mm", label: "13mm →", color: "#dc2626" },
-              { href: "/best-pickleball-paddles/under-150", label: "Under $150 →", color: "#facc15" },
-              { href: "/best-pickleball-paddles/all-court", label: "All-Court →", color: "#fbbf24" },
+              { href: "/best-pickleball-paddles/13mm", label: "13mm →", color: "#fff800" },
+              { href: "/best-pickleball-paddles/under-150", label: "Under $150 →", color: "#fff800" },
+              { href: "/best-pickleball-paddles/all-court", label: "All-Court →", color: "#fff800" },
             ].map((c) => (
               <Link
                 key={c.href}

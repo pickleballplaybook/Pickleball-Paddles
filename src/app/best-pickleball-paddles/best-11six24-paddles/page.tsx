@@ -15,7 +15,7 @@ const CONFIG: AudienceConfig = {
   intro:
     "11SIX24 is one of the most respected independent pickleball brands among competitive players. Their Jelly Bean and Power series offer a deliberately wide spec range — from the widebody Pegasus Power 2 (SW 110, TW 7.01) to the power-oriented Ultre JB2 hybrid (SW 118.98, TW 6.60). The JB2 lineup is their value tier at $169.99; the Power 2 lineup adds premium construction at $209.99. HexGrit surface runs through both. These are the five 11SIX24 paddles worth buying in 2026.",
   trustSignals: ["HexGrit Spin Surface", "Lab-Measured Specs", "Independent Competitive Brand", "Discount Codes Included"],
-  accent: "#f59e0b",
+  accent: "#fff800",
   picks: [
     {
       slug: "11six24-ultre-jelly-bean-2-hybrid",

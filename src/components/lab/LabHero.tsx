@@ -123,8 +123,8 @@ export default function LabHero({
     <section
       className="lab-section relative w-full overflow-hidden"
       style={{
-        paddingTop: "var(--topbar-h, 112px)",
-        paddingBottom: "clamp(2rem, 4vh, 3rem)",
+        paddingTop: "calc(env(safe-area-inset-top, 0px) + var(--topbar-h, 40px) + 64px + clamp(20px, 3vh, 48px))",
+        paddingBottom: "clamp(0.75rem, 1.5vh, 1.25rem)",
       }}
       aria-label="Paddle Lab hero"
     >
@@ -135,7 +135,7 @@ export default function LabHero({
       <div
         className="absolute bottom-0 inset-x-0 pointer-events-none"
         style={{
-          height: 180,
+          height: 90,
           background: "linear-gradient(to top, var(--lab-bg) 0%, transparent 100%)",
           zIndex: 2,
         }}
@@ -144,49 +144,30 @@ export default function LabHero({
 
       {/* Page content */}
       <div
-        className="container-xl relative z-10 flex flex-col lg:grid lg:grid-cols-[1fr_480px] xl:grid-cols-[1fr_540px] gap-10 xl:gap-16 items-center"
+        className="container-xl relative z-10 flex flex-col lg:grid lg:grid-cols-[1fr_480px] xl:grid-cols-[1fr_540px] gap-8 xl:gap-14 items-start"
         style={{
-          paddingTop: "clamp(1.25rem, 2vh, 2rem)",
-          paddingBottom: "clamp(1.5rem, 3vh, 2.5rem)",
+          paddingTop: 0,
+          paddingBottom: "clamp(0.5rem, 1.5vh, 1.25rem)",
         }}
       >
         {/* ── LEFT: copy ────────────────────────────────────────────── */}
-        <div className="flex flex-col items-center text-center lg:items-start lg:text-left order-2 lg:order-1">
-          {/* Eyebrow */}
-          <div
-            className="lab-eyebrow flex items-center gap-3 mb-6"
-            aria-label={`Playbook Lab — ${totalPaddles} paddles`}
-          >
-            <span
-              style={{
-                display: "inline-block",
-                width: 6,
-                height: 6,
-                borderRadius: "50%",
-                background: "var(--lab-green)",
-                animation: "lab-glow-pulse 2s ease-in-out infinite",
-                flexShrink: 0,
-              }}
-            />
-            PLAYBOOK LAB
-            <span style={{ color: "var(--lab-text-muted)", margin: "0 2px" }}>//</span>
-            {totalPaddles} PADDLES
-          </div>
+        <div className="flex flex-col items-center text-center lg:items-start lg:text-left order-1">
 
           {/* H1 */}
           <h1
             className="lab-headline mb-5"
             style={{
-              fontSize: "clamp(2rem, 3.8vw, 3.4rem)",
+              fontSize: "clamp(1.9rem, 5vw, 4.4rem)",
             }}
           >
-            Know how it plays
+            Find your perfect
             <br />
-            <span style={{ color: "var(--lab-green-cta)" }}>before you buy it.</span>
+            <span style={{ color: "var(--lab-green-cta)" }}>Pickleball paddle.</span>
           </h1>
 
           {/* Subheadline */}
           <p
+            className=""
             style={{
               fontFamily: "var(--font-inter)",
               fontSize: "clamp(0.95rem, 1.6vw, 1.1rem)",
@@ -196,68 +177,93 @@ export default function LabHero({
               marginBottom: "clamp(1rem, 2.5vh, 1.75rem)",
             }}
           >
-            Power, spin, control, pop, and speed — we test every category on court before writing a word. Other reviewers tell you what&apos;s inside the paddle. We tell you how it actually plays.
+            Power, spin, control, pop, speed. We test every category on court before writing a word.{" "}
+            Other reviewers tell you what&apos;s inside the paddle. We tell you how it actually plays.
           </p>
 
           {/* CTAs */}
-          <div className="flex flex-col sm:flex-row gap-3 mb-6 sm:mb-8 w-full sm:w-auto">
+          <div className="flex flex-row sm:flex-row gap-2 sm:gap-3 mb-3 sm:mb-4 w-full sm:w-auto">
             <Link
               href="/paddles"
-              className="inline-flex items-center justify-center gap-2 font-bold rounded-xl px-8 py-4 transition-all duration-200 hover:scale-[1.02] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2"
+              className="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 font-bold rounded-xl px-4 py-3 sm:px-8 sm:py-4 transition-all duration-200 hover:scale-[1.02] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2"
               style={{
-                background: "var(--lab-green-cta)",
-                color: "var(--lab-cta-text)",
-                fontSize: "0.9375rem",
+                background: "#f5e642",
+                color: "#0a0c0d",
+                fontSize: "0.875rem",
                 letterSpacing: "0.02em",
-                boxShadow: "0 0 32px var(--lab-green-glow), 0 4px 16px rgba(0,0,0,0.3)",
-                // focus ring color
+                boxShadow: "0 0 32px rgba(245,230,66,0.35), 0 4px 16px rgba(0,0,0,0.3)",
                 // eslint-disable-next-line @typescript-eslint/no-explicit-any
-                ["--tw-ring-color" as any]: "var(--lab-green)",
+                ["--tw-ring-color" as any]: "#f5e642",
               }}
             >
-              Find My Paddle
-              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden>
+              Find Your Perfect Paddle
+              <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden>
                 <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
               </svg>
             </Link>
             <Link
               href="/best-pickleball-paddles/weekly"
-              className="inline-flex items-center justify-center gap-2 font-semibold rounded-xl px-8 py-4 transition-all duration-200 hover:scale-[1.02] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2"
+              className="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 font-semibold rounded-xl px-4 py-3 sm:px-8 sm:py-4 transition-all duration-200 hover:scale-[1.02] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2"
               style={{
                 background: "var(--lab-green-dim)",
                 color: "var(--lab-text-primary)",
                 border: "1px solid var(--lab-border-accent)",
-                fontSize: "0.9375rem",
+                fontSize: "0.875rem",
                 backdropFilter: "blur(8px)",
                 // eslint-disable-next-line @typescript-eslint/no-explicit-any
                 ["--tw-ring-color" as any]: "var(--lab-green)",
               }}
             >
-              This Week&apos;s Rankings
+              Explore Paddle Rankings
             </Link>
           </div>
 
-          {/* Trust metrics */}
+          {/* Trust metrics — desktop only */}
           <div
-            className="grid grid-cols-2 sm:grid-cols-4 gap-x-6 gap-y-4 w-full"
+            className="hidden sm:grid grid-cols-4 gap-x-3 sm:gap-x-6 gap-y-2 w-full"
             style={{
               borderTop: "1px solid var(--lab-border)",
-              paddingTop: "clamp(1rem, 2vh, 1.5rem)",
+              paddingTop: "clamp(0.75rem, 1.5vh, 1.5rem)",
             }}
           >
-            <TrustMetric value={totalPaddles} label="Paddles Measured" />
-            <TrustMetric value={reviewedCount} label="Video Reviews" />
-            <TrustMetric value={brandCount} label="Affiliate Brands" />
-            <TrustMetric value="PPR" label="Certified Coach" isText />
+            <TrustMetric value={totalPaddles} label="Paddles" />
+            <TrustMetric value={reviewedCount} label="Reviews" />
+            <TrustMetric value={brandCount} label="Brands" />
+            <TrustMetric value="PPR" label="Certified" isText />
+          </div>
+
+          {/* Austin chip — directly below stats */}
+          <div className="hidden sm:flex justify-start mt-3">
+            <div
+              className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full"
+              style={{ background: "rgba(74,222,128,0.07)", border: "1px solid rgba(74,222,128,0.18)" }}
+            >
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/images/Austin-head-shot.png"
+                alt="Austin Hardy"
+                className="w-5 h-5 rounded-full object-cover flex-shrink-0"
+              />
+              <span
+                style={{
+                  fontFamily: "var(--font-jetbrains-mono)",
+                  fontSize: "10px",
+                  letterSpacing: "0.08em",
+                  color: "var(--lab-text-muted)",
+                }}
+              >
+                REVIEWED BY AUSTIN HARDY · PPR CERTIFIED PRO
+              </span>
+            </div>
           </div>
         </div>
 
         {/* ── RIGHT: paddle showcase ─────────────────────────────── */}
         <div
-          className="relative order-1 lg:order-2 w-full flex-shrink-0"
+          className="relative order-2 w-full flex-shrink-0"
           style={{
-            height: "clamp(280px, 50vw, 580px)",
-            maxHeight: "60vh",
+            height: "clamp(320px, 40vw, 460px)",
+            maxHeight: "58vh",
           }}
         >
           <PaddleCanvas featuredPaddle={featuredPaddle} />

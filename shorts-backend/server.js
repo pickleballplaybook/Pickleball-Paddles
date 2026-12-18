@@ -928,7 +928,7 @@ async function analyzeAndCutVideo(jobId, jobDir, videoPath, overlayOpts = { topT
   setJobStatus(jobId, { status: 'analyzing', message: 'AI is finding the best moments…', progress: 55 });
 
   const claudeResponse = await callClaudeWithRetry({
-    model: 'claude-sonnet-4-5',
+    model: 'claude-sonnet-4-6',
     max_tokens: 3000,
     messages: [{
       role: 'user',

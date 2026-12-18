@@ -4,7 +4,9 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 
 const TABS = [
+  { href: "/admin/carousels", label: "Carousels", match: "/admin/carousels" },
   { href: "/admin/shorts", label: "Shorts Generator", match: "/admin/shorts" },
+  { href: "/admin/cal", label: "Cal Series", match: "/admin/cal" },
   { href: "/admin/publish", label: "Publish", match: "/admin/publish" },
   { href: "/admin/scheduled", label: "Scheduled", match: "/admin/scheduled" },
   { href: "/admin/auto-reply", label: "Auto Reply", match: "/admin/auto-reply" },
