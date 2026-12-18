@@ -1695,6 +1695,8 @@ function ComparisonCarouselCard({ carousel, onUpdate, onDelete }: {
   const [editFeelLabelA, setEditFeelLabelA] = useState("");
   const [editFeelLabelB, setEditFeelLabelB] = useState("");
   const [editFeelLabelC, setEditFeelLabelC] = useState("");
+  const [editAccentA, setEditAccentA] = useState(PB_RED);
+  const [editAccentB, setEditAccentB] = useState("#FF6B35");
   const slideRefs = useRef<(HTMLDivElement | null)[]>([]);
   const compFeelGridRef = useRef<HTMLDivElement>(null);
   const activeFeel = useRef<"A" | "B" | "C">("A");
@@ -1756,6 +1758,10 @@ function ComparisonCarouselCard({ carousel, onUpdate, onDelete }: {
       setEditFeelLabelA(currentSlide.feelLabelA);
       setEditFeelLabelB(currentSlide.feelLabelB);
       setEditFeelLabelC(currentSlide.feelLabelC ?? "");
+      const rawA = carousel.paletteA?.accent ?? PB_RED;
+      const rawB = carousel.paletteB?.accent ?? "#FF6B35";
+      setEditAccentA(rawA);
+      setEditAccentB(resolveContrastAccent(rawA, rawB));
     }
     setEditing(true);
   }
@@ -1770,7 +1776,15 @@ function ComparisonCarouselCard({ carousel, onUpdate, onDelete }: {
       if (s.type === "comp-feel") return { ...s, feelXA: editFeelXA, feelYA: editFeelYA, feelXB: editFeelXB, feelYB: editFeelYB, ...(s.feelXC != null ? { feelXC: editFeelXC, feelYC: editFeelYC } : {}), feelLabelA: editFeelLabelA, feelLabelB: editFeelLabelB, ...(s.feelLabelC != null ? { feelLabelC: editFeelLabelC } : {}) };
       return s;
     });
-    onUpdate({ ...carousel, slides });
+    const isFeelEdit = currentSlide?.type === "comp-feel";
+    onUpdate({
+      ...carousel,
+      slides,
+      ...(isFeelEdit ? {
+        paletteA: { ...(carousel.paletteA ?? { bg: "#1A52E8" }), accent: editAccentA },
+        paletteB: { ...(carousel.paletteB ?? { bg: "#1a1a2e" }), accent: editAccentB },
+      } : {}),
+    });
     setEditing(false);
   }
 
@@ -1984,11 +1998,24 @@ function ComparisonCarouselCard({ carousel, onUpdate, onDelete }: {
           )}
           {editing && currentSlide?.type === "comp-feel" && (() => {
             const hasC = currentSlide.feelXC != null;
-            const accentA = carousel.paletteA?.accent ?? PB_RED;
-            const accentB = resolveContrastAccent(accentA, carousel.paletteB?.accent ?? "#FF6B35");
+            const accentA = editAccentA;
+            const accentB = editAccentB;
             const accentC = carousel.paletteC?.accent ?? "#818cf8";
             return (
               <div className="w-full flex flex-col gap-2 px-1">
+                {/* Dot color pickers */}
+                <div className="flex gap-3 items-center">
+                  <div className="flex items-center gap-1.5">
+                    <label className="text-[9px] font-bold uppercase tracking-widest" style={{ color: "rgba(255,255,255,0.4)" }}>A Color</label>
+                    <input type="color" value={editAccentA} onChange={e => setEditAccentA(e.target.value)}
+                      style={{ width: 28, height: 22, padding: 1, borderRadius: 4, border: "1px solid rgba(255,255,255,0.2)", background: "transparent", cursor: "pointer" }} />
+                  </div>
+                  <div className="flex items-center gap-1.5">
+                    <label className="text-[9px] font-bold uppercase tracking-widest" style={{ color: "rgba(255,255,255,0.4)" }}>B Color</label>
+                    <input type="color" value={editAccentB} onChange={e => setEditAccentB(e.target.value)}
+                      style={{ width: 28, height: 22, padding: 1, borderRadius: 4, border: "1px solid rgba(255,255,255,0.2)", background: "transparent", cursor: "pointer" }} />
+                  </div>
+                </div>
                 <p className="text-[9px] font-bold uppercase tracking-widest" style={{ color: "rgba(255,255,255,0.3)" }}>
                   Click the dot you want to move, then drag it
                 </p>
