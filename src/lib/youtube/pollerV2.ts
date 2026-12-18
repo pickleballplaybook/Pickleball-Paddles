@@ -1,6 +1,6 @@
 import { getSupabaseAdmin } from "@/lib/supabaseAdmin";
 import { getValidAccessToken, type YoutubeConnection } from "./tokenRefresh";
-import { findMatchingCampaign } from "@/lib/autoReply/matcher";
+import { findMatchingCampaign, renderTemplate } from "@/lib/autoReply/matcher";
 
 const YT_API = "https://www.googleapis.com/youtube/v3";
 const VIDEOS_PER_POLL = 30;
@@ -224,6 +224,9 @@ async function processComment(
   let replyStatus = "sent";
   let replyError: string | null = null;
   try {
+    const replyText = renderTemplate(match.campaign.reply_text, {
+      name: comment.authorDisplayName || "",
+    });
     const replyRes = await fetch(`${YT_API}/comments?part=snippet`, {
       method: "POST",
       headers: {
@@ -233,7 +236,7 @@ async function processComment(
       body: JSON.stringify({
         snippet: {
           parentId: comment.id,
-          textOriginal: match.campaign.reply_text,
+          textOriginal: replyText,
         },
       }),
     });

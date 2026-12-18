@@ -5,6 +5,8 @@
     { "path": "/api/cron/stripe-mirror-sync", "schedule": "0 8 * * *" },
     { "path": "/api/cron/sync-substack", "schedule": "0 */6 * * *" },
     { "path": "/api/cron/weekly-sessions", "schedule": "0 14 * * 6" },
-    { "path": "/api/cron/weekly-sessions", "schedule": "0 9 * * 0" }
+    { "path": "/api/cron/weekly-sessions", "schedule": "0 9 * * 0" },
+    { "path": "/api/cron/yt-refresh-videos", "schedule": "0 4 * * *" },
+    { "path": "/api/cron/yt-poll-v2", "schedule": "*/2 * * * *" }
   ]
 }

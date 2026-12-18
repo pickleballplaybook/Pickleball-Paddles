@@ -4,6 +4,7 @@ import { pollChannel } from "@/lib/youtube/pollerV2";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
+export const maxDuration = 60;
 
 export async function GET(req: NextRequest) {
   const querySecret = new URL(req.url).searchParams.get("secret");

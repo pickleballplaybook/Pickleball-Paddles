@@ -77,6 +77,8 @@ export default function AutoReplyLogsPage() {
   const [loopbackResult, setLoopbackResult] = useState<any>(null);
   const [checkingStatus, setCheckingStatus] = useState(false);
   const [subStatus, setSubStatus] = useState<any>(null);
+  const [ytPolling, setYtPolling] = useState(false);
+  const [ytPollResult, setYtPollResult] = useState<any>(null);
   const [testOpen, setTestOpen] = useState(false);
   const [testPlatform, setTestPlatform] = useState<"instagram" | "facebook">("instagram");
   const [testText, setTestText] = useState("");
@@ -147,6 +149,21 @@ export default function AutoReplyLogsPage() {
       setSubStatus({ error: e.message });
     } finally {
       setCheckingStatus(false);
+    }
+  };
+
+  const runYtPoll = async () => {
+    setYtPolling(true);
+    setYtPollResult(null);
+    try {
+      const res = await fetch("/api/admin/auto-reply/yt-poll-now", { method: "POST" });
+      const data = await res.json();
+      setYtPollResult(data);
+      if (!data.error) await load();
+    } catch (e: any) {
+      setYtPollResult({ error: e.message });
+    } finally {
+      setYtPolling(false);
     }
   };
 
@@ -413,6 +430,53 @@ export default function AutoReplyLogsPage() {
               </div>
             </div>
           )}
+        </div>
+
+        {/* YouTube poll panel */}
+        <div className="rounded-2xl border border-gray-800 bg-gray-900 p-5">
+          <div className="flex items-start justify-between gap-4">
+            <div>
+              <div className="flex items-center gap-2 mb-1">
+                <span className="text-red-500 text-sm font-bold">▶</span>
+                <span className="font-semibold text-sm">YouTube Comment Polling</span>
+              </div>
+              <p className="text-xs text-gray-400">
+                YouTube has no webhooks — a cron job polls for new comments every 2 minutes.
+                Click to run a poll immediately and see results.
+              </p>
+              {ytPollResult && (
+                <div className={`mt-2 rounded-xl border p-3 text-xs font-mono space-y-1 ${ytPollResult.error ? "border-red-800 bg-red-950 text-red-300" : "border-green-800 bg-green-950 text-green-300"}`}>
+                  {ytPollResult.error
+                    ? <p className="font-semibold">{ytPollResult.error}</p>
+                    : <>
+                      <p className="font-semibold text-sm">
+                        {ytPollResult.total_matches > 0
+                          ? `✓ ${ytPollResult.total_matches} keyword match(es) found and replied`
+                          : ytPollResult.total_comments_found > 0
+                          ? `✓ ${ytPollResult.total_comments_found} comment(s) scanned — no keyword matches`
+                          : `✓ Polled ${ytPollResult.connections_checked} connection(s) — no new comments`}
+                      </p>
+                      {ytPollResult.cache_warning && (
+                        <p className="text-amber-300">{ytPollResult.cache_warning}</p>
+                      )}
+                      {(ytPollResult.results || []).map((r: any, i: number) => (
+                        <p key={i}>
+                          {r.account}: {r.error ? `✗ ${r.error}` : `${r.videos_checked} videos, ${r.comments_found} comments, ${r.matches} matches${r.errors?.length ? ` | errs: ${r.errors.join("; ")}` : ""}`}
+                        </p>
+                      ))}
+                    </>
+                  }
+                </div>
+              )}
+            </div>
+            <button
+              onClick={runYtPoll}
+              disabled={ytPolling}
+              className="shrink-0 rounded-xl border border-red-800 bg-red-950 hover:bg-red-900 disabled:opacity-50 px-4 py-2 text-sm font-bold text-red-300"
+            >
+              {ytPolling ? "Polling…" : "▶ Run YT Poll Now"}
+            </button>
+          </div>
         </div>
 
         {/* Manual test panel */}
