@@ -68,21 +68,33 @@ export default function AutoReplyLogsPage() {
 
   useEffect(() => { load(); }, [load]);
 
+  const [resubDetails, setResubDetails] = useState<string[]>([]);
+
   const resubscribe = async () => {
     setResubscribing(true);
     setResubResult(null);
+    setResubDetails([]);
     try {
       const res = await fetch("/api/admin/auto-reply/subscribe-pages", { method: "POST" });
       const data = await res.json();
-      const fbOk = data.facebook?.results?.every((r: any) => r.ok) ?? false;
-      const igOk = data.instagram?.results?.every((r: any) => r.ok) ?? false;
-      if (fbOk && igOk) {
+      const fbResults: any[] = data.facebook?.results || [];
+      const igResults: any[] = data.instagram?.results || [];
+      const allOk = [...fbResults, ...igResults].every((r) => r.ok);
+
+      if (allOk && (fbResults.length + igResults.length) > 0) {
         setResubResult("✓ Webhooks re-subscribed — events should now flow");
+      } else if (fbResults.length + igResults.length === 0) {
+        setResubResult("⚠ No connected accounts found — reconnect from Connections page");
       } else {
-        const fbFail = data.facebook?.results?.filter((r: any) => !r.ok).map((r: any) => r.page).join(", ");
-        const igFail = data.instagram?.results?.filter((r: any) => !r.ok).map((r: any) => r.ig_account).join(", ");
-        const failed = [fbFail && `FB: ${fbFail}`, igFail && `IG: ${igFail}`].filter(Boolean).join(" | ");
-        setResubResult(`⚠ Partial: ${failed || "check logs"}`);
+        const failed = [...fbResults, ...igResults].filter((r) => !r.ok);
+        const details = failed.map((r) => {
+          const name = r.page || r.ig_account || r.page_id || r.ig_id || "unknown";
+          const errMsg = r.body?.error?.message || JSON.stringify(r.body).slice(0, 120);
+          return `${name}: ${errMsg}`;
+        });
+        const ok = [...fbResults, ...igResults].filter((r) => r.ok).length;
+        setResubResult(`⚠ ${ok}/${fbResults.length + igResults.length} subscriptions succeeded`);
+        setResubDetails(details);
       }
     } catch (e: any) {
       setResubResult(`Error: ${e.message}`);
@@ -151,9 +163,18 @@ export default function AutoReplyLogsPage() {
                 Click to re-subscribe your FB Page and Instagram account to comment events.
               </p>
               {resubResult && (
-                <p className={`text-xs mt-2 font-medium ${resubResult.startsWith("✓") ? "text-green-400" : "text-amber-400"}`}>
-                  {resubResult}
-                </p>
+                <div className="mt-2">
+                  <p className={`text-xs font-medium ${resubResult.startsWith("✓") ? "text-green-400" : "text-amber-400"}`}>
+                    {resubResult}
+                  </p>
+                  {resubDetails.length > 0 && (
+                    <ul className="mt-1 space-y-0.5">
+                      {resubDetails.map((d, i) => (
+                        <li key={i} className="text-[11px] text-red-400 font-mono">{d}</li>
+                      ))}
+                    </ul>
+                  )}
+                </div>
               )}
             </div>
             <button
