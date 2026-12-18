@@ -833,26 +833,26 @@ function CompVerdictSlide({ slide, paletteA, paletteB, paletteC }: { slide: Extr
       {/* Columns */}
       <div style={{ flex: 1, display: "flex", padding: `4px ${isThree ? "8px" : "14px"} 0`, minHeight: 0 }}>
         {/* Column A */}
-        <div style={{ flex: 1, display: "flex", flexDirection: "column", paddingRight: colPad }}>
+        <div style={{ flex: 1, minWidth: 0, display: "flex", flexDirection: "column", paddingRight: colPad, overflow: "hidden" }}>
           {slide.imageUrlA && (
             // eslint-disable-next-line @next/next/no-img-element
             <img src={slide.imageUrlA} alt="" crossOrigin="anonymous"
               style={{ width: "100%", height: imgHeight, objectFit: "contain", flexShrink: 0, marginBottom: "4px" }} />
           )}
-          <span style={{ color: t.accent, fontSize: nameFontSize, fontWeight: 800, textTransform: "uppercase", letterSpacing: "0.08em", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis", marginBottom: "2px" }}>GET {slide.paddleNameA}</span>
+          <span style={{ color: t.accent, fontSize: nameFontSize, fontWeight: 800, textTransform: "uppercase", letterSpacing: "0.08em", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis", marginBottom: "2px", display: "block" }}>GET {slide.paddleNameA}</span>
           <p style={{ color: t.textMuted, fontSize: "5.5px", fontWeight: 800, textTransform: "uppercase", letterSpacing: "0.14em", marginBottom: "2px" }}>BUY IF:</p>
           <p style={{ color: t.text, fontSize: textFontSize, lineHeight: 1.4, fontWeight: 500 }}>{slide.aForWho}</p>
         </div>
         {/* Divider A-B */}
         <div style={{ width: "1px", background: t.divider, flexShrink: 0, margin: "0 2px" }} />
         {/* Column B */}
-        <div style={{ flex: 1, display: "flex", flexDirection: "column", paddingLeft: colPad, paddingRight: isThree ? colPad : 0 }}>
+        <div style={{ flex: 1, minWidth: 0, display: "flex", flexDirection: "column", paddingLeft: colPad, paddingRight: isThree ? colPad : 0, overflow: "hidden" }}>
           {slide.imageUrlB && (
             // eslint-disable-next-line @next/next/no-img-element
             <img src={slide.imageUrlB} alt="" crossOrigin="anonymous"
               style={{ width: "100%", height: imgHeight, objectFit: "contain", flexShrink: 0, marginBottom: "4px" }} />
           )}
-          <span style={{ color: accentB, fontSize: nameFontSize, fontWeight: 800, textTransform: "uppercase", letterSpacing: "0.08em", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis", marginBottom: "2px" }}>GET {slide.paddleNameB}</span>
+          <span style={{ color: accentB, fontSize: nameFontSize, fontWeight: 800, textTransform: "uppercase", letterSpacing: "0.08em", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis", marginBottom: "2px", display: "block" }}>GET {slide.paddleNameB}</span>
           <p style={{ color: t.textMuted, fontSize: "5.5px", fontWeight: 800, textTransform: "uppercase", letterSpacing: "0.14em", marginBottom: "2px" }}>BUY IF:</p>
           <p style={{ color: t.text, fontSize: textFontSize, lineHeight: 1.4, fontWeight: 500 }}>{slide.bForWho}</p>
         </div>
@@ -860,13 +860,13 @@ function CompVerdictSlide({ slide, paletteA, paletteB, paletteC }: { slide: Extr
         {isThree && (
           <>
             <div style={{ width: "1px", background: t.divider, flexShrink: 0, margin: "0 2px" }} />
-            <div style={{ flex: 1, display: "flex", flexDirection: "column", paddingLeft: colPad }}>
+            <div style={{ flex: 1, minWidth: 0, display: "flex", flexDirection: "column", paddingLeft: colPad, overflow: "hidden" }}>
               {slide.imageUrlC && (
                 // eslint-disable-next-line @next/next/no-img-element
                 <img src={slide.imageUrlC} alt="" crossOrigin="anonymous"
                   style={{ width: "100%", height: imgHeight, objectFit: "contain", flexShrink: 0, marginBottom: "4px" }} />
               )}
-              <span style={{ color: accentC, fontSize: nameFontSize, fontWeight: 800, textTransform: "uppercase", letterSpacing: "0.08em", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis", marginBottom: "2px" }}>GET {slide.paddleNameC}</span>
+              <span style={{ color: accentC, fontSize: nameFontSize, fontWeight: 800, textTransform: "uppercase", letterSpacing: "0.08em", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis", marginBottom: "2px", display: "block" }}>GET {slide.paddleNameC}</span>
               <p style={{ color: t.textMuted, fontSize: "5.5px", fontWeight: 800, textTransform: "uppercase", letterSpacing: "0.14em", marginBottom: "2px" }}>BUY IF:</p>
               <p style={{ color: t.text, fontSize: textFontSize, lineHeight: 1.4, fontWeight: 500 }}>{slide.cForWho}</p>
             </div>
