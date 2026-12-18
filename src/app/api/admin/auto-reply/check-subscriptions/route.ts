@@ -109,13 +109,17 @@ export async function GET(req: NextRequest) {
   // -------------------------------------------------------------------------
   // 3. Recent webhook pings (table may not exist yet — ignore error)
   // -------------------------------------------------------------------------
-  const { data: pings } = await supabase
-    .from("webhook_pings")
-    .select("received_at, raw_object, fields_seen, entry_count, sig_valid")
-    .order("received_at", { ascending: false })
-    .limit(10)
-    .throwOnError()
-    .catch(() => ({ data: null }));
+  let pings: any[] | null = null;
+  try {
+    const { data } = await supabase
+      .from("webhook_pings")
+      .select("received_at, raw_object, fields_seen, entry_count, sig_valid")
+      .order("received_at", { ascending: false })
+      .limit(10);
+    pings = data;
+  } catch {
+    // table doesn't exist yet
+  }
 
   return NextResponse.json({
     checked_at: new Date().toISOString(),
