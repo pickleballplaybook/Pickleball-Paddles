@@ -8,6 +8,7 @@ type LogRow = {
   id: string;
   created_at: string;
   platform: "instagram" | "facebook" | "youtube";
+  comment_id: string;
   commenter_username: string | null;
   comment_text: string | null;
   matched_keyword: string | null;
@@ -53,6 +54,8 @@ export default function AutoReplyLogsPage() {
   const [resubscribing, setResubscribing] = useState(false);
   const [resubResult, setResubResult] = useState<string | null>(null);
   const [retrying, setRetrying] = useState<string | null>(null);
+  const [testingDm, setTestingDm] = useState<string | null>(null);
+  const [dmTestResults, setDmTestResults] = useState<Record<string, any>>({});
   const [filter, setFilter] = useState<"all" | "sent" | "failed">("all");
 
   const load = useCallback(async () => {
@@ -163,6 +166,24 @@ export default function AutoReplyLogsPage() {
       setLoopbackResult({ ok: false, diagnosis: `Error: ${e.message}` });
     } finally {
       setLoopbackRunning(false);
+    }
+  };
+
+  const testDm = async (row: LogRow) => {
+    setTestingDm(row.id);
+    setDmTestResults((prev) => ({ ...prev, [row.id]: null }));
+    try {
+      const res = await fetch("/api/admin/auto-reply/test-dm", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ platform: row.platform, comment_id: row.comment_id }),
+      });
+      const data = await res.json();
+      setDmTestResults((prev) => ({ ...prev, [row.id]: data }));
+    } catch (e: any) {
+      setDmTestResults((prev) => ({ ...prev, [row.id]: { error: e.message } }));
+    } finally {
+      setTestingDm(null);
     }
   };
 
@@ -584,7 +605,28 @@ export default function AutoReplyLogsPage() {
                       {row.reply_status === "sent" ? "Retry DM" : "Retry"}
                     </button>
                   )}
+
+                  {/* Test DM: use real comment_id to verify DM API permission */}
+                  {row.platform !== "youtube" && !row.comment_id.startsWith("test-") && (
+                    <button
+                      onClick={() => testDm(row)}
+                      disabled={testingDm === row.id}
+                      className="shrink-0 flex items-center gap-1.5 rounded-lg border border-gray-700 bg-gray-800 hover:bg-gray-700 px-2.5 py-1.5 text-xs font-medium text-gray-300 disabled:opacity-50"
+                      title="Send a test DM using this comment's real ID — reveals exact Meta API error"
+                    >
+                      {testingDm === row.id ? "Sending…" : "Test DM"}
+                    </button>
+                  )}
                 </div>
+
+                {/* Test DM result */}
+                {dmTestResults[row.id] && (
+                  <div className={`mt-2 rounded-lg border px-3 py-2 text-[11px] font-mono ${dmTestResults[row.id]?.result?.ok ? "border-green-800 bg-green-950 text-green-300" : "border-red-800 bg-red-950 text-red-300"}`}>
+                    {dmTestResults[row.id]?.result?.ok
+                      ? `✓ DM sent! id=${dmTestResults[row.id].result.id}`
+                      : `✗ ${dmTestResults[row.id]?.result?.error || dmTestResults[row.id]?.error || "Unknown error"}`}
+                  </div>
+                )}
               </div>
             ))}
           </div>

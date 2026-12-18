@@ -158,10 +158,10 @@ export async function POST(req: NextRequest) {
         ? logRow.dm_status === "skipped"
           ? `✓ Pipeline works. DM skipped: "${logRow.dm_error}" — add DM text to the campaign to enable DMs.`
           : logRow.dm_status === "failed"
-          ? `✓ Pipeline works. DM failed: "${logRow.dm_error}" — check token permissions (pages_messaging / instagram_manage_messages).`
+          ? `✓ Pipeline works (reply/DM failures expected — loopback uses a fake comment ID that Facebook/Meta rejects). Use "Retry DM" on a real log row to test actual DM sending.`
           : `✓ Full round-trip works. Reply: ${logRow.reply_status}, DM: ${logRow.dm_status}.`
         : keyword
-        ? `✓ Signature OK — webhook handler running. No log row (campaign match failed for fake post ID — expected). ${platform} webhook pipeline is functional.`
+        ? `✓ Signature OK — webhook handler running. ${platform} webhook pipeline is functional. (No log row because the loopback uses a fake post ID; campaign matching requires the correct post ID when target_mode=specific.)`
         : `✓ Signature OK — webhook handler running. No active ${platform} campaign to match. Add "${platform}" to a campaign's platforms to test fully.`
       : fetchError
       ? `✗ Could not reach ${webhookUrl} — ${fetchError}`
