@@ -8,6 +8,30 @@ import {
 } from "@/lib/autoReply/matcher";
 import { processPendingLog } from "@/lib/autoReply/processor";
 
+async function logPing(opts: {
+  rawObject: string;
+  fieldsSeen: string[];
+  entryCount: number;
+  sigValid: boolean;
+}) {
+  try {
+    const supabase = getSupabaseAdmin();
+    await supabase.from("webhook_pings").insert({
+      raw_object: opts.rawObject,
+      fields_seen: opts.fieldsSeen,
+      entry_count: opts.entryCount,
+      sig_valid: opts.sigValid,
+    });
+    // Keep table small — delete anything older than 7 days
+    await supabase
+      .from("webhook_pings")
+      .delete()
+      .lt("received_at", new Date(Date.now() - 7 * 86400_000).toISOString());
+  } catch {
+    // Non-critical — table may not exist yet
+  }
+}
+
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
@@ -42,8 +66,11 @@ export async function POST(req: NextRequest) {
   const rawBody = await req.text();
   const signature = req.headers.get("x-hub-signature-256") || "";
 
-  if (!verifySignature(rawBody, signature)) {
-    console.warn("[meta webhook] bad signature");
+  const sigValid = verifySignature(rawBody, signature);
+
+  if (!sigValid) {
+    console.warn("[meta webhook] bad signature — header:", signature.slice(0, 20) + "...");
+    logPing({ rawObject: "unknown", fieldsSeen: [], entryCount: 0, sigValid: false });
     return new NextResponse("invalid signature", { status: 403 });
   }
 
@@ -53,6 +80,22 @@ export async function POST(req: NextRequest) {
   } catch {
     return new NextResponse("invalid json", { status: 400 });
   }
+
+  // Log the arrival before processing so we can see it even if processing errors.
+  const fieldsSeen = (payload.entry || [])
+    .flatMap((e) => (e.changes || []).map((c) => c.field))
+    .filter((f, i, a) => a.indexOf(f) === i);
+  console.log("[meta webhook] received", {
+    object: payload.object,
+    entries: payload.entry?.length,
+    fields: fieldsSeen,
+  });
+  logPing({
+    rawObject: payload.object,
+    fieldsSeen,
+    entryCount: payload.entry?.length ?? 0,
+    sigValid: true,
+  });
 
   // Always 200 fast - Meta retries on non-200 and we don't want duplicates.
   try {

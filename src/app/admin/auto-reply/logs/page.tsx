@@ -71,6 +71,8 @@ export default function AutoReplyLogsPage() {
   const [resubDetails, setResubDetails] = useState<string[]>([]);
   const [loopbackRunning, setLoopbackRunning] = useState(false);
   const [loopbackResult, setLoopbackResult] = useState<any>(null);
+  const [checkingStatus, setCheckingStatus] = useState(false);
+  const [subStatus, setSubStatus] = useState<any>(null);
   const [testOpen, setTestOpen] = useState(false);
   const [testPlatform, setTestPlatform] = useState<"instagram" | "facebook">("instagram");
   const [testText, setTestText] = useState("");
@@ -88,33 +90,59 @@ export default function AutoReplyLogsPage() {
       const data = await res.json();
       const fbResults: any[] = data.facebook?.results || [];
       const igResults: any[] = data.instagram?.results || [];
+      const appResults: any[] = data.app_level?.results || [];
       const dbErrors: string[] = data.db_errors || [];
       const debug = data.debug || {};
       const total = fbResults.length + igResults.length;
-      const allOk = total > 0 && [...fbResults, ...igResults].every((r) => r.ok);
+      const allAccountOk = total > 0 && [...fbResults, ...igResults].every((r) => r.ok);
+      const allAppOk = appResults.length > 0 && appResults.every((r) => r.ok);
+      const appFailed = appResults.filter((r) => !r.ok);
+
+      const details: string[] = [];
+
+      if (appFailed.length > 0) {
+        details.push(...appFailed.map((r) => `app-level ${r.object}: ${r.body?.error?.message || JSON.stringify(r.body).slice(0, 120)}`));
+      }
 
       if (dbErrors.length > 0) {
         setResubResult(`⚠ Database error — could not read connections`);
-        setResubDetails(dbErrors);
+        setResubDetails([...details, ...dbErrors]);
       } else if (total === 0) {
-        setResubResult(`⚠ No active connections in database (FB: ${debug.fb_connections_found ?? 0}, IG: ${debug.ig_connections_found ?? 0}) — reconnect from Connections page`);
-      } else if (allOk) {
-        setResubResult("✓ Webhooks re-subscribed — events should now flow");
+        setResubResult(`⚠ No active connections (FB: ${debug.fb_connections_found ?? 0}, IG: ${debug.ig_connections_found ?? 0}) — reconnect from Connections page`);
+        setResubDetails(details);
+      } else if (allAccountOk && allAppOk) {
+        setResubResult("✓ App-level + account-level webhooks subscribed — events should now flow");
+        setResubDetails(details);
       } else {
         const failed = [...fbResults, ...igResults].filter((r) => !r.ok);
-        const details = failed.map((r) => {
+        details.push(...failed.map((r) => {
           const name = r.page || r.ig_account || r.page_id || r.ig_id || "unknown";
           const errMsg = r.body?.error?.message || JSON.stringify(r.body).slice(0, 150);
           return `${name}: ${errMsg}`;
-        });
+        }));
         const ok = [...fbResults, ...igResults].filter((r) => r.ok).length;
-        setResubResult(`⚠ ${ok}/${total} subscriptions succeeded`);
+        const appOkCount = appResults.filter((r) => r.ok).length;
+        setResubResult(`${appOkCount < appResults.length ? "⚠ App-level partial — " : ""}${ok}/${total} account subscriptions succeeded`);
         setResubDetails(details);
       }
     } catch (e: any) {
       setResubResult(`Error: ${e.message}`);
     } finally {
       setResubscribing(false);
+    }
+  };
+
+  const checkStatus = async () => {
+    setCheckingStatus(true);
+    setSubStatus(null);
+    try {
+      const res = await fetch("/api/admin/auto-reply/check-subscriptions");
+      const data = await res.json();
+      setSubStatus(data);
+    } catch (e: any) {
+      setSubStatus({ error: e.message });
+    } finally {
+      setCheckingStatus(false);
     }
   };
 
@@ -239,11 +267,18 @@ export default function AutoReplyLogsPage() {
                 {resubscribing ? "Subscribing…" : "Re-subscribe Webhooks"}
               </button>
               <button
+                onClick={checkStatus}
+                disabled={checkingStatus}
+                className="rounded-xl border border-gray-700 bg-gray-800 hover:bg-gray-700 disabled:opacity-50 px-4 py-2 text-sm font-semibold text-gray-300"
+              >
+                {checkingStatus ? "Checking…" : "🔍 Check Status"}
+              </button>
+              <button
                 onClick={runLoopback}
                 disabled={loopbackRunning}
                 className="rounded-xl border border-gray-700 bg-gray-800 hover:bg-gray-700 disabled:opacity-50 px-4 py-2 text-sm font-semibold text-gray-300"
               >
-                {loopbackRunning ? "Testing…" : "🔁 Test Webhook Delivery"}
+                {loopbackRunning ? "Testing…" : "🔁 Test Delivery"}
               </button>
             </div>
           </div>
@@ -257,6 +292,78 @@ export default function AutoReplyLogsPage() {
               {loopbackResult.log_row && (
                 <p>Log: reply={loopbackResult.log_row.reply_status} | dm={loopbackResult.log_row.dm_status} | err={loopbackResult.log_row.reply_error || "none"}</p>
               )}
+            </div>
+          )}
+
+          {subStatus && (
+            <div className="mt-3 rounded-xl border border-gray-700 bg-gray-950 p-3 text-xs font-mono space-y-2">
+              <p className="text-gray-400 font-semibold text-sm">Subscription Status</p>
+
+              {/* App-level */}
+              <div>
+                <p className="text-gray-500 uppercase tracking-wide mb-1">App-level (Meta Developer Console)</p>
+                {subStatus.app_level?.data ? (
+                  subStatus.app_level.data.length === 0 ? (
+                    <p className="text-red-400">⚠ No app-level subscriptions found — click Re-subscribe Webhooks</p>
+                  ) : (
+                    subStatus.app_level.data.map((s: any, i: number) => (
+                      <p key={i} className={s.active ? "text-green-400" : "text-amber-400"}>
+                        {s.active ? "✓" : "○"} {s.object} → fields: [{(s.fields || []).join(", ")}] | url: {s.callback_url}
+                      </p>
+                    ))
+                  )
+                ) : (
+                  <p className="text-red-400">{subStatus.app_level?.error || JSON.stringify(subStatus.app_level)}</p>
+                )}
+              </div>
+
+              {/* Account-level IG */}
+              {subStatus.instagram_account_level?.length > 0 && (
+                <div>
+                  <p className="text-gray-500 uppercase tracking-wide mb-1">Instagram account-level</p>
+                  {subStatus.instagram_account_level.map((a: any, i: number) => {
+                    const apps = a.subscribed?.data || [];
+                    const hasComments = apps.some((ap: any) => ap.subscribed_fields?.includes("comments"));
+                    return (
+                      <p key={i} className={hasComments ? "text-green-400" : "text-amber-400"}>
+                        {hasComments ? "✓" : "○"} {a.ig_account} (id: {a.ig_id}) | fields: [{apps.flatMap((ap: any) => ap.subscribed_fields || []).join(", ") || "none"}]
+                      </p>
+                    );
+                  })}
+                </div>
+              )}
+
+              {/* Account-level FB */}
+              {subStatus.facebook_account_level?.length > 0 && (
+                <div>
+                  <p className="text-gray-500 uppercase tracking-wide mb-1">Facebook account-level</p>
+                  {subStatus.facebook_account_level.map((a: any, i: number) => {
+                    const apps = a.subscribed?.data || [];
+                    const hasFeed = apps.some((ap: any) => ap.subscribed_fields?.includes("feed"));
+                    return (
+                      <p key={i} className={hasFeed ? "text-green-400" : "text-amber-400"}>
+                        {hasFeed ? "✓" : "○"} {a.page} (id: {a.page_id}) | fields: [{apps.flatMap((ap: any) => ap.subscribed_fields || []).join(", ") || "none"}]
+                      </p>
+                    );
+                  })}
+                </div>
+              )}
+
+              {/* Recent pings */}
+              <div>
+                <p className="text-gray-500 uppercase tracking-wide mb-1">Recent webhook arrivals</p>
+                {!Array.isArray(subStatus.recent_pings) ? (
+                  <p className="text-gray-500">Run migration to enable ping tracking</p>
+                ) : subStatus.recent_pings.length === 0 ? (
+                  <p className="text-amber-400">⚠ No webhook events received — Meta may not be sending events</p>
+                ) : (
+                  subStatus.recent_pings.slice(0, 5).map((p: any, i: number) => (
+                    <p key={i} className={p.sig_valid ? "text-green-400" : "text-red-400"}>
+                      {p.sig_valid ? "✓" : "✗"} {new Date(p.received_at).toLocaleTimeString()} | {p.raw_object} | fields: [{(p.fields_seen || []).join(", ")}] | {p.entry_count} entries
+                    </p>
+                  ))
+                )}
+              </div>
             </div>
           )}
         </div>

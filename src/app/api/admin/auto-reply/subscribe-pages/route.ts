@@ -5,17 +5,82 @@ export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
 const GRAPH = "https://graph.facebook.com/v21.0";
+const CALLBACK_URL = "https://playbookpaddles.com/api/webhooks/meta";
 
-// Re-subscribes all connected FB Pages to `feed` webhooks AND all linked
-// IG Business Accounts to `comments,messages` webhooks. Call this any time
-// a reconnect may have broken webhook delivery (e.g. token rotation, page
-// disconnect/reconnect). The IG subscription is what drives comment events —
-// without it, Instagram comments silently stop triggering auto-replies.
+/**
+ * Two subscription levels are both required for Meta webhooks to deliver:
+ *
+ * 1. APP-LEVEL  — POST /{app-id}/subscriptions (app access token)
+ *    Registers the callback URL with Meta for a given object type (instagram / page).
+ *    Without this, Meta never sends any events regardless of account-level state.
+ *
+ * 2. ACCOUNT-LEVEL — POST /{page-id or ig-id}/subscribed_apps (page access token)
+ *    Grants this app permission to receive events for that specific account.
+ *
+ * This endpoint performs both. Click "Re-subscribe Webhooks" after any reconnect
+ * or if comments stop triggering replies.
+ */
 export async function POST(_req: NextRequest) {
   const supabase = getSupabaseAdmin();
   const dbErrors: string[] = [];
 
-  // --- Facebook Pages: subscribe to `feed` ---
+  // -------------------------------------------------------------------------
+  // 1. APP-LEVEL SUBSCRIPTIONS
+  //    One call each for instagram + page objects. Meta verifies our callback
+  //    URL by sending a GET challenge — our /api/webhooks/meta GET handler
+  //    responds automatically.
+  // -------------------------------------------------------------------------
+  const APP_ID = process.env.META_APP_ID;
+  const APP_SECRET = process.env.META_APP_SECRET;
+  const VERIFY_TOKEN = process.env.META_WEBHOOK_VERIFY_TOKEN;
+
+  const appLevelResults: Array<{ object: string; ok: boolean; body?: any }> = [];
+
+  if (APP_ID && APP_SECRET && VERIFY_TOKEN) {
+    const appToken = `${APP_ID}|${APP_SECRET}`;
+    for (const { object, fields } of [
+      { object: "instagram", fields: "comments,messages" },
+      { object: "page",      fields: "feed" },
+    ]) {
+      const body = new URLSearchParams({
+        object,
+        callback_url: CALLBACK_URL,
+        fields,
+        verify_token: VERIFY_TOKEN,
+        access_token: appToken,
+      });
+      try {
+        const res = await fetch(`${GRAPH}/${APP_ID}/subscriptions`, {
+          method: "POST",
+          headers: { "Content-Type": "application/x-www-form-urlencoded" },
+          body: body.toString(),
+        });
+        const data = await res.json().catch(() => ({}));
+        appLevelResults.push({ object, ok: !!(res.ok || data?.success), body: data });
+        if (!res.ok && !data?.success) {
+          console.error(`[subscribe-pages] app-level ${object} subscription failed:`, data);
+        }
+      } catch (err: any) {
+        appLevelResults.push({ object, ok: false, body: { error: String(err) } });
+      }
+    }
+  } else {
+    const missing = [
+      !APP_ID && "META_APP_ID",
+      !APP_SECRET && "META_APP_SECRET",
+      !VERIFY_TOKEN && "META_WEBHOOK_VERIFY_TOKEN",
+    ].filter(Boolean);
+    appLevelResults.push({
+      object: "all",
+      ok: false,
+      body: { error: `Missing env vars: ${missing.join(", ")} — cannot set app-level subscription` },
+    });
+  }
+
+  // -------------------------------------------------------------------------
+  // 2. ACCOUNT-LEVEL SUBSCRIPTIONS
+  //    Per-page and per-IG-account grants so each account sends events to our app.
+  // -------------------------------------------------------------------------
   const { data: fbConns, error: fbErr } = await supabase
     .from("social_connections")
     .select("*")
@@ -31,7 +96,7 @@ export async function POST(_req: NextRequest) {
   const igResults: Array<{ ig_account: string; ig_id: string; ok: boolean; body?: any }> = [];
 
   for (const conn of fbConns || []) {
-    // Subscribe the FB Page to `feed` (covers Facebook post comments)
+    // Subscribe the FB Page to `feed` (covers all Facebook post/carousel comments)
     const url = `${GRAPH}/${conn.account_id}/subscribed_apps`;
     const body = new URLSearchParams({
       subscribed_fields: "feed",
@@ -49,14 +114,14 @@ export async function POST(_req: NextRequest) {
       fbResults.push({ page: conn.account_name || conn.account_id, page_id: conn.account_id, ok: false, body: { error: String(err) } });
     }
 
-    // Subscribe the linked IG Business Account to `comments` (drives IG webhook events)
+    // Subscribe the linked IG Business Account to `comments,messages`
     const igId = (conn as any).metadata?.ig_business_account_id;
     if (igId) {
       await subscribeIgAccount(igId, conn.account_name, conn.access_token, igResults);
     }
   }
 
-  // Also subscribe any IG connections that have ig_business_account_id in their own metadata
+  // Also subscribe any standalone IG connections
   const { data: igConns, error: igErr } = await supabase
     .from("social_connections")
     .select("*")
@@ -82,6 +147,7 @@ export async function POST(_req: NextRequest) {
       fb_connections_found: fbConns?.length ?? 0,
       ig_connections_found: igConns?.length ?? 0,
     },
+    app_level: { results: appLevelResults },
     facebook: { page_count: fbResults.length, results: fbResults },
     instagram: { account_count: igResults.length, results: igResults },
   });

@@ -1,0 +1,127 @@
+import { NextRequest, NextResponse } from "next/server";
+import { getSupabaseAdmin } from "@/lib/supabaseAdmin";
+
+export const runtime = "nodejs";
+export const dynamic = "force-dynamic";
+
+const GRAPH = "https://graph.facebook.com/v21.0";
+
+/**
+ * GET /api/admin/auto-reply/check-subscriptions
+ *
+ * Reads the CURRENT subscription state from the Graph API (not what we last set,
+ * but what Meta actually has on record):
+ *
+ *  - App-level: GET /{app-id}/subscriptions → shows callback URL + subscribed fields
+ *  - Account-level: GET /{page-id|ig-id}/subscribed_apps → shows per-account grants
+ *  - Recent webhook pings (from webhook_pings table if it exists)
+ */
+export async function GET(req: NextRequest) {
+  const cookie = req.cookies.get("shorts_auth");
+  if (cookie?.value !== "ok") {
+    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  }
+
+  const APP_ID = process.env.META_APP_ID;
+  const APP_SECRET = process.env.META_APP_SECRET;
+
+  // -------------------------------------------------------------------------
+  // 1. App-level subscription state
+  // -------------------------------------------------------------------------
+  let appLevel: any = { error: "META_APP_ID or META_APP_SECRET not set" };
+  if (APP_ID && APP_SECRET) {
+    const appToken = `${APP_ID}|${APP_SECRET}`;
+    try {
+      const res = await fetch(`${GRAPH}/${APP_ID}/subscriptions?access_token=${encodeURIComponent(appToken)}`);
+      appLevel = await res.json().catch(() => ({ error: "non-json response" }));
+    } catch (err: any) {
+      appLevel = { error: String(err) };
+    }
+  }
+
+  // -------------------------------------------------------------------------
+  // 2. Account-level subscription state
+  // -------------------------------------------------------------------------
+  const supabase = getSupabaseAdmin();
+
+  const { data: fbConns } = await supabase
+    .from("social_connections")
+    .select("account_id, account_name, access_token, metadata")
+    .eq("platform", "facebook")
+    .eq("is_active", true);
+
+  const { data: igConns } = await supabase
+    .from("social_connections")
+    .select("account_id, account_name, access_token, metadata")
+    .eq("platform", "instagram")
+    .eq("is_active", true);
+
+  const fbAccountLevel: any[] = [];
+  for (const conn of fbConns || []) {
+    try {
+      const res = await fetch(
+        `${GRAPH}/${conn.account_id}/subscribed_apps?access_token=${encodeURIComponent(conn.access_token)}`
+      );
+      const data = await res.json().catch(() => ({}));
+      fbAccountLevel.push({ page: conn.account_name || conn.account_id, page_id: conn.account_id, subscribed: data });
+    } catch (err: any) {
+      fbAccountLevel.push({ page: conn.account_name || conn.account_id, page_id: conn.account_id, subscribed: { error: String(err) } });
+    }
+  }
+
+  const igAccountLevel: any[] = [];
+  const seenIds = new Set<string>();
+
+  // Check IG accounts linked via FB connections
+  for (const conn of fbConns || []) {
+    const igId = (conn as any).metadata?.ig_business_account_id;
+    if (igId && !seenIds.has(igId)) {
+      seenIds.add(igId);
+      try {
+        const res = await fetch(
+          `${GRAPH}/${igId}/subscribed_apps?access_token=${encodeURIComponent(conn.access_token)}`
+        );
+        const data = await res.json().catch(() => ({}));
+        igAccountLevel.push({ ig_account: conn.account_name || igId, ig_id: igId, subscribed: data });
+      } catch (err: any) {
+        igAccountLevel.push({ ig_account: conn.account_name || igId, ig_id: igId, subscribed: { error: String(err) } });
+      }
+    }
+  }
+
+  // Check standalone IG connections
+  for (const conn of igConns || []) {
+    const igId = (conn as any).metadata?.ig_business_account_id || conn.account_id;
+    if (igId && !seenIds.has(igId)) {
+      seenIds.add(igId);
+      try {
+        const res = await fetch(
+          `${GRAPH}/${igId}/subscribed_apps?access_token=${encodeURIComponent(conn.access_token)}`
+        );
+        const data = await res.json().catch(() => ({}));
+        igAccountLevel.push({ ig_account: conn.account_name || igId, ig_id: igId, subscribed: data });
+      } catch (err: any) {
+        igAccountLevel.push({ ig_account: conn.account_name || igId, ig_id: igId, subscribed: { error: String(err) } });
+      }
+    }
+  }
+
+  // -------------------------------------------------------------------------
+  // 3. Recent webhook pings (table may not exist yet — ignore error)
+  // -------------------------------------------------------------------------
+  const { data: pings } = await supabase
+    .from("webhook_pings")
+    .select("received_at, raw_object, fields_seen, entry_count, sig_valid")
+    .order("received_at", { ascending: false })
+    .limit(10)
+    .throwOnError()
+    .catch(() => ({ data: null }));
+
+  return NextResponse.json({
+    checked_at: new Date().toISOString(),
+    app_level: appLevel,
+    facebook_account_level: fbAccountLevel,
+    instagram_account_level: igAccountLevel,
+    recent_pings: pings ?? "webhook_pings table not set up yet",
+  });
+}
