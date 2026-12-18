@@ -920,12 +920,16 @@ function CompDiscountSlide({ slide, paletteA, paletteB, paletteC }: { slide: Ext
           <span style={{ color: t.text, fontSize: "28px", fontWeight: 900, letterSpacing: "0.1em" }}>PLAYBOOK</span>
         </div>
         {(sameDiscount || allSame) ? (
-          <p style={{ color: t.accent, fontSize: "38px", fontWeight: 900, letterSpacing: "-0.02em", lineHeight: 1 }}>{slide.discountA}</p>
+          <div style={{ display: "flex", flexDirection: "column", alignItems: "center" }}>
+            <p style={{ color: t.accent, fontSize: "38px", fontWeight: 900, letterSpacing: "-0.02em", lineHeight: 1 }}>{slide.discountA}</p>
+            <p style={{ color: t.accent, fontSize: "11px", fontWeight: 800, textTransform: "uppercase", letterSpacing: "0.2em", marginTop: "5px" }}>OFF</p>
+          </div>
         ) : (slide.discountA || slide.discountB || slide.discountC) ? (
           <div style={{ display: "flex", gap: "14px", alignItems: "center", flexWrap: "wrap", justifyContent: "center" }}>
             {slide.discountA && (
               <div style={{ textAlign: "center" }}>
                 <p style={{ color: t.accent, fontSize: hasC ? "22px" : "26px", fontWeight: 900, letterSpacing: "-0.02em", lineHeight: 1 }}>{slide.discountA}</p>
+                <p style={{ color: t.accent, fontSize: "8px", fontWeight: 800, textTransform: "uppercase", letterSpacing: "0.18em", marginTop: "2px" }}>OFF</p>
                 <p style={{ color: t.textMuted, fontSize: "6px", fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.1em", marginTop: "3px" }}>{slide.brandA}</p>
               </div>
             )}
@@ -933,6 +937,7 @@ function CompDiscountSlide({ slide, paletteA, paletteB, paletteC }: { slide: Ext
             {slide.discountB && (
               <div style={{ textAlign: "center" }}>
                 <p style={{ color: accentB, fontSize: hasC ? "22px" : "26px", fontWeight: 900, letterSpacing: "-0.02em", lineHeight: 1 }}>{slide.discountB}</p>
+                <p style={{ color: accentB, fontSize: "8px", fontWeight: 800, textTransform: "uppercase", letterSpacing: "0.18em", marginTop: "2px" }}>OFF</p>
                 <p style={{ color: t.textMuted, fontSize: "6px", fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.1em", marginTop: "3px" }}>{slide.brandB}</p>
               </div>
             )}
@@ -940,6 +945,7 @@ function CompDiscountSlide({ slide, paletteA, paletteB, paletteC }: { slide: Ext
             {hasC && slide.discountC && (
               <div style={{ textAlign: "center" }}>
                 <p style={{ color: accentC, fontSize: "22px", fontWeight: 900, letterSpacing: "-0.02em", lineHeight: 1 }}>{slide.discountC}</p>
+                <p style={{ color: accentC, fontSize: "8px", fontWeight: 800, textTransform: "uppercase", letterSpacing: "0.18em", marginTop: "2px" }}>OFF</p>
                 <p style={{ color: t.textMuted, fontSize: "6px", fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.1em", marginTop: "3px" }}>{slide.brandC}</p>
               </div>
             )}
@@ -1316,9 +1322,10 @@ function PaddleDiscountSlide({ slide, palette }: { slide: Extract<PaddleSlide, {
           <span style={{ color: t.text, fontSize: "28px", fontWeight: 900, letterSpacing: "0.1em" }}>PLAYBOOK</span>
         </div>
         {slide.discount ? (
-          <p style={{ color: t.accent, fontSize: "38px", fontWeight: 900, letterSpacing: "-0.02em", lineHeight: 1 }}>
-            {slide.discount}
-          </p>
+          <div style={{ display: "flex", flexDirection: "column", alignItems: "center" }}>
+            <p style={{ color: t.accent, fontSize: "38px", fontWeight: 900, letterSpacing: "-0.02em", lineHeight: 1 }}>{slide.discount}</p>
+            <p style={{ color: t.accent, fontSize: "11px", fontWeight: 800, textTransform: "uppercase", letterSpacing: "0.2em", marginTop: "5px" }}>OFF</p>
+          </div>
         ) : (
           <p style={{ color: t.textMuted, fontSize: "9px", fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.14em" }}>
             Save at checkout
