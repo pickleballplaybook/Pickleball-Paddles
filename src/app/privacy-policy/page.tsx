@@ -14,9 +14,9 @@ export default function PrivacyPolicyPage() {
     <main className="max-w-3xl mx-auto px-6 py-16 text-gray-200">
       <h1 className="text-3xl font-bold mb-2">Privacy Policy</h1>
       <p className="text-sm text-gray-500 mb-2">
-        <strong className="text-gray-400">Effective Date:</strong> July 30, 2026
+        <strong className="text-gray-400">Effective Date:</strong> December 27, 2026
       </p>
-      <p className="text-sm text-gray-500 mb-10">Last updated: July 30, 2026</p>
+      <p className="text-sm text-gray-500 mb-10">Last updated: December 20, 2026</p>
 
       <p className="text-gray-300 leading-relaxed mb-10">
         This Privacy Policy describes how Pickleball Playbook LLC (&quot;we,&quot; &quot;us,&quot; or
@@ -48,6 +48,19 @@ export default function PrivacyPolicyPage() {
               <strong className="text-white">Usage data:</strong> pages visited, drills viewed,
               lessons watched, AI coach interactions, session duration, and other in-app activity used
               to improve the Service.
+            </li>
+            <li>
+              <strong className="text-white">Training and fitness-related information:</strong>{" "}
+              skill ratings and goals, completed drills and sessions, drill wall photos, and
+              anything you choose to tell the AI coach or post in the community (for example,
+              injuries, physical limitations, or health conditions). Please share only what you
+              are comfortable sharing. This information is used to run the Service and is not
+              medical or health-care records. We are not a health-care provider or a HIPAA covered
+              entity, and the Service does not provide medical advice (see our{" "}
+              <a href="/terms-of-service" className="text-[#5a9df9] underline">
+                Terms of Service
+              </a>
+              , Section 4).
             </li>
             <li>
               <strong className="text-white">Community content:</strong> posts, comments, profile
@@ -319,8 +332,9 @@ export default function PrivacyPolicyPage() {
         <div>
           <h2 className="text-lg font-semibold text-white mb-3">13. Children&apos;s Privacy</h2>
           <p>
-            The Service is not directed to children under 13. We do not knowingly collect personal
-            information from children under 13. If you believe we have inadvertently collected
+            The Service is intended for adults aged 18 and over, and our Terms of Service require
+            account holders to be at least 18. The Service is not directed to children under 13. We
+            do not knowingly collect personal information from children under 13. If you believe we have inadvertently collected
             information from a child under 13, please contact us immediately at{" "}
             <a href="mailto:austin@pbdrills.com" className="text-[#5a9df9] underline">
               austin@pbdrills.com
