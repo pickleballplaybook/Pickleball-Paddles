@@ -920,16 +920,12 @@ function CompDiscountSlide({ slide, paletteA, paletteB, paletteC }: { slide: Ext
           <span style={{ color: t.text, fontSize: "28px", fontWeight: 900, letterSpacing: "0.1em" }}>PLAYBOOK</span>
         </div>
         {(sameDiscount || allSame) ? (
-          <div style={{ display: "flex", flexDirection: "column", alignItems: "center" }}>
-            <p style={{ color: t.accent, fontSize: "38px", fontWeight: 900, letterSpacing: "-0.02em", lineHeight: 1 }}>{slide.discountA}</p>
-            <p style={{ color: t.accent, fontSize: "11px", fontWeight: 800, textTransform: "uppercase", letterSpacing: "0.2em", marginTop: "5px" }}>OFF</p>
-          </div>
+          <p style={{ color: t.accent, fontSize: "38px", fontWeight: 900, letterSpacing: "-0.02em", lineHeight: 1 }}>{slide.discountA}</p>
         ) : (slide.discountA || slide.discountB || slide.discountC) ? (
           <div style={{ display: "flex", gap: "14px", alignItems: "center", flexWrap: "wrap", justifyContent: "center" }}>
             {slide.discountA && (
               <div style={{ textAlign: "center" }}>
                 <p style={{ color: t.accent, fontSize: hasC ? "22px" : "26px", fontWeight: 900, letterSpacing: "-0.02em", lineHeight: 1 }}>{slide.discountA}</p>
-                <p style={{ color: t.accent, fontSize: "8px", fontWeight: 800, textTransform: "uppercase", letterSpacing: "0.18em", marginTop: "2px" }}>OFF</p>
                 <p style={{ color: t.textMuted, fontSize: "6px", fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.1em", marginTop: "3px" }}>{slide.brandA}</p>
               </div>
             )}
@@ -937,7 +933,6 @@ function CompDiscountSlide({ slide, paletteA, paletteB, paletteC }: { slide: Ext
             {slide.discountB && (
               <div style={{ textAlign: "center" }}>
                 <p style={{ color: accentB, fontSize: hasC ? "22px" : "26px", fontWeight: 900, letterSpacing: "-0.02em", lineHeight: 1 }}>{slide.discountB}</p>
-                <p style={{ color: accentB, fontSize: "8px", fontWeight: 800, textTransform: "uppercase", letterSpacing: "0.18em", marginTop: "2px" }}>OFF</p>
                 <p style={{ color: t.textMuted, fontSize: "6px", fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.1em", marginTop: "3px" }}>{slide.brandB}</p>
               </div>
             )}
@@ -945,7 +940,6 @@ function CompDiscountSlide({ slide, paletteA, paletteB, paletteC }: { slide: Ext
             {hasC && slide.discountC && (
               <div style={{ textAlign: "center" }}>
                 <p style={{ color: accentC, fontSize: "22px", fontWeight: 900, letterSpacing: "-0.02em", lineHeight: 1 }}>{slide.discountC}</p>
-                <p style={{ color: accentC, fontSize: "8px", fontWeight: 800, textTransform: "uppercase", letterSpacing: "0.18em", marginTop: "2px" }}>OFF</p>
                 <p style={{ color: t.textMuted, fontSize: "6px", fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.1em", marginTop: "3px" }}>{slide.brandC}</p>
               </div>
             )}
@@ -1226,7 +1220,7 @@ function PaddlePerformanceSlide({ slide, palette }: { slide: Extract<PaddleSlide
 }
 
 
-function PaddleYouTubeSlide({ slide, palette }: { slide: Extract<PaddleSlide, { type: "paddle-youtube" }>; palette?: { bg: string; accent: string } }) {
+function PaddleYouTubeSlide({ slide, palette, fallbackImage }: { slide: Extract<PaddleSlide, { type: "paddle-youtube" }>; palette?: { bg: string; accent: string }; fallbackImage?: string }) {
   const t = getWhiteTheme(palette?.accent ?? PB_RED);
   const videoId = getYouTubeId(slide.youtubeUrl);
   const thumbUrl = videoId
@@ -1250,6 +1244,17 @@ function PaddleYouTubeSlide({ slide, palette }: { slide: Extract<PaddleSlide, { 
           // eslint-disable-next-line @next/next/no-img-element
           <img src={thumbUrl} alt="YouTube review thumbnail" crossOrigin="anonymous"
             style={{ width: "100%", borderRadius: "10px", objectFit: "cover", aspectRatio: "16/9", display: "block" }} />
+        ) : fallbackImage ? (
+          <div style={{ width: "100%", aspectRatio: "16/9", borderRadius: "10px", background: t.chipBg, display: "flex", alignItems: "center", justifyContent: "center", position: "relative", overflow: "hidden" }}>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={fallbackImage} alt="" crossOrigin="anonymous"
+              style={{ height: "100%", objectFit: "contain", display: "block" }} />
+            <div style={{ position: "absolute", inset: 0, display: "flex", alignItems: "center", justifyContent: "center" }}>
+              <div style={{ width: 36, height: 36, borderRadius: "50%", background: "rgba(0,0,0,0.45)", display: "flex", alignItems: "center", justifyContent: "center" }}>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg>
+              </div>
+            </div>
+          </div>
         ) : (
           <div style={{ width: "100%", aspectRatio: "16/9", borderRadius: "10px", background: t.chipBg, display: "flex", alignItems: "center", justifyContent: "center" }}>
             <svg width="32" height="32" viewBox="0 0 24 24" fill={t.textMuted}><path d="M8 5v14l11-7z"/></svg>
@@ -1338,7 +1343,7 @@ function PaddleDiscountSlide({ slide, palette }: { slide: Extract<PaddleSlide, {
   );
 }
 
-function PaddleSlidePreview({ slide, coverLabel, palette }: { slide: PaddleSlide; coverLabel?: string; palette?: { bg: string; accent: string } }) {
+function PaddleSlidePreview({ slide, coverLabel, palette, paddleImage }: { slide: PaddleSlide; coverLabel?: string; palette?: { bg: string; accent: string }; paddleImage?: string }) {
   return (
     <div className="rounded-2xl overflow-hidden select-none flex-shrink-0" style={{ width: "270px", height: "337.5px", background: "#000" }}>
       {slide.type === "paddle-cover"       && <PaddleCoverSlide slide={slide} coverLabel={coverLabel} palette={palette} />}
@@ -1346,7 +1351,7 @@ function PaddleSlidePreview({ slide, coverLabel, palette }: { slide: PaddleSlide
       {slide.type === "paddle-feel"        && <PaddleFeelSlide slide={slide} palette={palette} />}
       {slide.type === "paddle-performance" && <PaddlePerformanceSlide slide={slide} palette={palette} />}
       {slide.type === "paddle-discount"    && <PaddleDiscountSlide slide={slide} palette={palette} />}
-      {slide.type === "paddle-youtube"     && <PaddleYouTubeSlide slide={slide} palette={palette} />}
+      {slide.type === "paddle-youtube"     && <PaddleYouTubeSlide slide={slide} palette={palette} fallbackImage={paddleImage} />}
       {slide.type === "paddle-drills-cta" && <PaddleDrillsCTASlide />}
     </div>
   );
@@ -1490,7 +1495,7 @@ function PaddleCarouselCard({ carousel, onUpdate, onDelete }: {
             {slide.type === "paddle-feel"        && <PaddleFeelSlide slide={slide} palette={carousel.palette} />}
             {slide.type === "paddle-performance" && <PaddlePerformanceSlide slide={slide} palette={carousel.palette} />}
             {slide.type === "paddle-discount"    && <PaddleDiscountSlide slide={slide} palette={carousel.palette} />}
-            {slide.type === "paddle-youtube"     && <PaddleYouTubeSlide slide={slide} palette={carousel.palette} />}
+            {slide.type === "paddle-youtube"     && <PaddleYouTubeSlide slide={slide} palette={carousel.palette} fallbackImage={carousel.allImages?.[0]} />}
             {slide.type === "paddle-drills-cta" && <PaddleDrillsCTASlide />}
           </div>
         ))}
@@ -1553,7 +1558,7 @@ function PaddleCarouselCard({ carousel, onUpdate, onDelete }: {
             slide={editing && currentSlide.type === "paddle-feel"
               ? { ...currentSlide, feelX: editFeelX, feelY: editFeelY, feelLabel: editFeelLabel, feelDetail: editFeelDetail }
               : currentSlide}
-            coverLabel={coverLabel} palette={carousel.palette} />}
+            coverLabel={coverLabel} palette={carousel.palette} paddleImage={carousel.allImages?.[0]} />}
 
           <div className="flex items-center gap-3">
             <button onClick={() => setPage((p) => Math.max(0, p - 1))} disabled={page === 0}
