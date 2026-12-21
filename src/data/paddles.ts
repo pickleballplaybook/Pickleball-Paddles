@@ -6650,7 +6650,8 @@ addedAt: "2026-12-07",
     accentColor: "#E8392A",
     playStyle: "power",
     addedAt: "2026-12-15",
-    trendingScore: 63,
+    reviewUrl: "https://youtu.be/0WMrfYJApFU",
+    trendingScore: 75,
     feelX: 0.3, feelY: 0.3,
   },
 
@@ -6807,7 +6808,8 @@ addedAt: "2026-12-07",
 // that moment passes. ISR (revalidate=3600) flips it live within an hour.
 // Date-only strings ("2026-06-06") are treated as already-published.
 export const reviewDates: Record<string, string> = {
-  FCa9vhxORLQ:   "2026-12-18",  // Honolulu J2CR M105 Crystal Blue                     ← newest
+  "0WMrfYJApFU": "2026-12-21",  // Spartus Spitfire                                     ← newest
+  FCa9vhxORLQ:   "2026-12-18",  // Honolulu J2CR M105 Crystal Blue
   "SM-IuR2XGxw": "2026-12-15",  // Fang 1
   "6vhrRwa7r80": "2026-12-14",  // Six Zero Coral Pro Flat Top Blackout & Whiteout
   fFLgulLzREM:   "2026-12-14",  // Luzz Inferno 2 M3
