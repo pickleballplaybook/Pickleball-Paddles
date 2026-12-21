@@ -350,7 +350,7 @@ function TipSlide({ slide }: { slide: Extract<Slide, { type: "tip" }> }) {
             {slide.title}
           </p>
           {/* No overflow:hidden — the card itself clips at 338px; text is always fully visible */}
-          <p style={{ color: "rgba(255,255,255,0.65)", fontSize: "13.5px", lineHeight: 1.5, flex: 1 }}>
+          <p style={{ color: "#ffffff", fontSize: "14.5px", lineHeight: 1.5, flex: 1 }}>
             {slide.body}
           </p>
           <LogoFooter />
@@ -375,7 +375,7 @@ function TipSlide({ slide }: { slide: Extract<Slide, { type: "tip" }> }) {
         <p style={{ color: "#fff", fontWeight: 900, fontSize: "18px", textTransform: "uppercase", lineHeight: 1.2, marginBottom: "8px" }}>
           {slide.title}
         </p>
-        <p style={{ color: "rgba(255,255,255,0.65)", fontSize: "14.5px", lineHeight: 1.55, flex: 1 }}>
+        <p style={{ color: "#ffffff", fontSize: "15.5px", lineHeight: 1.55, flex: 1 }}>
           {slide.body}
         </p>
         <LogoFooter />
@@ -393,7 +393,7 @@ function TipSlide({ slide }: { slide: Extract<Slide, { type: "tip" }> }) {
         <p style={{ color: "#fff", fontWeight: 900, fontSize: "19px", textTransform: "uppercase", lineHeight: 1.2, marginBottom: "10px" }}>
           {slide.title}
         </p>
-        <p style={{ color: "rgba(255,255,255,0.65)", fontSize: "14.5px", lineHeight: 1.55, flex: 1 }}>
+        <p style={{ color: "#ffffff", fontSize: "15.5px", lineHeight: 1.55, flex: 1 }}>
           {slide.body}
         </p>
         <LogoFooter />
@@ -411,7 +411,7 @@ function TipSlide({ slide }: { slide: Extract<Slide, { type: "tip" }> }) {
           {slide.title}
         </p>
         <div style={{ width: "24px", height: "2px", background: "#defa32", borderRadius: "1px", marginBottom: "12px", flexShrink: 0 }} />
-        <p style={{ color: "rgba(255,255,255,0.65)", fontSize: "14.5px", lineHeight: 1.55, flex: 1 }}>
+        <p style={{ color: "#ffffff", fontSize: "15.5px", lineHeight: 1.55, flex: 1 }}>
           {slide.body}
         </p>
         <LogoFooter />
@@ -430,7 +430,7 @@ function TipSlide({ slide }: { slide: Extract<Slide, { type: "tip" }> }) {
           {slide.title}
         </p>
         <div style={{ width: "20px", height: "2px", background: "#defa32", borderRadius: "1px", marginBottom: "10px", flexShrink: 0 }} />
-        <p style={{ color: "rgba(255,255,255,0.65)", fontSize: "14.5px", lineHeight: 1.55, flex: 1 }}>
+        <p style={{ color: "#ffffff", fontSize: "15.5px", lineHeight: 1.55, flex: 1 }}>
           {slide.body}
         </p>
         <div style={{ display: "flex", alignItems: "center", gap: "5px", marginTop: "10px" }}>
@@ -468,7 +468,7 @@ function CtaSlide({ slide: _ }: { slide: Extract<Slide, { type: "cta" }> }) {
           APP
         </p>
         <p style={{
-          color: "rgba(255,255,255,0.65)", fontWeight: 500, fontSize: "14.5px",
+          color: "#ffffff", fontWeight: 500, fontSize: "15.5px",
           lineHeight: 1.45, textAlign: "center", maxWidth: "220px",
         }}>
           to get a free personalized drill plan for the next 7 days
