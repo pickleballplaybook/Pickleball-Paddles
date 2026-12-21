@@ -1322,10 +1322,7 @@ function PaddleDiscountSlide({ slide, palette }: { slide: Extract<PaddleSlide, {
           <span style={{ color: t.text, fontSize: "28px", fontWeight: 900, letterSpacing: "0.1em" }}>PLAYBOOK</span>
         </div>
         {slide.discount ? (
-          <div style={{ display: "flex", flexDirection: "column", alignItems: "center" }}>
-            <p style={{ color: t.accent, fontSize: "38px", fontWeight: 900, letterSpacing: "-0.02em", lineHeight: 1 }}>{slide.discount}</p>
-            <p style={{ color: t.accent, fontSize: "11px", fontWeight: 800, textTransform: "uppercase", letterSpacing: "0.2em", marginTop: "5px" }}>OFF</p>
-          </div>
+          <p style={{ color: t.accent, fontSize: "38px", fontWeight: 900, letterSpacing: "-0.02em", lineHeight: 1 }}>{slide.discount}</p>
         ) : (
           <p style={{ color: t.textMuted, fontSize: "9px", fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.14em" }}>
             Save at checkout
