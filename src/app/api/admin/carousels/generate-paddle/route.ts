@@ -522,9 +522,6 @@ export async function POST(req: NextRequest) {
     subtext: strip(parsed.youtube?.subtext || (hasSpecificReview ? "Full breakdown on court — link in bio." : "Review dropping soon — subscribe so you don't miss it.")),
   });
 
-  // Drills app CTA — always last
-  slides.push({ type: "paddle-drills-cta" });
-
   const carousel: PaddleCarousel = {
     id: Date.now().toString(),
     paddleName: paddle.name,

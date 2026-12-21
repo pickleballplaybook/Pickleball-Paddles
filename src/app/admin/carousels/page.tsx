@@ -8,6 +8,7 @@ import JSZip from "jszip";
 import type { Slide, Carousel } from "@/app/api/admin/carousels/generate/route";
 import type { PaddleSlide, PaddleCarousel } from "@/app/api/admin/carousels/generate-paddle/route";
 import type { ComparisonSlide, ComparisonCarousel } from "@/app/api/admin/carousels/generate-comparison/route";
+import { paddles as paddleData } from "@/data/paddles";
 
 const STORAGE_KEY = "pb_carousels_v7";
 const LOGO = "/images/carousel-covers/logo.png";
@@ -2627,7 +2628,25 @@ export default function CarouselGeneratorPage() {
     try {
       const cached = localStorage.getItem(PADDLE_STORAGE_KEY);
       if (cached) {
-        setPaddleCarousels(JSON.parse(cached) as PaddleCarousel[]);
+        const CHANNEL_URL = "https://www.youtube.com/@PlaybookPaddles";
+        const list = JSON.parse(cached) as PaddleCarousel[];
+        const patched = list.map(c => {
+          const paddle = paddleData.find(p => p.name === c.paddleName && p.brand === c.brand);
+          // Strip old drills-cta slides (only belong in drills carousels)
+          let slides = c.slides.filter(s => s.type !== "paddle-drills-cta");
+          // Upgrade channel-fallback youtubeUrl if paddle now has a real reviewUrl
+          if (paddle?.reviewUrl) {
+            slides = slides.map(s =>
+              s.type === "paddle-youtube" && (s as Extract<PaddleSlide, { type: "paddle-youtube" }>).youtubeUrl === CHANNEL_URL
+                ? { ...s, youtubeUrl: paddle.reviewUrl! }
+                : s
+            );
+          }
+          const youtubeUrl = paddle?.reviewUrl ?? c.youtubeUrl;
+          return { ...c, slides, youtubeUrl };
+        });
+        setPaddleCarousels(patched);
+        try { localStorage.setItem(PADDLE_STORAGE_KEY, JSON.stringify(patched)); } catch {}
       }
     } catch {}
     try {
