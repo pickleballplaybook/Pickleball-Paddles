@@ -257,7 +257,7 @@ function HookSlide({ slide, coverPhoto, titlePosition: _ }: {
   const isLight = solidColor === "#defa32" || solidColor === "#ffffff";
   const textColor = isLight ? "#000" : "#fff";
   const accentColor = isLight ? "#111111" : "#defa32";
-  const subtitleColor = isLight ? "rgba(0,0,0,0.65)" : "#ffffff";
+  const subtitleColor = isLight ? "rgba(0,0,0,0.65)" : "#defa32";
   const swipeAccent = isLight ? accentColor : "#defa32";
 
   if (isSolid) {
