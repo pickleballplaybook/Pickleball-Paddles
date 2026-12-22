@@ -257,7 +257,7 @@ function HookSlide({ slide, coverPhoto, titlePosition: _ }: {
   const isLight = solidColor === "#defa32" || solidColor === "#ffffff";
   const textColor = isLight ? "#000" : "#fff";
   const accentColor = isLight ? "#111111" : "#defa32";
-  const subtitleColor = isLight ? "rgba(0,0,0,0.65)" : "#defa32";
+  const subtitleColor = isLight ? "rgba(0,0,0,0.65)" : "#ffffff";
   const swipeAccent = isLight ? accentColor : "#defa32";
 
   if (isSolid) {
@@ -274,7 +274,7 @@ function HookSlide({ slide, coverPhoto, titlePosition: _ }: {
           <p style={{ color: textColor, fontWeight: 900, fontSize: "26px", lineHeight: 1.1, marginBottom: "10px", textTransform: "uppercase", letterSpacing: "-0.01em" }}>
             {slide.title}
           </p>
-          <p style={{ color: subtitleColor, fontWeight: 700, fontSize: "16px", marginBottom: "12px" }}>
+          <p style={{ color: subtitleColor, fontWeight: 700, fontSize: "17px", marginBottom: "12px" }}>
             {slide.subtitle}
           </p>
           <div style={{ display: "flex", alignItems: "center", gap: "5px" }}>
@@ -302,7 +302,7 @@ function HookSlide({ slide, coverPhoto, titlePosition: _ }: {
         <p style={{ color: "#fff", fontWeight: 900, fontSize: "26px", lineHeight: 1.1, marginBottom: "10px", textTransform: "uppercase", letterSpacing: "-0.01em" }}>
           {slide.title}
         </p>
-        <p style={{ color: "#defa32", fontWeight: 700, fontSize: "12px", marginBottom: "12px" }}>
+        <p style={{ color: "#ffffff", fontWeight: 700, fontSize: "14px", marginBottom: "12px" }}>
           {slide.subtitle}
         </p>
         <div style={{ display: "flex", alignItems: "center", gap: "5px" }}>
