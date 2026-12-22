@@ -88,10 +88,10 @@ export default function TermsOfServicePage() {
             </li>
           </ul>
           <p className="mt-3">
-            <strong className="text-white">Eligibility.</strong> You must be at least 18 years old
+            <strong className="text-white">Eligibility.</strong> You must be at least 13 years old
             to create an account and use the Service. The Service is not intended for anyone under
-            18, and we do not knowingly allow minors to hold accounts. If you are under 18 (and at
-            least 13), you may use the Service only through a parent or legal guardian&apos;s
+            13, and we do not knowingly allow children under 13 to hold accounts. If you are under
+            18, you may use the Service only through a parent or legal guardian&apos;s
             account, under their supervision, and that parent or guardian accepts these Terms,
             including Section 4 (Assumption of Risk and Release), on your behalf and is responsible
             for your participation.

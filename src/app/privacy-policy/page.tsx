@@ -332,8 +332,8 @@ export default function PrivacyPolicyPage() {
         <div>
           <h2 className="text-lg font-semibold text-white mb-3">13. Children&apos;s Privacy</h2>
           <p>
-            The Service is intended for adults aged 18 and over, and our Terms of Service require
-            account holders to be at least 18. The Service is not directed to children under 13. We
+            The Service is intended for users aged 13 and over, and our Terms of Service require
+            account holders to be at least 13. The Service is not directed to children under 13. We
             do not knowingly collect personal information from children under 13. If you believe we have inadvertently collected
             information from a child under 13, please contact us immediately at{" "}
             <a href="mailto:austin@pbdrills.com" className="text-[#5a9df9] underline">
