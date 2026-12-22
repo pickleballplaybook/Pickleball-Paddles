@@ -302,7 +302,7 @@ function HookSlide({ slide, coverPhoto, titlePosition: _ }: {
         <p style={{ color: "#fff", fontWeight: 900, fontSize: "26px", lineHeight: 1.1, marginBottom: "10px", textTransform: "uppercase", letterSpacing: "-0.01em" }}>
           {slide.title}
         </p>
-        <p style={{ color: "#ffffff", fontWeight: 700, fontSize: "14px", marginBottom: "12px" }}>
+        <p style={{ color: "#defa32", fontWeight: 700, fontSize: "14px", marginBottom: "12px" }}>
           {slide.subtitle}
         </p>
         <div style={{ display: "flex", alignItems: "center", gap: "5px" }}>
