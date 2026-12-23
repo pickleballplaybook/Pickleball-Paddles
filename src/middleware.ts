@@ -7,6 +7,14 @@ const SHORTS_COOKIE = "shorts_auth";
 export async function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
 
+  // pbdrills.com (once pointed at this site) serves the app landing page at "/".
+  const host = (request.headers.get("host") || "").toLowerCase().replace(/^www\./, "");
+  if (host === "pbdrills.com" && pathname === "/") {
+    const url = request.nextUrl.clone();
+    url.pathname = "/start";
+    return NextResponse.rewrite(url);
+  }
+
   // ── Admin gating ──────────────────────────────────────────────────────
   const isShortsApi = pathname.startsWith("/api/admin/shorts/");
   const isShortsPage = pathname.startsWith("/admin/shorts");

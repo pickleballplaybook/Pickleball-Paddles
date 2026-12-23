@@ -26,7 +26,7 @@ export const dynamic = "force-dynamic";
  */
 
 const ALLOWED_TYPES = new Set(["view", "arrival"]);
-const ALLOWED_PAGES = new Set(["pbdrills"]);
+const ALLOWED_PAGES = new Set(["pbdrills", "start"]);
 
 export async function POST(req: NextRequest) {
   let body: Record<string, unknown> = {};
