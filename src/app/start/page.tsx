@@ -25,6 +25,8 @@ export const metadata: Metadata = {
   title: "Pickleball Drills — Level Up With a Plan | Try It Free",
   description:
     "Guided pickleball drill sessions for every level, solo or with a partner. Get a plan, get coached through every drill, and track your progress. Try it free.",
+  // Hidden from search engines while testing. Remove this line at launch.
+  robots: { index: false, follow: false },
   alternates: { canonical: "https://pbdrills.com" },
   openGraph: {
     title: "Pickleball Drills — Level Up With a Plan",
