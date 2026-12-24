@@ -21,7 +21,7 @@ export default function ScreenshotCarousel({ shots }: { shots: Shot[] }) {
     <div>
       <div
         ref={ref}
-        className="flex gap-4 overflow-x-auto snap-x snap-mandatory px-5 pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        className="flex gap-4 overflow-x-auto snap-x snap-mandatory px-5 lg:px-0 pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
       >
         {shots.map((s, i) => (
           <div
@@ -41,7 +41,7 @@ export default function ScreenshotCarousel({ shots }: { shots: Shot[] }) {
           </div>
         ))}
       </div>
-      <div className="flex justify-end gap-3 px-5 mt-5">
+      <div className="flex justify-end gap-3 px-5 lg:px-0 mt-5">
         {([-1, 1] as const).map((d) => (
           <button
             key={d}

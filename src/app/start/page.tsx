@@ -161,7 +161,7 @@ export default function StartLandingPage() {
 
       {/* Sticky brand header */}
       <header className="sticky top-0 z-[310]" style={{ background: "linear-gradient(to bottom, #0f0f0f 70%, rgba(15,15,15,0.85))", backdropFilter: "blur(10px)" }}>
-        <div className="mx-auto max-w-[520px] px-5 h-[72px] flex items-center justify-between">
+        <div className="mx-auto max-w-[520px] lg:max-w-[1120px] px-5 lg:px-8 h-[72px] flex items-center justify-between">
           <div className="flex items-center gap-3">
             <Image src="/images/start/icon.png" alt="" width={36} height={36} className="rounded-[9px]" />
             <span className="text-[23px] font-bold tracking-tight">Pickleball Drills</span>
@@ -170,31 +170,36 @@ export default function StartLandingPage() {
             <Apple size={30} />
             <div className="leading-tight">
               <Stars size={13} />
-              <p className="text-[13px] font-semibold mt-0.5">1,000+ players</p>
+              <p className="text-[13px] font-semibold mt-0.5">20,000+ players</p>
             </div>
           </div>
         </div>
       </header>
 
-      <div className="mx-auto max-w-[520px]">
+      <div className="mx-auto max-w-[520px] lg:max-w-[1120px] lg:px-8">
         {/* Hero */}
-        <section className="relative">
-          <div className="relative w-full" style={{ aspectRatio: "4 / 5.2" }}>
+        <section className="relative lg:grid lg:grid-cols-2 lg:gap-14 lg:items-center lg:pt-12">
+          <div className="relative w-full lg:order-2 lg:rounded-[32px] lg:overflow-hidden aspect-[4/5.2] lg:aspect-[4/5]">
             <Image src="/images/start/hero.jpg" alt="Pickleball Drills coach hitting a drive" fill priority sizes="520px" className="object-cover object-top" />
-            <div className="absolute inset-0" style={{ background: "linear-gradient(to top, #0f0f0f 4%, rgba(15,15,15,0.55) 38%, rgba(15,15,15,0) 62%)" }} />
-            <div className="absolute inset-x-0 bottom-0 px-5 text-center">
-              <h1 className="text-[44px] leading-[1.02] uppercase" style={H}>
+            <div className="absolute inset-0 lg:hidden" style={{ background: "linear-gradient(to top, #0f0f0f 4%, rgba(15,15,15,0.55) 38%, rgba(15,15,15,0) 62%)" }} />
+            <div className="absolute inset-x-0 bottom-0 px-5 text-center lg:hidden" aria-hidden>
+              <p className="text-[44px] leading-[1.02] uppercase" style={H}>
                 Level up
                 <br />
                 with a plan
-              </h1>
+              </p>
             </div>
           </div>
-          <div className="px-6 text-center">
-            <p className="text-[19px] leading-snug text-white/70 mt-4">
+          <div className="px-6 text-center lg:order-1 lg:text-left lg:px-0">
+            <h1 className="sr-only lg:not-sr-only text-[64px] leading-[1.02] uppercase" style={H}>
+              Level up
+              <br />
+              with a plan
+            </h1>
+            <p className="text-[19px] lg:text-[22px] leading-snug text-white/70 mt-4 lg:mt-6 lg:max-w-[30em]">
               Your weekly plan of guided pickleball drills for every level. Solo or with a partner, with a coach talking you through every drill.
             </p>
-            <div className="mt-8">
+            <div className="mt-8 lg:max-w-[440px]">
               <CtaButton id="hero-cta" />
               <p className="text-[15px] mt-4" style={{ color: MINT }}>
                 No Credit Card To Start • 100% Risk-Free
@@ -204,14 +209,14 @@ export default function StartLandingPage() {
         </section>
 
         {/* Badges */}
-        <section className="mt-16 px-2 flex items-center justify-center gap-1">
+        <section className="mt-16 px-2 flex items-center justify-center gap-1 lg:gap-10 lg:mt-24">
           <Badge small="Pickleball Drills" big="#1 Pickleball Training App" />
-          <Badge small="Trusted by" big="1,000+ Players" />
+          <Badge small="Trusted by" big="20,000+ Players" />
         </section>
 
         {/* How it works */}
         <section className="mt-12">
-          <h2 className="text-center text-[34px] leading-[1.05] uppercase px-8" style={H}>
+          <h2 className="text-center text-[34px] lg:text-[48px] leading-[1.05] uppercase px-8" style={H}>
             How Pickleball Drills works
           </h2>
           <div className="mt-8">
@@ -220,19 +225,21 @@ export default function StartLandingPage() {
         </section>
 
         {/* About */}
-        <section className="mt-20 px-5 text-center">
-          <div className="mx-auto w-[250px] h-[250px] rounded-full overflow-hidden border-2 border-white/80">
+        <section className="mt-20 px-5 text-center lg:px-0 lg:mt-28 lg:grid lg:grid-cols-2 lg:gap-16 lg:items-center lg:text-left">
+          <div className="lg:flex lg:flex-col lg:items-start">
+          <div className="mx-auto lg:mx-0 w-[250px] h-[250px] rounded-full overflow-hidden border-2 border-white/80">
             <Image src="/images/start/austin.jpg" alt="Coach Austin" width={500} height={500} className="w-full h-full object-cover" />
           </div>
           <h2 className="text-[44px] leading-none uppercase mt-8" style={H}>
             Pickleball Drills
           </h2>
           <p className="text-[21px] font-semibold mt-4">by Coach Austin</p>
-          <p className="text-[19px] leading-relaxed text-white/70 mt-5 px-1">
+          <p className="text-[19px] leading-relaxed text-white/70 mt-5 px-1 lg:px-0">
             Hundreds of drills built by APP &amp; PPA pros. Every shot, every level, in your pocket.
           </p>
+          </div>
 
-          <div className="mt-7 rounded-[22px] text-left px-6 py-6" style={{ background: "#181818" }}>
+          <div className="mt-7 lg:mt-0 rounded-[22px] text-left px-6 py-6" style={{ background: "#181818" }}>
             <p className="text-[18px] leading-relaxed">
               Stop guessing what to practice. Pickleball Drills gives you a plan for every session, with video for each drill and a coach guiding you through it.
               <br />
@@ -254,11 +261,11 @@ export default function StartLandingPage() {
         </section>
 
         {/* What you get */}
-        <section className="mt-20 px-5">
-          <h2 className="text-center text-[34px] leading-[1.05] uppercase px-4" style={H}>
+        <section className="mt-20 px-5 lg:px-0 lg:mt-28">
+          <h2 className="text-center text-[34px] lg:text-[48px] leading-[1.05] uppercase px-4" style={H}>
             Everything you need to improve
           </h2>
-          <div className="mt-8 space-y-3">
+          <div className="mt-8 space-y-3 lg:space-y-0 lg:grid lg:grid-cols-3 lg:gap-4">
             {FEATURES.map((f) => (
               <div key={f.title} className="rounded-[22px] px-6 py-5 flex gap-4" style={{ background: "#181818" }}>
                 <span
@@ -278,11 +285,11 @@ export default function StartLandingPage() {
         </section>
 
         {/* Reviews */}
-        <section className="mt-20 px-5">
-          <h2 className="text-center text-[34px] leading-[1.05] uppercase px-4" style={H}>
+        <section className="mt-20 px-5 lg:px-0 lg:mt-28">
+          <h2 className="text-center text-[34px] lg:text-[48px] leading-[1.05] uppercase px-4" style={H}>
             Players love it
           </h2>
-          <div className="mt-8 space-y-3">
+          <div className="mt-8 space-y-3 lg:space-y-0 lg:grid lg:grid-cols-2 lg:gap-4">
             {REVIEWS.map((r) => (
               <figure key={r.name} className="rounded-[22px] px-6 py-6" style={{ background: "#181818" }}>
                 <Stars size={16} />
@@ -296,11 +303,11 @@ export default function StartLandingPage() {
         </section>
 
         {/* Final CTA */}
-        <section className="mt-20 px-6 text-center">
-          <h2 className="text-[34px] leading-[1.05] uppercase" style={H}>
+        <section className="mt-20 px-6 text-center lg:mt-28">
+          <h2 className="text-[34px] lg:text-[48px] leading-[1.05] uppercase" style={H}>
             Start your first session today
           </h2>
-          <div className="mt-8">
+          <div className="mt-8 lg:max-w-[440px] lg:mx-auto">
             <CtaButton label="Get started for free" />
             <p className="text-[15px] mt-4" style={{ color: MINT }}>
               No Credit Card To Start • 100% Risk-Free
