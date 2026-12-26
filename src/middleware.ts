@@ -48,6 +48,9 @@ export async function middleware(request: NextRequest) {
   // capture from the Pickleball Drills onboarding flow.
   const isAcquisitionApi  = pathname.startsWith("/api/admin/acquisition");
   const isAcquisitionPage = pathname.startsWith("/admin/acquisition");
+  // App usage report — anonymous screen-time data from the Flutter app.
+  const isUsageApi  = pathname.startsWith("/api/admin/usage");
+  const isUsagePage = pathname.startsWith("/admin/usage");
   // Community challenges — Firestore-backed weekly/rolling challenges surfaced
   // in the Pickleball Drills Flutter app.
   const isChallengesApi  = pathname.startsWith("/api/admin/challenges");
@@ -66,13 +69,14 @@ export async function middleware(request: NextRequest) {
     pathname.startsWith("/api/admin/winback-diagnostic") ||
     pathname.startsWith("/api/admin/send-test-comeback-email") ||
     pathname.startsWith("/api/admin/sync-substack");
-  const isApiGated = isShortsApi || isPublishApi || isNewsletterApi || isDrillsApi || isEmailApi || isChurnApi || isAcquisitionApi || isChallengesApi || isAdminMaintenanceApi || isBundlesApi || isDubApi || isCalApi;
+  const isApiGated = isShortsApi || isPublishApi || isNewsletterApi || isDrillsApi || isEmailApi || isChurnApi || isAcquisitionApi || isUsageApi || isChallengesApi || isAdminMaintenanceApi || isBundlesApi || isDubApi || isCalApi;
   const isGated =
     isShortsPage || isShortsApi || isPublishPage || isPublishApi || isPublishOAuth ||
     isNewsletterApi || isNewsletterPage || isDrillsApi || isDrillsPage ||
     isEmailApi || isEmailPage ||
     isChurnApi || isChurnPage ||
     isAcquisitionApi || isAcquisitionPage ||
+    isUsageApi || isUsagePage ||
     isChallengesApi || isChallengesPage ||
     isScheduledPage ||
     isAdminMaintenanceApi ||

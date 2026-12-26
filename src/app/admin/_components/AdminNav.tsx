@@ -14,6 +14,7 @@ const TABS = [
   { href: "/admin/drills", label: "Drills", match: "/admin/drills" },
   { href: "/admin/lessons", label: "Lessons", match: "/admin/lessons" },
   { href: "/admin/email?view=funnel", label: "Acquisition", match: "/admin/email" },
+  { href: "/admin/usage", label: "Usage", match: "/admin/usage" },
   { href: "/admin/challenges", label: "Challenges", match: "/admin/challenges" },
   { href: "/admin/bundles", label: "Bundles", match: "/admin/bundles" },
   { href: "/admin/dub", label: "Dub", match: "/admin/dub" },
