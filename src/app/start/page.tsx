@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { Archivo } from "next/font/google";
 import LandingViewBeacon from "../pbdrills/_components/LandingViewBeacon";
+import ScreenshotCarousel from "./_components/ScreenshotCarousel";
 import StickyCta from "./_components/StickyCta";
 
 // Every "Get started" button on this page goes to the same smart link
@@ -218,8 +219,11 @@ export default function StartLandingPage() {
           <h2 className="text-center text-[34px] lg:text-[48px] leading-[1.05] uppercase px-8" style={H}>
             How Pickleball Drills works
           </h2>
-          {/* Screenshots stack straight down the page (no side scroll). */}
-          <div className="mt-8 px-5 lg:px-0 mx-auto max-w-[440px] space-y-5">
+          {/* Phones: screenshots stack straight down the page. Desktop: side-to-side carousel. */}
+          <div className="hidden lg:block mt-8">
+            <ScreenshotCarousel shots={SHOTS} />
+          </div>
+          <div className="lg:hidden mt-8 px-5 mx-auto max-w-[440px] space-y-5">
             {SHOTS.map((s, i) => (
               <div key={s.src} className="rounded-[28px] overflow-hidden bg-white">
                 <Image
