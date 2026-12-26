@@ -178,8 +178,8 @@ export default function StartLandingPage() {
 
       {/* Desktop hero: big landscape photo, headline left, QR code */}
       <section className="hidden lg:block relative overflow-hidden" style={{ height: "min(78vh, 760px)", minHeight: 560 }}>
-        <Image src="/images/start/hero-wide.jpg" alt="Pickleball Drills coach in the Drills App shirt" fill priority sizes="100vw" className="object-cover object-right" />
-        <div className="absolute inset-0" style={{ background: "linear-gradient(to right, rgba(15,15,15,0.92) 0%, rgba(15,15,15,0.7) 38%, rgba(15,15,15,0) 70%), linear-gradient(to top, #0f0f0f 0%, rgba(15,15,15,0) 22%)" }} />
+        <Image src="/images/start/hero-wide-2.jpg" alt="Pickleball Drills coach in the Drills App shirt" fill priority sizes="100vw" className="object-cover object-[right_22%]" />
+        <div className="absolute inset-0" style={{ background: "linear-gradient(to right, rgba(15,15,15,0.82) 0%, rgba(15,15,15,0.5) 36%, rgba(15,15,15,0) 62%), linear-gradient(to top, #0f0f0f 0%, rgba(15,15,15,0) 14%)" }} />
         <div className="relative mx-auto max-w-[1120px] h-full px-8 flex flex-col justify-center">
           <h1 className="text-[60px] leading-[1.03] uppercase max-w-[640px]" style={H}>
             Level up
@@ -206,7 +206,7 @@ export default function StartLandingPage() {
         {/* Mobile hero */}
         <section className="relative lg:hidden">
           <div className="relative w-full aspect-[4/5.2]">
-            <Image src="/images/start/hero.jpg" alt="Pickleball Drills coach hitting a drive" fill priority sizes="520px" className="object-cover object-top" />
+            <Image src="/images/start/hero-2.jpg" alt="Pickleball Drills coach hitting a drive" fill priority sizes="520px" className="object-cover object-top" />
             <div className="absolute inset-0" style={{ background: "linear-gradient(to top, #0f0f0f 4%, rgba(15,15,15,0.55) 38%, rgba(15,15,15,0) 62%)" }} />
             <div className="absolute inset-x-0 bottom-0 px-5 text-center">
               <h1 className="text-[44px] leading-[1.02] uppercase" style={H}>
