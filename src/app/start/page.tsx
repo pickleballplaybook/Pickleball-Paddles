@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { Archivo } from "next/font/google";
 import LandingViewBeacon from "../pbdrills/_components/LandingViewBeacon";
-import ScreenshotCarousel, { type Shot } from "./_components/ScreenshotCarousel";
 import StickyCta from "./_components/StickyCta";
 
 // Every "Get started" button on this page goes to the same smart link
@@ -37,7 +36,7 @@ export const metadata: Metadata = {
   },
 };
 
-const SHOTS: Shot[] = [
+const SHOTS: { src: string; alt: string }[] = [
   { src: "/images/start/shot-level-up.jpg", alt: "Pickleball Drills — level up with a plan" },
   { src: "/images/start/shot-plan.jpg", alt: "A plan for every drill session" },
   { src: "/images/start/shot-solo-partner.jpg", alt: "Solo and partner drills" },
@@ -219,8 +218,21 @@ export default function StartLandingPage() {
           <h2 className="text-center text-[34px] lg:text-[48px] leading-[1.05] uppercase px-8" style={H}>
             How Pickleball Drills works
           </h2>
-          <div className="mt-8">
-            <ScreenshotCarousel shots={SHOTS} />
+          {/* Screenshots stack straight down the page (no side scroll). */}
+          <div className="mt-8 px-5 lg:px-0 mx-auto max-w-[440px] space-y-5">
+            {SHOTS.map((s, i) => (
+              <div key={s.src} className="rounded-[28px] overflow-hidden bg-white">
+                <Image
+                  src={s.src}
+                  alt={s.alt}
+                  width={780}
+                  height={1690}
+                  sizes="440px"
+                  priority={i < 1}
+                  className="w-full h-auto block"
+                />
+              </div>
+            ))}
           </div>
         </section>
 
