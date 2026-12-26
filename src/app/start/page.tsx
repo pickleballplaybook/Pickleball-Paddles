@@ -176,30 +176,51 @@ export default function StartLandingPage() {
         </div>
       </header>
 
+      {/* Desktop hero: big landscape photo, headline left, QR code */}
+      <section className="hidden lg:block relative overflow-hidden" style={{ height: "min(78vh, 760px)", minHeight: 560 }}>
+        <Image src="/images/start/hero-wide.jpg" alt="Pickleball Drills coach in the Drills App shirt" fill priority sizes="100vw" className="object-cover object-right" />
+        <div className="absolute inset-0" style={{ background: "linear-gradient(to right, rgba(15,15,15,0.92) 0%, rgba(15,15,15,0.7) 38%, rgba(15,15,15,0) 70%), linear-gradient(to top, #0f0f0f 0%, rgba(15,15,15,0) 22%)" }} />
+        <div className="relative mx-auto max-w-[1120px] h-full px-8 flex flex-col justify-center">
+          <h1 className="text-[60px] leading-[1.03] uppercase max-w-[640px]" style={H}>
+            Level up
+            <br />
+            with a plan
+          </h1>
+          <p className="text-[22px] leading-snug text-white/75 mt-6 max-w-[540px]">
+            Your weekly plan of guided pickleball drills for every level. Solo or with a partner, with a coach talking you through every drill.
+          </p>
+          <div className="mt-8 w-[330px] text-center">
+            <div className="rounded-2xl bg-white p-3 w-[180px] h-[180px] mx-auto">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/images/start/qr.svg" alt="QR code to get the Pickleball Drills app" width={156} height={156} className="w-full h-full" />
+            </div>
+            <p className="mt-4 text-[17px] font-bold uppercase" style={{ color: LIME }}>
+              Scan now to try for free
+            </p>
+            <p className="mt-1 text-[15px] text-white/90">No Credit Card To Start • 100% Risk-Free</p>
+          </div>
+        </div>
+      </section>
+
       <div className="mx-auto max-w-[520px] lg:max-w-[1120px] lg:px-8">
-        {/* Hero */}
-        <section className="relative lg:grid lg:grid-cols-2 lg:gap-14 lg:items-center lg:pt-12">
-          <div className="relative w-full lg:order-2 lg:rounded-[32px] lg:overflow-hidden aspect-[4/5.2] lg:aspect-[4/5]">
+        {/* Mobile hero */}
+        <section className="relative lg:hidden">
+          <div className="relative w-full aspect-[4/5.2]">
             <Image src="/images/start/hero.jpg" alt="Pickleball Drills coach hitting a drive" fill priority sizes="520px" className="object-cover object-top" />
-            <div className="absolute inset-0 lg:hidden" style={{ background: "linear-gradient(to top, #0f0f0f 4%, rgba(15,15,15,0.55) 38%, rgba(15,15,15,0) 62%)" }} />
-            <div className="absolute inset-x-0 bottom-0 px-5 text-center lg:hidden" aria-hidden>
-              <p className="text-[44px] leading-[1.02] uppercase" style={H}>
+            <div className="absolute inset-0" style={{ background: "linear-gradient(to top, #0f0f0f 4%, rgba(15,15,15,0.55) 38%, rgba(15,15,15,0) 62%)" }} />
+            <div className="absolute inset-x-0 bottom-0 px-5 text-center">
+              <h1 className="text-[44px] leading-[1.02] uppercase" style={H}>
                 Level up
                 <br />
                 with a plan
-              </p>
+              </h1>
             </div>
           </div>
-          <div className="px-6 text-center lg:order-1 lg:text-left lg:px-0">
-            <h1 className="sr-only lg:not-sr-only text-[64px] leading-[1.02] uppercase" style={H}>
-              Level up
-              <br />
-              with a plan
-            </h1>
-            <p className="text-[19px] lg:text-[22px] leading-snug text-white/70 mt-4 lg:mt-6 lg:max-w-[30em]">
+          <div className="px-6 text-center">
+            <p className="text-[19px] leading-snug text-white/70 mt-4">
               Your weekly plan of guided pickleball drills for every level. Solo or with a partner, with a coach talking you through every drill.
             </p>
-            <div className="mt-8 lg:max-w-[440px]">
+            <div className="mt-8">
               <CtaButton id="hero-cta" />
               <p className="text-[15px] mt-4" style={{ color: MINT }}>
                 No Credit Card To Start • 100% Risk-Free
