@@ -110,6 +110,26 @@ function hasSideSuffix(name: string): boolean {
   return SIDE_SUFFIXES.has(name.slice(idx + 3).trim().toLowerCase());
 }
 
+const OPPOSITE: Record<string, string> = {
+  left: "right", right: "left",
+  forehand: "backhand", backhand: "forehand",
+  up: "down", down: "up",
+};
+
+function sideOf(name: string): string {
+  const idx = name.lastIndexOf(" · ");
+  return idx < 0 ? "" : name.slice(idx + 3).trim().toLowerCase();
+}
+
+// Finds the opposite-side twin of a drill (e.g. "Tricep Pull · Left" -> "... · Right").
+function findCounterpart(pool: any[], pick: any): any | null {
+  const base = drillBase(pick.name);
+  const want = OPPOSITE[sideOf(pick.name)];
+  return (
+    pool.find((d) => d.id !== pick.id && drillBase(d.name) === base && sideOf(d.name) === want) ?? null
+  );
+}
+
 // Picks `targetCount` drills from `pool`, with two-tier dedup:
 //   weekUsed  — drills already shown this week (avoid if possible, reset when exhausted)
 //   dayUsed   — drills already in today's session (never repeat within a day)
@@ -124,6 +144,10 @@ function pickBilateralDrills(
   weekUsed: Set<string>,
 ): any[] {
   if (!pool.length) return [];
+  // Never pick a Left/Right (etc.) drill whose twin doesn't exist in the pool,
+  // otherwise it would end up alone in a session.
+  const paired = pool.filter((d) => !hasSideSuffix(d.name) || findCounterpart(pool, d));
+  if (paired.length) pool = paired;
   const result: any[] = [];
   const localDay  = new Set(dayUsed);
   const localWeek = new Set(weekUsed);
@@ -162,14 +186,11 @@ function pickBilateralDrills(
     localWeek.add(pick.id);
     result.push(pick);
 
-    // Bilateral pairing: if side suffix and room remains, force-pick the counterpart.
-    if (result.length < targetCount && hasSideSuffix(pick.name)) {
-      const base = drillBase(pick.name);
-      // Find any pool entry with same base and different name, not already in today's session.
-      const pair = pool.find(
-        (d) => drillBase(d.name) === base && d.name !== pick.name && !localDay.has(d.id),
-      );
-      if (pair) {
+    // Bilateral pairing: a side drill ALWAYS brings its opposite side, even if
+    // that makes the list one longer than targetCount.
+    if (hasSideSuffix(pick.name)) {
+      const pair = findCounterpart(pool, pick);
+      if (pair && !localDay.has(pair.id)) {
         localDay.add(pair.id);
         localWeek.add(pair.id);
         result.push(pair);
