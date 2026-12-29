@@ -16,6 +16,7 @@ const TABS = [
   { href: "/admin/email?view=funnel", label: "Acquisition", match: "/admin/email" },
   { href: "/admin/usage", label: "Usage", match: "/admin/usage" },
   { href: "/admin/trials", label: "Trials", match: "/admin/trials" },
+  { href: "/admin/welcome", label: "Welcome", match: "/admin/welcome" },
   { href: "/admin/popups", label: "Pop-ups", match: "/admin/popups" },
   { href: "/admin/notifications", label: "Notifications", match: "/admin/notifications" },
   { href: "/admin/challenges", label: "Challenges", match: "/admin/challenges" },

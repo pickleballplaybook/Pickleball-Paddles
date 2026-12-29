@@ -24,7 +24,10 @@ const TZ = "America/Denver";
 type U = {
   uid: string;
   email: string;
-  start: number;
+  signup: number; // account signup
+  welcomeRequired: boolean;
+  welcomeDone: boolean;
+  start: number; // when the 7 free days began (0 = not started: still has to do the welcome session)
   sessions: number;
   pushOn: boolean;
   paidStarted: boolean;
@@ -79,15 +82,21 @@ async function load() {
   const base = snap.docs
     .map((d) => {
       const x = d.data();
+      const signup = (x.trialStartAt?.toDate?.() as Date | undefined)?.getTime() ?? 0;
+      const welcomeRequired = x.welcomeRequired === true && x.trialUsedBefore !== true;
+      const welcomeAt = (x.welcomeCompletedAt?.toDate?.() as Date | undefined)?.getTime() ?? 0;
       return {
         uid: d.id,
         email: String(x.email ?? "").toLowerCase().trim(),
-        start: (x.trialStartAt?.toDate?.() as Date | undefined)?.getTime() ?? 0,
+        signup,
+        welcomeRequired,
+        welcomeDone: welcomeRequired && welcomeAt > 0,
+        start: welcomeRequired ? welcomeAt : signup,
         pushOn: !!x.fcmToken,
         free: x.isFreeForever === true,
       };
     })
-    .filter((u) => (created.get(u.uid) ?? 0) >= COHORT_START && u.start > 0 && !u.free && !hidden.has(u.email));
+    .filter((u) => (created.get(u.uid) ?? 0) >= COHORT_START && u.signup > 0 && !u.free && !hidden.has(u.email));
 
   const sessions = await pool(base, 20, async (u) => {
     try {
@@ -115,7 +124,7 @@ async function load() {
 
   // Reminder stages already sent (trial_notify_log/{uid}_{d5|d6|ended}).
   const notified = new Map<string, number>();
-  const refs = base.flatMap((u) => ["d5", "d6", "ended"].map((s) => ({ uid: u.uid, ref: db.collection("trial_notify_log").doc(`${u.uid}_${s}`) })));
+  const refs = base.flatMap((u) => ["w0", "w1", "w2", "w4", "d5", "d6", "ended"].map((s) => ({ uid: u.uid, ref: db.collection("trial_notify_log").doc(`${u.uid}_${s}`) })));
   for (let i = 0; i < refs.length; i += 300) {
     const chunk = refs.slice(i, i + 300);
     const docs = await db.getAll(...chunk.map((c) => c.ref));
@@ -125,10 +134,13 @@ async function load() {
   }
 
   return base.map<U>((u, i) => {
-    const subs = (mirror.get(u.email) ?? []).filter((m) => m.created >= u.start - 3_600_000);
+    const subs = (mirror.get(u.email) ?? []).filter((m) => m.created >= u.signup - 3_600_000);
     return {
       uid: u.uid,
       email: u.email,
+      signup: u.signup,
+      welcomeRequired: u.welcomeRequired,
+      welcomeDone: u.welcomeDone,
       start: u.start,
       sessions: sessions[i],
       pushOn: u.pushOn,
@@ -152,15 +164,19 @@ export default async function TrialsPage() {
   const now = Date.now();
   const days = new Map<string, U[]>();
   for (const u of users) {
-    const k = dayKey(u.start);
+    const k = dayKey(u.signup);
     days.set(k, [...(days.get(k) ?? []), u]);
   }
-  const ended = users.filter((u) => now - u.start >= 7 * DAY_MS);
+  const hasStarted = (u: U) => u.start > 0;
+  const isOver = (u: U) => hasStarted(u) && now - u.start >= 7 * DAY_MS;
+  const ended = users.filter(isOver);
   const sum = (list: U[]) => ({
     n: list.length,
     session1: list.filter((u) => u.sessions >= 1).length,
     session3: list.filter((u) => u.sessions >= 3).length,
-    ended: list.filter((u) => now - u.start >= 7 * DAY_MS).length,
+    ended: list.filter(isOver).length,
+    welcomeReq: list.filter((u) => u.welcomeRequired).length,
+    welcomeDone: list.filter((u) => u.welcomeDone).length,
     paid: list.filter((u) => u.paidStarted).length,
     active: list.filter((u) => u.paidActive).length,
     push: list.filter((u) => u.pushOn).length,
@@ -183,7 +199,7 @@ export default async function TrialsPage() {
 
         <div className="grid grid-cols-2 md:grid-cols-4 gap-3 mb-8">
           {[
-            ["Started a trial", t.n, ""],
+            ["Signed up", t.n, ""],
             ["Did 1+ session", t.session1, pct(t.session1, t.n)],
             ["Trial period over", t.ended, pct(t.ended, t.n)],
             ["Started paying", t.paid, pct(t.paid, t.n)],
@@ -196,6 +212,13 @@ export default async function TrialsPage() {
           ))}
         </div>
 
+        {t.welcomeReq > 0 && (
+          <p className="text-sm text-gray-300 mb-6">
+            Welcome session: {t.welcomeDone} of {t.welcomeReq} new accounts that had to do it have finished it (
+            {pct(t.welcomeDone, t.welcomeReq)}). The free 7 days start when they finish it. &ldquo;7 days over&rdquo;
+            counts only people whose free week has started.
+          </p>
+        )}
         <h2 className="text-lg font-bold mb-2">Of the {e.n} whose 7 days are already over</h2>
         <p className="text-sm text-gray-300 mb-6">
           {e.paid} started paying ({pct(e.paid, e.n)}). {e.n - e.paid} did not.{" "}
@@ -208,7 +231,8 @@ export default async function TrialsPage() {
             <thead className="bg-gray-900">
               <tr>
                 <th className={th}>Signup day</th>
-                <th className={th}>Started</th>
+                <th className={th}>Signed up</th>
+                <th className={th}>Welcome session done</th>
                 <th className={th}>1+ session</th>
                 <th className={th}>3+ sessions</th>
                 <th className={th}>7 days over</th>
@@ -223,6 +247,7 @@ export default async function TrialsPage() {
                   <tr key={k} className="border-t border-gray-800">
                     <td className={td}>{k}</td>
                     <td className={td}>{s.n}</td>
+                    <td className={td}>{s.welcomeReq ? `${s.welcomeDone} of ${s.welcomeReq}` : "–"}</td>
                     <td className={td}>{s.session1} <span className="text-gray-500">({pct(s.session1, s.n)})</span></td>
                     <td className={td}>{s.session3}</td>
                     <td className={td}>{s.ended}</td>
@@ -232,7 +257,7 @@ export default async function TrialsPage() {
                 );
               })}
               {users.length === 0 && !error && (
-                <tr><td className={td} colSpan={7}>No trial signups found.</td></tr>
+                <tr><td className={td} colSpan={8}>No trial signups found.</td></tr>
               )}
             </tbody>
           </table>

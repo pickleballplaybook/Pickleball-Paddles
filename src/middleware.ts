@@ -58,6 +58,8 @@ export async function middleware(request: NextRequest) {
   const isNotifApi  = pathname.startsWith("/api/admin/notifications");
   const isNotifPage = pathname.startsWith("/admin/notifications");
   const isTrialsPage = pathname.startsWith("/admin/trials");
+  const isWelcomeApi  = pathname.startsWith("/api/admin/welcome");
+  const isWelcomePage = pathname.startsWith("/admin/welcome");
   const isChallengesApi  = pathname.startsWith("/api/admin/challenges");
   const isChallengesPage = pathname.startsWith("/admin/challenges");
   // Scheduled posts viewer — the page reads from /api/admin/publish/scheduled*
@@ -74,7 +76,7 @@ export async function middleware(request: NextRequest) {
     pathname.startsWith("/api/admin/winback-diagnostic") ||
     pathname.startsWith("/api/admin/send-test-comeback-email") ||
     pathname.startsWith("/api/admin/sync-substack");
-  const isApiGated = isShortsApi || isPublishApi || isNewsletterApi || isDrillsApi || isEmailApi || isChurnApi || isAcquisitionApi || isUsageApi || isPopupsApi || isNotifApi || isChallengesApi || isAdminMaintenanceApi || isBundlesApi || isDubApi || isCalApi;
+  const isApiGated = isShortsApi || isPublishApi || isNewsletterApi || isDrillsApi || isEmailApi || isChurnApi || isAcquisitionApi || isUsageApi || isPopupsApi || isNotifApi || isWelcomeApi || isChallengesApi || isAdminMaintenanceApi || isBundlesApi || isDubApi || isCalApi;
   const isGated =
     isShortsPage || isShortsApi || isPublishPage || isPublishApi || isPublishOAuth ||
     isNewsletterApi || isNewsletterPage || isDrillsApi || isDrillsPage ||
@@ -85,6 +87,7 @@ export async function middleware(request: NextRequest) {
     isPopupsApi || isPopupsPage ||
     isNotifApi || isNotifPage ||
     isTrialsPage ||
+    isWelcomeApi || isWelcomePage ||
     isChallengesApi || isChallengesPage ||
     isScheduledPage ||
     isAdminMaintenanceApi ||
