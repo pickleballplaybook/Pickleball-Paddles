@@ -3,6 +3,7 @@ import { getFirestore, type Firestore } from "firebase-admin/firestore";
 import { getStorage, type Storage } from "firebase-admin/storage";
 import { getRemoteConfig, type RemoteConfig } from "firebase-admin/remote-config";
 import { getAuth, type Auth } from "firebase-admin/auth";
+import { getMessaging, type Messaging } from "firebase-admin/messaging";
 
 let cachedApp: App | null = null;
 
@@ -47,6 +48,10 @@ export function getFirebaseRemoteConfig(): RemoteConfig {
 
 export function getFirebaseAuth(): Auth {
   return getAuth(getApp());
+}
+
+export function getFirebaseMessaging(): Messaging {
+  return getMessaging(getApp());
 }
 
 /**
