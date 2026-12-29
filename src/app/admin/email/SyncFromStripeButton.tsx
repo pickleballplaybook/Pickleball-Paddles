@@ -23,6 +23,9 @@ export default function SyncFromStripeButton() {
         upserted?: number;
         skipped?: number;
         errors?: string[];
+        complete?: boolean;
+        oldestCreated?: string | null;
+        resumed?: boolean;
       };
       if (!res.ok) {
         setState("error");
@@ -34,7 +37,11 @@ export default function SyncFromStripeButton() {
       setResult(
         `Scanned ${body.scanned ?? 0} · Upserted ${body.upserted ?? 0} · Skipped ${body.skipped ?? 0}${
           errCount > 0 ? ` · ${errCount} error(s): ${body.errors?.[0]}` : ""
-        }. Refresh to see updated statuses.`,
+        }. ${
+          body.complete === false
+            ? `NOT FINISHED — reached subscriptions created ${body.oldestCreated?.slice(0, 10) ?? "?"}. Click Sync again to continue further back.`
+            : "Finished the whole account. Refresh to see updated statuses."
+        }`,
       );
     } catch (err) {
       setState("error");
