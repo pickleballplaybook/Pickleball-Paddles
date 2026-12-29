@@ -57,6 +57,7 @@ export async function middleware(request: NextRequest) {
   const isPopupsPage = pathname.startsWith("/admin/popups");
   const isNotifApi  = pathname.startsWith("/api/admin/notifications");
   const isNotifPage = pathname.startsWith("/admin/notifications");
+  const isTrialsPage = pathname.startsWith("/admin/trials");
   const isChallengesApi  = pathname.startsWith("/api/admin/challenges");
   const isChallengesPage = pathname.startsWith("/admin/challenges");
   // Scheduled posts viewer — the page reads from /api/admin/publish/scheduled*
@@ -83,6 +84,7 @@ export async function middleware(request: NextRequest) {
     isUsageApi || isUsagePage ||
     isPopupsApi || isPopupsPage ||
     isNotifApi || isNotifPage ||
+    isTrialsPage ||
     isChallengesApi || isChallengesPage ||
     isScheduledPage ||
     isAdminMaintenanceApi ||
