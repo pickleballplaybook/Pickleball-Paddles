@@ -79,7 +79,7 @@ function ModeCard({ m }: { m: ModeStatus }) {
       <div className="flex flex-wrap items-center gap-2">
         <input
           type="text"
-          placeholder="Source date, e.g. 2030-01-01"
+          placeholder="Or copy from a date, e.g. 2026-12-31"
           value={date}
           onChange={(e) => setDate(e.target.value)}
           className="rounded-lg bg-gray-950 border border-gray-700 px-3 py-2 text-sm w-56"
@@ -90,7 +90,7 @@ function ModeCard({ m }: { m: ModeStatus }) {
           className="rounded-lg px-4 py-2 text-sm font-bold disabled:opacity-50"
           style={{ background: "#E6FF03", color: "#000" }}
         >
-          Use as welcome session
+          Copy this day
         </button>
         {m.configured && (
           <button onClick={remove} disabled={busy} className="rounded-lg px-3 py-2 text-sm text-red-400 border border-gray-700">
@@ -104,8 +104,45 @@ function ModeCard({ m }: { m: ModeStatus }) {
 }
 
 export function WelcomeClient({ modes }: { modes: ModeStatus[] }) {
+  const router = useRouter();
+  const [busy, setBusy] = useState(false);
+  const [lines, setLines] = useState<string[]>([]);
+
+  const createStarters = async () => {
+    setBusy(true);
+    setLines([]);
+    try {
+      const res = await fetch("/api/admin/welcome", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ starter: true }),
+      });
+      const body = await res.json().catch(() => ({}));
+      if (!res.ok) setLines([body.error ?? `Error ${res.status}`]);
+      else {
+        setLines((body.results as { mode: string; result: string }[]).map((r) => `${r.mode}: ${r.result}`));
+        router.refresh();
+      }
+    } finally {
+      setBusy(false);
+    }
+  };
+
   return (
     <div>
+      <div className="mb-5">
+        <button
+          onClick={createStarters}
+          disabled={busy}
+          className="rounded-lg px-5 py-3 text-sm font-bold disabled:opacity-50"
+          style={{ background: "#E6FF03", color: "#000" }}
+        >
+          {busy ? "Creating…" : "Create starter sessions"}
+        </button>
+        {lines.map((l) => (
+          <p key={l} className="text-sm text-gray-300 mt-2">{l}</p>
+        ))}
+      </div>
       {modes.map((m) => (
         <ModeCard key={m.mode} m={m} />
       ))}

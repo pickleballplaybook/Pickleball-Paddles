@@ -52,9 +52,10 @@ export default async function WelcomePage() {
           the equipment picked in onboarding: Partner, Wall and Ball Machine.
         </p>
         <p className="text-sm text-gray-400 mb-6">
-          To set one up: build the session in <b>Drills → Sessions</b> on any date (use a far-away date so nobody sees
-          it), then enter that date below and press <b>Use as welcome session</b>. It copies the session. To change it
-          later, edit the source day and copy again. <b>A version that isn&apos;t set up is skipped</b> (new accounts with
+          Press <b>Create starter sessions</b> to fill any version that isn&apos;t set up yet (it starts each one from the
+          next scheduled weekday session; versions that already exist are left alone). Then edit them in{" "}
+          <a href="/admin/drills/sessions" className="underline text-white">Drills → Sessions</a>: each mode has a{" "}
+          <b>Welcome session</b> card at the top. <b>A version that isn&apos;t set up is skipped</b> (new accounts with
           that equipment just get the normal free week), so nobody is ever locked out.
         </p>
         {error && <p className="text-red-400 mb-4">{error}</p>}

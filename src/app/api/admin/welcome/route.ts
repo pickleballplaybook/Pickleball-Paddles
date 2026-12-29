@@ -27,12 +27,70 @@ function realDrills(data: FirebaseFirestore.DocumentData | undefined): Item[] {
   return list.filter((d) => d.drill_id && d.item_type !== "video" && d.slot !== "video");
 }
 
+const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
+
+/**
+ * Starter welcome sessions: for each equipment type that has none yet, copy the
+ * first upcoming weekday session (3+ drills) into "welcome". Never overwrites a
+ * welcome session that already exists, so edits are safe.
+ */
+async function createStarters() {
+  const db = getFirebaseFirestore();
+  const today = new Date().toISOString().slice(0, 10);
+  const out: { mode: string; result: string }[] = [];
+  for (const [mode, collection] of Object.entries(MODE_COLLECTIONS)) {
+    const existing = await db.collection(collection).doc("welcome").get();
+    if (existing.exists && realDrills(existing.data()).length > 0) {
+      out.push({ mode, result: "already set up (left as is)" });
+      continue;
+    }
+    const snap = await db
+      .collection(collection)
+      .where("date", ">=", today)
+      .orderBy("date", "asc")
+      .limit(30)
+      .get();
+    const candidates = snap.docs.filter(
+      (d) => DATE_RE.test(d.id) && d.data().rest !== true && realDrills(d.data()).length > 0
+    );
+    const weekday = (id: string) => new Date(id + "T12:00:00Z").getUTCDay();
+    const pick =
+      candidates.find((d) => weekday(d.id) >= 1 && weekday(d.id) <= 5 && realDrills(d.data()).length >= 3) ??
+      candidates[0];
+    if (!pick) {
+      out.push({ mode, result: "no upcoming session found to start from" });
+      continue;
+    }
+    await db
+      .collection(collection)
+      .doc("welcome")
+      .set({
+        ...pick.data(),
+        id: "welcome",
+        date: "welcome",
+        rest: false,
+        label: "Welcome Session",
+        copied_from: pick.id,
+        updated_at: new Date().toISOString(),
+      });
+    out.push({ mode, result: `created from ${pick.id}` });
+  }
+  return out;
+}
+
 export async function POST(req: NextRequest) {
-  let body: { mode?: string; fromDate?: string };
+  let body: { mode?: string; fromDate?: string; starter?: boolean };
   try {
     body = await req.json();
   } catch {
     return NextResponse.json({ error: "Expected JSON body." }, { status: 400 });
+  }
+  if (body.starter) {
+    try {
+      return NextResponse.json({ ok: true, results: await createStarters() });
+    } catch (e) {
+      return NextResponse.json({ error: e instanceof Error ? e.message : "Failed" }, { status: 500 });
+    }
   }
   const collection = MODE_COLLECTIONS[body.mode ?? ""];
   const fromDate = (body.fromDate ?? "").trim();

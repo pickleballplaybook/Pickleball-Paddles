@@ -154,7 +154,14 @@ export default function SessionsClient() {
       const res = await fetch(`/api/admin/sessions?from=${dateStr(monday)}&days=7&mode=${m}`);
       const json = await res.json();
       if (!res.ok) throw new Error(json.error ?? "Load failed");
-      setSessions(json.sessions ?? []);
+      // The welcome session (unlocks a new member's free week) is its own document,
+      // not tied to a date, so it is loaded separately and shown above the week.
+      let welcome: DrillSession | null = null;
+      try {
+        const wr = await fetch(`/api/admin/sessions/welcome?mode=${m}`);
+        if (wr.ok) welcome = { ...(await wr.json()), date: "welcome" } as DrillSession;
+      } catch {}
+      setSessions([...(json.sessions ?? []), ...(welcome ? [welcome] : [])]);
     } catch (e: any) {
       setError(e.message);
     } finally {
@@ -405,6 +412,33 @@ export default function SessionsClient() {
       {loading ? (
         <div className="text-sm text-gray-500 py-16 text-center">Loading…</div>
       ) : (
+        <>
+        <div className="mb-6 max-w-xs">
+          <p className="text-xs text-gray-500 mb-2 font-medium">
+            Welcome session — the first session every new member must finish to unlock their 7-day free trial
+            ({mode === "partner" ? "Partner" : mode === "wall" ? "Wall" : "Ball Machine"} version)
+          </p>
+          <DayCard
+            key="welcome"
+            dayName="WELCOME"
+            dateLabel="Unlocks free week"
+            dateStr="welcome"
+            session={sessionMap["welcome"] ?? null}
+            mode={mode}
+            onEdit={() => setEditingDate("welcome")}
+            onQuickSave={(updated) => {
+              setSessions((prev) => {
+                const i = prev.findIndex((s) => s.date === "welcome");
+                if (i >= 0) {
+                  const next = [...prev];
+                  next[i] = { ...updated, date: "welcome" };
+                  return next;
+                }
+                return [...prev, { ...updated, date: "welcome" }];
+              });
+            }}
+          />
+        </div>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
           {weekDays.map((day, idx) => {
             const ds = dateStr(day);
@@ -433,6 +467,7 @@ export default function SessionsClient() {
             );
           })}
         </div>
+        </>
       )}
 
       {!loading && sessions.length === 0 && (
@@ -475,7 +510,7 @@ function DayCard({
       const res = await fetch(`/api/admin/sessions/${dateStr}`, {
         method: "PUT",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...updated, mode, propagate_video: hasVideo }),
+        body: JSON.stringify({ ...updated, mode, propagate_video: dateStr !== "welcome" && hasVideo }),
       });
       if (!res.ok) throw new Error("Save failed");
       onQuickSave(updated);
@@ -792,7 +827,8 @@ function SessionEditor({ date, session, mode, onSave, onCancel }: {
         created_at: session?.created_at ?? new Date().toISOString(),
         generated_by: session?.generated_by ?? "admin",
         mode,
-        propagate_video: hasVideo && videoScope === "all",
+        // The welcome session is separate per equipment type: never copy its video elsewhere.
+        propagate_video: date !== "welcome" && hasVideo && videoScope === "all",
       };
       const res = await fetch(`/api/admin/sessions/${date}`, {
         method: "PUT",
@@ -817,9 +853,11 @@ function SessionEditor({ date, session, mode, onSave, onCancel }: {
     { value: "competitive", label: "Competitive" },
   ];
 
-  const dayName = new Date(date + "T12:00:00Z").toLocaleDateString("en-US", {
-    weekday: "long", month: "long", day: "numeric", year: "numeric", timeZone: "UTC",
-  });
+  const dayName = date === "welcome"
+    ? "Welcome session (unlocks the free week)"
+    : new Date(date + "T12:00:00Z").toLocaleDateString("en-US", {
+        weekday: "long", month: "long", day: "numeric", year: "numeric", timeZone: "UTC",
+      });
 
   return (
     <div>
@@ -832,7 +870,9 @@ function SessionEditor({ date, session, mode, onSave, onCancel }: {
         </button>
         <div>
           <h2 className="text-lg font-bold text-white">{dayName}</h2>
-          <p className="text-xs text-gray-500 mt-0.5">Edit session for {date}</p>
+          <p className="text-xs text-gray-500 mt-0.5">
+            {date === "welcome" ? "Every new member does this session first" : `Edit session for ${date}`}
+          </p>
         </div>
       </div>
 
