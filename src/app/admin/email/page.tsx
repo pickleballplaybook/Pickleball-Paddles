@@ -407,28 +407,42 @@ async function loadChurnViewData(windowDays: number | null): Promise<ChurnViewDa
       subscription_created_at: string;
       plan_label: string | null;
     };
-    let cancelQuery = supabase
-      .from("subscription_mirror")
-      .select("email, canceled_at, trial_end, subscription_created_at, plan_label")
-      .eq("status", "canceled")
-      .order("canceled_at", { ascending: false })
-      .limit(10_000);
-    if (cutoffIso) cancelQuery = cancelQuery.gte("canceled_at", cutoffIso);
-    const { data: cancels, error } = await cancelQuery;
-    if (error) throw new Error(error.message);
+    // Supabase returns at most 1000 rows per request no matter what .limit() says,
+    // so a single query silently stopped at the 1000 most recent cancellations
+    // (which is why this view only went back to October). Page through them all.
+    const cancels: MirrorSub[] = [];
+    {
+      const PAGE_SIZE = 1000;
+      const MAX_ROWS = 100_000;
+      for (let offset = 0; offset < MAX_ROWS; offset += PAGE_SIZE) {
+        let pageQuery = supabase
+          .from("subscription_mirror")
+          .select("email, canceled_at, trial_end, subscription_created_at, plan_label")
+          .eq("status", "canceled")
+          .order("canceled_at", { ascending: false })
+          .order("stripe_subscription_id", { ascending: true })
+          .range(offset, offset + PAGE_SIZE - 1);
+        if (cutoffIso) pageQuery = pageQuery.gte("canceled_at", cutoffIso);
+        const { data: page, error } = await pageQuery;
+        if (error) throw new Error(error.message);
+        if (!page || page.length === 0) break;
+        cancels.push(...(page as MirrorSub[]));
+        if (page.length < PAGE_SIZE) break;
+      }
+    }
 
     const db = getFirebaseFirestore();
     let reasonsQ = db
       .collection("cancellation_reasons")
       .orderBy("createdAt", "desc")
-      .limit(2000);
+      .limit(20_000);
     if (windowDays !== null) {
       const cutoff = new Date(Date.now() - windowDays * 86_400_000);
       reasonsQ = db
         .collection("cancellation_reasons")
         .where("createdAt", ">=", cutoff)
         .orderBy("createdAt", "desc")
-        .limit(2000);
+        .limit(20_000);
     }
     const reasonsSnap = await reasonsQ.get();
     const reasonByEmail = new Map<string, { reason: string; comment: string | null; plan: string | null }>();
@@ -444,7 +458,7 @@ async function loadChurnViewData(windowDays: number | null): Promise<ChurnViewDa
     }
 
     const hiddenEmails = await loadHiddenEmails();
-    const rows: ChurnViewRow[] = (cancels as MirrorSub[] || [])
+    const rows: ChurnViewRow[] = cancels
       .filter((sub) => !hiddenEmails.has((sub.email || "").toLowerCase().trim()))
       .map((sub) => {
         const email = (sub.email || "").toLowerCase().trim();
@@ -867,7 +881,7 @@ export default async function EmailAdminPage({
         {view === "acquisition" && acquisitionData ? (
           <AcquisitionView data={acquisitionData} />
         ) : view === "churn" && churnViewData ? (
-          <ChurnView data={churnViewData} />
+          <ChurnView data={churnViewData} windowKey={winKey} />
         ) : (
           <>
             {/* ── RIGHT NOW ─────────────────────────────────────────
@@ -1575,7 +1589,7 @@ function ChurnReasonsBar({
   );
 }
 
-function ChurnView({ data }: { data: ChurnViewData }) {
+function ChurnView({ data, windowKey }: { data: ChurnViewData; windowKey: string }) {
   const commented = data.rows.filter((r) => r.comment && r.comment.trim().length > 0);
   const topReason = data.sortedReasons[0];
 
@@ -1590,6 +1604,17 @@ function ChurnView({ data }: { data: ChurnViewData }) {
           <div>{data.loadError}</div>
         </div>
       )}
+
+      {/* Every cancellation in this window (not just survey answers) as a spreadsheet */}
+      <div className="flex justify-end">
+        <a
+          href={`/api/admin/email/churn-export?window=${windowKey}`}
+          className="px-4 py-2 rounded-lg text-sm font-medium"
+          style={{ background: "var(--flip-bg-card)", border: "1px solid var(--flip-card-border)", color: "var(--text-primary)" }}
+        >
+          Download all cancellations (CSV)
+        </a>
+      </div>
 
       {/* Hero stats */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
