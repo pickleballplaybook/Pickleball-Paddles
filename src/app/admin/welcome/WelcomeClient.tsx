@@ -53,6 +53,13 @@ function ModeCard({ m }: { m: ModeStatus }) {
     <div className="rounded-2xl p-5 bg-gray-900 border border-gray-800 mb-4">
       <div className="flex items-center justify-between mb-2">
         <h2 className="text-lg font-bold">{m.label}</h2>
+        <a
+          href={`/admin/drills/sessions?mode=${m.mode}&edit=welcome`}
+          className="ml-auto mr-3 rounded-lg px-4 py-1.5 text-sm font-bold"
+          style={{ background: "#E6FF03", color: "#000" }}
+        >
+          Edit
+        </a>
         <span
           className="text-xs font-bold px-2 py-1 rounded-full"
           style={{

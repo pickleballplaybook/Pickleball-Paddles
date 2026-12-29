@@ -140,6 +140,10 @@ export default function SessionsClient() {
   const [error, setError] = useState<string | null>(null);
   const [editingDate, setEditingDate] = useState<string | null>(null);
   const [mode, setMode] = useState<SessionMode>("partner");
+  // Set by /admin/welcome links (?mode=wall&edit=welcome): open that welcome session's
+  // editor once its data has loaded.
+  const [pendingWelcomeEdit, setPendingWelcomeEdit] = useState(false);
+  const [loadedMode, setLoadedMode] = useState<SessionMode | null>(null);
   const [showRegenPanel, setShowRegenPanel] = useState(false);
   const [regenModes, setRegenModes] = useState<Set<SessionMode>>(
     new Set(["partner", "machine", "wall"] as SessionMode[])
@@ -162,6 +166,7 @@ export default function SessionsClient() {
         if (wr.ok) welcome = { ...(await wr.json()), date: "welcome" } as DrillSession;
       } catch {}
       setSessions([...(json.sessions ?? []), ...(welcome ? [welcome] : [])]);
+      setLoadedMode(m);
     } catch (e: any) {
       setError(e.message);
     } finally {
@@ -170,6 +175,22 @@ export default function SessionsClient() {
   }, []);
 
   useEffect(() => { fetchSessions(weekStart, mode); }, [weekStart, mode, fetchSessions]);
+
+  useEffect(() => {
+    const q = new URLSearchParams(window.location.search);
+    const m = q.get("mode");
+    if (q.get("edit") === "welcome" && (m === "partner" || m === "wall" || m === "machine")) {
+      setMode(m);
+      setPendingWelcomeEdit(true);
+    }
+  }, []);
+
+  useEffect(() => {
+    if (pendingWelcomeEdit && !loading && loadedMode === mode) {
+      setPendingWelcomeEdit(false);
+      setEditingDate("welcome");
+    }
+  }, [pendingWelcomeEdit, loading, loadedMode, mode]);
 
   async function handleGenerate() {
     if (sessions.length > 0) {
