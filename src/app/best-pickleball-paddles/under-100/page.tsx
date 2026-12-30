@@ -15,7 +15,7 @@ const CONFIG: AudienceConfig = {
   intro:
     "You don't need to spend $200 to play with real gear. These five paddles are all under $100 — either at list price or after applying code PLAYBOOK — and every one has legitimate specs backed by lab measurements. No filler picks, no plastic trash. These are the paddles that deliver actual performance at the price point where most players start.",
   trustSignals: ["All Under $100", "Lab-Measured Specs", "Real Build Quality", "Discount Codes Included"],
-  accent: "#4ade80",
+  accent: "var(--sk-a, #4ade80)",
   picks: [
     {
       slug: "warping-point-neon-hybrid",
@@ -64,7 +64,7 @@ const CONFIG: AudienceConfig = {
       </p>,
       <p key="3">
         Ready to step up? See our{" "}
-        <a href="/best-pickleball-paddles/under-125" style={{ color: "#4ade80" }}>best paddles under $125</a>{" "}
+        <a href="/best-pickleball-paddles/under-125" style={{ color: "var(--sk-a, #4ade80)" }}>best paddles under $125</a>{" "}
         — the next price tier adds meaningful spec improvements that are worth the extra $25.
       </p>,
     ],

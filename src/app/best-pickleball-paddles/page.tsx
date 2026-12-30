@@ -1,3 +1,4 @@
+import { mixColor } from "@/lib/skin";
 import { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, CheckCircle2, TrendingUp } from "lucide-react";
@@ -48,7 +49,7 @@ const PICKS: Pick[] = [
     ],
     category: "Best Overall",
     anchor: "best-overall",
-    accent: "#fff800",
+    accent: "var(--sk-a, #fff800)",
     why: "The Honolulu Crystal Blue Endurance Surface series is the complete package. The J2CR Hybrid leads the line with a SW of 109.61, TW of 6.57, and an Endurance Surface face that maintains its spin generation long after other paddles degrade. Three shapes cover every preference. At $195 with 10–15% off using PLAYBOOK, the series offers genuine quality at an honest price. This is what a best-overall paddle looks like in 2026.",
     runnerUps: [],
   },
@@ -56,7 +57,7 @@ const PICKS: Pick[] = [
     slug: "honolulu-j6cr-crystal-blue-elongated",
     category: "Best for Spin",
     anchor: "best-spin",
-    accent: "#f97316",
+    accent: "var(--sk-a, #f97316)",
     why: "The Honolulu J6CR Crystal Blue with Endurance Surface is the spin king. The textured face generates RPMs that stay consistent over time — something most paddles can't claim. The elongated shape and 16mm core give you the leverage and dwell time to maximize spin on serves, drives, and dinks. If spin is your primary weapon, this is the paddle to reach for.",
     runnerUps: [
       {
@@ -73,7 +74,7 @@ const PICKS: Pick[] = [
     slug: "friday-aura-pro-elongated",
     category: "Best for Power",
     anchor: "best-power",
-    accent: "#ef4444",
+    accent: "var(--sk-a, #ef4444)",
     why: "The Friday Aura Pro earns the power pick with a SW of 116.33 at just $169 — one of the best power-per-dollar ratios in our database. The 16mm core keeps enough touch for kitchen transitions, but this paddle's strength is on drives, serves, and putaways from the transition zone. The elongated shape gives you leverage and reach to dictate rallies.",
     runnerUps: [
       {
@@ -90,7 +91,7 @@ const PICKS: Pick[] = [
     slug: "friday-aura-elongated",
     category: "Best for Control",
     anchor: "best-control",
-    accent: "#818cf8",
+    accent: "var(--sk-a, #818cf8)",
     why: "The Friday Aura is built for players who win with placement, not pace. The 16mm core is exceptionally soft off the face — dwell time is among the best we've tested at this price — and the elongated shape gives you extra reach without sacrificing feel at the kitchen. Resets, dinks, and third-shot drops all feel locked in. At $129 with $10 off, it's one of the most honest value plays in the control category.",
     runnerUps: [
       {
@@ -107,7 +108,7 @@ const PICKS: Pick[] = [
     slug: "gruvn-lazr-16hd-hybrid",
     category: "Best All-Court",
     anchor: "best-all-court",
-    accent: "#0a64bc",
+    accent: "var(--sk-a, #0a64bc)",
     why: "The Lazr-16hd Full Foam earns the all-court pick because it genuinely doesn't ask you to compromise. The full-foam 16mm core keeps touch and kitchen feel dialed in while still generating real pop off the baseline. The hybrid shape sits between elongated and widebody — a bigger sweet spot without losing reach. At SW 107 it maneuvers quickly enough for fast hands at the net, and the 10% discount makes it easy to justify.",
     runnerUps: [
       {
@@ -124,7 +125,7 @@ const PICKS: Pick[] = [
     slug: "enhance-turbo-mpp-elongated",
     category: "Best Value",
     anchor: "best-value",
-    accent: "#4ade80",
+    accent: "var(--sk-a, #4ade80)",
     why: "The Enhance Turbo MPP delivers a SW of 116.06 at $119.99 — and with code PLAYBOOK, you're paying under $100 for a power elongated that competes with paddles at twice the price. That spec-to-dollar ratio is hard to beat anywhere in pickleball right now. If you want real power without the real price tag, this is it.",
     runnerUps: [
       {
@@ -141,7 +142,7 @@ const PICKS: Pick[] = [
     slug: "selkirk-boomstik-elongated",
     category: "Best for Beginners",
     anchor: "best-beginners",
-    accent: "#c084fc",
+    accent: "var(--sk-a, #c084fc)",
     why: "The Selkirk Boomstik might seem like an unusual beginner pick at SW 120.09, but that's exactly the point — beginners who start with a paddle that generates natural power don't have to over-swing to keep up. The TW of 6.84 is among the highest for any elongated, meaning off-center hits are far more forgiving. Add Selkirk's premium build quality and you have a paddle that grows with the player.",
     runnerUps: [
       {
@@ -281,7 +282,7 @@ export default function BestPaddlesPage() {
 
           {/* ── Hero ──────────────────────────────────────────────────────── */}
           <div className="mb-12 max-w-3xl">
-            <p className="text-xs font-bold uppercase tracking-widest mb-3" style={{ color: "#5a9df9" }}>
+            <p className="text-xs font-bold uppercase tracking-widest mb-3" style={{ color: "var(--sk-a, #5a9df9)" }}>
               Editor&apos;s Picks · Updated May 2026
             </p>
             <h1
@@ -299,7 +300,7 @@ export default function BestPaddlesPage() {
             <div className="flex flex-wrap gap-4">
               {[`${getPaddleCountLabel()} Paddles Tested`, "Unsponsored Reviews", "Lab-Measured Specs", "Updated May 2026"].map((t) => (
                 <div key={t} className="flex items-center gap-1.5">
-                  <CheckCircle2 className="w-4 h-4 flex-shrink-0" style={{ color: "#5a9df9" }} />
+                  <CheckCircle2 className="w-4 h-4 flex-shrink-0" style={{ color: "var(--sk-a, #5a9df9)" }} />
                   <span className="text-sm font-medium" style={{ color: "var(--text-muted)" }}>{t}</span>
                 </div>
               ))}
@@ -315,16 +316,16 @@ export default function BestPaddlesPage() {
           <Link
             href="/best-pickleball-paddles/weekly"
             className="group flex flex-col sm:flex-row sm:items-center gap-4 rounded-2xl p-5 sm:p-6 mb-16 max-w-3xl transition-all hover:scale-[1.01]"
-            style={{ background: "var(--bg-card)", border: "1px solid rgba(90,157,249,0.15)" }}
+            style={{ background: "var(--bg-card)", border: "1px solid rgba(var(--sk-a-rgb, 90,157,249), calc(0.15 * var(--sk-k, 1)))" }}
           >
             <div
               className="w-11 h-11 rounded-xl flex items-center justify-center flex-shrink-0"
-              style={{ background: "rgba(90,157,249,0.15)", border: "1px solid rgba(90,157,249,0.15)" }}
+              style={{ background: "rgba(var(--sk-a-rgb, 90,157,249), calc(0.15 * var(--sk-k, 1)))", border: "1px solid rgba(var(--sk-a-rgb, 90,157,249), calc(0.15 * var(--sk-k, 1)))" }}
             >
-              <TrendingUp className="w-5 h-5" style={{ color: "#5a9df9" }} strokeWidth={2.2} />
+              <TrendingUp className="w-5 h-5" style={{ color: "var(--sk-a, #5a9df9)" }} strokeWidth={2.2} />
             </div>
             <div className="flex-1 min-w-0">
-              <p className="text-[11px] font-bold uppercase tracking-widest mb-1" style={{ color: "#5a9df9" }}>
+              <p className="text-[11px] font-bold uppercase tracking-widest mb-1" style={{ color: "var(--sk-a, #5a9df9)" }}>
                 Updated Weekly
               </p>
               <h2 className="text-lg font-extrabold leading-snug mb-1" style={{ color: "var(--text-primary)" }}>
@@ -336,7 +337,7 @@ export default function BestPaddlesPage() {
             </div>
             <span
               className="inline-flex items-center justify-center gap-2 font-bold text-sm px-5 py-2.5 rounded-xl text-white flex-shrink-0 transition-all group-hover:gap-3"
-              style={{ background: "#5a9df9" }}
+              style={{ background: "var(--sk-fill, #5a9df9)" }}
             >
               View this week&apos;s top 10 <ArrowRight className="w-4 h-4" />
             </span>
@@ -351,10 +352,10 @@ export default function BestPaddlesPage() {
               <a
                 key={p.anchor}
                 href={`#${p.anchor}`}
-                className="text-sm font-semibold px-4 py-2 rounded-xl transition-all hover:scale-[1.02]"
+                className="volt-chip text-sm font-semibold px-4 py-2 rounded-xl transition-all hover:scale-[1.02]"
                 style={{
                   background: "var(--bg-card)",
-                  border: `1px solid ${p.accent}44`,
+                  border: `1px solid ${mixColor(p.accent, 27)}`,
                   color: p.accent,
                 }}
               >
@@ -363,49 +364,49 @@ export default function BestPaddlesPage() {
             ))}
             <Link
               href="/best-pickleball-paddles/under-125"
-              className="text-sm font-bold px-4 py-2 rounded-xl transition-all hover:scale-[1.02]"
+              className="volt-chip text-sm font-bold px-4 py-2 rounded-xl transition-all hover:scale-[1.02]"
               style={{
-                background: "rgba(74,222,128,0.12)",
-                border: "1px solid rgba(74,222,128,0.4)",
-                color: "#4ade80",
+                background: "rgba(var(--sk-a-rgb, 74,222,128), calc(0.12 * var(--sk-k, 1)))",
+                border: "1px solid rgba(var(--sk-a-rgb, 74,222,128), calc(0.4 * var(--sk-k, 1)))",
+                color: "var(--sk-a, #4ade80)",
               }}
             >
               Under $125 →
             </Link>
             <Link
               href="/best-pickleball-paddles/under-200"
-              className="text-sm font-bold px-4 py-2 rounded-xl transition-all hover:scale-[1.02]"
+              className="volt-chip text-sm font-bold px-4 py-2 rounded-xl transition-all hover:scale-[1.02]"
               style={{
-                background: "rgba(90,157,249,0.15)",
-                border: "1px solid rgba(90,157,249,0.3)",
-                color: "#5a9df9",
+                background: "rgba(var(--sk-a-rgb, 90,157,249), calc(0.15 * var(--sk-k, 1)))",
+                border: "1px solid rgba(var(--sk-a-rgb, 90,157,249), calc(0.3 * var(--sk-k, 1)))",
+                color: "var(--sk-a, #5a9df9)",
               }}
             >
               Under $200 →
             </Link>
             {/* Audience pillar pages + spec collection pages — high-intent long-tail */}
             {[
-              { href: "/best-pickleball-paddles/for-beginners", label: "For Beginners →", color: "#4ade80" },
-              { href: "/best-pickleball-paddles/for-intermediate", label: "For Intermediate →", color: "#5a9df9" },
-              { href: "/best-pickleball-paddles/for-tennis-players", label: "For Tennis Players →", color: "#ef4444" },
-              { href: "/best-pickleball-paddles/for-women", label: "For Women →", color: "#f472b6" },
-              { href: "/best-pickleball-paddles/for-elbow-pain", label: "For Elbow Pain →", color: "#fff800" },
-              { href: "/best-pickleball-paddles/widebody", label: "Widebody →", color: "#22d3ee" },
-              { href: "/best-pickleball-paddles/elongated", label: "Elongated →", color: "#ef4444" },
-              { href: "/best-pickleball-paddles/hybrid", label: "Hybrid →", color: "#a78bfa" },
-              { href: "/best-pickleball-paddles/16mm", label: "16mm →", color: "#10b981" },
-              { href: "/best-pickleball-paddles/14mm", label: "14mm →", color: "#f97316" },
-              { href: "/best-pickleball-paddles/13mm", label: "13mm →", color: "#fff800" },
-              { href: "/best-pickleball-paddles/under-150", label: "Under $150 →", color: "#fff800" },
-              { href: "/best-pickleball-paddles/all-court", label: "All-Court →", color: "#fff800" },
+              { href: "/best-pickleball-paddles/for-beginners", label: "For Beginners →", color: "var(--sk-a, #4ade80)" },
+              { href: "/best-pickleball-paddles/for-intermediate", label: "For Intermediate →", color: "var(--sk-a, #5a9df9)" },
+              { href: "/best-pickleball-paddles/for-tennis-players", label: "For Tennis Players →", color: "var(--sk-a, #ef4444)" },
+              { href: "/best-pickleball-paddles/for-women", label: "For Women →", color: "var(--sk-a, #f472b6)" },
+              { href: "/best-pickleball-paddles/for-elbow-pain", label: "For Elbow Pain →", color: "var(--sk-a, #fff800)" },
+              { href: "/best-pickleball-paddles/widebody", label: "Widebody →", color: "var(--sk-a, #22d3ee)" },
+              { href: "/best-pickleball-paddles/elongated", label: "Elongated →", color: "var(--sk-a, #ef4444)" },
+              { href: "/best-pickleball-paddles/hybrid", label: "Hybrid →", color: "var(--sk-a, #a78bfa)" },
+              { href: "/best-pickleball-paddles/16mm", label: "16mm →", color: "var(--sk-a, #10b981)" },
+              { href: "/best-pickleball-paddles/14mm", label: "14mm →", color: "var(--sk-a, #f97316)" },
+              { href: "/best-pickleball-paddles/13mm", label: "13mm →", color: "var(--sk-a, #fff800)" },
+              { href: "/best-pickleball-paddles/under-150", label: "Under $150 →", color: "var(--sk-a, #fff800)" },
+              { href: "/best-pickleball-paddles/all-court", label: "All-Court →", color: "var(--sk-a, #fff800)" },
             ].map((c) => (
               <Link
                 key={c.href}
                 href={c.href}
-                className="text-sm font-bold px-4 py-2 rounded-xl transition-all hover:scale-[1.02]"
+                className="volt-chip text-sm font-bold px-4 py-2 rounded-xl transition-all hover:scale-[1.02]"
                 style={{
-                  background: `${c.color}1f`,
-                  border: `1px solid ${c.color}66`,
+                  background: mixColor(c.color, 12),
+                  border: `1px solid ${mixColor(c.color, 40)}`,
                   color: c.color,
                 }}
               >
@@ -434,7 +435,7 @@ export default function BestPaddlesPage() {
                   <div className="flex items-center gap-3 mb-5">
                     <span
                       className="text-xs font-bold uppercase tracking-widest px-3 py-1.5 rounded-full"
-                      style={{ background: `${pick.accent}20`, color: pick.accent, border: `1px solid ${pick.accent}50` }}
+                      style={{ background: mixColor(pick.accent, 13), color: pick.accent, border: `1px solid ${mixColor(pick.accent, 31)}` }}
                     >
                       {pick.category}
                     </span>
@@ -556,8 +557,8 @@ export default function BestPaddlesPage() {
                             href={seriesPaddles ? `/series/${paddle.seriesSlug ?? pick.slug}` : `/paddles/${pick.slug}`}
                             className="inline-flex items-center gap-2 font-bold text-sm px-6 py-3 rounded-xl text-white transition-all duration-200 hover:scale-[1.02]"
                             style={{
-                              background: "linear-gradient(135deg, #3a8bf0, #2066d0)",
-                              boxShadow: "0 0 24px rgba(90,157,249,0.15)",
+                              background: "linear-gradient(135deg, var(--sk-fill, #3a8bf0), var(--sk-fill, #2066d0))",
+                              boxShadow: "0 0 24px rgba(var(--sk-glow-rgb, 90,157,249), 0.15)",
                             }}
                           >
                             {seriesPaddles ? "View Series" : "Full Review"}
@@ -570,8 +571,8 @@ export default function BestPaddlesPage() {
                               rel="noopener noreferrer sponsored"
                               className="inline-flex items-center gap-2 font-bold text-sm px-6 py-3 rounded-xl transition-all duration-200 hover:scale-[1.02]"
                               style={{
-                                border: "1.5px solid rgba(90,157,249,0.3)",
-                                color: "#5a9df9",
+                                border: "1.5px solid rgba(var(--sk-a-rgb, 90,157,249), calc(0.3 * var(--sk-k, 1)))",
+                                color: "var(--sk-a, #5a9df9)",
                               }}
                             >
                               Buy at {paddle.brand}
@@ -635,7 +636,7 @@ export default function BestPaddlesPage() {
                               <Link
                                 href={`/paddles/${ruSlug}`}
                                 className="inline-flex items-center gap-1 text-xs font-semibold transition-colors"
-                                style={{ color: "#5a9df9" }}
+                                style={{ color: "var(--sk-a, #5a9df9)" }}
                               >
                                 View Paddle <ArrowRight className="w-3 h-3" />
                               </Link>
@@ -652,7 +653,7 @@ export default function BestPaddlesPage() {
 
           {/* ── FAQ ───────────────────────────────────────────────────────── */}
           <div className="mt-24 max-w-3xl">
-            <p className="text-xs font-bold uppercase tracking-widest mb-3" style={{ color: "#5a9df9" }}>
+            <p className="text-xs font-bold uppercase tracking-widest mb-3" style={{ color: "var(--sk-a, #5a9df9)" }}>
               Common Questions
             </p>
             <h2
@@ -691,8 +692,8 @@ export default function BestPaddlesPage() {
               href="/paddles"
               className="inline-flex items-center gap-2 font-bold text-base px-10 py-4 rounded-2xl text-white transition-all duration-200 hover:scale-[1.02]"
               style={{
-                background: "#5a9df9",
-                boxShadow: "0 0 40px rgba(90,157,249,0.3)",
+                background: "var(--sk-fill, #5a9df9)",
+                boxShadow: "0 0 40px rgba(var(--sk-glow-rgb, 90,157,249), 0.3)",
               }}
             >
               Browse All Paddles

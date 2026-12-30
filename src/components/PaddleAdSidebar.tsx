@@ -107,7 +107,7 @@ export default function PaddleAdSidebar({ excludeSlug, fallback }: Props) {
     <div>
       {/* Section header */}
       <div className="flex items-center gap-2 mb-3">
-        <TrendingUp className="w-3.5 h-3.5" style={{ color: "#5a9df9" }} />
+        <TrendingUp className="w-3.5 h-3.5" style={{ color: "var(--sk-a, #5a9df9)" }} />
         <span
           className="text-[10px] font-bold uppercase tracking-widest"
           style={{ color: "var(--flip-text-muted)" }}
@@ -130,9 +130,9 @@ export default function PaddleAdSidebar({ excludeSlug, fallback }: Props) {
           <span
             className="text-[9px] font-extrabold uppercase tracking-widest px-2 py-0.5 rounded-full"
             style={{
-              background: "rgba(90,157,249,0.15)",
-              color: "#5a9df9",
-              border: "1px solid rgba(90,157,249,0.3)",
+              background: "rgba(var(--sk-a-rgb, 90,157,249), calc(0.15 * var(--sk-k, 1)))",
+              color: "var(--sk-a, #5a9df9)",
+              border: "1px solid rgba(var(--sk-a-rgb, 90,157,249), calc(0.3 * var(--sk-k, 1)))",
             }}
           >
             TRENDING
@@ -157,7 +157,7 @@ export default function PaddleAdSidebar({ excludeSlug, fallback }: Props) {
         <div className="p-3 pt-2">
           <p
             className="text-[9px] font-extrabold uppercase tracking-[0.22em] mb-0.5"
-            style={{ color: "#5a9df9" }}
+            style={{ color: "var(--sk-a, #5a9df9)" }}
           >
             {paddle.brand}
           </p>

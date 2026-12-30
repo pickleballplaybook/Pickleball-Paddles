@@ -15,7 +15,7 @@ const CONFIG: AudienceConfig = {
   intro:
     "Spin in pickleball comes from two things: surface texture and swing mechanics. A premium grit surface — ArmorGrit, VantaGrit, Space Dust Grit — can add 200–400 RPM to a topspin drive compared to a smooth or cheap-textured face. Swing weight matters too: a higher-SW elongated paddle gives you more leverage on a topspin stroke. Every paddle below was chosen for a combination of durable premium grit, proven spin generation, and the mechanics to let you put it to use.",
   trustSignals: ["Premium Grit Surfaces", "Spin-Optimized Builds", "Lab-Measured Swing Weight", "Discount Codes Included"],
-  accent: "#a855f7",
+  accent: "var(--sk-a, #a855f7)",
   picks: [
     {
       slug: "enhance-turbo-mpp-armorgrit-elongated",

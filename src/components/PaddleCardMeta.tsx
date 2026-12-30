@@ -131,7 +131,7 @@ export default function PaddleCardMeta({ slug, paddleId, heartCount = 0, dislike
 
   const idleColor   = "var(--flip-text-muted)";
   const activeColor = "var(--card-active-fill, #ffffff)";
-  const flashColor  = "var(--thumb-flash, #fff800)";
+  const flashColor  = "var(--thumb-flash, var(--sk-a, #fff800))";
 
   const heartColor    = heartActive   ? activeColor : (lit     ? flashColor : idleColor);
   const dislikeColor  = dislikeActive ? activeColor : (litDown ? flashColor : idleColor);
@@ -149,7 +149,7 @@ export default function PaddleCardMeta({ slug, paddleId, heartCount = 0, dislike
             color: heartColor,
             fill: heartFill,
             transform: (!heartActive && lit) ? "scale(1.4)" : "scale(1)",
-            filter: (!heartActive && lit) ? "drop-shadow(0 0 7px var(--thumb-flash-glow, rgba(255,248,0,0.75)))" : "none",
+            filter: (!heartActive && lit) ? "drop-shadow(0 0 7px var(--thumb-flash-glow, rgba(var(--sk-glow-rgb, 255,248,0), 0.75)))" : "none",
             transition: lit
               ? "transform 0.18s cubic-bezier(0.34,1.56,0.64,1), color 0.08s, fill 0.08s, filter 0.1s"
               : "transform 0.22s ease-out, color 0.15s, fill 0.15s, filter 0.2s",
@@ -169,7 +169,7 @@ export default function PaddleCardMeta({ slug, paddleId, heartCount = 0, dislike
             color: dislikeColor,
             fill: dislikeFill,
             transform: (!dislikeActive && litDown) ? "scale(1.4)" : "scale(1)",
-            filter: (!dislikeActive && litDown) ? "drop-shadow(0 0 7px var(--thumb-flash-glow, rgba(255,248,0,0.75)))" : "none",
+            filter: (!dislikeActive && litDown) ? "drop-shadow(0 0 7px var(--thumb-flash-glow, rgba(var(--sk-glow-rgb, 255,248,0), 0.75)))" : "none",
             transition: litDown
               ? "transform 0.18s cubic-bezier(0.34,1.56,0.64,1), color 0.08s, fill 0.08s, filter 0.1s"
               : "transform 0.22s ease-out, color 0.15s, fill 0.15s, filter 0.2s",

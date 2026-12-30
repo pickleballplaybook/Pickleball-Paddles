@@ -15,7 +15,7 @@ const CONFIG: AudienceConfig = {
   intro:
     "Advanced players (4.5+) have the mechanics to extract performance from any paddle — the question is which paddle rewards your specific strengths. At this level you're choosing between tools with meaningful tradeoffs: spin vs. power, kitchen speed vs. baseline weight, premium surface durability vs. pop. All five picks below are on-court reviewed at the 4.5+ level by Austin, and every one is either S-tier or the best in its specific category.",
   trustSignals: ["4.5+ Tested On-Court", "S-Tier Picks Only", "Unsponsored Reviews", "Discount Codes Included"],
-  accent: "#0a64bc",
+  accent: "var(--sk-a, #0a64bc)",
   picks: [
     {
       slug: "bread-and-butter-loco-2-hybrid",

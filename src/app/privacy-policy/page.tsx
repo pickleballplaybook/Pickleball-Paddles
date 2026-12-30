@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 
 export default function PrivacyPolicyPage() {
   return (
-    <main className="max-w-3xl mx-auto px-6 py-16 text-gray-200">
+    <main className="max-w-3xl mx-auto px-6 pt-32 pb-16 text-gray-200">
       <h1 className="text-3xl font-bold mb-2">Privacy Policy</h1>
       <p className="text-sm text-gray-500 mb-2">
         <strong className="text-gray-400">Effective Date:</strong> December 27, 2026
@@ -22,7 +22,7 @@ export default function PrivacyPolicyPage() {
         This Privacy Policy describes how Pickleball Playbook LLC (&quot;we,&quot; &quot;us,&quot; or
         &quot;our&quot;) collects, uses, and shares information about you when you use the Pickleball
         Drills app (available on iOS, Android, and web), website at{" "}
-        <a href="https://playbookpaddles.com" className="text-[#5a9df9] underline">
+        <a href="https://playbookpaddles.com" className="text-[var(--sk-a,#5a9df9)] underline">
           playbookpaddles.com
         </a>
         , and any related services (collectively, the &quot;Service&quot;). By using the Service, you
@@ -57,7 +57,7 @@ export default function PrivacyPolicyPage() {
               are comfortable sharing. This information is used to run the Service and is not
               medical or health-care records. We are not a health-care provider or a HIPAA covered
               entity, and the Service does not provide medical advice (see our{" "}
-              <a href="/terms-of-service" className="text-[#5a9df9] underline">
+              <a href="/terms-of-service" className="text-[var(--sk-a,#5a9df9)] underline">
                 Terms of Service
               </a>
               , Section 4).
@@ -177,7 +177,7 @@ export default function PrivacyPolicyPage() {
             interest-based advertising through your device settings or the{" "}
             <a
               href="https://optout.aboutads.info"
-              className="text-[#5a9df9] underline"
+              className="text-[var(--sk-a,#5a9df9)] underline"
               target="_blank"
               rel="noopener noreferrer"
             >
@@ -216,7 +216,7 @@ export default function PrivacyPolicyPage() {
             access controls, and regular security reviews. Passwords are stored as cryptographic
             hashes — we never store them in plain text. However, no system is perfectly secure. If
             you believe your account has been compromised, contact us immediately at{" "}
-            <a href="mailto:austin@pbdrills.com" className="text-[#5a9df9] underline">
+            <a href="mailto:austin@pbdrills.com" className="text-[var(--sk-a,#5a9df9)] underline">
               austin@pbdrills.com
             </a>
             .
@@ -257,7 +257,7 @@ export default function PrivacyPolicyPage() {
           </ul>
           <p className="mt-3">
             To exercise any of these rights, email{" "}
-            <a href="mailto:austin@pbdrills.com" className="text-[#5a9df9] underline">
+            <a href="mailto:austin@pbdrills.com" className="text-[var(--sk-a,#5a9df9)] underline">
               austin@pbdrills.com
             </a>{" "}
             with your request. We will respond within 30 days.
@@ -294,7 +294,7 @@ export default function PrivacyPolicyPage() {
           </ul>
           <p className="mt-3">
             To submit a California rights request, email{" "}
-            <a href="mailto:austin@pbdrills.com" className="text-[#5a9df9] underline">
+            <a href="mailto:austin@pbdrills.com" className="text-[var(--sk-a,#5a9df9)] underline">
               austin@pbdrills.com
             </a>{" "}
             with &quot;California Privacy Request&quot; in the subject line.
@@ -305,7 +305,7 @@ export default function PrivacyPolicyPage() {
           <h2 className="text-lg font-semibold text-white mb-3">11. Account Deletion</h2>
           <p>
             You may delete your account at any time by emailing{" "}
-            <a href="mailto:austin@pbdrills.com" className="text-[#5a9df9] underline">
+            <a href="mailto:austin@pbdrills.com" className="text-[var(--sk-a,#5a9df9)] underline">
               austin@pbdrills.com
             </a>{" "}
             with the subject &quot;Delete my account.&quot; Upon verification of your identity, we
@@ -336,7 +336,7 @@ export default function PrivacyPolicyPage() {
             account holders to be at least 13. The Service is not directed to children under 13. We
             do not knowingly collect personal information from children under 13. If you believe we have inadvertently collected
             information from a child under 13, please contact us immediately at{" "}
-            <a href="mailto:austin@pbdrills.com" className="text-[#5a9df9] underline">
+            <a href="mailto:austin@pbdrills.com" className="text-[var(--sk-a,#5a9df9)] underline">
               austin@pbdrills.com
             </a>{" "}
             and we will delete it promptly.
@@ -364,7 +364,7 @@ export default function PrivacyPolicyPage() {
             <br />
             St. George, UT, USA
             <br />
-            <a href="mailto:austin@pbdrills.com" className="text-[#5a9df9] underline">
+            <a href="mailto:austin@pbdrills.com" className="text-[var(--sk-a,#5a9df9)] underline">
               austin@pbdrills.com
             </a>
           </address>

@@ -193,11 +193,11 @@ export default function PlayerPage({ params }: Props) {
                   src={proImage}
                   alt={name}
                   className="w-20 h-20 rounded-full object-cover flex-shrink-0"
-                  style={{ border: "2px solid rgba(90,157,249,0.4)" }}
+                  style={{ border: "2px solid rgba(var(--sk-a-rgb, 90,157,249), calc(0.4 * var(--sk-k, 1)))" }}
                 />
               )}
               <div>
-                <p className="text-xs font-bold uppercase tracking-widest mb-2" style={{ color: "#60a5fa" }}>
+                <p className="text-xs font-bold uppercase tracking-widest mb-2" style={{ color: "var(--sk-a, #60a5fa)" }}>
                   Professional Pickleball Player
                 </p>
                 <h1
@@ -210,8 +210,8 @@ export default function PlayerPage({ params }: Props) {
                   {name} plays with the{" "}
                   <Link
                     href={`/paddles/${current.slug}`}
-                    className="font-bold transition-colors hover:text-[#5a9df9]"
-                    style={{ color: "#60a5fa" }}
+                    className="font-bold transition-colors hover:text-[var(--sk-a,#5a9df9)]"
+                    style={{ color: "var(--sk-a, #60a5fa)" }}
                   >
                     {current.brand} {current.name}
                   </Link>
@@ -240,7 +240,7 @@ export default function PlayerPage({ params }: Props) {
                   />
                 )}
                 <div className="flex-1 min-w-0">
-                  <p className="text-xs font-bold uppercase tracking-widest mb-1" style={{ color: "#60a5fa" }}>
+                  <p className="text-xs font-bold uppercase tracking-widest mb-1" style={{ color: "var(--sk-a, #60a5fa)" }}>
                     {current.brand}
                   </p>
                   <h2 className="text-2xl font-extrabold mb-3" style={{ color: "var(--flip-text-head)" }}>
@@ -269,7 +269,7 @@ export default function PlayerPage({ params }: Props) {
                     <Link
                       href={`/paddles/${current.slug}`}
                       className="inline-flex items-center gap-1.5 font-bold text-sm px-5 py-2.5 rounded-xl text-white transition-all hover:scale-[1.02]"
-                      style={{ background: "#0a64bc" }}
+                      style={{ background: "var(--sk-fill, #0a64bc)" }}
                     >
                       See Full Review & Discount Code →
                     </Link>
@@ -308,7 +308,7 @@ export default function PlayerPage({ params }: Props) {
                         <img src={p.image} alt={p.name} className="w-14 h-14 object-contain flex-shrink-0" />
                       )}
                       <div className="min-w-0">
-                        <p className="text-xs font-bold" style={{ color: "#60a5fa" }}>{p.brand}</p>
+                        <p className="text-xs font-bold" style={{ color: "var(--sk-a, #60a5fa)" }}>{p.brand}</p>
                         <p className="text-sm font-bold truncate" style={{ color: "var(--flip-text-head)" }}>{p.name}</p>
                         <p className="text-xs" style={{ color: "var(--flip-text-muted)" }}>
                           {p.shape} · {p.thickness}
@@ -346,8 +346,8 @@ export default function PlayerPage({ params }: Props) {
             {/* Back link */}
             <Link
               href="/pros"
-              className="inline-flex items-center gap-1.5 text-sm font-semibold transition-colors hover:text-[#5a9df9]"
-              style={{ color: "#60a5fa" }}
+              className="inline-flex items-center gap-1.5 text-sm font-semibold transition-colors hover:text-[var(--sk-a,#5a9df9)]"
+              style={{ color: "var(--sk-a, #60a5fa)" }}
             >
               ← See all pro player paddles
             </Link>

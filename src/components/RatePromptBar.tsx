@@ -44,7 +44,7 @@ export default function RatePromptBar({ paddleId, paddleName }: Props) {
       el.scrollIntoView({ behavior: "smooth", block: "center" });
       // Brief pulse effect on the stars
       el.style.transition = "background 0.3s";
-      el.style.background = "rgba(255,248,0,0.12)";
+      el.style.background = "rgba(var(--sk-a-rgb, 255,248,0), calc(0.12 * var(--sk-k, 1)))";
       el.style.borderRadius = "12px";
       el.style.padding = "10px";
       setTimeout(() => {
@@ -72,15 +72,15 @@ export default function RatePromptBar({ paddleId, paddleName }: Props) {
       <div
         className="mx-3 mb-3 rounded-2xl flex items-center justify-between gap-3 px-5 py-3.5"
         style={{
-          background: "linear-gradient(135deg, #1a2235 0%, #0f1829 100%)",
-          border: "1px solid rgba(255,248,0,0.25)",
-          boxShadow: "0 -4px 24px rgba(0,0,0,0.5), 0 0 0 1px rgba(255,248,0,0.1)",
+          background: "linear-gradient(135deg, var(--sk-ink, #1a2235) 0%, var(--sk-ink, #0f1829) 100%)",
+          border: "1px solid rgba(var(--sk-a-rgb, 255,248,0), calc(0.25 * var(--sk-k, 1)))",
+          boxShadow: "0 -4px 24px rgba(0,0,0,0.5), 0 0 0 1px rgba(var(--sk-glow-rgb, 255,248,0), 0.1)",
         }}
       >
         <div className="flex items-center gap-2.5 flex-1 min-w-0">
           <div className="flex gap-0.5 flex-shrink-0">
             {[1, 2, 3, 4, 5].map((s) => (
-              <Star key={s} className="w-4 h-4" strokeWidth={0} style={{ fill: "rgba(255,248,0,0.35)", color: "rgba(255,248,0,0.35)" }} />
+              <Star key={s} className="w-4 h-4" strokeWidth={0} style={{ fill: "rgba(var(--sk-dim-rgb, 255,248,0), 0.35)", color: "rgba(var(--sk-dim-rgb, 255,248,0), 0.35)" }} />
             ))}
           </div>
           <p className="text-xs font-semibold truncate" style={{ color: "var(--flip-text-head)" }}>
@@ -91,7 +91,7 @@ export default function RatePromptBar({ paddleId, paddleName }: Props) {
           <button
             onClick={handleClick}
             className="px-4 py-2 rounded-xl text-sm font-bold active:scale-95 transition-transform"
-            style={{ background: "#fff800", color: "#000" }}
+            style={{ background: "var(--sk-fill, #fff800)", color: "#000" }}
           >
             Rate it
           </button>

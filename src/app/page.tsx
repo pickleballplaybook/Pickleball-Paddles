@@ -217,7 +217,7 @@ export default async function HomePage() {
         ctaText="Try It Free"
         ctaHref="https://onelink.to/cyrk57"
         icon={<Smartphone className="w-5 h-5" strokeWidth={2} />}
-        bg="#0c1a2e"
+        bg="var(--sk-ink, #0c1a2e)"
       />
 
       <GearScroll />
@@ -245,9 +245,9 @@ export default async function HomePage() {
           href="/best-pickleball-paddles"
           className="group grid grid-cols-1 sm:grid-cols-5 items-center gap-6 rounded-3xl p-6 transition-all duration-200 hover:scale-[1.01]"
           style={{
-            background: "linear-gradient(135deg, rgba(17, 41, 95,0.18) 0%, rgba(4,10,20,0.6) 100%)",
-            border: "1px solid rgba(10, 100, 188,0.3)",
-            boxShadow: "0 0 40px rgba(10, 100, 188,0.28)",
+            background: "linear-gradient(135deg, rgba(var(--sk-ink-rgb, 17,41,95), 0.18) 0%, rgba(var(--sk-ink-rgb, 4,10,20), 0.6) 100%)",
+            border: "1px solid rgba(var(--sk-a-rgb, 10,100,188), calc(0.3 * var(--sk-k, 1)))",
+            boxShadow: "0 0 40px rgba(var(--sk-glow-rgb, 10,100,188), 0.28)",
           }}
         >
           <div
@@ -270,7 +270,7 @@ export default async function HomePage() {
 
           <div className="sm:col-span-3 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
             <div>
-              <p className="text-xs font-bold uppercase tracking-widest mb-1" style={{ color: "#60a5fa" }}>
+              <p className="text-xs font-bold uppercase tracking-widest mb-1" style={{ color: "var(--sk-a, #60a5fa)" }}>
                 Updated October 2026
               </p>
               <p className="text-xl font-extrabold" style={{ color: "var(--text-primary)" }}>
@@ -282,7 +282,7 @@ export default async function HomePage() {
             </div>
             <span
               className="flex-shrink-0 inline-flex items-center gap-2 font-bold text-sm px-6 py-3 rounded-xl text-white transition-all duration-200 group-hover:scale-[1.03]"
-              style={{ background: "linear-gradient(135deg, #11295f, #0a64bc)", boxShadow: "0 0 24px rgba(10, 100, 188,0.35)" }}
+              style={{ background: "linear-gradient(135deg, var(--sk-fill, #11295f), var(--sk-fill, #0a64bc))", boxShadow: "0 0 24px rgba(var(--sk-glow-rgb, 10,100,188), 0.35)" }}
             >
               See the List
               <svg className="w-4 h-4" viewBox="0 0 16 16" fill="none" aria-hidden><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" /></svg>

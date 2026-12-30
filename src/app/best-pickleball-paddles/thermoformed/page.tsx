@@ -15,7 +15,7 @@ const CONFIG: AudienceConfig = {
   intro:
     "Thermoformed paddles are built using a heat-and-pressure molding process that fuses the carbon fiber face directly into the edge and core — eliminating the seam where traditional paddles delaminate. The result: a harder, more uniform hitting surface with more consistent pop, more precise specs, and more durability. The best thermoformed paddles are reviewed as S-tier by Austin; every pick below is on-court tested.",
   trustSignals: ["Thermoformed Construction", "On-Court S-Tier Reviews", "Lab-Measured Specs", "Discount Codes Included"],
-  accent: "#0a64bc",
+  accent: "var(--sk-a, #0a64bc)",
   picks: [
     {
       slug: "bread-and-butter-loco-2-hybrid",

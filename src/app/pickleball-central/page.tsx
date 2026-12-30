@@ -91,8 +91,8 @@ export default function PickleballCentralPage() {
           {/* Hero */}
           <div className="mb-14 max-w-3xl">
             <div className="flex items-center gap-2 mb-4">
-              <Tag className="w-4 h-4" style={{ color: "#60a5fa" }} />
-              <p className="text-xs font-bold uppercase tracking-widest" style={{ color: "#60a5fa" }}>
+              <Tag className="w-4 h-4" style={{ color: "var(--sk-a, #60a5fa)" }} />
+              <p className="text-xs font-bold uppercase tracking-widest" style={{ color: "var(--sk-a, #60a5fa)" }}>
                 Shop Pickleball Central
               </p>
             </div>
@@ -106,7 +106,7 @@ export default function PickleballCentralPage() {
               Every link on this page automatically applies code{" "}
               <code
                 className="font-mono font-bold px-2 py-0.5 rounded"
-                style={{ background: "rgba(10, 100, 188,0.30)", color: "#60a5fa" }}
+                style={{ background: "rgba(var(--sk-a-rgb, 10,100,188), calc(0.30 * var(--sk-k, 1)))", color: "var(--sk-a, #60a5fa)" }}
               >
                 PLAYBOOK
               </code>{" "}
@@ -116,11 +116,11 @@ export default function PickleballCentralPage() {
             {/* Code callout */}
             <div
               className="inline-flex items-center gap-3 px-5 py-3.5 rounded-2xl mb-6"
-              style={{ background: "rgba(10, 100, 188,0.15)", border: "1px solid rgba(10, 100, 188,0.4)" }}
+              style={{ background: "rgba(var(--sk-a-rgb, 10,100,188), calc(0.15 * var(--sk-k, 1)))", border: "1px solid rgba(var(--sk-a-rgb, 10,100,188), calc(0.4 * var(--sk-k, 1)))" }}
             >
-              <Zap className="w-5 h-5 flex-shrink-0" style={{ color: "#60a5fa" }} />
+              <Zap className="w-5 h-5 flex-shrink-0" style={{ color: "var(--sk-a, #60a5fa)" }} />
               <div>
-                <p className="text-sm font-bold" style={{ color: "#60a5fa" }}>
+                <p className="text-sm font-bold" style={{ color: "var(--sk-a, #60a5fa)" }}>
                   10% off — code auto-applied at checkout
                 </p>
                 <p className="text-xs" style={{ color: "var(--text-muted)" }}>
@@ -133,7 +133,7 @@ export default function PickleballCentralPage() {
             <div className="flex flex-wrap gap-4">
               {["10% Off Auto-Applied", "Free Shipping Available", "Huge Paddle Selection"].map((t) => (
                 <div key={t} className="flex items-center gap-1.5">
-                  <CheckCircle2 className="w-4 h-4 flex-shrink-0" style={{ color: "#60a5fa" }} />
+                  <CheckCircle2 className="w-4 h-4 flex-shrink-0" style={{ color: "var(--sk-a, #60a5fa)" }} />
                   <span className="text-sm font-medium" style={{ color: "var(--text-muted)" }}>{t}</span>
                 </div>
               ))}
@@ -178,8 +178,8 @@ export default function PickleballCentralPage() {
                           className="text-[10px] font-bold uppercase tracking-wider px-2 py-1 rounded-lg"
                           style={
                             badge === "Pro Signature" || badge === proPlayer
-                              ? { background: "rgba(234, 179, 8, 0.2)", color: "#fbbf24" }
-                              : { background: "rgba(10, 100, 188,0.30)", color: "#60a5fa" }
+                              ? { background: "rgba(234, 179, 8, 0.2)", color: "var(--sk-a, #fbbf24)" }
+                              : { background: "rgba(var(--sk-a-rgb, 10,100,188), calc(0.30 * var(--sk-k, 1)))", color: "var(--sk-a, #60a5fa)" }
                           }
                         >
                           {badge}
@@ -192,8 +192,8 @@ export default function PickleballCentralPage() {
                         className="absolute top-4 right-4 flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl"
                         style={{ background: "rgba(234, 179, 8, 0.15)", border: "1px solid rgba(234, 179, 8, 0.3)" }}
                       >
-                        <Star className="w-3.5 h-3.5" style={{ color: "#fbbf24" }} />
-                        <span className="text-[10px] font-bold" style={{ color: "#fbbf24" }}>
+                        <Star className="w-3.5 h-3.5" style={{ color: "var(--sk-a, #fbbf24)" }} />
+                        <span className="text-[10px] font-bold" style={{ color: "var(--sk-a, #fbbf24)" }}>
                           {proPlayer} — Pro
                         </span>
                       </div>
@@ -265,9 +265,9 @@ export default function PickleballCentralPage() {
                         </div>
                         <div
                           className="px-3 py-1.5 rounded-xl"
-                          style={{ background: "rgba(10, 100, 188,0.20)", border: "1px solid rgba(10, 100, 188,0.3)" }}
+                          style={{ background: "rgba(var(--sk-a-rgb, 10,100,188), calc(0.20 * var(--sk-k, 1)))", border: "1px solid rgba(var(--sk-a-rgb, 10,100,188), calc(0.3 * var(--sk-k, 1)))" }}
                         >
-                          <p className="text-[10px] font-bold uppercase tracking-wider" style={{ color: "#60a5fa" }}>
+                          <p className="text-[10px] font-bold uppercase tracking-wider" style={{ color: "var(--sk-a, #60a5fa)" }}>
                             10% OFF
                           </p>
                         </div>
@@ -278,7 +278,7 @@ export default function PickleballCentralPage() {
                         target="_blank"
                         rel="noopener noreferrer sponsored"
                         className="w-full inline-flex items-center justify-center gap-2 font-bold text-sm py-3.5 rounded-xl text-white transition-all hover:scale-[1.01]"
-                        style={{ background: "#0a64bc" }}
+                        style={{ background: "var(--sk-fill, #0a64bc)" }}
                       >
                         Shop at Pickleball Central <ArrowRight className="w-4 h-4" />
                       </a>
@@ -302,7 +302,7 @@ export default function PickleballCentralPage() {
             </h2>
             <p className="text-sm leading-relaxed mb-4" style={{ color: "var(--text-muted)" }}>
               Pickleball Central supports coupon codes via their URL — clicking any link on this page opens the
-              product with <span className="font-mono font-semibold" style={{ color: "#60a5fa" }}>PLAYBOOK</span> already
+              product with <span className="font-mono font-semibold" style={{ color: "var(--sk-a, #60a5fa)" }}>PLAYBOOK</span> already
               attached for <strong style={{ color: "var(--text-primary)" }}>10% off</strong>. The discount will appear automatically in your cart at checkout. No copy-paste required.
             </p>
             <p className="text-xs" style={{ color: "var(--text-muted)" }}>
@@ -323,7 +323,7 @@ export default function PickleballCentralPage() {
             <Link
               href="/paddles"
               className="inline-flex items-center gap-2 font-bold text-sm px-6 py-3 rounded-xl text-white transition-all hover:scale-[1.02]"
-              style={{ background: "#0a64bc" }}
+              style={{ background: "var(--sk-fill, #0a64bc)" }}
             >
               Browse all paddles <ArrowRight className="w-4 h-4" />
             </Link>

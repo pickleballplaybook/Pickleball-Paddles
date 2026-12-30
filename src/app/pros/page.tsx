@@ -65,7 +65,7 @@ export default function ProsPage() {
         <div className="mb-12 max-w-2xl">
           <p
             className="text-[11px] font-extrabold uppercase tracking-[0.25em] mb-3"
-            style={{ color: "#60a5fa" }}
+            style={{ color: "var(--sk-a, #60a5fa)" }}
           >
             Pro Equipment
           </p>
@@ -119,7 +119,7 @@ export default function ProsPage() {
                 <div className="flex items-center gap-2 mb-1">
                   <span
                     className="text-[9px] font-extrabold uppercase tracking-widest"
-                    style={{ color: "#5a9df9" }}
+                    style={{ color: "var(--sk-a, #5a9df9)" }}
                   >
                     Pro Player
                   </span>

@@ -1,5 +1,6 @@
 "use client";
 
+import { mixColor } from "@/lib/skin";
 import Link from "next/link";
 import { Paddle } from "@/types";
 import PaddleCardMeta from "@/components/PaddleCardMeta";
@@ -10,8 +11,8 @@ const NEW_DAYS = 14;
 // Individual paddles can override with paddle.accentColor.
 const BRAND_ACCENT: Record<string, string> = {
   "Gherkin":        "#22c55e",  // green
-  "Selkirk":        "#3b82f6",  // blue
-  "SLK":            "#3b82f6",  // blue (Selkirk sub-brand)
+  "Selkirk":        "var(--sk-a, #3b82f6)",  // blue
+  "SLK":            "var(--sk-a, #3b82f6)",  // blue (Selkirk sub-brand)
   "JOOLA":          "#ef4444",  // red
   "Engage":         "#f97316",  // orange
   "11SIX24":        "#f59e0b",  // amber/gold (hex grit color)
@@ -76,7 +77,10 @@ interface PaddleCardProps {
 }
 
 export default function PaddleCard({ paddle, index = 0, heartCount = 0, dislikeCount = 0 }: PaddleCardProps) {
-  const accent = paddle.accentColor || BRAND_ACCENT[paddle.brand] || "#e11d48";
+  // On skinned pages every card uses the one site accent; elsewhere the brand color.
+  const brandColor = paddle.accentColor || BRAND_ACCENT[paddle.brand] || "#e11d48";
+  const accent = `var(--sk-a, ${brandColor})`;
+  const glow = `var(--sk-glow, ${brandColor})`;
   const age = daysAgo(paddle.addedAt);
   const isNew = age <= NEW_DAYS;
   const newLabel = age === 0 ? "Today" : `${age}d ago`;
@@ -125,7 +129,7 @@ export default function PaddleCard({ paddle, index = 0, heartCount = 0, dislikeC
         {/* accent glow */}
         <div
           className="absolute inset-0 pointer-events-none"
-          style={{ background: `radial-gradient(ellipse at 50% 110%, ${accent}18 0%, transparent 70%)` }}
+          style={{ background: `radial-gradient(ellipse at 50% 110%, ${mixColor(glow, 9)} 0%, transparent 70%)` }}
         />
         {/* subtle bottom fade */}
         <div
@@ -139,10 +143,10 @@ export default function PaddleCard({ paddle, index = 0, heartCount = 0, dislikeC
             src={paddle.image}
             alt={`${paddle.brand} ${paddle.name}`}
             className="relative z-10 w-full h-full object-contain transition-transform duration-500 group-hover:scale-[1.03]"
-            style={{ filter: `drop-shadow(0 8px 24px rgba(0,0,0,0.5)) drop-shadow(0 2px 8px ${accent}22)` }}
+            style={{ filter: `drop-shadow(0 8px 24px rgba(0,0,0,0.5)) drop-shadow(0 2px 8px ${mixColor(glow, 13)})` }}
           />
         ) : (
-          <div className="w-16 h-16 rounded-full bg-[#5a9df9]/10" />
+          <div className="w-16 h-16 rounded-full bg-[rgba(var(--sk-a-rgb,90,157,249),0.1)]" />
         )}
 
         {/* NEW badge */}
@@ -172,7 +176,7 @@ export default function PaddleCard({ paddle, index = 0, heartCount = 0, dislikeC
             <span
               style={{
                 display: "block",
-                color: "rgba(0,0,0,0.55)",
+                color: "var(--sk-muted, rgba(0,0,0,0.55))",
                 fontSize: "9px",
                 fontWeight: 700,
                 textTransform: "uppercase" as const,
@@ -265,7 +269,7 @@ export default function PaddleCard({ paddle, index = 0, heartCount = 0, dislikeC
         {paddle.price && (() => {
           const discounted = calcDiscountedPrice(paddle.price!, paddle.amountOff);
           return (
-            <div className="flex items-baseline gap-2 mb-1">
+            <div className="flex flex-wrap items-baseline gap-x-2 mb-1">
               <span
                 className="text-base font-bold"
                 style={{
@@ -301,12 +305,12 @@ export default function PaddleCard({ paddle, index = 0, heartCount = 0, dislikeC
               fontSize: "11px",
               fontWeight: 900,
               letterSpacing: "0.1em",
-              background: `${accent}18`,
+              background: mixColor(accent, 9),
               color: accent,
               padding: "2px 8px 3px",
               borderRadius: 4,
               lineHeight: 1.4,
-              border: `1px solid ${accent}33`,
+              border: `1px solid ${mixColor(accent, 20)}`,
             }}
           >
             {code}

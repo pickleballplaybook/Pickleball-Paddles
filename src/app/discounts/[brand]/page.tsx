@@ -209,14 +209,14 @@ export default function BrandDiscountPage({ params }: Props) {
                   // eslint-disable-next-line @next/next/no-img-element
                   <img src={brand.logo} alt={`${brand.name} logo`} className="max-h-16 max-w-[100px] object-contain" />
                 ) : (
-                  <Tag className="w-10 h-10" style={{ color: "#60a5fa" }} />
+                  <Tag className="w-10 h-10" style={{ color: "var(--sk-a, #60a5fa)" }} />
                 )}
               </div>
 
               <div className="flex-1">
                 <div className="flex items-center gap-2 mb-3">
-                  <Tag className="w-4 h-4" style={{ color: "#60a5fa" }} />
-                  <span className="text-xs font-bold uppercase tracking-widest" style={{ color: "#60a5fa" }}>
+                  <Tag className="w-4 h-4" style={{ color: "var(--sk-a, #60a5fa)" }} />
+                  <span className="text-xs font-bold uppercase tracking-widest" style={{ color: "var(--sk-a, #60a5fa)" }}>
                     Exclusive Discount
                   </span>
                 </div>
@@ -234,7 +234,7 @@ export default function BrandDiscountPage({ params }: Props) {
                     href={brand.storeLink ?? bp[0].discountLink!}
                     code={code}
                     className="inline-flex items-center gap-2 font-bold text-sm px-6 py-3 rounded-xl text-white transition-all hover:scale-[1.02]"
-                    style={{ background: "#0a64bc" }}
+                    style={{ background: "var(--sk-fill, #0a64bc)" }}
                   >
                     Shop {brand.name} <ExternalLink className="w-4 h-4" />
                   </AffiliateBuyButton>
@@ -257,7 +257,7 @@ export default function BrandDiscountPage({ params }: Props) {
               { step: "3", label: "Paste at checkout", desc: "If the code didn't auto-apply, paste it in the promo code field and save." },
             ].map(({ step, label, desc }) => (
               <div key={step} className="rounded-2xl p-5" style={{ background: "var(--bg-card)", border: "1px solid rgba(255,255,255,0.07)" }}>
-                <div className="w-8 h-8 rounded-full flex items-center justify-center text-sm font-extrabold mb-3" style={{ background: "rgba(10,100,188,0.25)", color: "#60a5fa" }}>
+                <div className="w-8 h-8 rounded-full flex items-center justify-center text-sm font-extrabold mb-3" style={{ background: "rgba(var(--sk-a-rgb, 10,100,188), calc(0.25 * var(--sk-k, 1)))", color: "var(--sk-a, #60a5fa)" }}>
                   {step}
                 </div>
                 <p className="font-bold text-sm mb-1" style={{ color: "var(--text-primary)" }}>{label}</p>
@@ -292,7 +292,7 @@ export default function BrandDiscountPage({ params }: Props) {
                             className="max-h-32 w-auto object-contain"
                           />
                         ) : (
-                          <div className="w-20 h-20 rounded-xl" style={{ background: "rgba(10,100,188,0.15)" }} />
+                          <div className="w-20 h-20 rounded-xl" style={{ background: "rgba(var(--sk-a-rgb, 10,100,188), calc(0.15 * var(--sk-k, 1)))" }} />
                         )}
                       </div>
                     </Link>
@@ -312,7 +312,7 @@ export default function BrandDiscountPage({ params }: Props) {
                           <span className="text-sm font-bold" style={{ color: "var(--text-primary)" }}>{p.price}</span>
                         )}
                         {p.amountOff && p.amountOff !== "$0" && p.amountOff !== "" && (
-                          <span className="text-xs font-bold px-2 py-0.5 rounded-full" style={{ background: "rgba(16,185,129,0.15)", color: "#34d399" }}>
+                          <span className="text-xs font-bold px-2 py-0.5 rounded-full" style={{ background: "rgba(var(--sk-a-rgb, 16,185,129), calc(0.15 * var(--sk-k, 1)))", color: "var(--sk-a, #34d399)" }}>
                             {p.amountOff} off
                           </span>
                         )}
@@ -323,7 +323,7 @@ export default function BrandDiscountPage({ params }: Props) {
                           href={p.discountLink!}
                           code={paddleCode}
                           className="flex-1 inline-flex items-center justify-center gap-1.5 font-bold text-sm py-2.5 rounded-xl text-white transition-all hover:scale-[1.02]"
-                          style={{ background: "#0a64bc" }}
+                          style={{ background: "var(--sk-fill, #0a64bc)" }}
                         >
                           Shop <ArrowRight className="w-3.5 h-3.5" />
                         </AffiliateBuyButton>
@@ -395,7 +395,7 @@ export default function BrandDiscountPage({ params }: Props) {
             <Link
               href="/discount-codes"
               className="inline-flex items-center gap-2 font-bold text-sm px-6 py-3 rounded-xl text-white transition-all hover:scale-[1.02]"
-              style={{ background: "#0a64bc" }}
+              style={{ background: "var(--sk-fill, #0a64bc)" }}
             >
               Search all discount codes <ArrowRight className="w-4 h-4" />
             </Link>

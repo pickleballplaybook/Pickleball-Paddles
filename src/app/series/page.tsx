@@ -54,7 +54,7 @@ export default function SeriesIndexPage() {
       <div className="container-xl">
 
         <div className="mb-10">
-          <p className="text-xs font-bold uppercase tracking-widest mb-2" style={{ color: "#60a5fa" }}>
+          <p className="text-xs font-bold uppercase tracking-widest mb-2" style={{ color: "var(--sk-a, #60a5fa)" }}>
             Compare Shapes
           </p>
           <h1 className="text-4xl md:text-5xl font-extrabold tracking-tight" style={{ color: "var(--flip-text-head)" }}>
@@ -96,10 +96,10 @@ export default function SeriesIndexPage() {
                 </div>
 
                 <div className="p-5">
-                  <p className="text-[11px] font-bold uppercase tracking-widest mb-1" style={{ color: "#60a5fa" }}>
+                  <p className="text-[11px] font-bold uppercase tracking-widest mb-1" style={{ color: "var(--sk-a, #60a5fa)" }}>
                     {series.brand} &middot; {series.paddles.length} shapes
                   </p>
-                  <h2 className="text-lg font-extrabold group-hover:text-[#5a9df9] transition-colors mb-2" style={{ color: "var(--flip-text-head)" }}>
+                  <h2 className="text-lg font-extrabold group-hover:text-[var(--sk-a,#5a9df9)] transition-colors mb-2" style={{ color: "var(--flip-text-head)" }}>
                     {series.title}
                   </h2>
                   <div className="flex flex-wrap gap-1.5 mb-3">
@@ -107,13 +107,13 @@ export default function SeriesIndexPage() {
                       <span
                         key={shape}
                         className="text-[10px] font-bold uppercase tracking-wider px-2 py-1 rounded-full"
-                        style={{ background: "rgba(10, 100, 188,0.30)", color: "#60a5fa" }}
+                        style={{ background: "rgba(var(--sk-a-rgb, 10,100,188), calc(0.30 * var(--sk-k, 1)))", color: "var(--sk-a, #60a5fa)" }}
                       >
                         {shape}
                       </span>
                     ))}
                   </div>
-                  <span className="inline-flex items-center gap-1 text-sm font-semibold group-hover:text-[#5a9df9] transition-colors" style={{ color: "#60a5fa" }}>
+                  <span className="inline-flex items-center gap-1 text-sm font-semibold group-hover:text-[var(--sk-a,#5a9df9)] transition-colors" style={{ color: "var(--sk-a, #60a5fa)" }}>
                     Compare Shapes <ArrowRight className="w-3.5 h-3.5" />
                   </span>
                 </div>

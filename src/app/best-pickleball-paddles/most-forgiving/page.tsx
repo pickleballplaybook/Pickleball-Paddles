@@ -15,7 +15,7 @@ const CONFIG: AudienceConfig = {
   intro:
     "Forgiveness is measured by twist weight — how well the paddle resists twisting when you hit off-center. Higher twist weight means mishits toward the edge of the paddle still go where you aimed them. The paddles below have the five highest twist weights in our lab-tested database. Every one is a widebody shape: the combination of wide face and high TW creates the most forgiving geometry in pickleball.",
   trustSignals: ["Highest Lab-Measured Twist Weights", "All Widebody Shapes", "Off-Center Stability", "Discount Codes Included"],
-  accent: "#4ade80",
+  accent: "var(--sk-a, #4ade80)",
   picks: [
     {
       slug: "selkirk-omni-widebody",
@@ -65,7 +65,7 @@ const CONFIG: AudienceConfig = {
       </p>,
       <p key="3">
         For new players specifically, see our{" "}
-        <a href="/best-pickleball-paddles/for-beginners" style={{ color: "#4ade80" }}>best paddles for beginners</a>{" "}
+        <a href="/best-pickleball-paddles/for-beginners" style={{ color: "var(--sk-a, #4ade80)" }}>best paddles for beginners</a>{" "}
         — most of the same picks appear there, plus guidance on other beginner-relevant specs beyond twist weight.
       </p>,
     ],

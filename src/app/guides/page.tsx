@@ -56,7 +56,7 @@ export default function GuidesHubPage() {
 
         {/* Header */}
         <div className="text-center mb-12">
-          <p className="text-xs font-bold uppercase tracking-widest mb-2" style={{ color: "#60a5fa" }}>
+          <p className="text-xs font-bold uppercase tracking-widest mb-2" style={{ color: "var(--sk-a, #60a5fa)" }}>
             Pickleball Playbook
           </p>
           <h1 className="text-4xl md:text-5xl font-extrabold tracking-tight mb-3" style={{ color: "var(--flip-text-head)" }}>

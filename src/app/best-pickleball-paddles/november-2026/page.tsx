@@ -141,10 +141,10 @@ function calcDiscounted(price: string, amountOff: string): string | null {
 // ── Rank badge colours ────────────────────────────────────────────────────────
 
 function rankColor(rank: number): string {
-  if (rank === 1) return "#f59e0b"; // gold
+  if (rank === 1) return "var(--sk-a, #f59e0b)"; // gold
   if (rank === 2) return "#94a3b8"; // silver
   if (rank === 3) return "#c27c40"; // bronze
-  return "#5a9df9";
+  return "var(--sk-a, #5a9df9)";
 }
 
 // ── Page ──────────────────────────────────────────────────────────────────────
@@ -173,7 +173,7 @@ export default function November2026Page() {
 
       {/* Header */}
       <section className="container-xl pb-10">
-        <p className="text-xs font-bold uppercase tracking-widest mb-2" style={{ color: "#60a5fa" }}>
+        <p className="text-xs font-bold uppercase tracking-widest mb-2" style={{ color: "var(--sk-a, #60a5fa)" }}>
           Monthly Roundup &middot; November 2026
         </p>
         <h1 className="text-4xl md:text-5xl font-extrabold tracking-tight leading-[1.05] mb-4" style={{ color: "var(--flip-text-head)" }}>
@@ -184,7 +184,7 @@ export default function November2026Page() {
         </p>
         <p className="text-sm" style={{ color: "var(--flip-text-muted)" }}>
           Use code{" "}
-          <span className="font-mono font-bold" style={{ color: "#60a5fa" }}>PLAYBOOK</span>
+          <span className="font-mono font-bold" style={{ color: "var(--sk-a, #60a5fa)" }}>PLAYBOOK</span>
           {" "}at checkout to save on most paddles below.
         </p>
       </section>
@@ -242,10 +242,10 @@ export default function November2026Page() {
 
                     {/* Name + shape */}
                     <Link href={`/paddles/${paddle.slug}`} className="group mb-3">
-                      <p className="text-xs font-bold uppercase tracking-widest mb-1" style={{ color: "#60a5fa" }}>
+                      <p className="text-xs font-bold uppercase tracking-widest mb-1" style={{ color: "var(--sk-a, #60a5fa)" }}>
                         {paddle.brand}
                       </p>
-                      <h2 className="text-xl font-extrabold group-hover:text-[#5a9df9] transition-colors" style={{ color: "var(--flip-text-head)" }}>
+                      <h2 className="text-xl font-extrabold group-hover:text-[var(--sk-a,#5a9df9)] transition-colors" style={{ color: "var(--flip-text-head)" }}>
                         {paddle.name}
                       </h2>
                       <p className="text-sm mt-0.5" style={{ color: "var(--flip-text-muted)" }}>
@@ -257,7 +257,7 @@ export default function November2026Page() {
                     {austinPick && (
                       <div
                         className="inline-flex items-center gap-1.5 text-xs font-bold px-3 py-1.5 rounded-full mb-3 self-start"
-                        style={{ background: "rgba(90,157,249,0.15)", color: "#5a9df9", border: "1px solid rgba(90,157,249,0.3)" }}
+                        style={{ background: "rgba(var(--sk-a-rgb, 90,157,249), calc(0.15 * var(--sk-k, 1)))", color: "var(--sk-a, #5a9df9)", border: "1px solid rgba(var(--sk-a-rgb, 90,157,249), calc(0.3 * var(--sk-k, 1)))" }}
                       >
                         {austinPick}
                       </div>
@@ -271,7 +271,7 @@ export default function November2026Page() {
                     {/* Best for */}
                     <div
                       className="text-xs rounded-xl px-4 py-3 mb-4"
-                      style={{ background: "rgba(74,222,128,0.07)", border: "1px solid rgba(74,222,128,0.2)", color: "#4ade80" }}
+                      style={{ background: "rgba(var(--sk-a-rgb, 74,222,128), calc(0.07 * var(--sk-k, 1)))", border: "1px solid rgba(var(--sk-a-rgb, 74,222,128), calc(0.2 * var(--sk-k, 1)))", color: "var(--sk-a, #4ade80)" }}
                     >
                       <span className="font-bold">Best for: </span>
                       {bestFor}
@@ -285,10 +285,10 @@ export default function November2026Page() {
                             <span className="text-lg font-semibold line-through" style={{ color: "var(--flip-text-muted)" }}>
                               {paddle.price}
                             </span>
-                            <span className="text-2xl font-extrabold" style={{ color: "#60a5fa" }}>
+                            <span className="text-2xl font-extrabold" style={{ color: "var(--sk-a, #60a5fa)" }}>
                               {discounted}
                             </span>
-                            <span className="text-xs font-bold px-2 py-0.5 rounded font-mono" style={{ background: "#fff800", color: "#000" }}>
+                            <span className="text-xs font-bold px-2 py-0.5 rounded font-mono" style={{ background: "var(--sk-fill, #fff800)", color: "#000" }}>
                               {code}
                             </span>
                           </>
@@ -298,7 +298,7 @@ export default function November2026Page() {
                               {paddle.price}
                             </span>
                             {isGiftCard && (
-                              <span className="text-xs font-bold px-2 py-0.5 rounded font-mono" style={{ background: "#fff800", color: "#000" }}>
+                              <span className="text-xs font-bold px-2 py-0.5 rounded font-mono" style={{ background: "var(--sk-fill, #fff800)", color: "#000" }}>
                                 {code}
                               </span>
                             )}
@@ -319,7 +319,7 @@ export default function November2026Page() {
                         )}
                         <Link
                           href={`/paddles/${paddle.slug}`}
-                          className="inline-flex items-center gap-1 font-semibold text-sm px-4 py-2.5 rounded-xl border transition-colors hover:border-[#5a9df9]"
+                          className="inline-flex items-center gap-1 font-semibold text-sm px-4 py-2.5 rounded-xl border transition-colors hover:border-[var(--sk-a,#5a9df9)]"
                           style={{ borderColor: "var(--flip-card-border)", color: "var(--flip-text-head)" }}
                         >
                           Full Review
@@ -351,7 +351,7 @@ export default function November2026Page() {
           className="rounded-2xl p-8 text-center"
           style={{ background: "var(--flip-bg-card)", border: "1px solid var(--flip-card-border)" }}
         >
-          <p className="text-xs font-bold uppercase tracking-widest mb-2" style={{ color: "#60a5fa" }}>
+          <p className="text-xs font-bold uppercase tracking-widest mb-2" style={{ color: "var(--sk-a, #60a5fa)" }}>
             Vote for December
           </p>
           <h2 className="text-2xl font-extrabold mb-3" style={{ color: "var(--flip-text-head)" }}>
@@ -363,7 +363,7 @@ export default function November2026Page() {
           <Link
             href="/paddles"
             className="inline-flex items-center gap-2 font-bold text-sm px-8 py-3 rounded-xl text-white transition-all hover:scale-[1.02]"
-            style={{ background: "#5a9df9" }}
+            style={{ background: "var(--sk-fill, #5a9df9)" }}
           >
             Browse All Paddles →
           </Link>

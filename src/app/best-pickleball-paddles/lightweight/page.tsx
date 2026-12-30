@@ -15,7 +15,7 @@ const CONFIG: AudienceConfig = {
   intro:
     "Lightweight means low swing weight — not just low ounces listed on the box. Swing weight measures how heavy the paddle actually feels when you swing it, which is the number that determines arm fatigue, hand speed at the kitchen, and joint stress over long sessions. Every paddle below has a swing weight under 110. These are the fastest-feeling paddles in our lab-tested database.",
   trustSignals: ["All Under SW 110", "Lab-Measured Swing Weight", "Real Static Weights", "Discount Codes Included"],
-  accent: "#4ade80",
+  accent: "var(--sk-a, #4ade80)",
   picks: [
     {
       slug: "selkirk-amped-s2-widebody",
@@ -65,7 +65,7 @@ const CONFIG: AudienceConfig = {
       </p>,
       <p key="3">
         For arm pain specifically, see our{" "}
-        <a href="/best-pickleball-paddles/for-elbow-pain" style={{ color: "#4ade80" }}>best paddles for elbow pain</a>{" "}
+        <a href="/best-pickleball-paddles/for-elbow-pain" style={{ color: "var(--sk-a, #4ade80)" }}>best paddles for elbow pain</a>{" "}
         guide, which digs deeper into the vibration and torque factors beyond swing weight.
       </p>,
     ],

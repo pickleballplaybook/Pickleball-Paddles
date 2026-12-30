@@ -46,7 +46,7 @@ export default function PaddleFeatureImages({ features, brand, name }: Props) {
               <div style={{ direction: "ltr" }}>
                 <p
                   className="text-[11px] font-extrabold uppercase tracking-[0.2em] mb-3"
-                  style={{ color: "#60a5fa" }}
+                  style={{ color: "var(--sk-a, #60a5fa)" }}
                 >
                   {brand}
                 </p>

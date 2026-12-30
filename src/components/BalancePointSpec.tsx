@@ -46,7 +46,7 @@ interface BalanceCategory {
 // colors per category. The 'AVERAGE' middle band intentionally avoids
 // 'Neutral Balance' or 'Perfectly Balanced' — it just means 'sits in the
 // typical band of pickleball paddles', which is what an average paddle is.
-const TEAL_RGB = "90, 157, 249"; // brand blue
+const TEAL_RGB = "var(--sk-a-rgb, 90, 157, 249)"; // brand blue
 
 function categorize(bp: number): BalanceCategory {
   if (bp < 22.5) {
@@ -243,7 +243,7 @@ export default function BalancePointSpec({ paddle }: Props) {
             className="relative h-2 rounded-full"
             style={{
               // Indigo → teal → orange — mirrors the three categories.
-              background: "linear-gradient(90deg, rgba(129,140,248,0.32) 0%, rgba(10, 100, 188,0.30) 50%, rgba(251,146,60,0.32) 100%)",
+              background: "linear-gradient(90deg, rgba(129,140,248,0.32) 0%, rgba(var(--sk-a-rgb, 10,100,188), calc(0.30 * var(--sk-k, 1))) 50%, rgba(251,146,60,0.32) 100%)",
               boxShadow: "inset 0 1px 2px rgba(0,0,0,0.5)",
             }}
           >

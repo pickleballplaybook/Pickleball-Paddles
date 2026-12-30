@@ -34,8 +34,8 @@ function PaddleReviewCard({ paddle, heartCount = 0 }: { paddle: PaddleEntry; hea
           <img src={paddle.image} alt={paddle.name} className="w-full h-full object-contain p-1" />
         ) : (
           <svg viewBox="0 0 120 160" fill="none" className="w-7 h-auto opacity-20" aria-hidden>
-            <rect x="5" y="5" width="110" height="115" rx="55" fill="#60a5fa" />
-            <rect x="45" y="116" width="30" height="40" rx="15" fill="#11295f" />
+            <rect x="5" y="5" width="110" height="115" rx="55" fill="var(--sk-a, #60a5fa)" />
+            <rect x="45" y="116" width="30" height="40" rx="15" fill="var(--sk-ink, #11295f)" />
           </svg>
         )}
       </div>
@@ -60,7 +60,7 @@ function PaddleReviewCard({ paddle, heartCount = 0 }: { paddle: PaddleEntry; hea
           onClick={() => toggle("heart")}
           aria-label="Save this paddle"
           className="p-2 rounded-lg transition-all duration-150 active:scale-90"
-          style={{ color: reaction === "heart" ? "#0a64bc" : "var(--text-muted)" }}
+          style={{ color: reaction === "heart" ? "var(--sk-a, #0a64bc)" : "var(--text-muted)" }}
         >
           <Bookmark
             className="w-5 h-5"

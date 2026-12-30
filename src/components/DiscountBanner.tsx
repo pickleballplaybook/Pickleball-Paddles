@@ -20,7 +20,7 @@ export default function DiscountBanner({ variant = "default" }: DiscountBannerPr
 
   if (variant === "large") {
     return (
-      <div className="relative overflow-hidden bg-gradient-to-br from-brand-600 to-brand-700 rounded-2xl p-8 md:p-10 text-white shadow-glow">
+      <div className="volt-banner relative overflow-hidden bg-gradient-to-br from-brand-600 to-brand-700 rounded-2xl p-8 md:p-10 text-white shadow-glow">
         {/* Background decoration */}
         <div className="absolute top-0 right-0 w-64 h-64 bg-white/5 rounded-full -translate-y-1/2 translate-x-1/2 pointer-events-none" />
         <div className="absolute bottom-0 left-0 w-48 h-48 bg-white/5 rounded-full translate-y-1/2 -translate-x-1/2 pointer-events-none" />

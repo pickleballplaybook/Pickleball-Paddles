@@ -23,7 +23,7 @@ export default function BrandsPage() {
       <div className="container-xl py-16">
 
         <div className="mb-12">
-          <p className="text-xs font-bold uppercase tracking-widest mb-2" style={{ color: "#60a5fa" }}>
+          <p className="text-xs font-bold uppercase tracking-widest mb-2" style={{ color: "var(--sk-a, #60a5fa)" }}>
             All Brands
           </p>
           <h1 className="text-4xl md:text-5xl font-extrabold tracking-tight mb-3" style={{ color: "var(--text-primary)" }}>
@@ -55,7 +55,7 @@ export default function BrandsPage() {
                     <img src={brand.logo} alt={`${brand.name} logo`} className="w-full h-full object-contain p-2" />
                   </div>
                   <div>
-                    <p className="text-sm font-bold group-hover:text-[#5a9df9] transition-colors" style={{ color: "var(--text-primary)" }}>
+                    <p className="text-sm font-bold group-hover:text-[var(--sk-a,#5a9df9)] transition-colors" style={{ color: "var(--text-primary)" }}>
                       {brand.name}
                     </p>
                     <p className="text-xs" style={{ color: "var(--text-muted)" }}>

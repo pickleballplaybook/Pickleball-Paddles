@@ -31,9 +31,9 @@ export default function YouTubeEmbed({
         <div className="text-center px-8">
           <div
             className="w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4"
-            style={{ background: "rgba(90,157,249,0.10)", border: "1px solid rgba(90,157,249,0.20)" }}
+            style={{ background: "rgba(var(--sk-a-rgb, 90,157,249), calc(0.10 * var(--sk-k, 1)))", border: "1px solid rgba(var(--sk-a-rgb, 90,157,249), calc(0.20 * var(--sk-k, 1)))" }}
           >
-            <Play className="w-6 h-6 ml-1" style={{ color: "#5a9df9" }} />
+            <Play className="w-6 h-6 ml-1" style={{ color: "var(--sk-a, #5a9df9)" }} />
           </div>
           <p className="font-semibold text-base mb-1" style={{ color: "var(--flip-text-head)" }}>
             Review coming soon
@@ -45,7 +45,7 @@ export default function YouTubeEmbed({
               target="_blank"
               rel="noopener noreferrer"
               className="underline underline-offset-2 transition-colors hover:opacity-80"
-              style={{ color: "#5a9df9" }}
+              style={{ color: "var(--sk-a, #5a9df9)" }}
             >
               @playbookpaddles
             </a>

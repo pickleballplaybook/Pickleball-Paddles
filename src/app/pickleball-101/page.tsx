@@ -145,7 +145,7 @@ export default async function PickleballIndex({
                   >
                     <div
                       className="relative w-full mb-4 overflow-hidden rounded-md"
-                      style={{ aspectRatio: "16 / 9", background: "#0a0a0f" }}
+                      style={{ aspectRatio: "16 / 9", background: "var(--sk-ink, #0a0a0f)" }}
                     >
                       {/* eslint-disable-next-line @next/next/no-img-element */}
                       <img
@@ -193,7 +193,7 @@ export default async function PickleballIndex({
                   {item.image && (
                     <div
                       className="relative w-full mb-4 overflow-hidden rounded-md"
-                      style={{ aspectRatio: "16 / 9", background: "#0a0a0f" }}
+                      style={{ aspectRatio: "16 / 9", background: "var(--sk-ink, #0a0a0f)" }}
                     >
                       {/* eslint-disable-next-line @next/next/no-img-element */}
                       <img

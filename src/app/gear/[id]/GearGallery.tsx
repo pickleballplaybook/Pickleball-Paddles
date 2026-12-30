@@ -46,10 +46,10 @@ export default function GearGallery({ heroAlt, gallery, bg }: Props) {
               width: "72px",
               height: "72px",
               border: i === active
-                ? "2px solid #5a9df9"
+                ? "2px solid var(--sk-a, #5a9df9)"
                 : "2px solid rgba(255,255,255,0.08)",
               background: "var(--bg-card)",
-              boxShadow: i === active ? "0 0 12px rgba(90,157,249,0.4)" : "none",
+              boxShadow: i === active ? "0 0 12px rgba(var(--sk-glow-rgb, 90,157,249), 0.4)" : "none",
               opacity: i === active ? 1 : 0.6,
             }}
           >

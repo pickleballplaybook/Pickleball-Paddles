@@ -15,7 +15,7 @@ const CONFIG: AudienceConfig = {
   intro:
     "At 3.5 you're competitive — you're rallying, playing smart dinks, and starting to win matches with strategy. The gear question becomes real: you need a paddle that rewards your developing mechanics without punishing the mishits you still make. These five picks all sit in the 107–115 swing weight range: fast enough for kitchen battles, heavy enough to drive with intent. Every pick has real specs, not marketing.",
   trustSignals: ["Lab-Measured Specs", "Real On-Court Reviews", "Unsponsored Picks", "Discount Codes Included"],
-  accent: "#60a5fa",
+  accent: "var(--sk-a, #60a5fa)",
   picks: [
     {
       slug: "gruvn-lazr-16hd-hybrid",
@@ -66,7 +66,7 @@ const CONFIG: AudienceConfig = {
       </p>,
       <p key="3">
         Ready to move up in skill? See our{" "}
-        <a href="/best-pickleball-paddles/for-4.0-players" style={{ color: "#60a5fa" }}>best paddles for 4.0 players</a>{" "}
+        <a href="/best-pickleball-paddles/for-4.0-players" style={{ color: "var(--sk-a, #60a5fa)" }}>best paddles for 4.0 players</a>{" "}
         — the overlap is real, and some picks here (like the Loco 2) carry through to 4.0 and beyond.
       </p>,
     ],

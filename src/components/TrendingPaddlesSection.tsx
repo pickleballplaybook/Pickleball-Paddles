@@ -34,7 +34,7 @@ export default function TrendingPaddlesSection({
           <Link
             href="/paddles"
             className="text-sm font-semibold transition-colors hover:text-brand-400"
-            style={{ color: "#5a9df9" }}
+            style={{ color: "var(--sk-a, #5a9df9)" }}
           >
             Browse all paddles →
           </Link>

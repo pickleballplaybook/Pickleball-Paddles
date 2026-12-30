@@ -52,7 +52,7 @@ export default function BestSpinPaddlesPage() {
   return (
     <CategoryPage
       category="Spin"
-      accent="#f97316"
+      accent="var(--sk-a, #f97316)"
       headline="Best Spin Pickleball Paddles of 2026"
       intro="These paddles were selected for their surface texture, dwell time, and ability to generate heavy topspin consistently. Every paddle was tested on court with lab-measured specs by a 5.5+ player."
       picks={PICKS}

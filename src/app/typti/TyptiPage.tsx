@@ -42,7 +42,7 @@ function Pagination({ page, totalPages, onPage }: { page: number; totalPages: nu
           className="w-9 h-9 flex items-center justify-center rounded-lg text-sm font-semibold transition-colors"
           style={
             p === page
-              ? { background: "#0a64bc", color: "#fff" }
+              ? { background: "var(--sk-fill, #0a64bc)", color: "#fff" }
               : { background: "var(--bg-card)", border: "1px solid var(--border)", color: "var(--text-primary)" }
           }
         >
@@ -71,7 +71,7 @@ function Pill({ label, active, onClick }: { label: string; active: boolean; onCl
       className="flex-shrink-0 px-4 py-2 rounded-xl text-sm font-bold transition-all duration-200"
       style={
         active
-          ? { background: "linear-gradient(135deg, #3a8bf0, #2066d0)", color: "#fff", boxShadow: "0 0 18px rgba(90,157,249,0.35)" }
+          ? { background: "linear-gradient(135deg, var(--sk-fill, #3a8bf0), var(--sk-fill, #2066d0))", color: "#fff", boxShadow: "0 0 18px rgba(var(--sk-glow-rgb, 90,157,249), 0.35)" }
           : { background: "var(--bg-card)", color: "var(--text-muted)", border: "1px solid rgba(255,255,255,0.08)" }
       }
     >

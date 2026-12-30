@@ -15,7 +15,7 @@ const CONFIG: AudienceConfig = {
   intro:
     "Honolulu Pickleball built their reputation on one thing: the Endurance Surface. Most paddle brands struggle with grit that smooths out after 3–6 months of hard play. Austin's review of the Honolulu Crystal Blue specifically identified the Endurance Surface as genuinely solving the durable grit problem — it holds its spin-generating texture significantly longer than standard raw carbon. All three Crystal Blue shapes (elongated, hybrid, widebody) are uniformly priced at $195 with the same Endurance Surface. Here are the Honolulu picks ranked by playing style.",
   trustSignals: ["Endurance Surface Technology", "Durable Grit Verified", "Three Shapes Available", "Discount Codes Included"],
-  accent: "#06b6d4",
+  accent: "var(--sk-a, #06b6d4)",
   picks: [
     {
       slug: "honolulu-j6cr-elongated",
@@ -69,7 +69,7 @@ const CONFIG: AudienceConfig = {
         <strong style={{ color: "var(--text-primary)" }}>Best Honolulu paddle for seniors: the J3CR Widebody.</strong>{" "}
         SW 105.21 with a widebody sweet spot — the J3CR is the most arm-friendly Honolulu paddle and one
         of the more forgiving widebody paddles in the mid-price tier. See the{" "}
-        <a href="/best-pickleball-paddles/for-seniors" style={{ color: "#06b6d4" }}>best paddles for seniors guide</a>{" "}
+        <a href="/best-pickleball-paddles/for-seniors" style={{ color: "var(--sk-a, #06b6d4)" }}>best paddles for seniors guide</a>{" "}
         for a fuller comparison.
       </p>,
     ],

@@ -14,7 +14,7 @@ export const metadata: Metadata = {
 
 export default function TyptiRoute() {
   return (
-    <div className="min-h-screen" style={{ background: "var(--bg-page)", paddingTop: "calc(var(--topbar-h, 72px) + 20px)" }}>
+    <div className="min-h-screen" style={{ background: "var(--bg-page)", paddingTop: "calc(var(--topbar-h, 72px) + 104px)" }}>
       <div className="container-xl">
 
         <div className="pt-6 pb-5 mb-5" style={{ borderBottom: "1px solid var(--border)" }}>
@@ -36,9 +36,9 @@ export default function TyptiRoute() {
             href="/typti/specs"
             className="inline-flex items-center gap-2 font-bold text-sm px-4 py-2 rounded-xl transition-all hover:opacity-80"
             style={{
-              background: "rgba(90,157,249,0.12)",
-              color: "#5a9df9",
-              border: "1px solid rgba(90,157,249,0.28)",
+              background: "rgba(var(--sk-a-rgb, 90,157,249), calc(0.12 * var(--sk-k, 1)))",
+              color: "var(--sk-a, #5a9df9)",
+              border: "1px solid rgba(var(--sk-a-rgb, 90,157,249), calc(0.28 * var(--sk-k, 1)))",
             }}
           >
             <FileDown className="w-4 h-4" />

@@ -85,7 +85,7 @@ export default function LatestReviews({ items, featuredGroup }: LatestReviewsPro
                 <Link
                   href={href}
                   className="card group overflow-hidden flex flex-col lg:col-span-2"
-                  style={{ boxShadow: "0 0 0 2px rgba(90,157,249,0.35), 0 4px 32px rgba(0,0,0,0.22)" }}
+                  style={{ boxShadow: "0 0 0 2px rgba(var(--sk-glow-rgb, 90,157,249), 0.35), 0 4px 32px rgba(0,0,0,0.22)" }}
                 >
                   <div
                     className="relative aspect-video overflow-hidden rounded-t-2xl"
@@ -106,7 +106,7 @@ export default function LatestReviews({ items, featuredGroup }: LatestReviewsPro
                     <div className="absolute top-3 left-3">
                       <span
                         className="text-[10px] font-extrabold uppercase tracking-widest px-2.5 py-1 rounded-full"
-                        style={{ background: "#5a9df9", color: "#fff" }}
+                        style={{ background: "var(--sk-fill, #5a9df9)", color: "#fff" }}
                       >
                         Latest
                       </span>

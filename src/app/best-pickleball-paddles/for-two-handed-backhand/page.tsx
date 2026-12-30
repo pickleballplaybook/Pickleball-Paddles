@@ -15,7 +15,7 @@ const CONFIG: AudienceConfig = {
   intro:
     "Tennis converts who play a two-handed backhand need a longer handle — most paddles have a 5\" handle, but elongated-shape paddles typically run 5.5\" or longer. That extra handle length is what enables a proper two-handed grip without finger crowding. Every pick below has an elongated shape, a longer handle, and the swing weight range that rewards the full backswing mechanics that tennis players bring to pickleball.",
   trustSignals: ["Long Handle Builds", "Elongated Shape", "On-Court Tennis Convert Testing", "Discount Codes Included"],
-  accent: "#0a64bc",
+  accent: "var(--sk-a, #0a64bc)",
   picks: [
     {
       slug: "11six24-hurache-x-jelly-bean-2-elongated",
@@ -65,7 +65,7 @@ const CONFIG: AudienceConfig = {
       </p>,
       <p key="3">
         New to pickleball from tennis? See our{" "}
-        <a href="/best-pickleball-paddles/for-tennis-players" style={{ color: "#60a5fa" }}>best paddles for tennis players</a>{" "}
+        <a href="/best-pickleball-paddles/for-tennis-players" style={{ color: "var(--sk-a, #60a5fa)" }}>best paddles for tennis players</a>{" "}
         — a broader guide covering all the spec considerations for the tennis-to-pickleball transition.
       </p>,
     ],

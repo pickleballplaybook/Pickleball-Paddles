@@ -54,9 +54,9 @@ function FilterPill({ label, onRemove }: { label: string; onRemove: () => void }
     <span
       className="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-xl"
       style={{
-        background: "rgba(10, 100, 188,0.30)",
-        color:      "#60a5fa",
-        border:     "1px solid rgba(10, 100, 188,0.30)",
+        background: "rgba(var(--sk-a-rgb, 10,100,188), calc(0.30 * var(--sk-k, 1)))",
+        color:      "var(--sk-a, #60a5fa)",
+        border:     "1px solid rgba(var(--sk-a-rgb, 10,100,188), calc(0.30 * var(--sk-k, 1)))",
       }}
     >
       {label}
@@ -144,7 +144,7 @@ export default function FilterSystem({
           {activeCount > 0 && (
             <span
               className="inline-flex items-center justify-center w-5 h-5 rounded-full text-[11px] font-extrabold"
-              style={{ background: "#0a64bc", color: "#fff" }}
+              style={{ background: "var(--sk-fill, #0a64bc)", color: "#fff" }}
             >
               {activeCount}
             </span>

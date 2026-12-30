@@ -3,6 +3,7 @@ import { Metadata } from "next";
 import Link from "next/link";
 import { gearProducts, GearProduct } from "@/data/products";
 import GearTabs from "./GearTabs";
+import { skinImage } from "@/lib/skin";
 
 export const metadata: Metadata = {
   title: "Gear",
@@ -35,7 +36,7 @@ function EditorPickCard({ p }: { p: GearProduct }) {
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src={p.image}
+              src={skinImage(p.image)}
               alt={`${p.brand} ${p.name}`}
               className="w-full h-full object-contain"
               style={{ maxHeight: "260px" }}
@@ -52,7 +53,7 @@ function EditorPickCard({ p }: { p: GearProduct }) {
           </p>
           <h2
             className="text-2xl md:text-3xl font-extrabold mb-4 leading-tight"
-            style={{ color: "#5a9df9" }}
+            style={{ color: "var(--sk-a, #5a9df9)" }}
           >
             {p.name}
           </h2>
@@ -70,7 +71,7 @@ function EditorPickCard({ p }: { p: GearProduct }) {
               <div className="flex flex-wrap items-center gap-3 mb-6">
                 {salePrice ? (
                   <>
-                    <span className="text-2xl font-extrabold" style={{ color: "#5a9df9" }}>{salePrice}</span>
+                    <span className="text-2xl font-extrabold" style={{ color: "var(--sk-a, #5a9df9)" }}>{salePrice}</span>
                     <span className="text-xl font-semibold line-through" style={{ color: "var(--text-muted)" }}>{p.price}</span>
                   </>
                 ) : (
@@ -80,9 +81,9 @@ function EditorPickCard({ p }: { p: GearProduct }) {
                   <span
                     className="text-xs font-bold px-3 py-1.5 rounded-full"
                     style={{
-                      background: "rgba(34,197,94,0.15)",
-                      color: "#4ade80",
-                      border: "1px solid rgba(34,197,94,0.3)",
+                      background: "rgba(var(--sk-a-rgb, 34,197,94), calc(0.15 * var(--sk-k, 1)))",
+                      color: "var(--sk-a, #4ade80)",
+                      border: "1px solid rgba(var(--sk-a-rgb, 34,197,94), calc(0.3 * var(--sk-k, 1)))",
                     }}
                   >
                     {p.badge}
@@ -96,8 +97,8 @@ function EditorPickCard({ p }: { p: GearProduct }) {
               href={`/gear/${p.id}`}
               className="inline-flex items-center gap-2 font-bold text-sm px-6 py-3 rounded-xl text-white transition-all duration-200 hover:scale-[1.02]"
               style={{
-                background: "linear-gradient(135deg, #3a8bf0, #2066d0)",
-                boxShadow: "0 0 24px rgba(90,157,249,0.35)",
+                background: "linear-gradient(135deg, var(--sk-fill, #3a8bf0), var(--sk-fill, #2066d0))",
+                boxShadow: "0 0 24px rgba(var(--sk-glow-rgb, 90,157,249), 0.35)",
               }}
             >
               Read Full Review
@@ -108,8 +109,8 @@ function EditorPickCard({ p }: { p: GearProduct }) {
               rel="noopener noreferrer sponsored"
               className="inline-flex items-center gap-2 font-bold text-sm px-6 py-3 rounded-xl transition-all duration-200 hover:scale-[1.02]"
               style={{
-                border: "1.5px solid rgba(90,157,249,0.45)",
-                color: "#5a9df9",
+                border: "1.5px solid rgba(var(--sk-a-rgb, 90,157,249), calc(0.45 * var(--sk-k, 1)))",
+                color: "var(--sk-a, #5a9df9)",
               }}
             >
               Buy at {p.brand}
@@ -130,7 +131,7 @@ export default function GearPage() {
 
         {/* Header */}
         <div className="mb-10">
-          <p className="text-xs font-bold uppercase tracking-widest mb-3" style={{ color: "#5a9df9" }}>
+          <p className="text-xs font-bold uppercase tracking-widest mb-3" style={{ color: "var(--sk-a, #5a9df9)" }}>
             Equipment & Accessories
           </p>
           <h1

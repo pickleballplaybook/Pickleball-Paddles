@@ -15,7 +15,7 @@ export default function FeatureBar() {
   return (
     <section
       className="py-6"
-      style={{ background: "#163a6a" }}
+      style={{ background: "var(--sk-ink, #163a6a)" }}
     >
       <div className="container-xl">
         <div className="flex flex-col sm:flex-row items-center justify-between gap-6">
@@ -25,7 +25,7 @@ export default function FeatureBar() {
             {/* Titan image — shown when titanImage is set */}
             {titanImage && (
               <div className="flex-shrink-0 w-16 h-16 rounded-2xl overflow-hidden"
-                style={{ background: "rgba(10, 100, 188,0.30)" }}
+                style={{ background: "rgba(var(--sk-a-rgb, 10,100,188), calc(0.30 * var(--sk-k, 1)))" }}
               >
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
@@ -52,7 +52,7 @@ export default function FeatureBar() {
             href="/categories"
             className="flex-shrink-0 inline-flex items-center gap-2 font-bold text-sm px-5 py-2.5 rounded-xl transition-all duration-200 active:scale-[0.98] whitespace-nowrap"
             style={{
-              background: "#0a64bc",
+              background: "var(--sk-fill, #0a64bc)",
               color: "#fff",
             }}
           >

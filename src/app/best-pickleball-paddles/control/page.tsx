@@ -50,7 +50,7 @@ export default function BestControlPaddlesPage() {
   return (
     <CategoryPage
       category="Control"
-      accent="#4ade80"
+      accent="var(--sk-a, #4ade80)"
       headline="Best Control Pickleball Paddles of 2026"
       intro="These paddles were selected for their touch, dwell time, and kitchen play performance. Every paddle was tested on court with lab-measured specs by a 5.5+ player."
       picks={PICKS}

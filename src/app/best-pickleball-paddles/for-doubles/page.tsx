@@ -15,7 +15,7 @@ const CONFIG: AudienceConfig = {
   intro:
     "Doubles pickleball is a kitchen game. The rally is decided at the non-volley zone — with dinks, resets, hand battles, and third-shot drops. That means you want high twist weight (forgiveness on off-center dinks), lower swing weight (fast hands for exchanges), and a 16mm core (soft feel for touch shots). Every pick below is optimized for the net-game demands of doubles play, based on Austin's on-court reviews.",
   trustSignals: ["Kitchen-Optimized Specs", "Lab-Measured Twist Weight", "On-Court Doubles Testing", "Discount Codes Included"],
-  accent: "#60a5fa",
+  accent: "var(--sk-a, #60a5fa)",
   picks: [
     {
       slug: "selkirk-omni-widebody",
@@ -65,7 +65,7 @@ const CONFIG: AudienceConfig = {
       </p>,
       <p key="3">
         Playing singles too? See our{" "}
-        <a href="/best-pickleball-paddles/for-singles" style={{ color: "#60a5fa" }}>best paddles for singles</a>{" "}
+        <a href="/best-pickleball-paddles/for-singles" style={{ color: "var(--sk-a, #60a5fa)" }}>best paddles for singles</a>{" "}
         — the spec priorities flip (more swing weight, elongated shape for reach and driving power).
       </p>,
     ],

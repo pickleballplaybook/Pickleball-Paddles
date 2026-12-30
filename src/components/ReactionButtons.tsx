@@ -82,8 +82,8 @@ export default function ReactionButtons({ paddleId }: { paddleId: string }) {
       <div
         className="inline-flex items-stretch rounded-full overflow-hidden text-sm font-bold tabular-nums"
         style={{
-          border: "1px solid rgba(10, 100, 188,0.32)",
-          background: "rgba(10, 100, 188,0.19)",
+          border: "1px solid rgba(var(--sk-a-rgb, 10,100,188), calc(0.32 * var(--sk-k, 1)))",
+          background: "rgba(var(--sk-a-rgb, 10,100,188), calc(0.19 * var(--sk-k, 1)))",
           boxShadow: "inset 0 1px 0 rgba(255,255,255,0.03)",
         }}
       >
@@ -93,8 +93,8 @@ export default function ReactionButtons({ paddleId }: { paddleId: string }) {
           aria-pressed={isUp}
           className="inline-flex items-center gap-2 px-4 py-2.5 transition-colors active:scale-[0.97]"
           style={{
-            color: isUp ? "#0a64bc" : "var(--flip-text-muted)",
-            background: isUp ? "rgba(10, 100, 188,0.30)" : "transparent",
+            color: isUp ? "var(--sk-a, #0a64bc)" : "var(--flip-text-muted)",
+            background: isUp ? "rgba(var(--sk-a-rgb, 10,100,188), calc(0.30 * var(--sk-k, 1)))" : "transparent",
           }}
         >
           <ThumbsUp
@@ -105,7 +105,7 @@ export default function ReactionButtons({ paddleId }: { paddleId: string }) {
           <span>{upCount}</span>
         </button>
 
-        <span aria-hidden style={{ width: 1, background: "rgba(10, 100, 188,0.32)" }} />
+        <span aria-hidden style={{ width: 1, background: "rgba(var(--sk-a-rgb, 10,100,188), calc(0.32 * var(--sk-k, 1)))" }} />
 
         <button
           onClick={() => toggle("dislike")}
@@ -113,7 +113,7 @@ export default function ReactionButtons({ paddleId }: { paddleId: string }) {
           aria-pressed={isDown}
           className="inline-flex items-center gap-2 px-4 py-2.5 transition-colors active:scale-[0.97]"
           style={{
-            color: isDown ? "#fb7185" : "var(--flip-text-muted)",
+            color: isDown ? "var(--sk-a, #fb7185)" : "var(--flip-text-muted)",
             background: isDown ? "rgba(251,113,133,0.12)" : "transparent",
           }}
         >

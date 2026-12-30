@@ -23,7 +23,7 @@ const CONFIG: AudienceConfig = {
   intro:
     "14mm cores sit between 13mm (max pop, max stiffness) and 16mm (the default soft-feel option). The result is a paddle that still gives you a meaningful chunk of the lively pop that thinner cores deliver — but with slightly more dwell time and forgiveness than going all the way to 13mm. Best for intermediate-to-advanced power players who want pop without giving up all touch. Below are the 8 best 14mm paddles, ranked by power-leaning score.",
   trustSignals: ["Lab-Measured Specs", "Power-Leaning Ranking", "All Shapes", "Discount Codes Included"],
-  accent: "#f97316",
+  accent: "var(--sk-a, #f97316)",
   picks: TOP_14MM.map((p, i) => paddleToPick(p, {
     label: i === 0 ? "Best Overall 14mm" : i === 1 ? "Best Power 14mm" : `#${i + 1} Best 14mm`,
     angle: "power",
@@ -39,12 +39,12 @@ const CONFIG: AudienceConfig = {
       </p>,
       <p key="2">
         <strong style={{ color: "var(--text-primary)" }}>Go thinner (13mm) if: you want maximum pop and a stiff, lively feel.</strong>{" "}
-        See our <a href="/best-pickleball-paddles/13mm" style={{ color: "#f97316" }}>13mm paddle picks</a> — the
+        See our <a href="/best-pickleball-paddles/13mm" style={{ color: "var(--sk-a, #f97316)" }}>13mm paddle picks</a> — the
         thinnest production cores in the catalog.
       </p>,
       <p key="3">
         <strong style={{ color: "var(--text-primary)" }}>Go thicker (16mm) if: you want plush dwell time and maximum forgiveness.</strong>{" "}
-        See our <a href="/best-pickleball-paddles/16mm" style={{ color: "#f97316" }}>16mm paddle picks</a> — the
+        See our <a href="/best-pickleball-paddles/16mm" style={{ color: "var(--sk-a, #f97316)" }}>16mm paddle picks</a> — the
         default thickness for control and touch play.
       </p>,
       <p key="4">
@@ -53,8 +53,8 @@ const CONFIG: AudienceConfig = {
         right step.
       </p>,
       <p key="5">
-        Browse all paddles in our <a href="/paddles" style={{ color: "#f97316" }}>full paddle database</a>, or
-        compare 14mm vs 16mm head-to-head with our <a href="/compare" style={{ color: "#f97316" }}>comparison tool</a>.
+        Browse all paddles in our <a href="/paddles" style={{ color: "var(--sk-a, #f97316)" }}>full paddle database</a>, or
+        compare 14mm vs 16mm head-to-head with our <a href="/compare" style={{ color: "var(--sk-a, #f97316)" }}>comparison tool</a>.
       </p>,
     ],
   },

@@ -115,7 +115,7 @@ function RenderSection({ section }: { section: BlogSection }) {
         <ul className="mb-4 space-y-1.5 pl-1">
           {section.items?.map((item, i) => (
             <li key={i} className="flex items-start gap-2 text-sm" style={{ color: "var(--flip-text-body, var(--text-primary))" }}>
-              <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: "#0a64bc" }} />
+              <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: "var(--sk-fill, #0a64bc)" }} />
               {item}
             </li>
           ))}
@@ -126,11 +126,11 @@ function RenderSection({ section }: { section: BlogSection }) {
         <div
           className="rounded-2xl p-5 my-6"
           style={{
-            background: "rgba(10, 100, 188,0.28)",
-            border: "1px solid rgba(10, 100, 188,0.30)",
+            background: "rgba(var(--sk-a-rgb, 10,100,188), calc(0.28 * var(--sk-k, 1)))",
+            border: "1px solid rgba(var(--sk-a-rgb, 10,100,188), calc(0.30 * var(--sk-k, 1)))",
           }}
         >
-          <p className="text-xs font-bold uppercase tracking-widest mb-2" style={{ color: "#60a5fa" }}>
+          <p className="text-xs font-bold uppercase tracking-widest mb-2" style={{ color: "var(--sk-a, #60a5fa)" }}>
             Verdict
           </p>
           <p className="text-base font-semibold leading-relaxed" style={{ color: "var(--flip-text-head)" }}>
@@ -143,11 +143,11 @@ function RenderSection({ section }: { section: BlogSection }) {
         <div
           className="rounded-2xl p-5 my-6"
           style={{
-            background: "rgba(10, 100, 188,0.23)",
-            border: "1px solid rgba(10, 100, 188,0.30)",
+            background: "rgba(var(--sk-a-rgb, 10,100,188), calc(0.23 * var(--sk-k, 1)))",
+            border: "1px solid rgba(var(--sk-a-rgb, 10,100,188), calc(0.30 * var(--sk-k, 1)))",
           }}
         >
-          <p className="text-xs font-bold uppercase tracking-widest mb-2" style={{ color: "#60a5fa" }}>
+          <p className="text-xs font-bold uppercase tracking-widest mb-2" style={{ color: "var(--sk-a, #60a5fa)" }}>
             Quick Take
           </p>
           <p className="text-base leading-relaxed" style={{ color: "var(--flip-text-head)" }}>
@@ -198,7 +198,7 @@ function RenderSection({ section }: { section: BlogSection }) {
             <div
               className="flex items-center justify-center p-6 md:p-8 md:border-r"
               style={{
-                background: "linear-gradient(135deg, rgba(10,100,188,0.04) 0%, var(--bg-alt) 100%)",
+                background: "linear-gradient(135deg, rgba(var(--sk-a-rgb, 10,100,188), calc(0.04 * var(--sk-k, 1))) 0%, var(--bg-alt) 100%)",
                 borderColor: "var(--flip-card-border)",
               }}
             >
@@ -217,9 +217,9 @@ function RenderSection({ section }: { section: BlogSection }) {
               className="inline-block text-[10px] font-bold uppercase tracking-widest mb-1 px-2 py-0.5 rounded"
               style={{
                 color: "#fff",
-                background: "#fff800",
+                background: "var(--sk-fill, #fff800)",
                 border: "2px solid #ffffff",
-                boxShadow: "0 0 0 1px #fff800",
+                boxShadow: "0 0 0 1px var(--sk-a, #fff800)",
               }}
             >
               {other.brand}
@@ -252,7 +252,7 @@ function RenderSection({ section }: { section: BlogSection }) {
                 target={buyExternal ? "_blank" : undefined}
                 rel={buyExternal ? "noopener noreferrer" : undefined}
                 className="inline-flex items-center gap-1.5 text-sm font-bold px-4 py-2 rounded-lg transition-all hover:opacity-90"
-                style={{ background: "#0a64bc", color: "#fff", border: "2px solid #ffffff", boxShadow: "0 0 0 1px #0a64bc" }}
+                style={{ background: "var(--sk-fill, #0a64bc)", color: "#fff", border: "2px solid #ffffff", boxShadow: "0 0 0 1px var(--sk-a, #0a64bc)" }}
               >
                 {buyExternal ? "Shop this paddle" : "View details"} <ArrowRight className="w-4 h-4" />
               </Link>
@@ -425,7 +425,7 @@ export default function BlogPostPage({ params }: Props) {
         <div className="max-w-6xl mx-auto mb-6">
           <Link
             href="/blog"
-            className="inline-flex items-center gap-1.5 text-sm font-medium transition-colors hover:text-[#5a9df9]"
+            className="inline-flex items-center gap-1.5 text-sm font-medium transition-colors hover:text-[var(--sk-a,#5a9df9)]"
             style={{ color: "var(--text-muted)" }}
           >
             <ArrowLeft className="w-4 h-4" /> All Reviews
@@ -489,7 +489,7 @@ export default function BlogPostPage({ params }: Props) {
                   color: "var(--flip-text-head)",
                 }}
               >
-                <span className="w-2 h-2 rounded-full" style={{ background: "#fff800" }} />
+                <span className="w-2 h-2 rounded-full" style={{ background: "var(--sk-fill, #fff800)" }} />
                 {paddlesTestedCount}+ paddles tested
               </div>
               <div
@@ -500,7 +500,7 @@ export default function BlogPostPage({ params }: Props) {
                   color: "var(--flip-text-head)",
                 }}
               >
-                <span className="w-2 h-2 rounded-full" style={{ background: "#0a64bc" }} />
+                <span className="w-2 h-2 rounded-full" style={{ background: "var(--sk-fill, #0a64bc)" }} />
                 Hands-on testing
               </div>
               <p className="text-xs uppercase tracking-widest font-bold" style={{ color: "var(--text-muted)" }}>
@@ -526,7 +526,7 @@ export default function BlogPostPage({ params }: Props) {
                     <li key={t.id}>
                       <a
                         href={`#${t.id}`}
-                        className="inline-flex items-center gap-1.5 text-base font-medium hover:text-[#5a9df9] transition-colors"
+                        className="inline-flex items-center gap-1.5 text-base font-medium hover:text-[var(--sk-a,#5a9df9)] transition-colors"
                         style={{ color: "var(--flip-text-head)" }}
                       >
                         <ArrowRight className="w-3.5 h-3.5 opacity-70" /> {t.text}
@@ -577,7 +577,7 @@ export default function BlogPostPage({ params }: Props) {
               <div
                 className="rounded-3xl p-6 md:p-8 mb-10 grid grid-cols-1 md:grid-cols-[1fr_auto] items-center gap-6"
                 style={{
-                  background: "linear-gradient(135deg, #fff800 0%, #e6e000 100%)",
+                  background: "linear-gradient(135deg, var(--sk-fill, #fff800) 0%, var(--sk-fill, #e6e000) 100%)",
                   color: "#000",
                 }}
               >
@@ -614,7 +614,7 @@ export default function BlogPostPage({ params }: Props) {
                   className="inline-flex items-center justify-center gap-2 text-base font-extrabold px-6 py-3.5 rounded-xl whitespace-nowrap"
                   style={{
                     background: "#fff",
-                    color: "#fff800",
+                    color: "var(--sk-a, #fff800)",
                     border: "2px solid #fff",
                   }}
                 >
@@ -639,7 +639,7 @@ export default function BlogPostPage({ params }: Props) {
                     <div
                       className="flex items-center justify-center p-6"
                       style={{
-                        background: "linear-gradient(135deg, rgba(255,248,0,0.05) 0%, var(--bg-alt) 100%)",
+                        background: "linear-gradient(135deg, rgba(var(--sk-a-rgb, 255,248,0), calc(0.05 * var(--sk-k, 1))) 0%, var(--bg-alt) 100%)",
                       }}
                     >
                       {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -671,10 +671,10 @@ export default function BlogPostPage({ params }: Props) {
                       rel={buyExternal ? "noopener noreferrer" : undefined}
                       className="block w-full text-center text-sm font-extrabold px-4 py-3 rounded-xl"
                       style={{
-                        background: "#0a64bc",
+                        background: "var(--sk-fill, #0a64bc)",
                         color: "#fff",
                         border: "2px solid #fff",
-                        boxShadow: "0 0 0 1px #0a64bc",
+                        boxShadow: "0 0 0 1px var(--sk-a, #0a64bc)",
                       }}
                     >
                       Buy this paddle
@@ -696,13 +696,13 @@ export default function BlogPostPage({ params }: Props) {
                     (which is no longer in the hamburger). */}
                 <Link
                   href="/compare"
-                  className="block rounded-2xl p-5 transition-colors hover:border-[#5a9df9]/40"
+                  className="block rounded-2xl p-5 transition-colors hover:border-[rgba(var(--sk-a-rgb,90,157,249),0.4)]"
                   style={{
                     background: "var(--flip-bg-card)",
                     border: "1px solid var(--flip-card-border)",
                   }}
                 >
-                  <p className="text-[10px] font-extrabold uppercase tracking-widest mb-1" style={{ color: "#60a5fa" }}>
+                  <p className="text-[10px] font-extrabold uppercase tracking-widest mb-1" style={{ color: "var(--sk-a, #60a5fa)" }}>
                     Tool
                   </p>
                   <p className="font-bold text-sm mb-1" style={{ color: "var(--flip-text-head)" }}>
@@ -727,7 +727,7 @@ export default function BlogPostPage({ params }: Props) {
           <div className="border-t pt-8 mt-10" style={{ borderColor: "var(--border)" }}>
             <Link
               href="/blog"
-              className="inline-flex items-center gap-1.5 text-sm font-semibold transition-colors hover:text-[#5a9df9]"
+              className="inline-flex items-center gap-1.5 text-sm font-semibold transition-colors hover:text-[var(--sk-a,#5a9df9)]"
               style={{ color: "var(--text-muted)" }}
             >
               <ArrowLeft className="w-4 h-4" /> Back to all reviews
@@ -774,7 +774,7 @@ export default function BlogPostPage({ params }: Props) {
             target={buyExternal ? "_blank" : undefined}
             rel={buyExternal ? "noopener noreferrer" : undefined}
             className="inline-flex items-center gap-1 text-sm font-extrabold px-4 py-2.5 rounded-xl flex-shrink-0"
-            style={{ background: "#0a64bc", color: "#fff", border: "2px solid #fff", boxShadow: "0 0 0 1px #0a64bc" }}
+            style={{ background: "var(--sk-fill, #0a64bc)", color: "#fff", border: "2px solid #fff", boxShadow: "0 0 0 1px var(--sk-a, #0a64bc)" }}
           >
             Buy <ArrowRight className="w-4 h-4" />
           </Link>
@@ -971,7 +971,7 @@ function InlineGearCallout({ gear }: { gear: GearProduct }) {
     <div
       className="my-10 rounded-2xl overflow-hidden grid grid-cols-1 sm:grid-cols-[140px_1fr]"
       style={{
-        background: "linear-gradient(135deg, rgba(255,248,0,0.05) 0%, var(--flip-bg-card) 100%)",
+        background: "linear-gradient(135deg, rgba(var(--sk-a-rgb, 255,248,0), calc(0.05 * var(--sk-k, 1))) 0%, var(--flip-bg-card) 100%)",
         border: "1px solid var(--flip-card-border)",
       }}
     >
@@ -985,7 +985,7 @@ function InlineGearCallout({ gear }: { gear: GearProduct }) {
         </div>
       )}
       <div className="p-5">
-        <p className="text-[10px] font-extrabold uppercase tracking-widest mb-1" style={{ color: "#fff800" }}>
+        <p className="text-[10px] font-extrabold uppercase tracking-widest mb-1" style={{ color: "var(--sk-a, #fff800)" }}>
           {eyebrow}
         </p>
         <p className="font-extrabold text-base mb-1.5" style={{ color: "var(--flip-text-head)" }}>

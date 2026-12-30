@@ -324,7 +324,7 @@ export default function CompareMatchupPage({ params }: Props) {
 
           {/* Hero */}
           <div className="mb-10 max-w-4xl">
-            <p className="text-xs font-bold uppercase tracking-widest mb-3" style={{ color: "#5a9df9" }}>Paddle Comparison</p>
+            <p className="text-xs font-bold uppercase tracking-widest mb-3" style={{ color: "var(--sk-a, #5a9df9)" }}>Paddle Comparison</p>
             <h1 className="text-3xl md:text-5xl font-extrabold tracking-tight mb-4" style={{ color: "var(--text-primary)" }}>
               {a.brand} {a.name} vs {b.brand} {b.name}
             </h1>
@@ -366,7 +366,7 @@ export default function CompareMatchupPage({ params }: Props) {
                       className="rounded-2xl p-5"
                       style={{
                         background: "var(--bg-card)",
-                        border: `1px solid ${result.which === "tie" ? "var(--border)" : "rgba(90,157,249,0.3)"}`,
+                        border: `1px solid ${result.which === "tie" ? "var(--border)" : "rgba(var(--sk-a-rgb, 90,157,249), calc(0.3 * var(--sk-k, 1)))"}`,
                       }}
                     >
                       <p className="text-[11px] font-bold uppercase tracking-widest mb-2" style={{ color: "var(--text-muted)" }}>
@@ -532,7 +532,7 @@ export default function CompareMatchupPage({ params }: Props) {
               <Link
                 href="/compare"
                 className="inline-flex items-center gap-2 font-bold text-sm px-6 py-3 rounded-xl text-white transition-all hover:scale-[1.02]"
-                style={{ background: "#5a9df9" }}
+                style={{ background: "var(--sk-fill, #5a9df9)" }}
               >
                 Open the comparison tool <ArrowRight className="w-4 h-4" />
               </Link>
@@ -579,7 +579,7 @@ function PaddleHeroCard({ paddle, side }: { paddle: Paddle; side: "left" | "righ
           />
         )}
       </div>
-      <p className="text-[10px] font-bold uppercase tracking-widest mb-1" style={{ color: "#5a9df9" }}>{paddle.brand}</p>
+      <p className="text-[10px] font-bold uppercase tracking-widest mb-1" style={{ color: "var(--sk-a, #5a9df9)" }}>{paddle.brand}</p>
       <p className="text-lg font-extrabold leading-tight" style={{ color: "var(--text-primary)" }}>{paddle.name}</p>
       <p className="text-xs mt-1" style={{ color: "var(--text-muted)" }}>
         {paddle.shape} · {paddle.thickness} {paddle.price ? `· ${paddle.price}` : ""}
@@ -593,7 +593,7 @@ function SpecCell({ value, winner }: { value: string; winner?: boolean }) {
     <div className="flex items-center gap-1.5">
       <span
         className="text-sm font-bold font-mono"
-        style={{ color: winner ? "#0a64bc" : "var(--text-primary)" }}
+        style={{ color: winner ? "var(--sk-a, #0a64bc)" : "var(--text-primary)" }}
       >
         {value}
       </span>
@@ -618,7 +618,7 @@ function BuyBlock({ paddle }: { paddle: Paddle }) {
         {paddle.name}
       </p>
       {price && (
-        <p className="text-sm font-bold mb-3" style={{ color: "#5a9df9" }}>{price}</p>
+        <p className="text-sm font-bold mb-3" style={{ color: "var(--sk-a, #5a9df9)" }}>{price}</p>
       )}
       <div className="flex flex-wrap items-center gap-2">
         {paddle.discountLink && (
@@ -627,12 +627,12 @@ function BuyBlock({ paddle }: { paddle: Paddle }) {
             target="_blank"
             rel="noopener noreferrer sponsored"
             className="inline-flex items-center gap-1.5 font-bold text-sm px-4 py-2 rounded-xl text-white"
-            style={{ background: "#5a9df9" }}
+            style={{ background: "var(--sk-fill, #5a9df9)" }}
           >
             {hasDiscount ? `Get ${paddle.amountOff} off` : "Buy"} <ExternalLink className="w-3.5 h-3.5" />
           </a>
         )}
-        <span className="text-xs font-mono font-bold px-2 py-1 rounded-md" style={{ background: "rgba(90,157,249,0.15)", color: "#5a9df9" }}>
+        <span className="text-xs font-mono font-bold px-2 py-1 rounded-md" style={{ background: "rgba(var(--sk-a-rgb, 90,157,249), calc(0.15 * var(--sk-k, 1)))", color: "var(--sk-a, #5a9df9)" }}>
           {code}
         </span>
         <Link
@@ -665,13 +665,13 @@ function WhoCard({ paddle, other }: { paddle: Paddle; other: Paddle }) {
       className="rounded-2xl p-5 h-full"
       style={{ background: "var(--bg-card)", border: "1px solid var(--border)" }}
     >
-      <p className="text-[11px] font-bold uppercase tracking-widest mb-2" style={{ color: "#5a9df9" }}>
+      <p className="text-[11px] font-bold uppercase tracking-widest mb-2" style={{ color: "var(--sk-a, #5a9df9)" }}>
         Pick the {paddle.brand} {paddle.name} if…
       </p>
       <ul className="flex flex-col gap-2">
         {points.map((pt, i) => (
           <li key={i} className="flex items-start gap-2 text-sm leading-snug" style={{ color: "var(--text-muted)" }}>
-            <Check className="w-4 h-4 mt-0.5 flex-shrink-0" style={{ color: "#5a9df9" }} strokeWidth={2.5} />
+            <Check className="w-4 h-4 mt-0.5 flex-shrink-0" style={{ color: "var(--sk-a, #5a9df9)" }} strokeWidth={2.5} />
             <span>{pt}</span>
           </li>
         ))}

@@ -1,3 +1,4 @@
+import { mixColor } from "@/lib/skin";
 import Link from "next/link";
 import { ArrowRight, ExternalLink, CheckCircle2 } from "lucide-react";
 import { getPaddleBySlug } from "@/data/paddles";
@@ -159,7 +160,7 @@ export default function AudiencePillarView({ config }: { config: AudienceConfig 
               return (
                 <div key={pick.slug}>
                   <div className="flex items-center gap-3 mb-5">
-                    <span className="text-xs font-bold uppercase tracking-widest px-3 py-1.5 rounded-full" style={{ background: `${ACCENT}20`, color: ACCENT, border: `1px solid ${ACCENT}50` }}>
+                    <span className="text-xs font-bold uppercase tracking-widest px-3 py-1.5 rounded-full" style={{ background: mixColor(ACCENT, 13), color: ACCENT, border: `1px solid ${mixColor(ACCENT, 31)}` }}>
                       #{rankNum} · {pick.label}
                     </span>
                     <div className="h-px flex-1" style={{ background: "var(--border)" }} />
@@ -213,11 +214,11 @@ export default function AudiencePillarView({ config }: { config: AudienceConfig 
                         </div>
 
                         <div className="flex flex-wrap gap-3">
-                          <Link href={isSeries && paddle.seriesSlug ? `/series/${paddle.seriesSlug}` : `/paddles/${pick.slug}`} className="inline-flex items-center gap-2 font-bold text-sm px-6 py-3 rounded-xl transition-all duration-200 hover:scale-[1.02]" style={{ background: ACCENT, color: "#0a1628" }}>
+                          <Link href={isSeries && paddle.seriesSlug ? `/series/${paddle.seriesSlug}` : `/paddles/${pick.slug}`} className="inline-flex items-center gap-2 font-bold text-sm px-6 py-3 rounded-xl transition-all duration-200 hover:scale-[1.02]" style={{ background: ACCENT, color: "var(--sk-ink, #0a1628)" }}>
                             {isSeries ? "View Paddles" : "Full Review"} <ArrowRight className="w-4 h-4" />
                           </Link>
                           {paddle.discountLink && (
-                            <a href={paddle.discountLink} target="_blank" rel="noopener noreferrer sponsored" className="inline-flex items-center gap-2 font-bold text-sm px-6 py-3 rounded-xl transition-all duration-200 hover:scale-[1.02]" style={{ border: `1.5px solid ${ACCENT}66`, color: ACCENT }}>
+                            <a href={paddle.discountLink} target="_blank" rel="noopener noreferrer sponsored" className="inline-flex items-center gap-2 font-bold text-sm px-6 py-3 rounded-xl transition-all duration-200 hover:scale-[1.02]" style={{ border: `1.5px solid ${mixColor(ACCENT, 40)}`, color: ACCENT }}>
                               Buy at {paddle.brand} <ExternalLink className="w-3.5 h-3.5" />
                             </a>
                           )}
@@ -289,7 +290,7 @@ export default function AudiencePillarView({ config }: { config: AudienceConfig 
             <p className="text-base" style={{ color: "var(--text-muted)" }}>
               Looking for paddles at every price point?
             </p>
-            <Link href="/best-pickleball-paddles" className="inline-flex items-center gap-2 font-bold text-base px-10 py-4 rounded-2xl text-white transition-all duration-200 hover:scale-[1.02]" style={{ background: "#0a64bc", boxShadow: "0 0 40px rgba(10, 100, 188,0.4)" }}>
+            <Link href="/best-pickleball-paddles" className="inline-flex items-center gap-2 font-bold text-base px-10 py-4 rounded-2xl text-white transition-all duration-200 hover:scale-[1.02]" style={{ background: "var(--sk-fill, #0a64bc)", boxShadow: "0 0 40px rgba(var(--sk-glow-rgb, 10,100,188), 0.4)" }}>
               See All Best Pickleball Paddles <ArrowRight className="w-5 h-5" />
             </Link>
           </div>

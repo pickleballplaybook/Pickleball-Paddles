@@ -37,8 +37,8 @@ function DimensionAnnotations({
     }
   }
 
-  const blue = "rgb(90,157,249)";
-  const blueFaint = "rgba(90,157,249,0.45)";
+  const blue = "var(--sk-a, rgb(90,157,249))";
+  const blueFaint = "rgba(var(--sk-a-rgb, 90,157,249), calc(0.45 * var(--sk-k, 1)))";
   const lenX    = LEFT  - 0.5;
   const handleX = RIGHT - 8;
   const widthY  = TOP   - 7;

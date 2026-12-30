@@ -108,7 +108,7 @@ export default function NewsletterPopup() {
         onClick={dismiss}
         className="fixed inset-0 z-[60] transition-opacity duration-300"
         style={{
-          backgroundColor: "rgba(15, 23, 42, 0.55)",
+          backgroundColor: "rgba(var(--sk-ink-rgb, 15,23,42), 0.55)",
           backdropFilter: "blur(4px)",
           WebkitBackdropFilter: "blur(4px)",
           opacity: visible ? 1 : 0,
@@ -220,11 +220,11 @@ function ModalCard({
           className="flex items-center justify-center gap-2 w-full rounded-xl font-bold text-[15px] text-white transition-all duration-200 active:scale-[0.98]"
           style={{
             height: 50,
-            background: "#0a64bc",
-            boxShadow: "0 4px 16px rgba(10, 100, 188,0.3)",
+            background: "var(--sk-fill, #0a64bc)",
+            boxShadow: "0 4px 16px rgba(var(--sk-glow-rgb, 10,100,188), 0.3)",
           }}
-          onMouseEnter={e => (e.currentTarget.style.boxShadow = "0 6px 22px rgba(10, 100, 188,0.42)")}
-          onMouseLeave={e => (e.currentTarget.style.boxShadow = "0 4px 16px rgba(10, 100, 188,0.3)")}
+          onMouseEnter={e => (e.currentTarget.style.boxShadow = "0 6px 22px rgba(var(--sk-glow-rgb, 10,100,188), 0.42)")}
+          onMouseLeave={e => (e.currentTarget.style.boxShadow = "0 4px 16px rgba(var(--sk-glow-rgb, 10,100,188), 0.3)")}
         >
           Join Free
           <ArrowRight className="w-4 h-4" strokeWidth={2.5} />

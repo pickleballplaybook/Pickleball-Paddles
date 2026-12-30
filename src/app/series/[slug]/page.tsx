@@ -139,7 +139,7 @@ export default function SeriesPage({ params }: Props) {
 
       {/* Header */}
       <section className="container-xl pb-10">
-        <p className="text-xs font-bold uppercase tracking-widest mb-2" style={{ color: "#60a5fa" }}>
+        <p className="text-xs font-bold uppercase tracking-widest mb-2" style={{ color: "var(--sk-a, #60a5fa)" }}>
           {series.brand} &middot; {sorted.length} Shapes
         </p>
         <h1 className="text-4xl md:text-5xl font-extrabold tracking-tight leading-[1.05] mb-3" style={{ color: "var(--flip-text-head)" }}>
@@ -147,7 +147,7 @@ export default function SeriesPage({ params }: Props) {
         </h1>
         <p className="text-base mb-2" style={{ color: "var(--flip-text-body)" }}>
           Compare all {sorted.length} shapes side by side. Use code{" "}
-          <span className="font-mono font-bold" style={{ color: "#60a5fa" }}>{code}</span>
+          <span className="font-mono font-bold" style={{ color: "var(--sk-a, #60a5fa)" }}>{code}</span>
           {" "}at checkout.
         </p>
       </section>
@@ -184,7 +184,7 @@ export default function SeriesPage({ params }: Props) {
                   )}
                   <span
                     className="absolute top-3 left-3 text-xs font-bold uppercase tracking-wider px-3 py-1.5 rounded-full"
-                    style={{ background: "rgba(90,157,249,0.15)", color: "#5a9df9", border: "1px solid rgba(90,157,249,0.3)" }}
+                    style={{ background: "rgba(var(--sk-a-rgb, 90,157,249), calc(0.15 * var(--sk-k, 1)))", color: "var(--sk-a, #5a9df9)", border: "1px solid rgba(var(--sk-a-rgb, 90,157,249), calc(0.3 * var(--sk-k, 1)))" }}
                   >
                     {paddle.shape}
                   </span>
@@ -194,7 +194,7 @@ export default function SeriesPage({ params }: Props) {
               {/* Info */}
               <div className="p-5 flex-1 flex flex-col">
                 <Link href={`/paddles/${paddle.slug}`} className="group">
-                  <h2 className="text-lg font-extrabold group-hover:text-[#5a9df9] transition-colors mb-1" style={{ color: "var(--flip-text-head)" }}>
+                  <h2 className="text-lg font-extrabold group-hover:text-[var(--sk-a,#5a9df9)] transition-colors mb-1" style={{ color: "var(--flip-text-head)" }}>
                     {paddle.name}
                   </h2>
                   <p className="text-sm mb-4" style={{ color: "var(--flip-text-muted)" }}>
@@ -234,7 +234,7 @@ export default function SeriesPage({ params }: Props) {
                                 <span className="text-lg font-semibold line-through" style={{ color: "var(--flip-text-muted)" }}>
                                   {paddle.price}
                                 </span>
-                                <span className="text-2xl font-extrabold" style={{ color: "#60a5fa" }}>
+                                <span className="text-2xl font-extrabold" style={{ color: "var(--sk-a, #60a5fa)" }}>
                                   {discounted}
                                 </span>
                               </>
@@ -275,13 +275,13 @@ export default function SeriesPage({ params }: Props) {
                               <ExternalLink className="w-3.5 h-3.5" />
                             </a>
                           ) : (
-                            <span className="flex-1 flex items-center justify-center text-sm py-3 rounded-xl font-bold" style={{ background: "var(--flip-bg)", color: "var(--flip-text-muted)", border: "1px dashed rgba(90,157,249,0.3)" }}>
+                            <span className="flex-1 flex items-center justify-center text-sm py-3 rounded-xl font-bold" style={{ background: "var(--flip-bg)", color: "var(--flip-text-muted)", border: "1px dashed rgba(var(--sk-a-rgb, 90,157,249), calc(0.3 * var(--sk-k, 1)))" }}>
                               {formatLaunchButtonLabel(paddle.launchAt) ?? "Coming Soon"}
                             </span>
                           )}
                           <Link
                             href={`/paddles/${paddle.slug}`}
-                            className="flex items-center justify-center gap-1 px-4 py-3 rounded-xl text-sm font-semibold border transition-colors hover:border-[#5a9df9]"
+                            className="flex items-center justify-center gap-1 px-4 py-3 rounded-xl text-sm font-semibold border transition-colors hover:border-[var(--sk-a,#5a9df9)]"
                             style={{ borderColor: "var(--flip-card-border)", color: "var(--flip-text-head)" }}
                           >
                             Full Review <ArrowRight className="w-3.5 h-3.5" />
@@ -303,7 +303,7 @@ export default function SeriesPage({ params }: Props) {
         if (bpPaddles.length === 0) return null;
         return (
           <section className="container-xl pt-10">
-            <p className="text-xs font-bold uppercase tracking-widest mb-2" style={{ color: "#60a5fa" }}>
+            <p className="text-xs font-bold uppercase tracking-widest mb-2" style={{ color: "var(--sk-a, #60a5fa)" }}>
               Balance Point
             </p>
             <h2 className="text-2xl font-extrabold mb-6" style={{ color: "var(--flip-text-head)" }}>
@@ -333,7 +333,7 @@ export default function SeriesPage({ params }: Props) {
       {/* Measurements — annotated paddle image per shape */}
       {sorted.some((p) => p.paddleLength || p.paddleWidth || p.handleLength) && (
         <section className="container-xl pt-10">
-          <p className="text-xs font-bold uppercase tracking-widest mb-2" style={{ color: "#60a5fa" }}>
+          <p className="text-xs font-bold uppercase tracking-widest mb-2" style={{ color: "var(--sk-a, #60a5fa)" }}>
             Measurements
           </p>
           <h2 className="text-2xl font-extrabold mb-6" style={{ color: "var(--flip-text-head)" }}>

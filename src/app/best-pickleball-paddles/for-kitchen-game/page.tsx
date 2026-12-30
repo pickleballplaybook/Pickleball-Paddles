@@ -15,7 +15,7 @@ const CONFIG: AudienceConfig = {
   intro:
     "The kitchen game is where pickleball is won or lost. Dinks, resets under pressure, hand battles, and precise drop volleys — these require a paddle with low swing weight (fast hands), soft 16mm core (touch and feel), and high twist weight (stability when off-center contact happens at speed). Every pick below is specifically reviewed for kitchen performance by Austin.",
   trustSignals: ["Kitchen-Tested On-Court", "Soft 16mm Cores", "Lab-Measured Specs", "Discount Codes Included"],
-  accent: "#60a5fa",
+  accent: "var(--sk-a, #60a5fa)",
   picks: [
     {
       slug: "mint-ghost-hybrid",

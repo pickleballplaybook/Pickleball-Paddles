@@ -15,7 +15,7 @@ const CONFIG: AudienceConfig = {
   intro:
     "Luzz makes one thing very well: high swing weight paddles at prices that undercut the competition by $50–$100. The Cannon XPP at $179 delivers SW 120.94 — a spec that other brands charge $280+ for. The Tornazo hits SW 121.89. If you want heavy-hitting elongated paddles and don't want to pay Selkirk or Bread & Butter prices, Luzz is the answer. The Glider Hybrid at $109 is the exception — their budget all-court entry.",
   trustSignals: ["High Swing Weight Value", "Lab-Measured Specs", "Elongated Power Focus", "Discount Codes Included"],
-  accent: "#ef4444",
+  accent: "var(--sk-a, #ef4444)",
   picks: [
     {
       slug: "luzz-cannon-xpp-elongated",

@@ -1,5 +1,6 @@
 "use client";
 
+import { mixColor } from "@/lib/skin";
 import { useState } from "react";
 
 interface Props {
@@ -12,7 +13,7 @@ interface Props {
 }
 
 export default function PaddleGallery({ mainImage, alt, additionalImages = [], badge, heroName, accentColor }: Props) {
-  const accent = accentColor ?? "#e11d48";
+  const accent = accentColor ?? "var(--sk-a, #e11d48)";
   const allImages = [mainImage, ...additionalImages.filter(Boolean)];
   const [selected, setSelected] = useState(0);
   const hasMultiple = allImages.length > 1;
@@ -104,8 +105,8 @@ export default function PaddleGallery({ mainImage, alt, additionalImages = [], b
             borderRadius: 24,
             overflow: "hidden",
             background: "#0a0a0a",
-            border: `1px solid ${accent}33`,
-            boxShadow: `0 24px 72px rgba(0,0,0,0.6), 0 0 60px ${accent}11`,
+            border: `1px solid ${mixColor(accent, 20)}`,
+            boxShadow: `0 24px 72px rgba(0,0,0,0.6), 0 0 60px ${mixColor(accent, 7)}`,
           }}
         >
           {/* Product name at the very top — peeks above/behind the product */}
@@ -146,7 +147,7 @@ export default function PaddleGallery({ mainImage, alt, additionalImages = [], b
               left: 0,
               right: 0,
               height: "40%",
-              background: `linear-gradient(to bottom, transparent, ${accent}18)`,
+              background: `linear-gradient(to bottom, transparent, ${mixColor(accent, 9)})`,
               pointerEvents: "none",
               zIndex: 2,
             }}
@@ -188,7 +189,7 @@ export default function PaddleGallery({ mainImage, alt, additionalImages = [], b
             height: "114%",
             objectFit: "contain",
             objectPosition: "center bottom",
-            filter: `drop-shadow(0 32px 64px rgba(0,0,0,0.95)) drop-shadow(0 8px 24px rgba(0,0,0,0.7)) drop-shadow(0 0 32px ${accent}22)`,
+            filter: `drop-shadow(0 32px 64px rgba(0,0,0,0.95)) drop-shadow(0 8px 24px rgba(0,0,0,0.7)) drop-shadow(0 0 32px ${mixColor(accent, 13)})`,
             transition: "opacity 0.12s ease",
             zIndex: 10,
           }}

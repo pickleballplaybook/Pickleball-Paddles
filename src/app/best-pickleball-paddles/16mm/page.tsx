@@ -24,7 +24,7 @@ const CONFIG: AudienceConfig = {
   intro:
     "16mm has become the default core thickness in pickleball for good reason — it's the right balance of plush dwell time, off-center forgiveness, and enough pop for serious play. Thicker than 13–14mm power paddles (more touch, more forgiveness), thinner than 18mm dampened paddles (more responsive). Below are the 10 best 16mm paddles, ranked across every shape by measured twist weight and swing weight balance.",
   trustSignals: ["Lab-Measured Specs", "Forgiveness-Ranked", "All Shapes Included", "Discount Codes Included"],
-  accent: "#10b981",
+  accent: "var(--sk-a, #10b981)",
   picks: TOP_16MM.map((p, i) => paddleToPick(p, {
     label: i === 0 ? "Best Overall 16mm" : i === 1 ? "Best 16mm Forgiveness" : `#${i + 1} Best 16mm`,
     angle: "forgiveness",
@@ -40,12 +40,12 @@ const CONFIG: AudienceConfig = {
       </p>,
       <p key="2">
         <strong style={{ color: "var(--text-primary)" }}>Go thinner (13–14mm) if: you&apos;re a power player who wants maximum pop and minimum dwell.</strong>{" "}
-        Thinner cores are stiffer and livelier. See our <a href="/best-pickleball-paddles/13mm" style={{ color: "#10b981" }}>13mm paddle picks</a>{" "}
-        or <a href="/best-pickleball-paddles/14mm" style={{ color: "#10b981" }}>14mm paddle picks</a>.
+        Thinner cores are stiffer and livelier. See our <a href="/best-pickleball-paddles/13mm" style={{ color: "var(--sk-a, #10b981)" }}>13mm paddle picks</a>{" "}
+        or <a href="/best-pickleball-paddles/14mm" style={{ color: "var(--sk-a, #10b981)" }}>14mm paddle picks</a>.
       </p>,
       <p key="3">
         <strong style={{ color: "var(--text-primary)" }}>Go thicker (18mm+) if: you have elbow pain or want maximum touch.</strong>{" "}
-        18mm cores are the plushest, most dampened option. See our <a href="/best-pickleball-paddles/for-elbow-pain" style={{ color: "#10b981" }}>elbow-friendly paddle picks</a>.
+        18mm cores are the plushest, most dampened option. See our <a href="/best-pickleball-paddles/for-elbow-pain" style={{ color: "var(--sk-a, #10b981)" }}>elbow-friendly paddle picks</a>.
       </p>,
       <p key="4">
         <strong style={{ color: "var(--text-primary)" }}>16mm works for every play style.</strong> Power players,
@@ -53,8 +53,8 @@ const CONFIG: AudienceConfig = {
         That&apos;s why it&apos;s the most-stocked thickness in the catalog.
       </p>,
       <p key="5">
-        Browse all paddles in our <a href="/paddles" style={{ color: "#10b981" }}>full paddle database</a>, or
-        compare 16mm paddles head-to-head with our <a href="/compare" style={{ color: "#10b981" }}>comparison tool</a>.
+        Browse all paddles in our <a href="/paddles" style={{ color: "var(--sk-a, #10b981)" }}>full paddle database</a>, or
+        compare 16mm paddles head-to-head with our <a href="/compare" style={{ color: "var(--sk-a, #10b981)" }}>comparison tool</a>.
       </p>,
     ],
   },

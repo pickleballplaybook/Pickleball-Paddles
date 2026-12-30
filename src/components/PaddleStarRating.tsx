@@ -187,7 +187,7 @@ export default function PaddleStarRating({ paddleId, paddleName }: Props) {
                   ({summary.count} {summary.count === 1 ? "rating" : "ratings"})
                 </span>
                 {reviewCount > 0 && (
-                  <a href="#community-reviews" className="text-xs font-semibold transition-colors hover:opacity-80 ml-0.5" style={{ color: "#60a5fa" }}>
+                  <a href="#community-reviews" className="text-xs font-semibold transition-colors hover:opacity-80 ml-0.5" style={{ color: "var(--sk-a, #60a5fa)" }}>
                     · {reviewCount} written
                   </a>
                 )}
@@ -204,7 +204,7 @@ export default function PaddleStarRating({ paddleId, paddleName }: Props) {
         {showCommentBox && (
           <div
             className="mt-3 rounded-xl p-4 space-y-3"
-            style={{ background: "rgba(255,248,0,0.07)", border: "1px solid rgba(255,248,0,0.2)" }}
+            style={{ background: "rgba(var(--sk-a-rgb, 255,248,0), calc(0.07 * var(--sk-k, 1)))", border: "1px solid rgba(var(--sk-a-rgb, 255,248,0), calc(0.2 * var(--sk-k, 1)))" }}
           >
             {justRated && !comment && (
               <div className="flex items-center gap-2">
@@ -235,7 +235,7 @@ export default function PaddleStarRating({ paddleId, paddleName }: Props) {
                 onClick={submitComment}
                 disabled={!comment.trim()}
                 className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-sm font-bold transition-all active:scale-95 disabled:opacity-30"
-                style={{ background: "#0a64bc", color: "#fff" }}
+                style={{ background: "var(--sk-fill, #0a64bc)", color: "#fff" }}
               >
                 <Send className="w-3.5 h-3.5" />
                 Submit Review

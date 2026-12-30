@@ -1,3 +1,4 @@
+import { mixColor } from "@/lib/skin";
 import { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, Scale, Activity, Target, Repeat, ClipboardList, Beaker } from "lucide-react";
@@ -238,25 +239,25 @@ const steps = [
 const STYLE_LABELS_EXPLAINER = [
   {
     label: "Power",
-    color: "#fb7185",
+    color: "var(--sk-a, #fb7185)",
     body:
       "High swing weight (115+), firm feel, lots of pop on drives. Best for baseline-heavy players who like to impose pace. Trade-off: less plush at the kitchen.",
   },
   {
     label: "Control",
-    color: "#60a5fa",
+    color: "var(--sk-a, #60a5fa)",
     body:
       "Softer cores (16mm+), longer dwell time, plush on contact. Best for touch-first players who win on the third shot drop. Trade-off: less easy power off the baseline.",
   },
   {
     label: "All-Court",
-    color: "#fff800",
+    color: "var(--sk-a, #fff800)",
     body:
       "Balanced specs across the board, no glaring strength or weakness. Best for players who want to grow into one paddle and play every style. The right answer for most buyers.",
   },
   {
     label: "Spin",
-    color: "#a78bfa",
+    color: "var(--sk-a, #a78bfa)",
     body:
       "Textured face that bites the ball, often paired with a thinner core for ball-pocketing. Best for topspin-heavy players. Trade-off: textures wear, so spin paddles tend to need replacing sooner.",
   },
@@ -284,7 +285,7 @@ export default function HowWeTestPage() {
             >
               How We Test
               <br />
-              <span style={{ color: "#60a5fa" }}>Pickleball Paddles.</span>
+              <span style={{ color: "var(--sk-a, #60a5fa)" }}>Pickleball Paddles.</span>
             </h1>
             <p className="text-lg leading-relaxed mb-6" style={{ color: "var(--text-muted)" }}>
               Every paddle on this site goes through the same five-step protocol — measured on lab equipment,
@@ -318,7 +319,7 @@ export default function HowWeTestPage() {
 
           {/* ── 5 STEPS ─────────────────────────────────────────────────────── */}
           <div className="mt-24 max-w-4xl">
-            <p className="text-xs font-bold uppercase tracking-widest mb-2" style={{ color: "#60a5fa" }}>
+            <p className="text-xs font-bold uppercase tracking-widest mb-2" style={{ color: "var(--sk-a, #60a5fa)" }}>
               The 5-Step Protocol
             </p>
             <h2 className="text-3xl md:text-4xl font-extrabold tracking-tight mb-10" style={{ color: "var(--text-primary)" }}>
@@ -335,12 +336,12 @@ export default function HowWeTestPage() {
                   <div className="flex items-start gap-4 mb-4">
                     <div
                       className="flex-shrink-0 w-12 h-12 rounded-2xl flex items-center justify-center"
-                      style={{ background: "rgba(10, 100, 188,0.30)" }}
+                      style={{ background: "rgba(var(--sk-a-rgb, 10,100,188), calc(0.30 * var(--sk-k, 1)))" }}
                     >
-                      <Icon className="w-5 h-5" style={{ color: "#60a5fa" }} />
+                      <Icon className="w-5 h-5" style={{ color: "var(--sk-a, #60a5fa)" }} />
                     </div>
                     <div>
-                      <p className="text-xs font-extrabold uppercase tracking-widest" style={{ color: "rgba(10, 100, 188,0.7)" }}>
+                      <p className="text-xs font-extrabold uppercase tracking-widest" style={{ color: "rgba(var(--sk-dim-rgb, 10,100,188), 0.7)" }}>
                         Step {n}
                       </p>
                       <h3 className="text-2xl font-extrabold" style={{ color: "var(--text-primary)" }}>
@@ -361,7 +362,7 @@ export default function HowWeTestPage() {
 
           {/* ── EQUIPMENT ───────────────────────────────────────────────────── */}
           <div className="mt-24 max-w-4xl">
-            <p className="text-xs font-bold uppercase tracking-widest mb-2" style={{ color: "#60a5fa" }}>
+            <p className="text-xs font-bold uppercase tracking-widest mb-2" style={{ color: "var(--sk-a, #60a5fa)" }}>
               Equipment
             </p>
             <h2 className="text-3xl md:text-4xl font-extrabold tracking-tight mb-4" style={{ color: "var(--text-primary)" }}>
@@ -407,7 +408,7 @@ export default function HowWeTestPage() {
 
           {/* ── PLAY STYLES ─────────────────────────────────────────────────── */}
           <div className="mt-24 max-w-4xl">
-            <p className="text-xs font-bold uppercase tracking-widest mb-2" style={{ color: "#60a5fa" }}>
+            <p className="text-xs font-bold uppercase tracking-widest mb-2" style={{ color: "var(--sk-a, #60a5fa)" }}>
               Play Style Verdicts
             </p>
             <h2 className="text-3xl md:text-4xl font-extrabold tracking-tight mb-4" style={{ color: "var(--text-primary)" }}>
@@ -426,7 +427,7 @@ export default function HowWeTestPage() {
                 >
                   <span
                     className="inline-block text-xs font-extrabold uppercase tracking-widest px-3 py-1 rounded-full mb-3"
-                    style={{ background: `${color}1f`, color, border: `1px solid ${color}55` }}
+                    style={{ background: mixColor(color, 12), color, border: `1px solid ${mixColor(color, 33)}` }}
                   >
                     {label}
                   </span>
@@ -440,7 +441,7 @@ export default function HowWeTestPage() {
 
           {/* ── INTEGRITY ───────────────────────────────────────────────────── */}
           <div className="mt-24 max-w-3xl">
-            <p className="text-xs font-bold uppercase tracking-widest mb-2" style={{ color: "#60a5fa" }}>
+            <p className="text-xs font-bold uppercase tracking-widest mb-2" style={{ color: "var(--sk-a, #60a5fa)" }}>
               Why this matters
             </p>
             <h2 className="text-3xl md:text-4xl font-extrabold tracking-tight mb-6" style={{ color: "var(--text-primary)" }}>
@@ -454,21 +455,21 @@ export default function HowWeTestPage() {
               </p>
               <p>
                 Full disclosure on affiliate links, sample paddles, and review independence is on the{" "}
-                <Link href="/about#editorial-standards" className="font-bold" style={{ color: "#60a5fa" }}>
+                <Link href="/about#editorial-standards" className="font-bold" style={{ color: "var(--sk-a, #60a5fa)" }}>
                   About page&apos;s Editorial Standards section
                 </Link>{" "}
                 — or read the{" "}
-                <Link href="/about" className="font-bold" style={{ color: "#60a5fa" }}>
+                <Link href="/about" className="font-bold" style={{ color: "var(--sk-a, #60a5fa)" }}>
                   full About page
                 </Link>{" "}
                 to see who&apos;s actually behind the reviews.
               </p>
             </div>
             <div className="mt-10 p-5 rounded-2xl flex items-start gap-3" style={{ background: "var(--bg-card)", border: "1px solid var(--border)" }}>
-              <ClipboardList className="w-5 h-5 flex-shrink-0 mt-0.5" style={{ color: "#60a5fa" }} />
+              <ClipboardList className="w-5 h-5 flex-shrink-0 mt-0.5" style={{ color: "var(--sk-a, #60a5fa)" }} />
               <p className="text-sm" style={{ color: "var(--text-muted)" }}>
                 Have a paddle you want tested? Email through the{" "}
-                <Link href="/contact" className="font-bold" style={{ color: "#60a5fa" }}>contact page</Link>{" "}
+                <Link href="/contact" className="font-bold" style={{ color: "var(--sk-a, #60a5fa)" }}>contact page</Link>{" "}
                 — paddle requests from readers go to the top of the queue.
               </p>
             </div>

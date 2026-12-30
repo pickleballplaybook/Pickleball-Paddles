@@ -15,7 +15,7 @@ const CONFIG: AudienceConfig = {
   intro:
     "Gearbox is the engineering-first pickleball brand — their Pro Ultimate holds the highest swing weight of any paddle in our database at SW 123.14. The Pressure X lineup introduces SpinLock surface technology alongside competitive swing weights across elongated and medium shapes. For players who prioritize measurable engineering specs over brand prestige, Gearbox consistently delivers the numbers. Every paddle in the lineup has lab-measured swing weight, twist weight, and an independently audited SpinLock surface.",
   trustSignals: ["SpinLock Spin Surface", "Highest SW in Database", "Lab-Measured Specs", "Discount Codes Included"],
-  accent: "#10b981",
+  accent: "var(--sk-a, #10b981)",
   picks: [
     {
       slug: "gearbox-pro-ultimate-elongated",

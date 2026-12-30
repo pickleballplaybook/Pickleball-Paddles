@@ -63,8 +63,8 @@ function DimensionAnnotations({
     }
   }
 
-  const blue = "rgb(90,157,249)";
-  const blueFaint = "rgba(90,157,249,0.45)";
+  const blue = "var(--sk-a, rgb(90,157,249))";
+  const blueFaint = "rgba(var(--sk-a-rgb, 90,157,249), calc(0.45 * var(--sk-k, 1)))";
 
   // Length: flush against paddle's left edge, text very close
   const lenX    = LEFT  - 0.5; // = 7.5
@@ -262,7 +262,7 @@ export default function WeightBalanceSection({
               <span
                 className="text-[10px] font-bold uppercase tracking-wider px-3 py-1.5 rounded-full"
                 style={{
-                  background: paddle.playStyle === "power" ? "rgba(251,146,60,0.15)" : paddle.playStyle === "control" ? "rgba(99,102,241,0.15)" : "rgba(34,197,94,0.15)",
+                  background: paddle.playStyle === "power" ? "rgba(251,146,60,0.15)" : paddle.playStyle === "control" ? "rgba(var(--sk-a-rgb, 99,102,241), calc(0.15 * var(--sk-k, 1)))" : "rgba(34,197,94,0.15)",
                   color: paddle.playStyle === "power" ? "#fb923c" : paddle.playStyle === "control" ? "#818cf8" : "#4ade80",
                 }}
               >

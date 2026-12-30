@@ -2,7 +2,7 @@
 // Renders a fine grid with major gridlines and corner calibration marks.
 export default function LabGrid() {
   return (
-    <div className="absolute inset-0 pointer-events-none overflow-hidden select-none" aria-hidden>
+    <div className="lab-grid absolute inset-0 pointer-events-none overflow-hidden select-none" aria-hidden>
       <svg
         width="100%"
         height="100%"

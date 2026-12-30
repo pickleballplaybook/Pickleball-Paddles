@@ -36,7 +36,7 @@ export default function BlogPage() {
 
         {/* Header */}
         <div className="mb-14">
-          <p className="text-xs font-bold uppercase tracking-widest mb-2" style={{ color: "#60a5fa" }}>
+          <p className="text-xs font-bold uppercase tracking-widest mb-2" style={{ color: "var(--sk-a, #60a5fa)" }}>
             Drills · Training · Reviews · Gear
           </p>
           <h1
@@ -88,7 +88,7 @@ export default function BlogPage() {
                 )}
                 <div
                   className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none"
-                  style={{ background: "radial-gradient(ellipse 70% 60% at 50% 50%, rgba(10, 100, 188,0.30) 0%, transparent 70%)" }}
+                  style={{ background: "radial-gradient(ellipse 70% 60% at 50% 50%, rgba(var(--sk-glow-rgb, 10,100,188), 0.30) 0%, transparent 70%)" }}
                 />
               </div>
 
@@ -96,12 +96,12 @@ export default function BlogPage() {
               <div className="p-5 flex flex-col flex-1">
                 <p
                   className="text-[10px] font-bold uppercase tracking-widest mb-1"
-                  style={{ color: post.category === "guide" ? "#defa32" : "#60a5fa" }}
+                  style={{ color: post.category === "guide" ? "var(--sk-a, #defa32)" : "var(--sk-a, #60a5fa)" }}
                 >
                   {post.guideTag ?? post.brand ?? "Pickleball Guide"}
                 </p>
                 <h2
-                  className="font-bold text-sm leading-snug mb-2 group-hover:text-[#5a9df9] transition-colors"
+                  className="font-bold text-sm leading-snug mb-2 group-hover:text-[var(--sk-a,#5a9df9)] transition-colors"
                   style={{ color: "var(--text-primary)" }}
                 >
                   {post.title}
@@ -116,9 +116,9 @@ export default function BlogPage() {
                   <span
                     className="inline-flex items-center gap-1 text-xs font-semibold px-3 py-1.5 rounded-lg"
                     style={{
-                      background: "rgba(10, 100, 188,0.30)",
-                      color: "#60a5fa",
-                      border: "1px solid rgba(10, 100, 188,0.30)",
+                      background: "rgba(var(--sk-a-rgb, 10,100,188), calc(0.30 * var(--sk-k, 1)))",
+                      color: "var(--sk-a, #60a5fa)",
+                      border: "1px solid rgba(var(--sk-a-rgb, 10,100,188), calc(0.30 * var(--sk-k, 1)))",
                     }}
                   >
                     Read Review <ArrowRight className="w-3 h-3" />

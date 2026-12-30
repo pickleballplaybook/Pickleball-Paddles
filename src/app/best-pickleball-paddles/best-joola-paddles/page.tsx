@@ -15,7 +15,7 @@ const CONFIG: AudienceConfig = {
   intro:
     "JOOLA brings European racket-sport engineering pedigree to pickleball. Their Pro V series — featuring paddles endorsed by professionals across the Perseus, Graf, Agassi, and Hyperion lines — targets competitive players at the 4.5+ level. The 3S Dual Perseus is their best-value entry into the Pro V ecosystem at $199.95. Every JOOLA Pro V paddle ships with the same carbon fiber construction and Pro V surface used by tour professionals.",
   trustSignals: ["Pro V Carbon Surface", "Tour-Level Build", "Multiple Shape Options", "Discount Codes Included"],
-  accent: "#0ea5e9",
+  accent: "var(--sk-a, #0ea5e9)",
   picks: [
     {
       slug: "joola-3s-dual-perseus-elongated",

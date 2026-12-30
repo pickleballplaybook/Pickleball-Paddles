@@ -15,7 +15,7 @@ const CONFIG: AudienceConfig = {
   intro:
     "Singles pickleball is a different game. The court is wider relative to coverage, rallies go longer, and you win by creating pace or angles your opponent can't handle — not by kitchen finesse. That means you want higher swing weight for baseline driving power, elongated shape for reach and leverage, and durable grit surface for the extra spins you're generating from the baseline. Every pick below is optimized for singles play.",
   trustSignals: ["Singles-Optimized Specs", "Power + Reach Focused", "On-Court Tested", "Discount Codes Included"],
-  accent: "#fb923c",
+  accent: "var(--sk-a, #fb923c)",
   picks: [
     {
       slug: "bread-and-butter-loco-2-elongated",
@@ -63,7 +63,7 @@ const CONFIG: AudienceConfig = {
       </p>,
       <p key="3">
         Playing doubles too? See our{" "}
-        <a href="/best-pickleball-paddles/for-doubles" style={{ color: "#fb923c" }}>best paddles for doubles</a>{" "}
+        <a href="/best-pickleball-paddles/for-doubles" style={{ color: "var(--sk-a, #fb923c)" }}>best paddles for doubles</a>{" "}
         — the specs flip toward lower SW, higher TW, and widebody/hybrid shapes. Most competitive players have
         one paddle for each format.
       </p>,

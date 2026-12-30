@@ -13,11 +13,11 @@ const STYLES = [
     href: "/paddles?style=power",
     cta: "See power paddles",
     icon: Zap,
-    color: "#fff800",
-    bg: "rgba(255,248,0,0.10)",
-    border: "rgba(255,248,0,0.28)",
-    iconBg: "rgba(255,248,0,0.18)",
-    iconBorder: "rgba(255,248,0,0.35)",
+    color: "var(--sk-a, #fff800)",
+    bg: "rgba(var(--sk-a-rgb, 255,248,0), calc(0.10 * var(--sk-k, 1)))",
+    border: "rgba(var(--sk-a-rgb, 255,248,0), calc(0.28 * var(--sk-k, 1)))",
+    iconBg: "rgba(var(--sk-a-rgb, 255,248,0), calc(0.18 * var(--sk-k, 1)))",
+    iconBorder: "rgba(var(--sk-a-rgb, 255,248,0), calc(0.35 * var(--sk-k, 1)))",
   },
   {
     label: "Kitchen Specialist",
@@ -39,11 +39,11 @@ const STYLES = [
     href: "/paddles?style=all-court",
     cta: "See all-court paddles",
     icon: Layers,
-    color: "#5a9df9",
-    bg: "rgba(90,157,249,0.10)",
-    border: "rgba(90,157,249,0.28)",
-    iconBg: "rgba(90,157,249,0.18)",
-    iconBorder: "rgba(90,157,249,0.35)",
+    color: "var(--sk-a, #5a9df9)",
+    bg: "rgba(var(--sk-a-rgb, 90,157,249), calc(0.10 * var(--sk-k, 1)))",
+    border: "rgba(var(--sk-a-rgb, 90,157,249), calc(0.28 * var(--sk-k, 1)))",
+    iconBg: "rgba(var(--sk-a-rgb, 90,157,249), calc(0.18 * var(--sk-k, 1)))",
+    iconBorder: "rgba(var(--sk-a-rgb, 90,157,249), calc(0.35 * var(--sk-k, 1)))",
   },
   {
     label: "New to Pickleball",
@@ -71,7 +71,7 @@ export default function PlayStyleFinder() {
           <div className="text-center mb-10">
             <p
               className="text-xs font-bold uppercase tracking-[0.25em] mb-3"
-              style={{ color: "#5a9df9" }}
+              style={{ color: "var(--sk-a, #5a9df9)" }}
             >
               Find Your Gear
             </p>
@@ -157,9 +157,9 @@ export default function PlayStyleFinder() {
               onClick={() => setQuizOpen(true)}
               className="inline-flex items-center gap-2 font-bold text-sm px-7 py-3.5 rounded-xl transition-all duration-200 hover:scale-[1.02] active:scale-[0.98]"
               style={{
-                background: "#0a64bc",
+                background: "var(--sk-fill, #0a64bc)",
                 color: "#ffffff",
-                boxShadow: "0 0 28px rgba(10,100,188,0.35)",
+                boxShadow: "0 0 28px rgba(var(--sk-glow-rgb, 10,100,188), 0.35)",
               }}
             >
               Take the Paddle Quiz

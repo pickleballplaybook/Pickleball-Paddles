@@ -67,7 +67,7 @@ function Pagination({
           className="w-9 h-9 flex items-center justify-center rounded-lg text-sm font-semibold transition-colors"
           style={
             p === page
-              ? { background: "#0a64bc", color: "#fff" }
+              ? { background: "var(--sk-fill, #0a64bc)", color: "#fff" }
               : { background: "var(--bg-card)", border: "1px solid var(--border)", color: "var(--text-primary)" }
           }
         >
@@ -322,7 +322,7 @@ function PaddlesInner({ paddles, priceCache }: { paddles: Paddle[]; priceCache: 
                   className="px-3 py-1 rounded-lg text-xs font-semibold transition-colors"
                   style={
                     s === pageSize
-                      ? { background: "#0a64bc", color: "#fff" }
+                      ? { background: "var(--sk-fill, #0a64bc)", color: "#fff" }
                       : { background: "var(--bg-card)", border: "1px solid var(--border)", color: "var(--text-muted)" }
                   }
                 >
@@ -402,7 +402,7 @@ export default function PaddlesPage({
   priceCache: PriceCache;
 }) {
   return (
-    <div className="min-h-screen" style={{ background: "var(--bg-page)", paddingTop: "calc(var(--topbar-h, 72px) + 20px)" }}>
+    <div className="min-h-screen" style={{ background: "var(--bg-page)", paddingTop: "calc(var(--topbar-h, 72px) + 104px)" }}>
       <div className="container-xl">
 
         <div className="pt-6 pb-5 mb-5" style={{ borderBottom: "1px solid var(--border)" }}>

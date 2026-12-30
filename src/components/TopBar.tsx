@@ -45,7 +45,7 @@ export default function TopBar() {
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-0.5"
-              style={{ fontWeight: 700, color: "#ffdddf", textDecoration: "underline", textUnderlineOffset: "2px" }}
+              style={{ fontWeight: 700, color: "var(--sk-a, #ffdddf)", textDecoration: "underline", textUnderlineOffset: "2px" }}
             >
               Try the app →
             </a>

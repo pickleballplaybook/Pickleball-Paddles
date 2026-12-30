@@ -122,7 +122,7 @@ function ReviewCard({ card }: { card: ReviewCardData }) {
           {card.shape && (
             <span
               className="text-[9px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-full"
-              style={{ background: "rgba(90,157,249,0.12)", color: "rgb(90,157,249)" }}
+              style={{ background: "rgba(var(--sk-a-rgb, 90,157,249), calc(0.12 * var(--sk-k, 1)))", color: "var(--sk-a, rgb(90,157,249))" }}
             >
               {card.shape}
             </span>
@@ -131,8 +131,8 @@ function ReviewCard({ card }: { card: ReviewCardData }) {
             <span
               className="text-[9px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-full"
               style={{
-                background: card.playStyle === "power" ? "rgba(251,146,60,0.12)" : card.playStyle === "control" ? "rgba(99,102,241,0.12)" : "rgba(34,197,94,0.12)",
-                color: card.playStyle === "power" ? "#fb923c" : card.playStyle === "control" ? "#818cf8" : "#4ade80",
+                background: card.playStyle === "power" ? "var(--sk-chip-bg, rgba(251,146,60,0.12))" : card.playStyle === "control" ? "var(--sk-chip-bg, rgba(99,102,241,0.12))" : "var(--sk-chip-bg, rgba(34,197,94,0.12))",
+                color: card.playStyle === "power" ? "var(--sk-chip-text, #fb923c)" : card.playStyle === "control" ? "var(--sk-chip-text, #818cf8)" : "var(--sk-chip-text, #4ade80)",
               }}
             >
               {PLAY_STYLE_LABELS[card.playStyle] ?? card.playStyle}
@@ -151,7 +151,7 @@ function ReviewCard({ card }: { card: ReviewCardData }) {
         {/* CTA */}
         <div
           className="flex items-center gap-1 text-xs font-bold mt-3 pt-3 transition-colors"
-          style={{ color: "rgb(90,157,249)", borderTop: "1px solid var(--flip-divider)" }}
+          style={{ color: "var(--sk-a, rgb(90,157,249))", borderTop: "1px solid var(--flip-divider)" }}
         >
           Read Review
           <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5" />

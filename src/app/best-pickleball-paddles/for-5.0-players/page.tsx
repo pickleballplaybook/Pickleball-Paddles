@@ -15,7 +15,7 @@ const CONFIG: AudienceConfig = {
   intro:
     "At 5.0 your mechanics are elite — consistent contact, deliberate shot selection, and the ability to extract maximum performance from any paddle. At this level the spec question becomes very specific to game style: do you win by spin attacks, by pace, by kitchen dominance, or by all-court variety? These five picks are Austin's S-tier selections for the elite competitive player, each tuned to a different winning style.",
   trustSignals: ["S-Tier Only", "Pro-Level Testing", "Unsponsored Reviews", "Discount Codes Included"],
-  accent: "#0a64bc",
+  accent: "var(--sk-a, #0a64bc)",
   picks: [
     {
       slug: "bread-and-butter-loco-2-hybrid",

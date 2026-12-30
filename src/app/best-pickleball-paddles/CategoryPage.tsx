@@ -1,3 +1,4 @@
+import { mixColor } from "@/lib/skin";
 import Link from "next/link";
 import { ArrowRight, ExternalLink, CheckCircle2 } from "lucide-react";
 import { getPaddleBySlug } from "@/data/paddles";
@@ -93,7 +94,7 @@ export default function CategoryPage({ category, accent, headline, intro, picks,
                 <div className="flex items-center gap-3 mb-5">
                   <span
                     className="text-[11px] font-bold uppercase tracking-widest px-3 py-1.5 rounded-full"
-                    style={{ background: `${accent}20`, color: accent }}
+                    style={{ background: mixColor(accent, 13), color: accent }}
                   >
                     No. {i + 1}
                   </span>
@@ -105,7 +106,7 @@ export default function CategoryPage({ category, accent, headline, intro, picks,
                   className="rounded-3xl overflow-hidden card-premium"
                   style={{
                     background: "var(--bg-card)",
-                    borderLeft: `3px solid ${accent}66`,
+                    borderLeft: `3px solid ${mixColor(accent, 40)}`,
                   }}
                 >
                   <div className="flex flex-col md:flex-row">
@@ -207,7 +208,7 @@ export default function CategoryPage({ category, accent, headline, intro, picks,
                             rel="noopener noreferrer sponsored"
                             className="inline-flex items-center gap-2 font-bold text-sm px-6 py-3 rounded-xl transition-all duration-200 hover:scale-[1.02]"
                             style={{
-                              border: `1.5px solid ${accent}66`,
+                              border: `1.5px solid ${mixColor(accent, 40)}`,
                               color: accent,
                             }}
                           >

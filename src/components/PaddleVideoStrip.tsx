@@ -74,7 +74,7 @@ export default function PaddleVideoStrip({ videos, paddleName, paddleSlug, showA
               <div className="absolute inset-0 flex items-center justify-center">
                 <div
                   className="flex items-center gap-2.5 px-5 py-3 rounded-full font-bold text-sm transition-transform group-hover:scale-105"
-                  style={{ background: "#fff800", color: "#000", boxShadow: "0 4px 20px rgba(0,0,0,0.5)" }}
+                  style={{ background: "var(--sk-fill, #fff800)", color: "#000", boxShadow: "0 4px 20px rgba(0,0,0,0.5)" }}
                 >
                   <Play className="w-4 h-4 fill-black" strokeWidth={0} />
                   Play Review
@@ -110,8 +110,8 @@ export default function PaddleVideoStrip({ videos, paddleName, paddleSlug, showA
                       className="relative w-full overflow-hidden rounded-xl"
                       style={{
                         aspectRatio: "16/9",
-                        border: isSelected ? "2.5px solid #fff800" : "2px solid var(--flip-card-border)",
-                        boxShadow: isSelected ? "0 0 14px rgba(255,248,0,0.35)" : "none",
+                        border: isSelected ? "2.5px solid var(--sk-a, #fff800)" : "2px solid var(--flip-card-border)",
+                        boxShadow: isSelected ? "0 0 14px rgba(var(--sk-glow-rgb, 255,248,0), 0.35)" : "none",
                         background: "#000",
                       }}
                     >
@@ -125,13 +125,13 @@ export default function PaddleVideoStrip({ videos, paddleName, paddleSlug, showA
                           className="absolute inset-0 flex items-center justify-center"
                           style={{ background: "rgba(0,0,0,0.3)" }}
                         >
-                          <Play className="w-5 h-5" style={{ fill: "#fff800", color: "#fff800" }} strokeWidth={0} />
+                          <Play className="w-5 h-5" style={{ fill: "var(--sk-a, #fff800)", color: "var(--sk-a, #fff800)" }} strokeWidth={0} />
                         </div>
                       )}
                     </div>
                     <span
                       className="text-[11px] font-semibold"
-                      style={{ color: isSelected ? "#fff800" : "var(--flip-text-muted)" }}
+                      style={{ color: isSelected ? "var(--sk-a, #fff800)" : "var(--flip-text-muted)" }}
                     >
                       {v.label}
                     </span>
@@ -148,7 +148,7 @@ export default function PaddleVideoStrip({ videos, paddleName, paddleSlug, showA
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-1 text-sm font-semibold transition-opacity hover:opacity-80"
-                  style={{ color: "#60a5fa" }}
+                  style={{ color: "var(--sk-a, #60a5fa)" }}
                 >
                   View All Reviews ({videos.length})
                   <ChevronRight className="w-4 h-4" />

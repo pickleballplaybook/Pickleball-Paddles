@@ -39,12 +39,12 @@ export default function RelatedDrillsBlock({
   return (
     <section className="mt-12 max-w-5xl mx-auto">
       {eyebrow && (
-        <p className="text-xs font-bold uppercase tracking-widest mb-3" style={{ color: "#defa32" }}>
+        <p className="text-xs font-bold uppercase tracking-widest mb-3" style={{ color: "var(--sk-a, #defa32)" }}>
           {eyebrow}
         </p>
       )}
       <div className="flex items-center gap-2.5 mb-6">
-        <Zap className="w-5 h-5" style={{ color: "#defa32" }} />
+        <Zap className="w-5 h-5" style={{ color: "var(--sk-a, #defa32)" }} />
         <h2 className="text-2xl md:text-3xl font-extrabold tracking-tight" style={{ color: "var(--text-primary)" }}>
           {title}
         </h2>
@@ -60,7 +60,7 @@ export default function RelatedDrillsBlock({
               border: "1px solid rgba(255,255,255,0.08)",
             }}
           >
-            <p className="text-[10px] font-extrabold uppercase tracking-widest mb-1.5" style={{ color: "#3cacae" }}>
+            <p className="text-[10px] font-extrabold uppercase tracking-widest mb-1.5" style={{ color: "var(--sk-a, #3cacae)" }}>
               {p.guideTag ?? "Pickleball Guide"}
             </p>
             <p className="font-bold text-base leading-snug mb-1.5" style={{ color: "var(--text-primary)" }}>

@@ -181,7 +181,7 @@ export default function BlackFridayPage() {
           paddingTop: "calc(env(safe-area-inset-top, 0px) + var(--topbar-h, 40px) + 64px + 2.5rem)",
           paddingBottom: "3rem",
           background: [
-            "radial-gradient(ellipse 70% 50% at 50% 0%, rgba(239,68,68,0.07) 0%, transparent 65%)",
+            "radial-gradient(ellipse 70% 50% at 50% 0%, rgba(var(--sk-a-rgb, 239,68,68), calc(0.07 * var(--sk-k, 1))) 0%, transparent 65%)",
             "var(--bg-page)",
           ].join(", "),
           borderBottom: "1px solid var(--lab-border)",
@@ -191,15 +191,15 @@ export default function BlackFridayPage() {
           <div
             className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold tracking-widest mb-5"
             style={{
-              background: "rgba(239,68,68,0.1)",
-              color: "#f87171",
-              border: "1px solid rgba(239,68,68,0.25)",
+              background: "rgba(var(--sk-a-rgb, 239,68,68), calc(0.1 * var(--sk-k, 1)))",
+              color: "var(--sk-a, #f87171)",
+              border: "1px solid rgba(var(--sk-a-rgb, 239,68,68), calc(0.25 * var(--sk-k, 1)))",
               letterSpacing: "0.15em",
             }}
           >
             <span
               className="w-1.5 h-1.5 rounded-full inline-block"
-              style={{ background: "#ef4444", boxShadow: "0 0 6px #ef4444" }}
+              style={{ background: "var(--sk-a, #ef4444)", boxShadow: "0 0 6px var(--sk-a, #ef4444)" }}
             />
             BLACK FRIDAY 2026
           </div>
@@ -232,7 +232,7 @@ export default function BlackFridayPage() {
             style={{ color: "var(--lab-text-muted)" }}
           >
             Nov 24 – Dec 2, 2026 &nbsp;·&nbsp; Code{" "}
-            <span style={{ color: "#4ade80", fontWeight: 700 }}>PLAYBOOK</span>{" "}
+            <span style={{ color: "var(--sk-a, #4ade80)", fontWeight: 700 }}>PLAYBOOK</span>{" "}
             stacks on select brands — noted below
           </p>
         </div>
@@ -258,7 +258,7 @@ export default function BlackFridayPage() {
                   {b.headline}
                 </p>
                 {b.note && (
-                  <p className="text-xs mt-1.5" style={{ color: "#fff800" }}>
+                  <p className="text-xs mt-1.5" style={{ color: "var(--sk-a, #fff800)" }}>
                     {b.note}
                   </p>
                 )}
@@ -269,12 +269,12 @@ export default function BlackFridayPage() {
                   <div
                     className="flex items-center gap-2 px-3 py-1.5 rounded-lg text-sm"
                     style={{
-                      background: "rgba(74,222,128,0.06)",
-                      border: "1px solid rgba(74,222,128,0.18)",
+                      background: "rgba(var(--sk-a-rgb, 74,222,128), calc(0.06 * var(--sk-k, 1)))",
+                      border: "1px solid rgba(var(--sk-a-rgb, 74,222,128), calc(0.18 * var(--sk-k, 1)))",
                     }}
                   >
                     <span style={{ color: "var(--lab-text-muted)", fontSize: "0.75rem" }}>Code</span>
-                    <span style={{ color: "#4ade80", fontWeight: 700, letterSpacing: "0.06em" }}>
+                    <span style={{ color: "var(--sk-a, #4ade80)", fontWeight: 700, letterSpacing: "0.06em" }}>
                       {b.code}
                     </span>
                     <span style={{ color: "var(--lab-text-muted)", fontSize: "0.72rem" }}>
@@ -300,7 +300,7 @@ export default function BlackFridayPage() {
                   target="_blank"
                   rel="noopener noreferrer"
                   className="px-4 py-2 rounded-lg text-sm font-semibold transition-opacity hover:opacity-80"
-                  style={{ background: "#dc2626", color: "#fff" }}
+                  style={{ background: "var(--sk-fill, #dc2626)", color: "#fff" }}
                 >
                   Shop All &rarr;
                 </a>
@@ -340,7 +340,7 @@ export default function BlackFridayPage() {
                     {pct > 0 && (
                       <div
                         className="absolute top-2.5 right-2.5 px-2 py-0.5 rounded-full text-xs font-black"
-                        style={{ background: "#dc2626", color: "#fff", letterSpacing: "0.02em" }}
+                        style={{ background: "var(--sk-fill, #dc2626)", color: "#fff", letterSpacing: "0.02em" }}
                       >
                         -{pct}%
                       </div>
@@ -365,7 +365,7 @@ export default function BlackFridayPage() {
                       {p.name}
                     </p>
                     <div className="flex items-baseline gap-2 mt-2">
-                      <span className="text-base font-black" style={{ color: "#4ade80" }}>
+                      <span className="text-base font-black" style={{ color: "var(--sk-a, #4ade80)" }}>
                         {p.price}
                       </span>
                       <span
@@ -376,7 +376,7 @@ export default function BlackFridayPage() {
                       </span>
                     </div>
                     {!b.noCode && p.amountOff && p.amountOff !== "$0" && p.amountOff !== "" && (
-                      <p className="text-xs mt-1" style={{ color: "#fff800" }}>
+                      <p className="text-xs mt-1" style={{ color: "var(--sk-a, #fff800)" }}>
                         +{p.amountOff} off with code
                       </p>
                     )}
@@ -422,9 +422,9 @@ export default function BlackFridayPage() {
               href="/paddles"
               className="px-5 py-2.5 rounded-xl text-sm font-semibold transition-opacity hover:opacity-80"
               style={{
-                background: "rgba(74,222,128,0.08)",
-                color: "#4ade80",
-                border: "1px solid rgba(74,222,128,0.2)",
+                background: "rgba(var(--sk-a-rgb, 74,222,128), calc(0.08 * var(--sk-k, 1)))",
+                color: "var(--sk-a, #4ade80)",
+                border: "1px solid rgba(var(--sk-a-rgb, 74,222,128), calc(0.2 * var(--sk-k, 1)))",
               }}
             >
               Browse All Paddles

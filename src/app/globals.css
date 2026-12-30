@@ -802,3 +802,218 @@ html.dark {
 }
 /* Old admin pages reserved room for the public site's top bar; the admin shell has its own. */
 .admin-shell [style*="--topbar-h"] { padding-top: 1rem !important; }
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   VOLT SKIN — Pickleball Drills app look: lime on near-black, black text on
+   lime, Archivo Expanded headlines, Poppins for everything else.
+   Applied by SkinScope to every page except individual paddle pages and the
+   standalone app / admin / member pages (route list in src/lib/skin.ts).
+   ═══════════════════════════════════════════════════════════════════════════ */
+[data-skin="volt"] {
+  --volt:     #e6ff03;
+  --volt-rgb: 230,255,3;
+
+  /* Tokens components read as var(--sk-*, <original color>) */
+  --sk-a:        var(--volt);     /* accent text, icons, borders */
+  --sk-a-rgb:    var(--volt-rgb);
+  --sk-fill:     var(--volt);     /* solid accent surfaces: always black text */
+  --sk-k:        0.5;             /* lime reads louder than blue: halve tints */
+  --sk-dim-rgb:  255,255,255;     /* faded accent text goes grey, not olive */
+  --sk-glow:     transparent;
+  --sk-glow-rgb: 0,0,0;           /* flat surfaces, no colored glows */
+  --sk-ink:      #111111;
+  --sk-ink-rgb:  11,11,11;
+  --sk-on:       #000000;         /* text on lime */
+  --sk-chip-bg:  rgba(255,255,255,0.08);
+  --sk-chip-text: rgba(255,255,255,0.85);
+  --sk-muted:    #b3b3b3;
+  --sk-c:        #8a8a8a;         /* third series */
+  --sk-b:        #ffffff;         /* second series in comparisons */
+
+  --sk-brand-50:  38 41 14;
+  --sk-brand-100: 48 52 16;
+  --sk-brand-200: 110 122 14;
+  --sk-brand-300: 238 255 90;
+  --sk-brand-400: 230 255 3;
+  --sk-brand-500: 230 255 3;
+  --sk-brand-600: 212 235 0;
+  --sk-brand-700: 230 255 3;
+  --sk-brand-800: 230 255 3;
+  --sk-brand-900: 0 0 0;
+  --sk-brand-950: 0 0 0;
+
+  /* Type */
+  --font-inter:          var(--font-poppins);
+  --font-figtree:        var(--font-poppins);
+  --font-space-grotesk:  var(--font-poppins);
+  --font-jetbrains-mono: var(--font-poppins);
+  font-family: var(--font-poppins), system-ui, sans-serif;
+  font-feature-settings: normal;
+
+  /* Surfaces */
+  --teal: var(--volt);
+  --teal-text: var(--volt);
+  --bg-page:    #0b0b0b;
+  --bg-section: #0b0b0b;
+  --bg-alt:     #161616;
+  --bg-card:    #111111;
+  --card-border: #242424;
+  --flip-bg:          #0b0b0b;
+  --flip-bg-alt:      #161616;
+  --flip-bg-card:     #111111;
+  --flip-card-border: #242424;
+  --flip-divider:     #1e1e1e;
+  --border:        #242424;
+  --border-subtle: #1e1e1e;
+  --text-primary: #ffffff;
+  --nav-bg:      #0b0b0b;
+  --nav-bg-blur: rgba(11,11,11,0.94);
+  --nav-border:  #1e1e1e;
+  --nav-shadow:  none;
+  --nav-text:    #ffffff;
+  --product-bg-spotlight: #1a1a1a;
+  --product-bg-base:      #111111;
+  --sticky-bg-rgb: 11,11,11;
+
+  /* Accents */
+  --discount-text: var(--volt);
+  --badge-yellow-bg:     rgba(230,255,3,0.12);
+  --badge-yellow-text:   var(--volt);
+  --badge-yellow-border: rgba(230,255,3,0.35);
+  --btn-buy-bg:        var(--volt);
+  --btn-buy-bg-hover:  #d4eb00;
+  --btn-buy-text:      #000000;
+  --btn-buy-border:    0 solid transparent;
+  --btn-buy-shadow:    none;
+  --btn-gear-bg:       var(--volt);
+  --btn-gear-bg-hover: #d4eb00;
+  --btn-gear-shadow:   none;
+  --code-text:   var(--volt);
+  --code-bg:     rgba(230,255,3,0.10);
+  --code-border: rgba(230,255,3,0.35);
+  --code-muted:  rgba(230,255,3,0.6);
+  --star-idle-fill: var(--volt);
+  --star-idle-stroke: var(--volt);
+  --brand-yellow-on-bg: var(--volt);
+  --video-badge-bg: rgba(230,255,3,0.12);
+  --video-badge-text: var(--volt);
+  --video-badge-border: rgba(230,255,3,0.3);
+  --feelmap-dot: var(--volt);
+  --thumb-flash: var(--volt);
+  --thumb-flash-glow: rgba(230,255,3,0.5);
+  --chart-fill:   rgba(230,255,3,0.12);
+  --chart-stroke: var(--volt);
+  --chart-dot:    var(--volt);
+  --chart-value:  var(--volt);
+  --chart-bar:    linear-gradient(90deg, rgba(230,255,3,0.45), var(--volt));
+  --chart-idx-bg: rgba(230,255,3,0.12);
+  --chart-idx-color:  var(--volt);
+  --chart-idx-border: rgba(230,255,3,0.3);
+
+  /* Lab hero */
+  --lab-bg:        #0b0b0b;
+  --lab-surface:   #111111;
+  --lab-elevated:  #1a1a1a;
+  --lab-green:     var(--volt);
+  --lab-green-cta: var(--volt);
+  --lab-green-dim:  rgba(230,255,3,0.10);
+  --lab-green-glow: rgba(230,255,3,0.20);
+  --lab-green-rgb:  230,255,3;
+  --lab-text-primary: #ffffff;
+  --lab-text-body:  rgba(255,255,255,0.78);
+  --lab-text-muted: rgba(255,255,255,0.60);
+  --lab-text-mono:  var(--volt);
+  --lab-border:        #1e1e1e;
+  --lab-border-accent: #2a2a2a;
+  --lab-grid: transparent;
+  --lab-tick: transparent;
+  --lab-new:  var(--volt);
+
+  background-color: var(--bg-page);
+  color: var(--text-primary);
+  min-height: 100vh;
+}
+[data-skin="volt"] ::selection { background: var(--volt); color: #000; }
+
+/* Headlines */
+[data-skin="volt"] h1,
+[data-skin="volt"] .volt-display {
+  font-family: var(--font-archivo), var(--font-poppins), sans-serif;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
+  line-height: 1.02;
+  text-wrap: balance;
+  overflow-wrap: break-word;
+}
+[data-skin="volt"] h1 { font-size: clamp(1.7rem, 3.9vw, 3.4rem) !important; }
+[data-skin="volt"] h2:not(.volt-display) { font-weight: 800; letter-spacing: -0.015em; }
+[data-skin="volt"][data-home] h2:not(.volt-display),
+[data-skin="volt"] .volt-caps { text-transform: uppercase; }
+[data-skin="volt"] .font-mono { font-family: var(--font-poppins), sans-serif; }
+
+/* Black text on lime, always */
+[data-skin="volt"] [style*="var(--sk-fill"],
+[data-skin="volt"] [style*="background:var(--sk-a"],
+[data-skin="volt"] [style*="background: var(--sk-a"],
+[data-skin="volt"] :is(.bg-brand-400, .bg-brand-500, .bg-brand-600) { color: #000 !important; }
+
+[data-skin="volt"] :is(a, button)[style*="var(--sk-fill"] * { color: #000 !important; }
+
+/* Quick-link chips */
+[data-skin="volt"] .volt-chip {
+  background: #111111 !important;
+  border: 1px solid #2e2e2e !important;
+  border-radius: 9999px;
+  color: #fff !important;
+}
+[data-skin="volt"] .volt-chip:hover { border-color: var(--volt) !important; }
+
+/* Discount banner: a solid lime block */
+[data-skin="volt"] .volt-banner { background: var(--volt); box-shadow: none; }
+[data-skin="volt"] .volt-banner :not(button, button *) { color: #000; }
+[data-skin="volt"] .volt-banner h3 .font-mono { background: #000; color: var(--volt); border-color: #000; }
+[data-skin="volt"] .volt-banner button { background: #000; color: #fff; border-color: #000; border-radius: 9999px; }
+
+/* Pill buttons */
+[data-skin="volt"] :is(a, button):is(.inline-flex, .btn-primary, .btn-secondary, .btn-brand, .btn-teal, .btn-cta):is(.rounded-lg, .rounded-xl, .rounded-2xl, [class*="btn-"]),
+[data-skin="volt"] :is(a, button, span.inline-flex)[style*="var(--sk-fill"] { border-radius: 9999px; box-shadow: none !important; }
+[data-skin="volt"] :is(.btn-primary, .btn-brand, .btn-cta) {
+  background-color: var(--volt);
+  color: #000;
+  border-color: transparent;
+  box-shadow: none;
+}
+[data-skin="volt"] :is(.btn-primary, .btn-brand, .btn-cta):hover { background-color: #d4eb00; box-shadow: none; }
+[data-skin="volt"] :is(a, button)[style*="var(--sk-fill"]:hover { filter: brightness(0.93); }
+[data-skin="volt"] .btn-teal:hover { background-color: rgba(230,255,3,0.1); }
+[data-skin="volt"] :is(a, button, input, select):focus-visible { outline: 2px solid var(--volt); outline-offset: 2px; }
+
+/* Cards */
+[data-skin="volt"] .card:hover { box-shadow: 0 0 0 1px rgba(230,255,3,0.4); }
+[data-skin="volt"] .card-premium { border-color: #242424; box-shadow: none; border-radius: 20px; }
+[data-skin="volt"] .card-premium > .px-1 { padding-inline: 0.875rem; padding-bottom: 0.875rem; }
+[data-skin="volt"] .card-premium .opacity-40 { opacity: 0.8; }
+[data-skin="volt"] .card-premium:hover { border-color: var(--volt); box-shadow: none; }
+[data-skin="volt"] .compare-dropdown-menu { background: #161616 !important; }
+[data-skin="volt"] .discount-badge { background: rgba(230,255,3,0.10); border-color: rgba(230,255,3,0.35); }
+[data-skin="volt"] .perf-fill { background: var(--volt); }
+[data-skin="volt"] .badge { background: rgba(230,255,3,0.10); color: var(--volt); border-color: rgba(230,255,3,0.35); }
+
+/* The app's logo is plain white */
+[data-skin="volt"] .site-logo { filter: brightness(0) invert(1); }
+
+/* Nav: the current page sits in a charcoal pill, like the app's sidebar */
+[data-skin="volt"] .nav-link { border-radius: 9999px; }
+[data-skin="volt"] .nav-link[aria-current="page"] { background: #242426; font-weight: 600; }
+[data-skin="volt"] .lab-grid { display: none; }
+
+[data-skin="volt"] input.outline-none:focus-visible { outline: none; }
+
+/* Form fields */
+[data-skin="volt"] :is(input:not([type="checkbox"], [type="radio"], [type="range"]), textarea, select).bg-white {
+  background: #161616;
+  border-color: #2e2e2e;
+  color: #fff;
+}
+[data-skin="volt"] :is(input, textarea)::placeholder { color: rgba(255,255,255,0.45); }

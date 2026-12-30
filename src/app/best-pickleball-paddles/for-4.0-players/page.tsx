@@ -15,7 +15,7 @@ const CONFIG: AudienceConfig = {
   intro:
     "At 4.0 your mechanics are real. You're generating your own pace, playing intentional third-shot drops, and using spin to set up attacks. At this level, paddle choice isn't about forgiveness — it's about matching the paddle's characteristics to your game style. These five picks cover the spectrum: all-court balanced, aggressive power, kitchen control, reach specialist, and best value. All five are paddles Austin has reviewed on-court at this level.",
   trustSignals: ["On-Court Tested", "Lab-Measured Specs", "Unsponsored Picks", "Discount Codes Included"],
-  accent: "#0a64bc",
+  accent: "var(--sk-a, #0a64bc)",
   picks: [
     {
       slug: "bread-and-butter-loco-2-hybrid",
@@ -67,7 +67,7 @@ const CONFIG: AudienceConfig = {
       </p>,
       <p key="3">
         Pushing toward 4.5? See our{" "}
-        <a href="/best-pickleball-paddles/for-advanced-players" style={{ color: "#60a5fa" }}>best paddles for advanced players</a>{" "}
+        <a href="/best-pickleball-paddles/for-advanced-players" style={{ color: "var(--sk-a, #60a5fa)" }}>best paddles for advanced players</a>{" "}
         — several picks overlap, and the Loco 2 and CMD HYB both appear there.
       </p>,
     ],

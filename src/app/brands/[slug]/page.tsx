@@ -192,7 +192,7 @@ export default function BrandPage({ params }: Props) {
                 {brand.description}
               </p>
               <div className="flex flex-wrap gap-2 text-sm">
-                <span className="px-3 py-1.5 rounded-full font-semibold" style={{ background: "rgba(90,157,249,0.15)", color: "#5a9df9" }}>
+                <span className="px-3 py-1.5 rounded-full font-semibold" style={{ background: "rgba(var(--sk-a-rgb, 90,157,249), calc(0.15 * var(--sk-k, 1)))", color: "var(--sk-a, #5a9df9)" }}>
                   {brandPaddles.length} Paddle{brandPaddles.length !== 1 ? "s" : ""}
                 </span>
                 {/* Shape breakdown — one chip per shape with count, instead of */}
@@ -215,7 +215,7 @@ export default function BrandPage({ params }: Props) {
                   </span>
                 )}
                 {hasDiscount && (
-                  <span className="px-3 py-1.5 rounded-full font-bold font-mono" style={{ background: "rgba(90,157,249,0.15)", color: "#5a9df9", border: "1px solid rgba(90,157,249,0.15)" }}>
+                  <span className="px-3 py-1.5 rounded-full font-bold font-mono" style={{ background: "rgba(var(--sk-a-rgb, 90,157,249), calc(0.15 * var(--sk-k, 1)))", color: "var(--sk-a, #5a9df9)", border: "1px solid rgba(var(--sk-a-rgb, 90,157,249), calc(0.15 * var(--sk-k, 1)))" }}>
                     Code: {code}
                   </span>
                 )}
@@ -226,7 +226,7 @@ export default function BrandPage({ params }: Props) {
           {/* ── Video Reviews ────────────────────────────────────────────── */}
           {brand.videos && brand.videos.length > 0 && (
             <section className="mb-16">
-              <p className="text-xs font-bold uppercase tracking-widest mb-4" style={{ color: "#5a9df9" }}>
+              <p className="text-xs font-bold uppercase tracking-widest mb-4" style={{ color: "var(--sk-a, #5a9df9)" }}>
                 Video Reviews
               </p>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
@@ -272,7 +272,7 @@ export default function BrandPage({ params }: Props) {
           {/* Two-paddle featured grid */}
           {featuredPair.length >= 2 && (
             <section className="mb-16">
-              <p className="text-xs font-bold uppercase tracking-widest mb-4" style={{ color: "#5a9df9" }}>
+              <p className="text-xs font-bold uppercase tracking-widest mb-4" style={{ color: "var(--sk-a, #5a9df9)" }}>
                 <Sparkles className="w-3 h-3 inline mr-1.5" strokeWidth={3} />
                 Featured Paddles
               </p>
@@ -282,12 +282,12 @@ export default function BrandPage({ params }: Props) {
                     key={fp.slug}
                     href={`/paddles/${fp.slug}`}
                     className="group block rounded-3xl overflow-hidden transition-all hover:scale-[1.005]"
-                    style={{ background: "var(--bg-card)", border: "1px solid rgba(90,157,249,0.15)" }}
+                    style={{ background: "var(--bg-card)", border: "1px solid rgba(var(--sk-a-rgb, 90,157,249), calc(0.15 * var(--sk-k, 1)))" }}
                   >
                     {/* Image */}
                     <div
                       className="relative flex items-center justify-center aspect-square p-6"
-                      style={{ background: "linear-gradient(135deg, rgba(90,157,249,0.18) 0%, rgba(90,157,249,0.08) 100%)" }}
+                      style={{ background: "linear-gradient(135deg, rgba(var(--sk-a-rgb, 90,157,249), calc(0.18 * var(--sk-k, 1))) 0%, rgba(var(--sk-a-rgb, 90,157,249), calc(0.08 * var(--sk-k, 1))) 100%)" }}
                     >
                       {fp.image && (
                         // eslint-disable-next-line @next/next/no-img-element
@@ -301,7 +301,7 @@ export default function BrandPage({ params }: Props) {
                     {/* Details */}
                     <div className="p-5 flex flex-col gap-3">
                       <div>
-                        <h2 className="text-xl font-extrabold tracking-tight group-hover:text-[#5a9df9] transition-colors" style={{ color: "var(--text-primary)" }}>
+                        <h2 className="text-xl font-extrabold tracking-tight group-hover:text-[var(--sk-a,#5a9df9)] transition-colors" style={{ color: "var(--text-primary)" }}>
                           {fp.brand} {fp.name} {fp.shape}
                         </h2>
                         {fp.tagline && (
@@ -322,7 +322,7 @@ export default function BrandPage({ params }: Props) {
                           </div>
                         ))}
                       </div>
-                      <div className="inline-flex items-center gap-2 text-sm font-bold" style={{ color: "#5a9df9" }}>
+                      <div className="inline-flex items-center gap-2 text-sm font-bold" style={{ color: "var(--sk-a, #5a9df9)" }}>
                         Read the full review <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5" />
                       </div>
                     </div>
@@ -338,13 +338,13 @@ export default function BrandPage({ params }: Props) {
               <Link
                 href={`/paddles/${featured.slug}`}
                 className="group block rounded-3xl overflow-hidden transition-all hover:scale-[1.005]"
-                style={{ background: "var(--bg-card)", border: "1px solid rgba(90,157,249,0.15)" }}
+                style={{ background: "var(--bg-card)", border: "1px solid rgba(var(--sk-a-rgb, 90,157,249), calc(0.15 * var(--sk-k, 1)))" }}
               >
                 <div className="grid grid-cols-1 md:grid-cols-2">
                   {/* Image */}
                   <div
                     className="relative flex items-center justify-center aspect-[5/4] md:aspect-auto md:min-h-[320px] p-8"
-                    style={{ background: "linear-gradient(135deg, rgba(90,157,249,0.18) 0%, rgba(90,157,249,0.08) 100%)" }}
+                    style={{ background: "linear-gradient(135deg, rgba(var(--sk-a-rgb, 90,157,249), calc(0.18 * var(--sk-k, 1))) 0%, rgba(var(--sk-a-rgb, 90,157,249), calc(0.08 * var(--sk-k, 1))) 100%)" }}
                   >
                     {featured.image && (
                       // eslint-disable-next-line @next/next/no-img-element
@@ -356,7 +356,7 @@ export default function BrandPage({ params }: Props) {
                     )}
                     <span
                       className="absolute top-5 left-5 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[11px] font-bold uppercase tracking-widest"
-                      style={{ background: "#5a9df9", color: "#ffffff" }}
+                      style={{ background: "var(--sk-fill, #5a9df9)", color: "#ffffff" }}
                     >
                       <Sparkles className="w-3 h-3" strokeWidth={3} />
                       Featured
@@ -364,10 +364,10 @@ export default function BrandPage({ params }: Props) {
                   </div>
                   {/* Details */}
                   <div className="p-6 md:p-10 flex flex-col justify-center">
-                    <p className="text-xs font-bold uppercase tracking-widest mb-2" style={{ color: "#5a9df9" }}>
+                    <p className="text-xs font-bold uppercase tracking-widest mb-2" style={{ color: "var(--sk-a, #5a9df9)" }}>
                       Most Popular {brand.name}
                     </p>
-                    <h2 className="text-2xl md:text-3xl font-extrabold tracking-tight mb-3 group-hover:text-[#5a9df9] transition-colors" style={{ color: "var(--text-primary)" }}>
+                    <h2 className="text-2xl md:text-3xl font-extrabold tracking-tight mb-3 group-hover:text-[var(--sk-a,#5a9df9)] transition-colors" style={{ color: "var(--text-primary)" }}>
                       {featured.brand} {featured.name}
                     </h2>
                     {featured.tagline && (
@@ -395,7 +395,7 @@ export default function BrandPage({ params }: Props) {
                         </div>
                       ))}
                     </div>
-                    <div className="inline-flex items-center gap-2 text-sm font-bold transition-colors" style={{ color: "#5a9df9" }}>
+                    <div className="inline-flex items-center gap-2 text-sm font-bold transition-colors" style={{ color: "var(--sk-a, #5a9df9)" }}>
                       Read the full review
                       <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5" />
                     </div>
@@ -463,10 +463,10 @@ export default function BrandPage({ params }: Props) {
                       </div>
                     )}
                     <div className="p-4">
-                      <p className="text-[10px] font-bold uppercase tracking-widest mb-1" style={{ color: "#5a9df9" }}>
+                      <p className="text-[10px] font-bold uppercase tracking-widest mb-1" style={{ color: "var(--sk-a, #5a9df9)" }}>
                         {post.brand}
                       </p>
-                      <h3 className="text-sm font-bold line-clamp-2 group-hover:text-[#5a9df9] transition-colors" style={{ color: "var(--text-primary)" }}>
+                      <h3 className="text-sm font-bold line-clamp-2 group-hover:text-[var(--sk-a,#5a9df9)] transition-colors" style={{ color: "var(--text-primary)" }}>
                         {post.title}
                       </h3>
                       <p className="text-xs mt-1 line-clamp-2" style={{ color: "var(--text-muted)" }}>
@@ -484,7 +484,7 @@ export default function BrandPage({ params }: Props) {
             <Link
               href="/paddles"
               className="inline-flex items-center gap-2 font-bold text-sm px-6 py-3 rounded-xl text-white transition-all hover:scale-[1.02]"
-              style={{ background: "#5a9df9" }}
+              style={{ background: "var(--sk-fill, #5a9df9)" }}
             >
               Browse All Paddles <ArrowRight className="w-4 h-4" />
             </Link>

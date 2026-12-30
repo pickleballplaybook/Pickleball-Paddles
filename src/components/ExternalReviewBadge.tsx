@@ -37,7 +37,7 @@ function StarDisplay({ rating }: { rating: number }) {
                 <Star
                   className="w-5 h-5"
                   strokeWidth={1.5}
-                  style={{ fill: "#fff800", color: "#fff800" }}
+                  style={{ fill: "var(--sk-a, #fff800)", color: "var(--sk-a, #fff800)" }}
                 />
               </div>
             )}
@@ -85,7 +85,7 @@ export default function ExternalReviewBadge({ paddleSlug }: Props) {
         target="_blank"
         rel="noopener noreferrer"
         className="text-xs font-medium transition-colors hover:opacity-80"
-        style={{ color: "#60a5fa" }}
+        style={{ color: "var(--sk-a, #60a5fa)" }}
       >
         via {review.sourceName}
       </a>

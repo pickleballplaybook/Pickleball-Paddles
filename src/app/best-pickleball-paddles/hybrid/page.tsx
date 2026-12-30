@@ -24,7 +24,7 @@ const CONFIG: AudienceConfig = {
   intro:
     "Hybrid paddles split the difference between widebody (max forgiveness) and elongated (max reach). The result is a shape that handles every part of the game without specializing — equally usable for dinks at the kitchen, drives from the baseline, and reach shots in transition. The right shape for intermediate players, indecisive buyers, and anyone who plays both singles and doubles. Below are the 10 best hybrid paddles, ranked by measured twist weight and balanced swing weight.",
   trustSignals: ["Lab-Measured Specs", "Most Versatile Shape", "Balanced Forgiveness + Reach", "Discount Codes Included"],
-  accent: "#a78bfa",
+  accent: "var(--sk-a, #a78bfa)",
   picks: TOP_HYBRID.map((p, i) => paddleToPick(p, {
     label: i === 0 ? "Best Overall Hybrid" : i === 1 ? "Most Versatile" : `#${i + 1} Hybrid`,
     angle: "forgiveness",
@@ -50,12 +50,12 @@ const CONFIG: AudienceConfig = {
       </p>,
       <p key="4">
         <strong style={{ color: "var(--text-primary)" }}>Skip hybrid if: you want the extreme of one trait.</strong>{" "}
-        If forgiveness is your #1 priority, go <a href="/best-pickleball-paddles/widebody" style={{ color: "#a78bfa" }}>widebody</a>.
-        If reach and power matter most, go <a href="/best-pickleball-paddles/elongated" style={{ color: "#a78bfa" }}>elongated</a>.
+        If forgiveness is your #1 priority, go <a href="/best-pickleball-paddles/widebody" style={{ color: "var(--sk-a, #a78bfa)" }}>widebody</a>.
+        If reach and power matter most, go <a href="/best-pickleball-paddles/elongated" style={{ color: "var(--sk-a, #a78bfa)" }}>elongated</a>.
       </p>,
       <p key="5">
-        Browse all paddles in our <a href="/paddles" style={{ color: "#a78bfa" }}>full paddle database</a>, or
-        compare hybrids head-to-head with our <a href="/compare" style={{ color: "#a78bfa" }}>paddle comparison tool</a>.
+        Browse all paddles in our <a href="/paddles" style={{ color: "var(--sk-a, #a78bfa)" }}>full paddle database</a>, or
+        compare hybrids head-to-head with our <a href="/compare" style={{ color: "var(--sk-a, #a78bfa)" }}>paddle comparison tool</a>.
       </p>,
     ],
   },

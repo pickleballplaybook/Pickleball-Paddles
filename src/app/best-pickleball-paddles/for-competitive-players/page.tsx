@@ -15,7 +15,7 @@ const CONFIG: AudienceConfig = {
   intro:
     "Competitive play — 5.0+, open tournament brackets, pro-am events — demands a different set of specs than recreational or club-level 4.0 play. Swing weight above 119, premium grit that holds up through multi-day events, and twist weights that hold the line on off-center attacks are the benchmarks. These are the paddles used by players who play to win, not just to improve. Every pick below is verified by Austin's hands-on testing with lab-measured numbers to match.",
   trustSignals: ["5.0+ Level Tested", "Lab-Measured SW > 119", "Tournament-Grade Build", "Discount Codes Included"],
-  accent: "#ef4444",
+  accent: "var(--sk-a, #ef4444)",
   picks: [
     {
       slug: "mint-mon-ami-elongated",

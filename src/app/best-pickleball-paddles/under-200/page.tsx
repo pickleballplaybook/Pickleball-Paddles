@@ -1,3 +1,4 @@
+import { mixColor } from "@/lib/skin";
 import { Metadata } from "next";
 import Link from "next/link";
 import RelatedGuidesBlock from "@/components/RelatedGuidesBlock";
@@ -12,7 +13,7 @@ import InlineNewsletterCTA from "@/components/InlineNewsletterCTA";
 import { currentYear } from "@/lib/year";
 
 const PAGE_URL = `${siteConfig.siteUrl}/best-pickleball-paddles/under-200`;
-const ACCENT = "#0a64bc";
+const ACCENT = "var(--sk-a, #0a64bc)";
 const MAX_PRICE = 200;
 
 // ── Discount code helper ──────────────────────────────────────────────────────
@@ -235,7 +236,7 @@ export default function BestPaddlesUnder200Page() {
                 <div key={pick.slug}>
                   {/* Rank label */}
                   <div className="flex items-center gap-3 mb-5">
-                    <span className="text-xs font-bold uppercase tracking-widest px-3 py-1.5 rounded-full" style={{ background: `${ACCENT}20`, color: ACCENT, border: `1px solid ${ACCENT}50` }}>
+                    <span className="text-xs font-bold uppercase tracking-widest px-3 py-1.5 rounded-full" style={{ background: mixColor(ACCENT, 13), color: ACCENT, border: `1px solid ${mixColor(ACCENT, 31)}` }}>
                       #{i + 1} · {pick.label}
                     </span>
                     <div className="h-px flex-1" style={{ background: "var(--border)" }} />
@@ -296,7 +297,7 @@ export default function BestPaddlesUnder200Page() {
                             <ArrowRight className="w-4 h-4" />
                           </Link>
                           {paddle.discountLink && (
-                            <a href={paddle.discountLink} target="_blank" rel="noopener noreferrer sponsored" className="inline-flex items-center gap-2 font-bold text-sm px-6 py-3 rounded-xl transition-all duration-200 hover:scale-[1.02]" style={{ border: `1.5px solid ${ACCENT}66`, color: ACCENT }}>
+                            <a href={paddle.discountLink} target="_blank" rel="noopener noreferrer sponsored" className="inline-flex items-center gap-2 font-bold text-sm px-6 py-3 rounded-xl transition-all duration-200 hover:scale-[1.02]" style={{ border: `1.5px solid ${mixColor(ACCENT, 40)}`, color: ACCENT }}>
                               Buy at {paddle.brand}
                               <ExternalLink className="w-3.5 h-3.5" />
                             </a>
@@ -350,10 +351,10 @@ export default function BestPaddlesUnder200Page() {
               </p>
               <p>
                 Match the shape to your game: elongated for reach and power, hybrid for an all-around feel, widebody for
-                the biggest sweet spot. On a tighter budget? See our <Link href="/best-pickleball-paddles/under-125" className="font-semibold" style={{ color: "#4ade80" }}>best pickleball paddles under $125</Link>.
-                Otherwise, compare specs side by side with our <Link href="/compare" className="font-semibold" style={{ color: "#60a5fa" }}>comparison tool</Link>, browse the
-                full <Link href="/paddles" className="font-semibold" style={{ color: "#60a5fa" }}>paddle database</Link>, or see our
-                overall <Link href="/best-pickleball-paddles" className="font-semibold" style={{ color: "#60a5fa" }}>best pickleball paddles</Link> picks across every price range.
+                the biggest sweet spot. On a tighter budget? See our <Link href="/best-pickleball-paddles/under-125" className="font-semibold" style={{ color: "var(--sk-a, #4ade80)" }}>best pickleball paddles under $125</Link>.
+                Otherwise, compare specs side by side with our <Link href="/compare" className="font-semibold" style={{ color: "var(--sk-a, #60a5fa)" }}>comparison tool</Link>, browse the
+                full <Link href="/paddles" className="font-semibold" style={{ color: "var(--sk-a, #60a5fa)" }}>paddle database</Link>, or see our
+                overall <Link href="/best-pickleball-paddles" className="font-semibold" style={{ color: "var(--sk-a, #60a5fa)" }}>best pickleball paddles</Link> picks across every price range.
               </p>
             </div>
           </div>
@@ -394,7 +395,7 @@ export default function BestPaddlesUnder200Page() {
           {/* ── CTA ─────────────────────────────────────────────────────── */}
           <div className="mt-20 flex flex-col items-center text-center gap-5">
             <p className="text-base" style={{ color: "var(--text-muted)" }}>Looking for picks at every price point?</p>
-            <Link href="/best-pickleball-paddles" className="inline-flex items-center gap-2 font-bold text-base px-10 py-4 rounded-2xl text-white transition-all duration-200 hover:scale-[1.02]" style={{ background: "#0a64bc", boxShadow: "0 0 40px rgba(10, 100, 188,0.4)" }}>
+            <Link href="/best-pickleball-paddles" className="inline-flex items-center gap-2 font-bold text-base px-10 py-4 rounded-2xl text-white transition-all duration-200 hover:scale-[1.02]" style={{ background: "var(--sk-fill, #0a64bc)", boxShadow: "0 0 40px rgba(var(--sk-glow-rgb, 10,100,188), 0.4)" }}>
               See All Best Pickleball Paddles <ArrowRight className="w-5 h-5" />
             </Link>
           </div>

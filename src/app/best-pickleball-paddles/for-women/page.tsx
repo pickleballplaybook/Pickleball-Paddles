@@ -15,7 +15,7 @@ const CONFIG: AudienceConfig = {
   intro:
     "Many women players prefer a lighter, more maneuverable setup — moderate static weight, lower-to-mid swing weight, and a balanced spec sheet that doesn't fatigue the wrist or shoulder over long matches. (That said, plenty of women play with heavy power paddles too — if that's you, see our tennis-players or power picks.) These five are the cleanest lighter-spec picks in the catalog.",
   trustSignals: ["Light Static Weight", "Mid Swing Weight", "Lab-Measured Specs", "Discount Codes Included"],
-  accent: "#f472b6",
+  accent: "var(--sk-a, #f472b6)",
   picks: [
     {
       slug: "6-0-coral-hybrid",
@@ -67,8 +67,8 @@ const CONFIG: AudienceConfig = {
         feel, more forgiveness on mishits, and easier on the elbow than a 13mm. All five picks use 16mm cores.
       </p>,
       <p key="4">
-        Want to also see lighter paddles under a price cap? Browse <a href="/best-pickleball-paddles/under-125" style={{ color: "#f472b6" }}>best pickleball paddles under $125</a>{" "}
-        or <a href="/best-pickleball-paddles/under-200" style={{ color: "#f472b6" }}>under $200</a>.
+        Want to also see lighter paddles under a price cap? Browse <a href="/best-pickleball-paddles/under-125" style={{ color: "var(--sk-a, #f472b6)" }}>best pickleball paddles under $125</a>{" "}
+        or <a href="/best-pickleball-paddles/under-200" style={{ color: "var(--sk-a, #f472b6)" }}>under $200</a>.
       </p>,
     ],
   },

@@ -258,7 +258,7 @@ export default function BrandMatchupPage({ params }: Props) {
         {/* ── HERO ────────────────────────────────────────────────────── */}
         <section className="py-12" style={{ background: "var(--flip-bg-card)" }}>
           <div className="container-xl max-w-4xl">
-            <p className="text-xs font-bold uppercase tracking-widest mb-3" style={{ color: "#60a5fa" }}>
+            <p className="text-xs font-bold uppercase tracking-widest mb-3" style={{ color: "var(--sk-a, #60a5fa)" }}>
               Brand Comparison
             </p>
             <h1 className="text-3xl md:text-4xl font-extrabold mb-4" style={{ color: "var(--flip-text-head)" }}>
@@ -304,7 +304,7 @@ export default function BrandMatchupPage({ params }: Props) {
         <section className="py-16">
           <div className="container-xl max-w-4xl">
             <div className="flex items-center gap-3 mb-6">
-              <BarChart2 size={22} style={{ color: "#60a5fa" }} />
+              <BarChart2 size={22} style={{ color: "var(--sk-a, #60a5fa)" }} />
               <h2 className="text-2xl font-extrabold" style={{ color: "var(--flip-text-head)" }}>
                 Side-by-Side Stats
               </h2>
@@ -317,8 +317,8 @@ export default function BrandMatchupPage({ params }: Props) {
               <div className="grid grid-cols-3 text-xs font-bold uppercase tracking-wider px-4 py-3"
                 style={{ background: "var(--flip-bg-card)", borderBottom: "1px solid var(--flip-card-border)" }}>
                 <span style={{ color: "var(--flip-text-muted)" }}>Spec</span>
-                <span className="text-center" style={{ color: "#60a5fa" }}>{brandA.name}</span>
-                <span className="text-center" style={{ color: "#a78bfa" }}>{brandB.name}</span>
+                <span className="text-center" style={{ color: "var(--sk-a, #60a5fa)" }}>{brandA.name}</span>
+                <span className="text-center" style={{ color: "var(--sk-b, #a78bfa)" }}>{brandB.name}</span>
               </div>
 
               {[
@@ -376,7 +376,7 @@ export default function BrandMatchupPage({ params }: Props) {
                 ))}
               </div>
               <div className="mt-6 text-sm" style={{ color: "var(--flip-text-muted)" }}>
-                <Link href={`/brands/${slugA}`} className="font-bold hover:text-[#5a9df9]" style={{ color: "#60a5fa" }}>
+                <Link href={`/brands/${slugA}`} className="font-bold hover:text-[var(--sk-a,#5a9df9)]" style={{ color: "var(--sk-a, #60a5fa)" }}>
                   Browse all {brandA.name} paddles →
                 </Link>
               </div>
@@ -400,7 +400,7 @@ export default function BrandMatchupPage({ params }: Props) {
                 ))}
               </div>
               <div className="mt-6 text-sm" style={{ color: "var(--flip-text-muted)" }}>
-                <Link href={`/brands/${slugB}`} className="font-bold hover:text-[#5a9df9]" style={{ color: "#a78bfa" }}>
+                <Link href={`/brands/${slugB}`} className="font-bold hover:text-[var(--sk-a,#5a9df9)]" style={{ color: "var(--sk-b, #a78bfa)" }}>
                   Browse all {brandB.name} paddles →
                 </Link>
               </div>
@@ -416,8 +416,8 @@ export default function BrandMatchupPage({ params }: Props) {
             </h2>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               {[
-                { brand: brandA, lines: linesA, color: "#60a5fa", bg: "#0f2744" },
-                { brand: brandB, lines: linesB, color: "#a78bfa", bg: "#1e0b4b" },
+                { brand: brandA, lines: linesA, color: "var(--sk-a, #60a5fa)", bg: "var(--sk-ink, #0f2744)" },
+                { brand: brandB, lines: linesB, color: "var(--sk-b, #a78bfa)", bg: "var(--sk-ink, #1e0b4b)" },
               ].map(({ brand, lines, color, bg }) => (
                 <div
                   key={brand.slug}
@@ -485,13 +485,13 @@ export default function BrandMatchupPage({ params }: Props) {
                   <Link
                     key={matchup}
                     href={`/compare-brands/${matchup}`}
-                    className="group flex items-center justify-between gap-3 rounded-xl px-4 py-3 transition-all hover:border-[#5a9df9]/50"
+                    className="group flex items-center justify-between gap-3 rounded-xl px-4 py-3 transition-all hover:border-[rgba(var(--sk-a-rgb,90,157,249),0.5)]"
                     style={{ background: "var(--flip-bg)", border: "1px solid var(--flip-card-border)" }}
                   >
-                    <span className="text-sm font-semibold group-hover:text-[#5a9df9] transition-colors" style={{ color: "var(--flip-text-head)" }}>
+                    <span className="text-sm font-semibold group-hover:text-[var(--sk-a,#5a9df9)] transition-colors" style={{ color: "var(--flip-text-head)" }}>
                       {nameA} vs {nameB}
                     </span>
-                    <ChevronRight size={14} className="shrink-0 group-hover:translate-x-0.5 transition-transform" style={{ color: "#60a5fa" }} />
+                    <ChevronRight size={14} className="shrink-0 group-hover:translate-x-0.5 transition-transform" style={{ color: "var(--sk-a, #60a5fa)" }} />
                   </Link>
                 ))}
               </div>
@@ -505,7 +505,7 @@ export default function BrandMatchupPage({ params }: Props) {
             <Link
               href="/brands"
               className="inline-flex items-center gap-2 font-bold text-sm px-5 py-2.5 rounded-xl transition-colors hover:opacity-90"
-              style={{ background: "var(--flip-bg-card)", color: "#60a5fa", border: "1px solid var(--flip-card-border)" }}
+              style={{ background: "var(--flip-bg-card)", color: "var(--sk-a, #60a5fa)", border: "1px solid var(--flip-card-border)" }}
             >
               Browse All Brands →
             </Link>

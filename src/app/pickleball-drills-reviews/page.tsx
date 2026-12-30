@@ -81,12 +81,12 @@ export default async function DrillsReviewsPage() {
         <div className="text-center mb-16 max-w-2xl mx-auto">
           <div
             className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full mb-6"
-            style={{ background: "rgba(90,157,249,0.12)", border: "1px solid rgba(90,157,249,0.3)" }}
+            style={{ background: "rgba(var(--sk-a-rgb, 90,157,249), calc(0.12 * var(--sk-k, 1)))", border: "1px solid rgba(var(--sk-a-rgb, 90,157,249), calc(0.3 * var(--sk-k, 1)))" }}
           >
             {[...Array(5)].map((_, i) => (
-              <Star key={i} className="w-4 h-4 fill-current" style={{ color: "#fff800" }} />
+              <Star key={i} className="w-4 h-4 fill-current" style={{ color: "var(--sk-a, #fff800)" }} />
             ))}
-            <span className="text-sm font-bold ml-1" style={{ color: "#5a9df9" }}>
+            <span className="text-sm font-bold ml-1" style={{ color: "var(--sk-a, #5a9df9)" }}>
               Thousands of 5-Star Reviews
             </span>
           </div>
@@ -107,7 +107,7 @@ export default async function DrillsReviewsPage() {
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 font-bold text-base px-8 py-4 rounded-2xl transition-all hover:scale-[1.03] hover:brightness-110"
-              style={{ background: "#5a9df9", color: "#ffffff" }}
+              style={{ background: "var(--sk-fill, #5a9df9)", color: "#ffffff" }}
             >
               <Download className="w-5 h-5" />
               Download Free
@@ -137,7 +137,7 @@ export default async function DrillsReviewsPage() {
                 {/* Stars */}
                 <div className="flex items-center gap-0.5 mb-3">
                   {[...Array(5)].map((_, i) => (
-                    <Star key={i} className="w-3.5 h-3.5 fill-current" style={{ color: "#fff800" }} />
+                    <Star key={i} className="w-3.5 h-3.5 fill-current" style={{ color: "var(--sk-a, #fff800)" }} />
                   ))}
                 </div>
 
@@ -189,11 +189,11 @@ export default async function DrillsReviewsPage() {
         {/* Bottom CTA */}
         <div
           className="mt-20 text-center rounded-3xl p-10 md:p-16"
-          style={{ background: "rgba(90,157,249,0.08)", border: "1px solid rgba(90,157,249,0.2)" }}
+          style={{ background: "rgba(var(--sk-a-rgb, 90,157,249), calc(0.08 * var(--sk-k, 1)))", border: "1px solid rgba(var(--sk-a-rgb, 90,157,249), calc(0.2 * var(--sk-k, 1)))" }}
         >
           <div className="flex items-center justify-center gap-1.5 mb-4">
             {[...Array(5)].map((_, i) => (
-              <Star key={i} className="w-5 h-5 fill-current" style={{ color: "#fff800" }} />
+              <Star key={i} className="w-5 h-5 fill-current" style={{ color: "var(--sk-a, #fff800)" }} />
             ))}
           </div>
           <h2
@@ -210,7 +210,7 @@ export default async function DrillsReviewsPage() {
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-2 font-bold text-base px-10 py-4 rounded-2xl transition-all hover:scale-[1.03] hover:brightness-110"
-            style={{ background: "#5a9df9", color: "#ffffff" }}
+            style={{ background: "var(--sk-fill, #5a9df9)", color: "#ffffff" }}
           >
             <Download className="w-5 h-5" />
             Download Pickleball Drills — Free

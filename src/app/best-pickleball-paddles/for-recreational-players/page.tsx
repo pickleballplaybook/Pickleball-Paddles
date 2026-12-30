@@ -15,7 +15,7 @@ const CONFIG: AudienceConfig = {
   intro:
     "Recreational players want a paddle that's easy to play, doesn't cost $250, and holds up over months of casual use. You're not drilling every week or tracking swing weight — you want to show up, rally, and have fun. These five picks are the easiest paddles to play with, at prices that make sense for recreational use, with builds that don't wear out in three months.",
   trustSignals: ["Easy to Play", "Durable Builds", "Fair Prices", "Discount Codes Included"],
-  accent: "#4ade80",
+  accent: "var(--sk-a, #4ade80)",
   picks: [
     {
       slug: "enhance-turbo-epp-widebody",

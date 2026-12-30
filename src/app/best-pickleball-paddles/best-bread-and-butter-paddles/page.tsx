@@ -15,7 +15,7 @@ const CONFIG: AudienceConfig = {
   intro:
     "Bread & Butter has become one of the hottest brands in competitive pickleball. Every paddle they make is elongated-first — they don't do widebody. Their Space Dust Grit surface is one of the most durable premium grit coatings in the game, and every paddle in the lineup sits in the SW 111–120 range with measured lab specs to back it up. The Loco 2 Elongated is Austin's S-tier pick for 2026. Here are the five Bread & Butter paddles worth buying.",
   trustSignals: ["Space Dust Grit Surface", "Lab-Measured Swing Weight", "All Elongated/Hybrid", "Discount Codes Included"],
-  accent: "#f97316",
+  accent: "var(--sk-a, #f97316)",
   picks: [
     {
       slug: "bread-and-butter-loco-2-elongated",
@@ -71,7 +71,7 @@ const CONFIG: AudienceConfig = {
         If you want a widebody or forgiving shape, look elsewhere. Every Bread & Butter paddle is either
         elongated or hybrid — they&apos;re a brand for players who want reach and power as their starting point.
         If arm-friendly weight or large sweet spot is the priority, see the{" "}
-        <a href="/best-pickleball-paddles/most-forgiving" style={{ color: "#f97316" }}>most forgiving paddles guide</a>.
+        <a href="/best-pickleball-paddles/most-forgiving" style={{ color: "var(--sk-a, #f97316)" }}>most forgiving paddles guide</a>.
       </p>,
     ],
   },

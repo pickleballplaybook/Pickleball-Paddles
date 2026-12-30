@@ -15,7 +15,7 @@ const CONFIG: AudienceConfig = {
   intro:
     "For senior players, the two numbers that matter most are swing weight and static weight. A lower swing weight means less arm fatigue over a long session — and less stress on shoulders, elbows, and wrists. Every paddle below has a swing weight under 112 and a physical weight under 8.1 oz. Lightweight doesn't mean cheap: all five are premium builds with widebody or hybrid shapes that maximize forgiveness alongside their low weight.",
   trustSignals: ["Lab-Measured Swing Weight", "Arm-Friendly Builds", "All Under 8.1 oz", "Discount Codes Included"],
-  accent: "#4ade80",
+  accent: "var(--sk-a, #4ade80)",
   picks: [
     {
       slug: "selkirk-amped-s2-widebody",
@@ -75,7 +75,7 @@ const CONFIG: AudienceConfig = {
       </p>,
       <p key="4">
         If elbow pain is your primary concern, see our dedicated{" "}
-        <a href="/best-pickleball-paddles/for-elbow-pain" style={{ color: "#4ade80" }}>best paddles for elbow pain</a>{" "}
+        <a href="/best-pickleball-paddles/for-elbow-pain" style={{ color: "var(--sk-a, #4ade80)" }}>best paddles for elbow pain</a>{" "}
         guide — it covers the same low-SW picks but in more detail for that specific issue.
       </p>,
     ],

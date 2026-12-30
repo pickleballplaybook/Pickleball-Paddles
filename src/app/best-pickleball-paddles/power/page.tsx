@@ -52,7 +52,7 @@ export default function BestPowerPaddlesPage() {
   return (
     <CategoryPage
       category="Power"
-      accent="#ef4444"
+      accent="var(--sk-a, #ef4444)"
       headline="Best Power Pickleball Paddles of 2026"
       intro="These paddles were selected for their swing weight, driving ability, and offensive performance. Every paddle was tested on court with lab-measured specs by a 5.5+ player."
       picks={PICKS}

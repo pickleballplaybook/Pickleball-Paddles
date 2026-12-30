@@ -13,6 +13,7 @@ import ViewCounter from "@/components/ViewCounter";
 import PaddleStarRating from "@/components/PaddleStarRating";
 import ExternalReviewBadge from "@/components/ExternalReviewBadge";
 import gearContent from "@/data/gear-content.json";
+import { skinImage } from "@/lib/skin";
 
 type GearLongFormContent = {
   overview: string;
@@ -206,7 +207,7 @@ export default function GearProductPage({ params }: Props) {
                 <GearGallery
                   heroAlt={`${fullName} for pickleball`}
                   gallery={product.gallery}
-                  bg={product.bg}
+                  bg={`var(--sk-ink, ${product.bg})`}
                 />
               ) : (
                 <div
@@ -220,7 +221,7 @@ export default function GearProductPage({ params }: Props) {
                   {product.imageAspect !== "none" && (product.featuredImage || product.image) ? (
                     // eslint-disable-next-line @next/next/no-img-element
                     <img
-                      src={product.featuredImage ?? product.image}
+                      src={skinImage(product.featuredImage ?? product.image)}
                       alt={`${fullName} for pickleball`}
                       className="w-full h-full object-cover object-center"
                     />
@@ -242,9 +243,9 @@ export default function GearProductPage({ params }: Props) {
                 <span
                   className="self-start text-[11px] font-bold uppercase tracking-widest px-3 py-1 rounded-full mb-5"
                   style={{
-                    background: "rgba(10, 100, 188,0.30)",
-                    color: "#5a9df9",
-                    border: "1px solid rgba(10, 100, 188,0.35)",
+                    background: "rgba(var(--sk-a-rgb, 10,100,188), calc(0.30 * var(--sk-k, 1)))",
+                    color: "var(--sk-a, #5a9df9)",
+                    border: "1px solid rgba(var(--sk-a-rgb, 10,100,188), calc(0.35 * var(--sk-k, 1)))",
                   }}
                 >
                   {product.badge}
@@ -275,7 +276,7 @@ export default function GearProductPage({ params }: Props) {
                       <span className="text-2xl font-semibold line-through" style={{ color: "var(--text-muted)" }}>
                         {product.price}
                       </span>
-                      <span className="text-3xl font-extrabold" style={{ color: "#5a9df9" }}>
+                      <span className="text-3xl font-extrabold" style={{ color: "var(--sk-a, #5a9df9)" }}>
                         {discountedPrice}
                       </span>
                     </>
@@ -296,11 +297,11 @@ export default function GearProductPage({ params }: Props) {
               {product.bestFor && (
                 <div
                   className="rounded-xl px-4 py-3 mb-5 flex items-start gap-3"
-                  style={{ background: "rgba(10, 100, 188,0.28)", border: "1px solid rgba(10, 100, 188,0.30)" }}
+                  style={{ background: "rgba(var(--sk-a-rgb, 10,100,188), calc(0.28 * var(--sk-k, 1)))", border: "1px solid rgba(var(--sk-a-rgb, 10,100,188), calc(0.30 * var(--sk-k, 1)))" }}
                 >
-                  <Star className="w-4 h-4 mt-0.5 flex-shrink-0" style={{ color: "#5a9df9" }} />
+                  <Star className="w-4 h-4 mt-0.5 flex-shrink-0" style={{ color: "var(--sk-a, #5a9df9)" }} />
                   <div>
-                    <p className="text-[11px] font-bold uppercase tracking-widest mb-1" style={{ color: "#5a9df9" }}>
+                    <p className="text-[11px] font-bold uppercase tracking-widest mb-1" style={{ color: "var(--sk-a, #5a9df9)" }}>
                       Best For
                     </p>
                     <p className="text-sm leading-snug" style={{ color: "var(--text-primary)" }}>
@@ -327,7 +328,7 @@ export default function GearProductPage({ params }: Props) {
               {(product.badge || product.code) && (
                 <div className="mb-3 flex flex-col gap-1.5">
                   {product.badge && (
-                    <p className="text-sm font-bold" style={{ color: "#4ade80" }}>
+                    <p className="text-sm font-bold" style={{ color: "var(--sk-a, #4ade80)" }}>
                       Save {product.badge} — applied automatically through our link.
                     </p>
                   )}
@@ -337,9 +338,9 @@ export default function GearProductPage({ params }: Props) {
                       <span
                         className="inline-block font-extrabold text-sm px-3 py-1 rounded-lg tracking-[0.14em] select-all"
                         style={{
-                          background: "rgba(90,157,249,0.12)",
-                          color: "#5a9df9",
-                          border: "1px solid rgba(90,157,249,0.30)",
+                          background: "rgba(var(--sk-a-rgb, 90,157,249), calc(0.12 * var(--sk-k, 1)))",
+                          color: "var(--sk-a, #5a9df9)",
+                          border: "1px solid rgba(var(--sk-a-rgb, 90,157,249), calc(0.30 * var(--sk-k, 1)))",
                         }}
                       >
                         {product.code}
@@ -355,9 +356,9 @@ export default function GearProductPage({ params }: Props) {
                 rel="noopener noreferrer sponsored"
                 className="self-start inline-flex items-center gap-2 font-bold text-base px-8 py-4 rounded-2xl text-white transition-all duration-200 active:scale-[0.97] mb-2"
                 style={{
-                  background: "#5a9df9",
+                  background: "var(--sk-fill, #5a9df9)",
                   border: "2px solid #ffffff",
-                  boxShadow: "0 0 0 1px #0a64bc, 0 0 32px rgba(10,100,188,0.35), 0 4px 12px rgba(0,0,0,0.25)",
+                  boxShadow: "0 0 0 1px var(--sk-a, #0a64bc), 0 0 32px rgba(var(--sk-glow-rgb, 10,100,188), 0.35), 0 4px 12px rgba(0,0,0,0.25)",
                 }}
               >
                 Buy at {product.brand || "Brand Site"}
@@ -383,13 +384,13 @@ export default function GearProductPage({ params }: Props) {
                   className="rounded-2xl p-5 mb-8"
                   style={{ background: "var(--bg-section)", border: "1px solid var(--border)" }}
                 >
-                  <p className="text-xs font-bold uppercase tracking-widest mb-4" style={{ color: "#5a9df9" }}>
+                  <p className="text-xs font-bold uppercase tracking-widest mb-4" style={{ color: "var(--sk-a, #5a9df9)" }}>
                     Why We Recommend It
                   </p>
                   <ul className="flex flex-col gap-3">
                     {product.highlights.map((h) => (
                       <li key={h} className="flex items-start gap-2.5">
-                        <Check className="w-4 h-4 mt-0.5 flex-shrink-0" style={{ color: "#5a9df9" }} />
+                        <Check className="w-4 h-4 mt-0.5 flex-shrink-0" style={{ color: "var(--sk-a, #5a9df9)" }} />
                         <span className="text-sm leading-snug" style={{ color: "var(--text-secondary)" }}>{h}</span>
                       </li>
                     ))}
@@ -416,7 +417,7 @@ export default function GearProductPage({ params }: Props) {
                   className="rounded-2xl p-5 mb-8"
                   style={{ background: "var(--bg-section)", border: "1px solid var(--border)" }}
                 >
-                  <p className="text-xs font-bold uppercase tracking-widest mb-4" style={{ color: "#5a9df9" }}>
+                  <p className="text-xs font-bold uppercase tracking-widest mb-4" style={{ color: "var(--sk-a, #5a9df9)" }}>
                     Specifications
                   </p>
                   {product.specs.map((spec, i) => (
@@ -468,7 +469,7 @@ export default function GearProductPage({ params }: Props) {
                     className="rounded-2xl p-5"
                     style={{ background: "var(--bg-card)", border: "1px solid var(--border)" }}
                   >
-                    <p className="text-xs font-bold uppercase tracking-widest mb-2" style={{ color: "#5a9df9" }}>
+                    <p className="text-xs font-bold uppercase tracking-widest mb-2" style={{ color: "var(--sk-a, #5a9df9)" }}>
                       {uc.title}
                     </p>
                     <p className="text-sm leading-relaxed" style={{ color: "var(--text-muted)" }}>
@@ -487,7 +488,7 @@ export default function GearProductPage({ params }: Props) {
                 className="rounded-2xl p-6 md:p-8"
                 style={{ background: "var(--bg-card)", border: "1px solid var(--border)" }}
               >
-                <p className="text-xs font-bold uppercase tracking-widest mb-4" style={{ color: "#5a9df9" }}>
+                <p className="text-xs font-bold uppercase tracking-widest mb-4" style={{ color: "var(--sk-a, #5a9df9)" }}>
                   Austin&apos;s Take
                 </p>
                 {product.description.split("\n\n").map((paragraph, i) => (
@@ -508,7 +509,7 @@ export default function GearProductPage({ params }: Props) {
             <div className="mt-10">
               <div
                 className="rounded-2xl p-6 flex flex-col sm:flex-row items-center justify-between gap-4"
-                style={{ background: "rgba(10, 100, 188,0.23)", border: "1px solid rgba(10, 100, 188,0.30)" }}
+                style={{ background: "rgba(var(--sk-a-rgb, 10,100,188), calc(0.23 * var(--sk-k, 1)))", border: "1px solid rgba(var(--sk-a-rgb, 10,100,188), calc(0.30 * var(--sk-k, 1)))" }}
               >
                 <div>
                   <p className="text-sm font-bold" style={{ color: "var(--text-primary)" }}>
@@ -523,7 +524,7 @@ export default function GearProductPage({ params }: Props) {
                   target="_blank"
                   rel="noopener noreferrer sponsored"
                   className="inline-flex items-center gap-2 font-bold text-sm px-6 py-3 rounded-xl text-white transition-all hover:scale-[1.02] flex-shrink-0"
-                  style={{ background: "linear-gradient(135deg, #3a8bf0, #2066d0)", boxShadow: "0 0 24px rgba(90,157,249,0.35)" }}
+                  style={{ background: "linear-gradient(135deg, var(--sk-fill, #3a8bf0), var(--sk-fill, #2066d0))", boxShadow: "0 0 24px rgba(var(--sk-glow-rgb, 90,157,249), 0.35)" }}
                 >
                   Buy at {product.brand || "Brand Site"} <ArrowRight className="w-4 h-4" />
                 </a>
@@ -534,14 +535,14 @@ export default function GearProductPage({ params }: Props) {
           {/* Video review — YouTube first, then local MP4 as fallback. */}
           {product.videoId ? (
             <div className="mt-14">
-              <p className="text-xs font-bold uppercase tracking-widest mb-5" style={{ color: "#5a9df9" }}>
+              <p className="text-xs font-bold uppercase tracking-widest mb-5" style={{ color: "var(--sk-a, #5a9df9)" }}>
                 Video Review
               </p>
               <YouTubeEmbed videoId={product.videoId} title={`${fullName} Review`} />
             </div>
           ) : product.videoUrl ? (
             <div className="mt-14">
-              <p className="text-xs font-bold uppercase tracking-widest mb-5" style={{ color: "#5a9df9" }}>
+              <p className="text-xs font-bold uppercase tracking-widest mb-5" style={{ color: "var(--sk-a, #5a9df9)" }}>
                 On-Court Video
               </p>
               <AutoCutVideo
@@ -597,7 +598,7 @@ export default function GearProductPage({ params }: Props) {
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-1.5 text-sm font-semibold transition-colors hover:text-brand-500"
-                  style={{ color: "#5a9df9" }}
+                  style={{ color: "var(--sk-a, #5a9df9)" }}
                 >
                   Customer reviews on {reviewsHost}
                   <ExternalLink className="w-3.5 h-3.5" />

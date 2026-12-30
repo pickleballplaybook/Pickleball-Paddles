@@ -164,8 +164,8 @@ export default function TyptiRacketPage({ params }: Props) {
                     inset: 0,
                     borderRadius: 24,
                     overflow: "hidden",
-                    background: "linear-gradient(170deg, #0d2244 0%, #060e1f 60%, #030810 100%)",
-                    border: "1px solid rgba(90,157,249,0.18)",
+                    background: "linear-gradient(170deg, var(--sk-ink, #0d2244) 0%, var(--sk-ink, #060e1f) 60%, var(--sk-ink, #030810) 100%)",
+                    border: "1px solid rgba(var(--sk-a-rgb, 90,157,249), calc(0.18 * var(--sk-k, 1)))",
                     boxShadow: "0 24px 72px rgba(0,0,0,0.6)",
                   }}
                 >
@@ -185,7 +185,7 @@ export default function TyptiRacketPage({ params }: Props) {
                       {r.name}
                     </span>
                   </div>
-                  <div style={{ position: "absolute", bottom: 0, left: 0, right: 0, height: "30%", background: "linear-gradient(to bottom, transparent, rgba(3,8,16,0.9))", pointerEvents: "none", zIndex: 2 }} />
+                  <div style={{ position: "absolute", bottom: 0, left: 0, right: 0, height: "30%", background: "linear-gradient(to bottom, transparent, rgba(var(--sk-ink-rgb, 3,8,16), 0.9))", pointerEvents: "none", zIndex: 2 }} />
                 </div>
 
                 {/* Racket image — sibling of background, height:114% breaks out below */}
@@ -209,8 +209,8 @@ export default function TyptiRacketPage({ params }: Props) {
                   />
                 ) : (
                   <div style={{ position: "absolute", inset: 0, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 12, zIndex: 10 }}>
-                    <div className="w-20 h-20 rounded-full flex items-center justify-center" style={{ background: "rgba(90,157,249,0.15)" }}>
-                      <span className="text-4xl font-black" style={{ color: "#5a9df9" }}>T</span>
+                    <div className="w-20 h-20 rounded-full flex items-center justify-center" style={{ background: "rgba(var(--sk-a-rgb, 90,157,249), calc(0.15 * var(--sk-k, 1)))" }}>
+                      <span className="text-4xl font-black" style={{ color: "var(--sk-a, #5a9df9)" }}>T</span>
                     </div>
                     <p className="text-sm" style={{ color: "rgba(255,255,255,0.4)" }}>Image coming soon</p>
                   </div>
@@ -225,9 +225,9 @@ export default function TyptiRacketPage({ params }: Props) {
               <span
                 className="self-start text-[11px] font-bold uppercase tracking-widest px-3 py-1 rounded-full mb-5"
                 style={{
-                  background: "rgba(10, 100, 188, 0.20)",
-                  color: "#5a9df9",
-                  border: "1px solid rgba(10, 100, 188, 0.30)",
+                  background: "rgba(var(--sk-a-rgb, 10,100,188), calc(0.20 * var(--sk-k, 1)))",
+                  color: "var(--sk-a, #5a9df9)",
+                  border: "1px solid rgba(var(--sk-a-rgb, 10,100,188), calc(0.30 * var(--sk-k, 1)))",
                 }}
               >
                 Typti Racket
@@ -263,9 +263,9 @@ export default function TyptiRacketPage({ params }: Props) {
                     <span
                       className="text-sm font-bold px-3 py-1 rounded-full"
                       style={{
-                        background: "rgba(34,197,94,0.15)",
-                        color: "#4ade80",
-                        border: "1px solid rgba(34,197,94,0.3)",
+                        background: "rgba(var(--sk-a-rgb, 34,197,94), calc(0.15 * var(--sk-k, 1)))",
+                        color: "var(--sk-a, #4ade80)",
+                        border: "1px solid rgba(var(--sk-a-rgb, 34,197,94), calc(0.3 * var(--sk-k, 1)))",
                       }}
                     >
                       {r.amountOff} off
@@ -281,9 +281,9 @@ export default function TyptiRacketPage({ params }: Props) {
                   <span
                     className="inline-block font-extrabold text-sm px-3 py-1 rounded-lg tracking-[0.14em] select-all"
                     style={{
-                      background: "rgba(90,157,249,0.12)",
-                      color: "#5a9df9",
-                      border: "1px solid rgba(90,157,249,0.30)",
+                      background: "rgba(var(--sk-a-rgb, 90,157,249), calc(0.12 * var(--sk-k, 1)))",
+                      color: "var(--sk-a, #5a9df9)",
+                      border: "1px solid rgba(var(--sk-a-rgb, 90,157,249), calc(0.30 * var(--sk-k, 1)))",
                     }}
                   >
                     {discountCode}
@@ -301,9 +301,9 @@ export default function TyptiRacketPage({ params }: Props) {
                     rel="noopener noreferrer sponsored"
                     className="inline-flex items-center gap-2 font-bold text-base px-8 py-4 rounded-2xl text-white transition-all duration-200 active:scale-[0.97]"
                     style={{
-                      background: "#5a9df9",
+                      background: "var(--sk-fill, #5a9df9)",
                       border: "2px solid #ffffff",
-                      boxShadow: "0 0 0 1px #0a64bc, 0 0 32px rgba(10,100,188,0.35), 0 4px 12px rgba(0,0,0,0.25)",
+                      boxShadow: "0 0 0 1px var(--sk-a, #0a64bc), 0 0 32px rgba(var(--sk-glow-rgb, 10,100,188), 0.35), 0 4px 12px rgba(0,0,0,0.25)",
                     }}
                   >
                     Buy at {r.brand}
@@ -323,7 +323,7 @@ export default function TyptiRacketPage({ params }: Props) {
                   className="rounded-2xl p-5"
                   style={{ background: "var(--bg-card)", border: "1px solid var(--border)" }}
                 >
-                  <p className="text-xs font-bold uppercase tracking-widest mb-2" style={{ color: "#5a9df9" }}>
+                  <p className="text-xs font-bold uppercase tracking-widest mb-2" style={{ color: "var(--sk-a, #5a9df9)" }}>
                     Specifications
                   </p>
                   {specs.map((s, i) => (
@@ -343,13 +343,13 @@ export default function TyptiRacketPage({ params }: Props) {
                 className="rounded-2xl p-5 mb-8"
                 style={{ background: "var(--bg-card)", border: "1px solid var(--border)" }}
               >
-                <p className="text-xs font-bold uppercase tracking-widest mb-4" style={{ color: "#5a9df9" }}>
+                <p className="text-xs font-bold uppercase tracking-widest mb-4" style={{ color: "var(--sk-a, #5a9df9)" }}>
                   Who Should Buy This Typti Racket
                 </p>
                 <ul className="flex flex-col gap-3">
                   {r.buyReasons.map((reason, i) => (
                     <li key={i} className="flex items-start gap-2.5">
-                      <Check className="w-4 h-4 mt-0.5 flex-shrink-0" style={{ color: "#5a9df9" }} />
+                      <Check className="w-4 h-4 mt-0.5 flex-shrink-0" style={{ color: "var(--sk-a, #5a9df9)" }} />
                       <span className="text-sm leading-snug" style={{ color: "var(--text-secondary)" }}>
                         {reason}
                       </span>
@@ -380,7 +380,7 @@ export default function TyptiRacketPage({ params }: Props) {
                 className="rounded-2xl p-6 mb-8"
                 style={{ background: "var(--bg-card)", border: "1px solid var(--border)" }}
               >
-                <p className="text-xs font-bold uppercase tracking-widest mb-3" style={{ color: "#5a9df9" }}>
+                <p className="text-xs font-bold uppercase tracking-widest mb-3" style={{ color: "var(--sk-a, #5a9df9)" }}>
                   Austin&apos;s Verdict
                 </p>
                 <p className="text-base leading-relaxed" style={{ color: "var(--text-secondary)" }}>
@@ -392,7 +392,7 @@ export default function TyptiRacketPage({ params }: Props) {
             {/* Video review */}
             {reviewVideoId && (
               <div className="mb-8">
-                <p className="text-xs font-bold uppercase tracking-widest mb-5" style={{ color: "#5a9df9" }}>
+                <p className="text-xs font-bold uppercase tracking-widest mb-5" style={{ color: "var(--sk-a, #5a9df9)" }}>
                   Typti Racket Video Review
                 </p>
                 <YouTubeEmbed videoId={reviewVideoId} title={`${r.brand} ${r.name} Typti Racket Review`} />
@@ -405,7 +405,7 @@ export default function TyptiRacketPage({ params }: Props) {
               if (!vid) return null;
               return (
                 <div key={i} className="mb-8">
-                  <p className="text-xs font-bold uppercase tracking-widest mb-5" style={{ color: "#5a9df9" }}>
+                  <p className="text-xs font-bold uppercase tracking-widest mb-5" style={{ color: "var(--sk-a, #5a9df9)" }}>
                     Additional Review
                   </p>
                   <YouTubeEmbed videoId={vid} title={`${r.brand} ${r.name} Typti Review ${i + 2}`} />

@@ -53,20 +53,20 @@ function GaugeBar({ values, currentValue }: { values: number[]; currentValue: nu
   const pct = `${animPct.toFixed(1)}%`;
 
   return (
-    <div style={{ position: "relative", height: 4, background: "rgba(74,222,128,0.14)", borderRadius: 2, margin: "8px 0 10px" }}>
+    <div style={{ position: "relative", height: 4, background: "rgba(255,255,255,0.12)", borderRadius: 2, margin: "8px 0 10px" }}>
       {/* Filled track */}
       <div style={{
         position: "absolute", left: 0, top: 0, bottom: 0,
-        width: pct, background: "#4ade80", borderRadius: 2,
-        boxShadow: "0 0 6px rgba(74,222,128,0.5)",
+        width: pct, background: "var(--sk-a, #4ade80)", borderRadius: 2,
+        
       }} />
       {/* Dot marker */}
       <div style={{
         position: "absolute", top: "50%", left: pct,
         transform: "translate(-50%, -50%)",
         width: 9, height: 9,
-        background: "#4ade80", borderRadius: "50%",
-        boxShadow: "0 0 10px rgba(74,222,128,0.85)",
+        background: "var(--sk-a, #4ade80)", borderRadius: "50%",
+        
       }} />
     </div>
   );
@@ -213,8 +213,8 @@ export default function HottestPaddle() {
 
   return (
     <section ref={sectionRef} className="relative w-full overflow-hidden" style={{ minHeight: "92vh" }}>
-      <div className="absolute inset-0" style={{ background: "linear-gradient(160deg, #0a1628 0%, #0c1e35 35%, #0d2a3a 60%, #081820 100%)" }} />
-      <div className="absolute top-1/2 right-0 -translate-y-1/2 w-[70%] h-[80%] pointer-events-none" style={{ background: "radial-gradient(ellipse at center, rgba(10,100,188,0.28) 0%, transparent 65%)" }} />
+      <div className="absolute inset-0" style={{ background: "#0b0b0b" }} />
+      <div className="absolute top-1/2 right-0 -translate-y-1/2 w-[70%] h-[80%] pointer-events-none" style={{ background: "radial-gradient(ellipse at center, rgba(var(--sk-glow-rgb, 10,100,188), 0.28) 0%, transparent 65%)" }} />
 
       <div className="relative z-10 container-xl flex items-center h-full py-16 md:py-24" style={{ minHeight: "92vh" }}>
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center w-full">
@@ -224,7 +224,7 @@ export default function HottestPaddle() {
             <div className="flex items-center gap-2 mb-5">
               <div
                 className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold uppercase tracking-widest"
-                style={{ background: "rgba(10,100,188,0.30)", border: "1px solid rgba(10,100,188,0.45)", color: "#60a5fa", backdropFilter: "blur(8px)" }}
+                style={{ background: "rgba(var(--sk-a-rgb, 10,100,188), calc(0.30 * var(--sk-k, 1)))", border: "1px solid rgba(var(--sk-a-rgb, 10,100,188), calc(0.45 * var(--sk-k, 1)))", color: "var(--sk-a, #60a5fa)", backdropFilter: "blur(8px)" }}
               >
                 <Flame className="w-3 h-3" />
                 Currently Trending
@@ -232,8 +232,8 @@ export default function HottestPaddle() {
             </div>
 
             <h2
-              className="font-extrabold tracking-tight leading-[0.93] mb-4 text-white"
-              style={{ fontSize: "clamp(2.5rem, 6vw, 4.5rem)", textShadow: "0 2px 24px rgba(0,0,0,0.5)" }}
+              className="volt-display font-extrabold tracking-tight leading-[0.93] mb-4 text-white"
+              style={{ fontSize: "clamp(1.8rem, 4vw, 3.5rem)", textShadow: "0 2px 24px rgba(0,0,0,0.5)" }}
             >
               {paddle.brand} {paddle.name}
             </h2>
@@ -262,7 +262,7 @@ export default function HottestPaddle() {
                       fontSize: "10px",
                       fontWeight: 700,
                       letterSpacing: "0.06em",
-                      background: "#fff800",
+                      background: "var(--sk-fill, #fff800)",
                       color: "#000000",
                       padding: "3px 8px 4px",
                       borderRadius: 4,
@@ -291,7 +291,7 @@ export default function HottestPaddle() {
                 {discounted ? (
                   <>
                     <span className="text-xl font-semibold line-through" style={{ color: "rgba(255,255,255,0.45)" }}>{paddle.price}</span>
-                    <span className="text-4xl font-extrabold" style={{ color: "#60a5fa" }}>{discounted}</span>
+                    <span className="text-4xl font-extrabold" style={{ color: "var(--sk-a, #60a5fa)" }}>{discounted}</span>
                   </>
                 ) : (
                   <span className="text-3xl font-extrabold text-white">{paddle.price}</span>
@@ -305,7 +305,7 @@ export default function HottestPaddle() {
                 target="_blank"
                 rel="noopener noreferrer sponsored"
                 className="inline-flex items-center justify-center gap-2 font-extrabold text-base px-9 py-4 rounded-2xl text-white tracking-wide transition-all duration-200 hover:scale-[1.02] active:scale-[0.98]"
-                style={{ background: "#0a64bc", boxShadow: "0 0 40px rgba(10,100,188,0.45), 0 4px 16px rgba(0,0,0,0.4)", letterSpacing: "0.05em" }}
+                style={{ background: "var(--sk-fill, #0a64bc)", boxShadow: "0 0 40px rgba(var(--sk-glow-rgb, 10,100,188), 0.45), 0 4px 16px rgba(0,0,0,0.4)", letterSpacing: "0.05em" }}
               >
                 BUY WITH DISCOUNT
                 <ArrowRight className="w-4 h-4" strokeWidth={2.5} />
@@ -320,7 +320,7 @@ export default function HottestPaddle() {
             </div>
 
             <p className="text-xs font-medium mb-6" style={{ color: "rgba(255,255,255,0.45)" }}>
-              Use code <span className="font-mono font-bold" style={{ color: "rgba(100,160,255,0.9)" }}>{code}</span> at checkout
+              Use code <span className="font-mono font-bold" style={{ color: "rgba(var(--sk-dim-rgb, 100,160,255), 0.9)" }}>{code}</span> at checkout
             </p>
 
             {/* Arrows only — no dot indicators */}
@@ -378,7 +378,7 @@ export default function HottestPaddle() {
                     fontSize: "11px",
                     fontWeight: 700,
                     letterSpacing: "0.06em",
-                    background: "#fff800",
+                    background: "var(--sk-fill, #fff800)",
                     color: "#000000",
                     padding: "4px 10px 5px",
                     borderRadius: 4,

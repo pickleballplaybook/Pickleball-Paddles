@@ -1,4 +1,5 @@
 import { ArrowRight } from "lucide-react";
+import { skinImage } from "@/lib/skin";
 
 export interface PromoBarConfig {
   title: string;
@@ -25,8 +26,10 @@ export default function PromoBar({
   imageMode = "cover",
   badge,
   icon,
-  bg = "#163a6a",
+  bg: brandBg = "#163a6a",
 }: PromoBarConfig) {
+  // Skinned pages keep every promo on the same charcoal; elsewhere its own color.
+  const bg = `var(--sk-ink, ${brandBg})`;
   const linkProps = ctaExternal
     ? { target: "_blank", rel: "noopener noreferrer sponsored" }
     : {};
@@ -50,7 +53,7 @@ export default function PromoBar({
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src={image}
+              src={skinImage(image)}
               alt={imageAlt ?? title}
               className={`absolute inset-0 w-full h-full ${imageMode === "contain" ? "object-contain object-center p-6" : "object-cover object-center"}`}
             />
@@ -78,10 +81,10 @@ export default function PromoBar({
               <span
                 className="self-start inline-block text-[11px] font-bold uppercase tracking-widest px-3 py-1 rounded-full mb-5"
                 style={{
-                  background: "rgba(10, 100, 188,0.30)",
-                  color: "#60a5fa",
-                  border: "1px solid rgba(10, 100, 188,0.35)",
-                  boxShadow: "0 0 10px rgba(10, 100, 188,0.30)",
+                  background: "rgba(var(--sk-a-rgb, 10,100,188), calc(0.30 * var(--sk-k, 1)))",
+                  color: "var(--sk-a, #60a5fa)",
+                  border: "1px solid rgba(var(--sk-a-rgb, 10,100,188), calc(0.35 * var(--sk-k, 1)))",
+                  boxShadow: "0 0 10px rgba(var(--sk-glow-rgb, 10,100,188), 0.30)",
                 }}
               >
                 {badge}
@@ -107,8 +110,8 @@ export default function PromoBar({
               {...linkProps}
               className="self-start inline-flex items-center gap-2 font-bold text-sm px-7 py-3.5 rounded-2xl text-white transition-all duration-200 active:scale-[0.97] whitespace-nowrap"
               style={{
-                background: "#0a64bc",
-                boxShadow: "0 0 32px rgba(10, 100, 188,0.35), 0 4px 12px rgba(0,0,0,0.25)",
+                background: "var(--sk-fill, #0a64bc)",
+                boxShadow: "0 0 32px rgba(var(--sk-glow-rgb, 10,100,188), 0.35), 0 4px 12px rgba(0,0,0,0.25)",
               }}
             >
               {ctaText}
@@ -139,7 +142,7 @@ export default function PromoBar({
             {icon && (
               <div
                 className="w-14 h-14 rounded-2xl flex items-center justify-center flex-shrink-0"
-                style={{ background: "rgba(10, 100, 188,0.30)", color: "#60a5fa" }}
+                style={{ background: "rgba(var(--sk-a-rgb, 10,100,188), calc(0.30 * var(--sk-k, 1)))", color: "var(--sk-a, #60a5fa)" }}
               >
                 {icon}
               </div>
@@ -149,9 +152,9 @@ export default function PromoBar({
                 <span
                   className="inline-block mb-2 text-[11px] font-bold uppercase tracking-widest px-3 py-1 rounded-full"
                   style={{
-                    background: "rgba(10, 100, 188,0.30)",
-                    color: "#60a5fa",
-                    border: "1px solid rgba(10, 100, 188,0.3)",
+                    background: "rgba(var(--sk-a-rgb, 10,100,188), calc(0.30 * var(--sk-k, 1)))",
+                    color: "var(--sk-a, #60a5fa)",
+                    border: "1px solid rgba(var(--sk-a-rgb, 10,100,188), calc(0.3 * var(--sk-k, 1)))",
                   }}
                 >
                   {badge}
@@ -171,8 +174,8 @@ export default function PromoBar({
             {...linkProps}
             className="flex-shrink-0 inline-flex items-center gap-2 font-bold text-sm px-7 py-3.5 rounded-2xl text-white transition-all duration-200 active:scale-[0.97] whitespace-nowrap"
             style={{
-              background: "#0a64bc",
-              boxShadow: "0 0 28px rgba(10, 100, 188,0.3)",
+              background: "var(--sk-fill, #0a64bc)",
+              boxShadow: "0 0 28px rgba(var(--sk-glow-rgb, 10,100,188), 0.3)",
             }}
           >
             {ctaText}

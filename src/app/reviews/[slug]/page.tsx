@@ -89,7 +89,7 @@ function SpecRow({ label, value, last }: { label: string; value?: string | numbe
 function SectionHeader({ eyebrow, title, description }: { eyebrow: string; title: string; description?: string }) {
   return (
     <div className="mb-6">
-      <p className="text-[10px] font-extrabold uppercase tracking-[0.2em] mb-1" style={{ color: "var(--flip-accent, rgb(90,157,249))" }}>
+      <p className="text-[10px] font-extrabold uppercase tracking-[0.2em] mb-1" style={{ color: "var(--sk-a, rgb(90,157,249))" }}>
         {eyebrow}
       </p>
       <h2 className="text-2xl font-extrabold tracking-tight" style={{ color: "var(--flip-text-head)" }}>
@@ -172,7 +172,7 @@ export default async function ReviewPage({ params }: Props) {
                       key={rp.slug}
                       href={`/reviews/${rp.slug}`}
                       className="text-xs font-semibold hover:underline"
-                      style={{ color: "rgb(90,157,249)" }}
+                      style={{ color: "var(--sk-a, rgb(90,157,249))" }}
                     >
                       {rp.name}
                     </Link>
@@ -216,7 +216,7 @@ export default async function ReviewPage({ params }: Props) {
 
           {/* Title + tags + buy */}
           <div className="flex-1 flex flex-col justify-center">
-            <p className="text-xs font-extrabold uppercase tracking-[0.2em] mb-2" style={{ color: "var(--flip-accent, rgb(90,157,249))" }}>
+            <p className="text-xs font-extrabold uppercase tracking-[0.2em] mb-2" style={{ color: "var(--sk-a, rgb(90,157,249))" }}>
               {paddle.brand}
             </p>
             <h1 className="text-4xl md:text-5xl font-extrabold tracking-tight mb-3 leading-tight" style={{ color: "var(--flip-text-head)" }}>
@@ -227,7 +227,7 @@ export default async function ReviewPage({ params }: Props) {
             <div className="flex flex-wrap gap-2 mb-4">
               {paddle.shape && (
                 <span className="text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-full"
-                  style={{ background: "rgba(90,157,249,0.12)", color: "rgb(90,157,249)" }}>
+                  style={{ background: "rgba(var(--sk-a-rgb, 90,157,249), calc(0.12 * var(--sk-k, 1)))", color: "var(--sk-a, rgb(90,157,249))" }}>
                   {paddle.shape}
                 </span>
               )}
@@ -240,15 +240,15 @@ export default async function ReviewPage({ params }: Props) {
               {paddle.playStyle && (
                 <span className="text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-full"
                   style={{
-                    background: paddle.playStyle === "power" ? "rgba(251,146,60,0.12)" : paddle.playStyle === "control" ? "rgba(99,102,241,0.12)" : "rgba(34,197,94,0.12)",
-                    color: paddle.playStyle === "power" ? "#fb923c" : paddle.playStyle === "control" ? "#818cf8" : "#4ade80",
+                    background: paddle.playStyle === "power" ? "var(--sk-chip-bg, rgba(var(--sk-a-rgb, 251,146,60), calc(0.12 * var(--sk-k, 1))))" : paddle.playStyle === "control" ? "var(--sk-chip-bg, rgba(99,102,241,0.12))" : "var(--sk-chip-bg, rgba(var(--sk-a-rgb, 34,197,94), calc(0.12 * var(--sk-k, 1))))",
+                    color: paddle.playStyle === "power" ? "var(--sk-chip-text, #fb923c)" : paddle.playStyle === "control" ? "var(--sk-chip-text, #818cf8)" : "var(--sk-chip-text, #4ade80)",
                   }}>
                   {PLAY_STYLE_LABELS[paddle.playStyle] ?? paddle.playStyle}
                 </span>
               )}
               {paddle.usapApproved && (
                 <span className="text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-full"
-                  style={{ background: "rgba(34,197,94,0.12)", color: "#4ade80" }}>
+                  style={{ background: "rgba(var(--sk-a-rgb, 34,197,94), calc(0.12 * var(--sk-k, 1)))", color: "var(--sk-a, #4ade80)" }}>
                   USAP Approved
                 </span>
               )}
@@ -288,7 +288,7 @@ export default async function ReviewPage({ params }: Props) {
                   {discounted ? (
                     <>
                       <div className="flex items-baseline gap-2">
-                        <p className="text-xl font-extrabold tabular-nums" style={{ color: "rgb(90,157,249)" }}>{discounted}</p>
+                        <p className="text-xl font-extrabold tabular-nums" style={{ color: "var(--sk-a, rgb(90,157,249))" }}>{discounted}</p>
                         <p className="text-sm tabular-nums line-through" style={{ color: "var(--flip-text-faint)" }}>{paddle.price}</p>
                       </div>
                       <p className="text-[10px] font-bold mt-0.5" style={{ color: "var(--flip-text-muted)" }}>
@@ -310,7 +310,7 @@ export default async function ReviewPage({ params }: Props) {
                   href={paddle.discountLink}
                   code={discountCode}
                   className="inline-flex items-center gap-2 px-5 py-3 rounded-xl text-sm font-bold transition-all"
-                  style={{ background: "rgb(90,157,249)", color: "#fff" }}
+                  style={{ background: "var(--sk-a, rgb(90,157,249))", color: "#fff" }}
                 >
                   Buy Now
                   <ExternalLink className="w-3.5 h-3.5" />
@@ -403,16 +403,16 @@ export default async function ReviewPage({ params }: Props) {
                             key={sp.slug}
                             style={{
                               borderBottom: i < seriesPaddles.length - 1 ? "1px solid var(--flip-divider)" : undefined,
-                              background: sp.slug === paddle.slug ? "rgba(90,157,249,0.06)" : undefined,
+                              background: sp.slug === paddle.slug ? "rgba(var(--sk-a-rgb, 90,157,249), calc(0.06 * var(--sk-k, 1)))" : undefined,
                             }}
                           >
                             <td className="px-4 py-3">
                               <div className="flex items-center gap-2 flex-wrap">
-                                <Link href={`/reviews/${sp.slug}`} className="font-semibold hover:underline" style={{ color: sp.slug === paddle.slug ? "rgb(90,157,249)" : "var(--flip-text-head)" }}>
+                                <Link href={`/reviews/${sp.slug}`} className="font-semibold hover:underline" style={{ color: sp.slug === paddle.slug ? "var(--sk-a, rgb(90,157,249))" : "var(--flip-text-head)" }}>
                                   {sp.shape}
                                 </Link>
                                 {sp.slug === paddle.slug && (
-                                  <span className="text-[9px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded" style={{ background: "rgba(90,157,249,0.15)", color: "rgb(90,157,249)" }}>
+                                  <span className="text-[9px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded" style={{ background: "rgba(var(--sk-a-rgb, 90,157,249), calc(0.15 * var(--sk-k, 1)))", color: "var(--sk-a, rgb(90,157,249))" }}>
                                     This
                                   </span>
                                 )}
@@ -619,7 +619,7 @@ export default async function ReviewPage({ params }: Props) {
               <Link
                 href={`/paddles/${paddle.slug}`}
                 className="text-xs font-bold hover:underline"
-                style={{ color: "rgb(90,157,249)" }}
+                style={{ color: "var(--sk-a, rgb(90,157,249))" }}
               >
                 View {paddle.name} specs →
               </Link>
@@ -629,7 +629,7 @@ export default async function ReviewPage({ params }: Props) {
             {paddle.discountLink && (
               <div
                 className="rounded-2xl p-5 flex flex-col gap-3"
-                style={{ background: "rgba(90,157,249,0.06)", border: "1px solid rgba(90,157,249,0.20)" }}
+                style={{ background: "rgba(var(--sk-a-rgb, 90,157,249), calc(0.06 * var(--sk-k, 1)))", border: "1px solid rgba(var(--sk-a-rgb, 90,157,249), calc(0.20 * var(--sk-k, 1)))" }}
               >
                 <p className="text-sm font-extrabold" style={{ color: "var(--flip-text-head)" }}>
                   Ready to Buy?
@@ -639,10 +639,10 @@ export default async function ReviewPage({ params }: Props) {
                   return discounted ? (
                     <div>
                       <p className="text-sm tabular-nums line-through mb-0.5" style={{ color: "var(--flip-text-faint)" }}>{paddle.price}</p>
-                      <p className="text-2xl font-extrabold tabular-nums" style={{ color: "rgb(90,157,249)" }}>{discounted}</p>
+                      <p className="text-2xl font-extrabold tabular-nums" style={{ color: "var(--sk-a, rgb(90,157,249))" }}>{discounted}</p>
                     </div>
                   ) : (
-                    <p className="text-2xl font-extrabold tabular-nums" style={{ color: "rgb(90,157,249)" }}>{paddle.price}</p>
+                    <p className="text-2xl font-extrabold tabular-nums" style={{ color: "var(--sk-a, rgb(90,157,249))" }}>{paddle.price}</p>
                   );
                 })()}
                 <p className="text-xs" style={{ color: "var(--flip-text-muted)" }}>
@@ -652,7 +652,7 @@ export default async function ReviewPage({ params }: Props) {
                   href={paddle.discountLink}
                   code={discountCode}
                   className="inline-flex items-center justify-center gap-2 w-full px-4 py-3 rounded-xl text-sm font-bold transition-all"
-                  style={{ background: "rgb(90,157,249)", color: "#fff" }}
+                  style={{ background: "var(--sk-a, rgb(90,157,249))", color: "#fff" }}
                 >
                   Buy Now
                   <ExternalLink className="w-3.5 h-3.5 flex-shrink-0" />

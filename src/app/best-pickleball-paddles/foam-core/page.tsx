@@ -15,7 +15,7 @@ const CONFIG: AudienceConfig = {
   intro:
     "Foam core paddles replace the traditional polymer honeycomb structure with a solid or injected foam filling, fundamentally changing how the paddle handles vibration, dwell time, and feel at contact. The result is a softer, more planted feel compared to standard composites — with natural vibration damping that benefits elbow-pain sufferers and touch players alike. EPP (expanded polypropylene) and TruFoam are the two dominant foam technologies. Both are represented here, along with a full-foam build from GRUVN.",
   trustSignals: ["EPP & TruFoam Technology", "Vibration-Damping Builds", "Lab-Measured Swing Weight", "Discount Codes Included"],
-  accent: "#10b981",
+  accent: "var(--sk-a, #10b981)",
   picks: [
     {
       slug: "enhance-turbo-epp-hybrid",
@@ -66,7 +66,7 @@ const CONFIG: AudienceConfig = {
         The natural vibration absorption of foam reduces impact shock at contact. Players with tennis elbow or
         chronic shoulder pain frequently report immediate improvement after switching from a polymer-core paddle.
         If you&apos;re dealing with arm pain, see our dedicated{" "}
-        <a href="/best-pickleball-paddles/for-elbow-pain" style={{ color: "#10b981" }}>best paddles for elbow pain</a>{" "}
+        <a href="/best-pickleball-paddles/for-elbow-pain" style={{ color: "var(--sk-a, #10b981)" }}>best paddles for elbow pain</a>{" "}
         guide — the Enhance EPP paddles appear on both lists.
       </p>,
       <p key="3">

@@ -15,7 +15,7 @@ const CONFIG: AudienceConfig = {
   intro:
     "Enhance Pickleball makes the most compelling case in pickleball for sub-$120 value: genuine foam core technology (EPP), premium grit surfaces (ArmorGrit), and lab-measured swing weights — all for $99.99–$119.99. At most brands, foam core paddles start at $250. At Enhance, the EPP Hybrid starts at $119.99. Every paddle on this page is under $120, every one has a lab-measured swing weight, and every one uses a technology that would cost twice as much anywhere else.",
   trustSignals: ["EPP & ArmorGrit Technology", "All Under $120", "Lab-Measured Swing Weight", "Discount Codes Included"],
-  accent: "#22c55e",
+  accent: "var(--sk-a, #22c55e)",
   picks: [
     {
       slug: "enhance-turbo-epp-hybrid",
@@ -69,7 +69,7 @@ const CONFIG: AudienceConfig = {
         <strong style={{ color: "var(--text-primary)" }}>Best Enhance paddle for elbow pain: Turbo EPP Hybrid.</strong>{" "}
         SW 111.74 (lowest in lineup) + EPP foam core vibration absorption = the most arm-friendly Enhance
         paddle. For players dealing with tennis or pickleball elbow, this is the recommendation. See the{" "}
-        <a href="/best-pickleball-paddles/for-elbow-pain" style={{ color: "#22c55e" }}>best paddles for elbow pain guide</a>{" "}
+        <a href="/best-pickleball-paddles/for-elbow-pain" style={{ color: "var(--sk-a, #22c55e)" }}>best paddles for elbow pain guide</a>{" "}
         for more detail.
       </p>,
     ],

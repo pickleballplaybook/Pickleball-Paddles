@@ -19,7 +19,7 @@ const CONFIG: AudienceConfig = {
   intro:
     "If you're new to pickleball, the single biggest spec mistake is choosing the wrong shape. Elongated paddles look cool but have tiny sweet spots — every off-center hit is punished. Widebody paddles have the largest sweet spot in pickleball, period. Every pick below is a widebody, ranked on twist weight (forgiveness), swing weight, and price. These are the paddles that make pickleball feel easy while you're still learning.",
   trustSignals: ["All Widebody Shapes", "Lab-Measured Specs", "Highest Forgiveness", "Discount Codes Included"],
-  accent: "#4ade80",
+  accent: "var(--sk-a, #4ade80)",
   picks: [
     {
       slug: "chorus-coda-harmony-grit-widebody",
@@ -80,8 +80,8 @@ const CONFIG: AudienceConfig = {
         and better for the touch game you&apos;re learning. Every pick above is 16mm.
       </p>,
       <p key="4">
-        Want to go even cheaper? See our <a href="/best-pickleball-paddles/under-125" style={{ color: "#4ade80" }}>best paddles under $125</a> — several beginner picks
-        also appear there. Or browse all widebody paddles in our <a href="/paddles" style={{ color: "#4ade80" }}>paddle database</a> to compare specs directly.
+        Want to go even cheaper? See our <a href="/best-pickleball-paddles/under-125" style={{ color: "var(--sk-a, #4ade80)" }}>best paddles under $125</a> — several beginner picks
+        also appear there. Or browse all widebody paddles in our <a href="/paddles" style={{ color: "var(--sk-a, #4ade80)" }}>paddle database</a> to compare specs directly.
       </p>,
     ],
   },

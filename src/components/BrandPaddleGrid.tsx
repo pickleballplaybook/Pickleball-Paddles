@@ -76,9 +76,9 @@ export default function BrandPaddleGrid({ paddles, shapes }: Props) {
               onClick={() => setShapeFilter(null)}
               className="text-xs font-bold px-3 py-1.5 rounded-full transition-colors"
               style={{
-                background: shapeFilter === null ? "rgba(10, 100, 188,0.30)" : "transparent",
-                border: `1px solid ${shapeFilter === null ? "rgba(10, 100, 188,0.45)" : "var(--border)"}`,
-                color: shapeFilter === null ? "#0a64bc" : "var(--text-muted)",
+                background: shapeFilter === null ? "rgba(var(--sk-a-rgb, 10,100,188), calc(0.30 * var(--sk-k, 1)))" : "transparent",
+                border: `1px solid ${shapeFilter === null ? "rgba(var(--sk-a-rgb, 10,100,188), calc(0.45 * var(--sk-k, 1)))" : "var(--border)"}`,
+                color: shapeFilter === null ? "var(--sk-a, #0a64bc)" : "var(--text-muted)",
               }}
             >
               All
@@ -92,9 +92,9 @@ export default function BrandPaddleGrid({ paddles, shapes }: Props) {
                   onClick={() => setShapeFilter(active ? null : shape)}
                   className="text-xs font-bold px-3 py-1.5 rounded-full transition-colors inline-flex items-center gap-1.5"
                   style={{
-                    background: active ? "rgba(10, 100, 188,0.30)" : "transparent",
-                    border: `1px solid ${active ? "rgba(10, 100, 188,0.45)" : "var(--border)"}`,
-                    color: active ? "#0a64bc" : "var(--text-muted)",
+                    background: active ? "rgba(var(--sk-a-rgb, 10,100,188), calc(0.30 * var(--sk-k, 1)))" : "transparent",
+                    border: `1px solid ${active ? "rgba(var(--sk-a-rgb, 10,100,188), calc(0.45 * var(--sk-k, 1)))" : "var(--border)"}`,
+                    color: active ? "var(--sk-a, #0a64bc)" : "var(--text-muted)",
                   }}
                 >
                   {shape}
@@ -114,7 +114,7 @@ export default function BrandPaddleGrid({ paddles, shapes }: Props) {
           <select
             value={sortKey}
             onChange={(e) => setSortKey(e.target.value as SortKey)}
-            className="text-xs font-bold px-3 py-1.5 rounded-full bg-transparent transition-colors cursor-pointer focus:outline-none focus:border-[#5a9df9]"
+            className="text-xs font-bold px-3 py-1.5 rounded-full bg-transparent transition-colors cursor-pointer focus:outline-none focus:border-[var(--sk-a,#5a9df9)]"
             style={{
               border: "1px solid var(--border)",
               color: "var(--text-primary)",

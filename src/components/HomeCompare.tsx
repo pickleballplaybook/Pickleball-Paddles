@@ -1,5 +1,6 @@
 "use client";
 
+import { mixColor } from "@/lib/skin";
 import { useState, useRef, useEffect, useMemo } from "react";
 import Link from "next/link";
 import { X } from "lucide-react";
@@ -102,7 +103,7 @@ function PaddleSearch({
           className="w-full flex items-center rounded-xl overflow-hidden"
           style={{
             background: "var(--lab-surface)",
-            border: "1px solid rgba(90,157,249,0.4)",
+            border: "1px solid rgba(var(--sk-a-rgb, 90,157,249), calc(0.4 * var(--sk-k, 1)))",
           }}
         >
           <button
@@ -154,7 +155,7 @@ function PaddleSearch({
               aria-label="Remove paddle"
               className="flex items-center justify-center px-2.5 py-2 flex-shrink-0 transition-colors hover:opacity-70"
               style={{
-                borderLeft: "1px solid rgba(90,157,249,0.2)",
+                borderLeft: "1px solid rgba(var(--sk-a-rgb, 90,157,249), calc(0.2 * var(--sk-k, 1)))",
                 color: "var(--lab-text-muted)",
               }}
             >
@@ -173,7 +174,7 @@ function PaddleSearch({
           className="w-full px-3 py-2.5 rounded-xl text-sm outline-none"
           style={{
             background: "var(--lab-surface)",
-            border: "1px solid rgba(90,157,249,0.4)",
+            border: "1px solid rgba(var(--sk-a-rgb, 90,157,249), calc(0.4 * var(--sk-k, 1)))",
             color: "var(--lab-text-primary)",
           }}
         />
@@ -269,17 +270,17 @@ function CompareBar({
           {label}
         </span>
         <div className="flex items-center gap-3">
-          <span className="text-sm font-extrabold tabular-nums" style={{ color: "#5a9df9" }}>
+          <span className="text-sm font-extrabold tabular-nums" style={{ color: "var(--sk-a, #5a9df9)" }}>
             {valA > 0 ? `${valA}${unit}` : "—"}
           </span>
           <span style={{ color: "var(--lab-text-muted)", fontSize: 10 }}>vs</span>
-          <span className="text-sm font-extrabold tabular-nums" style={{ color: "#f97316" }}>
+          <span className="text-sm font-extrabold tabular-nums" style={{ color: "var(--sk-b, #f97316)" }}>
             {valB > 0 ? `${valB}${unit}` : "—"}
           </span>
           {valC != null && (
             <>
               <span style={{ color: "var(--lab-text-muted)", fontSize: 10 }}>vs</span>
-              <span className="text-sm font-extrabold tabular-nums" style={{ color: "#a855f7" }}>
+              <span className="text-sm font-extrabold tabular-nums" style={{ color: "var(--sk-c, #a855f7)" }}>
                 {valC > 0 ? `${valC}${unit}` : "—"}
               </span>
             </>
@@ -303,8 +304,8 @@ function CompareBar({
               width: 12,
               height: 14,
               borderRadius: 4,
-              background: "#5a9df9",
-              boxShadow: "0 0 10px rgba(90,157,249,0.6)",
+              background: "var(--sk-fill, #5a9df9)",
+              boxShadow: "0 0 10px rgba(var(--sk-glow-rgb, 90,157,249), 0.6)",
             }}
           />
         )}
@@ -317,8 +318,8 @@ function CompareBar({
               width: 12,
               height: 14,
               borderRadius: 4,
-              background: "#f97316",
-              boxShadow: "0 0 10px rgba(249,115,22,0.6)",
+              background: "var(--sk-b, #f97316)",
+              boxShadow: "0 0 10px rgba(var(--sk-glow-rgb, 249,115,22), 0.6)",
             }}
           />
         )}
@@ -331,7 +332,7 @@ function CompareBar({
               width: 12,
               height: 14,
               borderRadius: 4,
-              background: "#a855f7",
+              background: "var(--sk-c, #a855f7)",
               boxShadow: "0 0 10px rgba(168,85,247,0.6)",
             }}
           />
@@ -378,7 +379,7 @@ function CombinedFeelMap({
             const cy = pad + ((1 - d.feelY) / 2) * inner;
             return (
               <g key={i}>
-                <circle cx={cx} cy={cy} r={14} fill={`${d.color}12`} />
+                <circle cx={cx} cy={cy} r={14} fill={mixColor(d.color, 7)} />
                 <circle cx={cx} cy={cy} r={7} fill={d.color} opacity={0.9} />
                 <circle cx={cx} cy={cy} r={11} fill="none" stroke={d.color} strokeWidth={1.2} opacity={0.45} />
               </g>
@@ -486,7 +487,7 @@ function RatingRow({
         >
           {label}
         </span>
-        {[{ val: valA, color: "#5a9df9" }, { val: valB, color: "#f97316" }, { val: valC, color: "#a855f7" }].map(({ val, color }, i) => (
+        {[{ val: valA, color: "var(--sk-a, #5a9df9)" }, { val: valB, color: "var(--sk-b, #f97316)" }, { val: valC, color: "var(--sk-c, #a855f7)" }].map(({ val, color }, i) => (
           <div key={i} className="flex items-center gap-2 mt-1">
             <div
               className="flex-1 relative rounded-full overflow-hidden"
@@ -504,7 +505,7 @@ function RatingRow({
   return (
     <div className="flex items-center gap-2 mb-1.5">
       <div className="flex-1 flex items-center gap-1 justify-end">
-        <span className="text-[10px] font-bold tabular-nums" style={{ color: "#5a9df9" }}>
+        <span className="text-[10px] font-bold tabular-nums" style={{ color: "var(--sk-a, #5a9df9)" }}>
           {valA}
         </span>
         <div
@@ -512,7 +513,7 @@ function RatingRow({
           style={{
             height: 6,
             width: `${(valA / 10) * 60}px`,
-            background: "#5a9df9",
+            background: "var(--sk-fill, #5a9df9)",
             opacity: 0.8,
           }}
         />
@@ -529,11 +530,11 @@ function RatingRow({
           style={{
             height: 6,
             width: `${(valB / 10) * 60}px`,
-            background: "#f97316",
+            background: "var(--sk-b, #f97316)",
             opacity: 0.8,
           }}
         />
-        <span className="text-[10px] font-bold tabular-nums" style={{ color: "#f97316" }}>
+        <span className="text-[10px] font-bold tabular-nums" style={{ color: "var(--sk-b, #f97316)" }}>
           {valB}
         </span>
       </div>
@@ -563,8 +564,8 @@ function PaddlePanel({
         className="w-full rounded-2xl mb-4 flex items-center justify-center"
         style={{
           background: "rgba(255,255,255,0.03)",
-          border: `1.5px solid ${color}40`,
-          boxShadow: `0 0 40px ${color}10`,
+          border: `1.5px solid ${mixColor(color, 25)}`,
+          boxShadow: `0 0 40px ${mixColor(color, 6)}`,
           aspectRatio: "1/1",
           maxHeight: 220,
           overflow: "hidden",
@@ -620,16 +621,16 @@ function PaddlePanel({
             style={{
               background:
                 paddle.playStyle === "power"
-                  ? "rgba(251,146,60,0.15)"
+                  ? "var(--sk-chip-bg, rgba(251,146,60,0.15))"
                   : paddle.playStyle === "control"
-                  ? "rgba(99,102,241,0.15)"
-                  : "rgba(34,197,94,0.15)",
+                  ? "var(--sk-chip-bg, rgba(99,102,241,0.15))"
+                  : "var(--sk-chip-bg, rgba(34,197,94,0.15))",
               color:
                 paddle.playStyle === "power"
-                  ? "#fb923c"
+                  ? "var(--sk-chip-text, #fb923c)"
                   : paddle.playStyle === "control"
-                  ? "#818cf8"
-                  : "#4ade80",
+                  ? "var(--sk-chip-text, #818cf8)"
+                  : "var(--sk-chip-text, #4ade80)",
             }}
           >
             {paddle.playStyle}
@@ -799,13 +800,13 @@ export default function HomeCompare({ paddles, catalogStats, initialA, initialB 
           {/* Top: images + names */}
           {threeSelected ? (
             <div className="grid grid-cols-3 gap-3 mb-8">
-              <PaddlePanel paddle={paddleA} color="#5a9df9" align="center" />
-              <PaddlePanel paddle={paddleB} color="#f97316" align="center" />
-              <PaddlePanel paddle={paddleC!} color="#a855f7" align="center" />
+              <PaddlePanel paddle={paddleA} color="var(--sk-a, #5a9df9)" align="center" />
+              <PaddlePanel paddle={paddleB} color="var(--sk-b, #f97316)" align="center" />
+              <PaddlePanel paddle={paddleC!} color="var(--sk-c, #a855f7)" align="center" />
             </div>
           ) : (
             <div className="grid grid-cols-[1fr_auto_1fr] gap-4 mb-8">
-              <PaddlePanel paddle={paddleA} color="#5a9df9" align="left" />
+              <PaddlePanel paddle={paddleA} color="var(--sk-a, #5a9df9)" align="left" />
               <div
                 className="flex items-center justify-center text-xs font-black self-stretch"
                 style={{
@@ -818,7 +819,7 @@ export default function HomeCompare({ paddles, catalogStats, initialA, initialB 
               >
                 <span style={{ writingMode: "vertical-rl" }}>vs</span>
               </div>
-              <PaddlePanel paddle={paddleB} color="#f97316" align="right" />
+              <PaddlePanel paddle={paddleB} color="var(--sk-b, #f97316)" align="right" />
             </div>
           )}
 
@@ -889,14 +890,14 @@ export default function HomeCompare({ paddles, catalogStats, initialA, initialB 
                 <div className="grid grid-cols-[1fr_auto_1fr] gap-x-2 items-center mb-2">
                   <span
                     className="text-[9px] font-bold uppercase tracking-wider text-right"
-                    style={{ color: "#5a9df9" }}
+                    style={{ color: "var(--sk-a, #5a9df9)" }}
                   >
                     {paddleA.name.split(" ")[0]}
                   </span>
                   <span />
                   <span
                     className="text-[9px] font-bold uppercase tracking-wider"
-                    style={{ color: "#f97316" }}
+                    style={{ color: "var(--sk-b, #f97316)" }}
                   >
                     {paddleB.name.split(" ")[0]}
                   </span>
@@ -923,10 +924,10 @@ export default function HomeCompare({ paddles, catalogStats, initialA, initialB 
                 Feel Map
               </p>
               <CombinedFeelMap dots={[
-                { feelX: paddleA.feelX!, feelY: paddleA.feelY!, color: "#5a9df9", label: paddleA.name.split(" ").slice(0, 2).join(" ") },
-                { feelX: paddleB.feelX!, feelY: paddleB.feelY!, color: "#f97316", label: paddleB.name.split(" ").slice(0, 2).join(" ") },
+                { feelX: paddleA.feelX!, feelY: paddleA.feelY!, color: "var(--sk-a, #5a9df9)", label: paddleA.name.split(" ").slice(0, 2).join(" ") },
+                { feelX: paddleB.feelX!, feelY: paddleB.feelY!, color: "var(--sk-b, #f97316)", label: paddleB.name.split(" ").slice(0, 2).join(" ") },
                 ...(paddleC?.feelX !== undefined && paddleC.feelY !== undefined
-                  ? [{ feelX: paddleC.feelX, feelY: paddleC.feelY, color: "#a855f7", label: paddleC.name.split(" ").slice(0, 2).join(" ") }]
+                  ? [{ feelX: paddleC.feelX, feelY: paddleC.feelY, color: "var(--sk-c, #a855f7)", label: paddleC.name.split(" ").slice(0, 2).join(" ") }]
                   : []),
               ]} />
             </div>
@@ -979,7 +980,7 @@ export default function HomeCompare({ paddles, catalogStats, initialA, initialB 
         >
           <div
             className="w-12 h-12 rounded-full flex items-center justify-center mb-3"
-            style={{ background: "rgba(90,157,249,0.1)" }}
+            style={{ background: "rgba(var(--sk-a-rgb, 90,157,249), calc(0.1 * var(--sk-k, 1)))" }}
           >
             <svg
               width="22"
@@ -990,7 +991,7 @@ export default function HomeCompare({ paddles, catalogStats, initialA, initialB 
             >
               <path
                 d="M9 3H5a2 2 0 00-2 2v4m6-6h10a2 2 0 012 2v4M9 3v18m0 0h10a2 2 0 002-2V9M9 21H5a2 2 0 01-2-2V9m0 0h18"
-                stroke="#5a9df9"
+                stroke="var(--sk-a, #5a9df9)"
                 strokeWidth="1.5"
                 strokeLinecap="round"
                 strokeLinejoin="round"

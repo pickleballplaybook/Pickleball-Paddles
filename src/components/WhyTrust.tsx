@@ -27,12 +27,12 @@ export default function WhyTrust() {
 
           {/* Left — heading */}
           <div>
-            <p className="text-xs font-bold uppercase tracking-widest mb-3" style={{ color: "#60a5fa" }}>
+            <p className="text-xs font-bold uppercase tracking-widest mb-3" style={{ color: "var(--sk-a, #60a5fa)" }}>
               Our Promise
             </p>
             <h2
               className="text-4xl md:text-5xl font-extrabold tracking-tight leading-tight mb-5"
-              style={{ color: "#163a6a" }}
+              style={{ color: "var(--sk-ink, #163a6a)" }}
             >
               Why Trust Pickleball Playbook?
             </h2>
@@ -49,7 +49,7 @@ export default function WhyTrust() {
                 <div className="flex-shrink-0 mt-0.5">
                   <CheckCircle2
                     className="w-6 h-6"
-                    style={{ color: "#60a5fa" }}
+                    style={{ color: "var(--sk-a, #60a5fa)" }}
                     strokeWidth={2}
                   />
                 </div>

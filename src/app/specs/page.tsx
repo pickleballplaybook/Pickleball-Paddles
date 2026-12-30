@@ -100,7 +100,7 @@ export default function SpecsPage() {
         } catch { /* missing image shouldn't block the export */ }
       }),
     );
-    const opts = { pixelRatio: EXPORT_PIXEL_RATIO, cacheBust: false, backgroundColor: "#060e1a" };
+    const opts = { pixelRatio: EXPORT_PIXEL_RATIO, cacheBust: false, backgroundColor: "var(--sk-ink, #060e1a)" };
     try { await toPng(node, opts); } catch { /* warm-up only */ }
     return toPng(node, opts);
   }
@@ -170,7 +170,7 @@ export default function SpecsPage() {
             transform: "translate(-50%, -50%)",
             width: "900px",
             height: "420px",
-            background: "radial-gradient(ellipse, rgba(90,157,249,0.11) 0%, transparent 68%)",
+            background: "radial-gradient(ellipse, rgba(var(--sk-glow-rgb, 90,157,249), 0.11) 0%, transparent 68%)",
             pointerEvents: "none",
           }}
         />
@@ -183,7 +183,7 @@ export default function SpecsPage() {
             left: 0,
             right: 0,
             height: "1px",
-            background: "linear-gradient(90deg, transparent, rgba(90,157,249,0.2) 30%, rgba(90,157,249,0.2) 70%, transparent)",
+            background: "linear-gradient(90deg, transparent, rgba(var(--sk-a-rgb, 90,157,249), calc(0.2 * var(--sk-k, 1))) 30%, rgba(var(--sk-a-rgb, 90,157,249), calc(0.2 * var(--sk-k, 1))) 70%, transparent)",
             pointerEvents: "none",
           }}
         />
@@ -193,7 +193,7 @@ export default function SpecsPage() {
           <div className="flex items-center justify-center gap-3 mb-7">
             <span
               aria-hidden
-              style={{ height: "1px", width: "48px", background: "linear-gradient(90deg, transparent, rgba(90,157,249,0.55))" }}
+              style={{ height: "1px", width: "48px", background: "linear-gradient(90deg, transparent, rgba(var(--sk-a-rgb, 90,157,249), calc(0.55 * var(--sk-k, 1))))" }}
             />
             <span
               style={{
@@ -201,14 +201,14 @@ export default function SpecsPage() {
                 fontWeight: 800,
                 letterSpacing: "0.50em",
                 textTransform: "uppercase",
-                color: "#5a9df9",
+                color: "var(--sk-a, #5a9df9)",
               }}
             >
               PlaybookPaddles
             </span>
             <span
               aria-hidden
-              style={{ height: "1px", width: "48px", background: "linear-gradient(90deg, rgba(90,157,249,0.55), transparent)" }}
+              style={{ height: "1px", width: "48px", background: "linear-gradient(90deg, rgba(var(--sk-a-rgb, 90,157,249), calc(0.55 * var(--sk-k, 1))), transparent)" }}
             />
           </div>
 
@@ -242,8 +242,8 @@ export default function SpecsPage() {
             </span>
             <span aria-hidden style={{ width: "3px", height: "3px", borderRadius: "50%", background: "var(--text-muted)", opacity: 0.4, display: "inline-block" }} />
             <span style={{ display: "inline-flex", alignItems: "center", gap: "6px" }}>
-              <kbd style={{ fontFamily: "ui-monospace, monospace", background: "rgba(90,157,249,0.08)", border: "1px solid rgba(90,157,249,0.22)", borderRadius: "5px", padding: "1px 7px", fontSize: "11px", color: "#5a9df9", fontWeight: 700 }}>←</kbd>
-              <kbd style={{ fontFamily: "ui-monospace, monospace", background: "rgba(90,157,249,0.08)", border: "1px solid rgba(90,157,249,0.22)", borderRadius: "5px", padding: "1px 7px", fontSize: "11px", color: "#5a9df9", fontWeight: 700 }}>→</kbd>
+              <kbd style={{ fontFamily: "ui-monospace, monospace", background: "rgba(var(--sk-a-rgb, 90,157,249), calc(0.08 * var(--sk-k, 1)))", border: "1px solid rgba(var(--sk-a-rgb, 90,157,249), calc(0.22 * var(--sk-k, 1)))", borderRadius: "5px", padding: "1px 7px", fontSize: "11px", color: "var(--sk-a, #5a9df9)", fontWeight: 700 }}>←</kbd>
+              <kbd style={{ fontFamily: "ui-monospace, monospace", background: "rgba(var(--sk-a-rgb, 90,157,249), calc(0.08 * var(--sk-k, 1)))", border: "1px solid rgba(var(--sk-a-rgb, 90,157,249), calc(0.22 * var(--sk-k, 1)))", borderRadius: "5px", padding: "1px 7px", fontSize: "11px", color: "var(--sk-a, #5a9df9)", fontWeight: 700 }}>→</kbd>
               <span>flip pages</span>
             </span>
           </div>
@@ -258,9 +258,9 @@ export default function SpecsPage() {
           zIndex: 30,
           backdropFilter: "blur(24px)",
           WebkitBackdropFilter: "blur(24px)",
-          background: "rgba(6,14,26,0.88)",
-          borderTop: "1px solid rgba(90,157,249,0.10)",
-          borderBottom: "1px solid rgba(90,157,249,0.10)",
+          background: "rgba(var(--sk-ink-rgb, 6,14,26), 0.88)",
+          borderTop: "1px solid rgba(var(--sk-a-rgb, 90,157,249), calc(0.10 * var(--sk-k, 1)))",
+          borderBottom: "1px solid rgba(var(--sk-a-rgb, 90,157,249), calc(0.10 * var(--sk-k, 1)))",
         }}
       >
         <div
@@ -280,7 +280,7 @@ export default function SpecsPage() {
             <div
               role="radiogroup"
               aria-label="Export format"
-              style={{ display: "flex", background: "rgba(255,255,255,0.03)", border: "1px solid rgba(90,157,249,0.18)", borderRadius: "7px", padding: "3px", gap: "2px" }}
+              style={{ display: "flex", background: "rgba(255,255,255,0.03)", border: "1px solid rgba(var(--sk-a-rgb, 90,157,249), calc(0.18 * var(--sk-k, 1)))", borderRadius: "7px", padding: "3px", gap: "2px" }}
             >
               {([ { key: "ig" as const, label: "IG · 4:5" }, { key: "yt" as const, label: "YT · 16:9" } ]).map((opt) => {
                 const active = format === opt.key;
@@ -297,8 +297,8 @@ export default function SpecsPage() {
                       borderRadius: "5px",
                       border: "none",
                       cursor: "pointer",
-                      background: active ? "rgba(90,157,249,0.20)" : "transparent",
-                      color: active ? "#5a9df9" : "rgba(255,255,255,0.38)",
+                      background: active ? "rgba(var(--sk-a-rgb, 90,157,249), calc(0.20 * var(--sk-k, 1)))" : "transparent",
+                      color: active ? "var(--sk-a, #5a9df9)" : "rgba(255,255,255,0.38)",
                       letterSpacing: "0.03em",
                       transition: "all 0.15s",
                     }}
@@ -312,7 +312,7 @@ export default function SpecsPage() {
 
           {/* Search */}
           <div style={{ position: "relative", flex: 1, maxWidth: 280, margin: "0 16px" }}>
-            <Search style={{ position: "absolute", left: 9, top: "50%", transform: "translateY(-50%)", width: 13, height: 13, color: "rgba(90,157,249,0.55)", pointerEvents: "none" }} />
+            <Search style={{ position: "absolute", left: 9, top: "50%", transform: "translateY(-50%)", width: 13, height: 13, color: "rgba(var(--sk-dim-rgb, 90,157,249), 0.55)", pointerEvents: "none" }} />
             <input
               type="text"
               placeholder="Search paddles…"
@@ -325,7 +325,7 @@ export default function SpecsPage() {
                 padding: "5px 28px 5px 28px",
                 borderRadius: "7px",
                 background: "rgba(255,255,255,0.03)",
-                border: "1px solid rgba(90,157,249,0.18)",
+                border: "1px solid rgba(var(--sk-a-rgb, 90,157,249), calc(0.18 * var(--sk-k, 1)))",
                 color: "var(--text-primary)",
                 outline: "none",
                 letterSpacing: "0.02em",
@@ -355,7 +355,7 @@ export default function SpecsPage() {
                   width: "28px",
                   height: "28px",
                   borderRadius: "50%",
-                  border: "1px solid rgba(90,157,249,0.18)",
+                  border: "1px solid rgba(var(--sk-a-rgb, 90,157,249), calc(0.18 * var(--sk-k, 1)))",
                   background: "rgba(255,255,255,0.03)",
                   display: "flex",
                   alignItems: "center",
@@ -393,7 +393,7 @@ export default function SpecsPage() {
                   width: "28px",
                   height: "28px",
                   borderRadius: "50%",
-                  border: "1px solid rgba(90,157,249,0.18)",
+                  border: "1px solid rgba(var(--sk-a-rgb, 90,157,249), calc(0.18 * var(--sk-k, 1)))",
                   background: "rgba(255,255,255,0.03)",
                   display: "flex",
                   alignItems: "center",
@@ -428,8 +428,8 @@ export default function SpecsPage() {
                 borderRadius: "6px",
                 cursor: "pointer",
                 background: "rgba(255,255,255,0.03)",
-                border: "1px solid rgba(90,157,249,0.18)",
-                color: "#5a9df9",
+                border: "1px solid rgba(var(--sk-a-rgb, 90,157,249), calc(0.18 * var(--sk-k, 1)))",
+                color: "var(--sk-a, #5a9df9)",
                 outline: "none",
                 letterSpacing: "0.03em",
               }}
@@ -464,10 +464,10 @@ export default function SpecsPage() {
                     position: "relative",
                     borderRadius: "18px",
                     overflow: "hidden",
-                    boxShadow: "0 2px 20px rgba(0,0,0,0.35), 0 0 0 1px rgba(90,157,249,0.07)",
+                    boxShadow: "0 2px 20px rgba(0,0,0,0.35), 0 0 0 1px rgba(var(--sk-glow-rgb, 90,157,249), 0.07)",
                     transition: "box-shadow 0.22s ease, transform 0.22s ease",
                   }}
-                  className="group-hover:shadow-[0_8px_44px_rgba(0,0,0,0.50),0_0_0_1.5px_rgba(90,157,249,0.28)] group-hover:scale-[1.008]"
+                  className="group-hover:shadow-[0_8px_44px_rgba(0,0,0,0.50),0_0_0_1.5px_rgba(var(--sk-a-rgb, 90,157,249), calc(0.28 * var(--sk-k, 1)))] group-hover:scale-[1.008]"
                 >
                   {/* Aspect-ratio wrapper with container-query scale trick */}
                   <div
@@ -560,11 +560,11 @@ export default function SpecsPage() {
                       textTransform: "uppercase",
                       padding: "7px 14px",
                       borderRadius: "8px",
-                      border: "1px solid rgba(90,157,249,0.28)",
+                      border: "1px solid rgba(var(--sk-a-rgb, 90,157,249), calc(0.28 * var(--sk-k, 1)))",
                       background: isExporting
-                        ? "rgba(90,157,249,0.22)"
-                        : "rgba(90,157,249,0.07)",
-                      color: "#5a9df9",
+                        ? "rgba(var(--sk-a-rgb, 90,157,249), calc(0.22 * var(--sk-k, 1)))"
+                        : "rgba(var(--sk-a-rgb, 90,157,249), calc(0.07 * var(--sk-k, 1)))",
+                      color: "var(--sk-a, #5a9df9)",
                       cursor: exporting !== null ? "default" : "pointer",
                       flexShrink: 0,
                       opacity: exporting !== null && !isExporting ? 0.4 : 1,
@@ -603,7 +603,7 @@ export default function SpecsPage() {
                   width: "42px",
                   height: "42px",
                   borderRadius: "50%",
-                  border: "1px solid rgba(90,157,249,0.18)",
+                  border: "1px solid rgba(var(--sk-a-rgb, 90,157,249), calc(0.18 * var(--sk-k, 1)))",
                   background: "rgba(255,255,255,0.02)",
                   display: "flex",
                   alignItems: "center",
@@ -647,12 +647,12 @@ export default function SpecsPage() {
                         height: "36px",
                         borderRadius: "8px",
                         border: isActive
-                          ? "1px solid rgba(90,157,249,0.45)"
+                          ? "1px solid rgba(var(--sk-a-rgb, 90,157,249), calc(0.45 * var(--sk-k, 1)))"
                           : "1px solid rgba(255,255,255,0.06)",
                         background: isActive
-                          ? "rgba(90,157,249,0.18)"
+                          ? "rgba(var(--sk-a-rgb, 90,157,249), calc(0.18 * var(--sk-k, 1)))"
                           : "rgba(255,255,255,0.02)",
-                        color: isActive ? "#5a9df9" : "var(--text-muted)",
+                        color: isActive ? "var(--sk-a, #5a9df9)" : "var(--text-muted)",
                         fontSize: "12px",
                         fontWeight: isActive ? 800 : 600,
                         cursor: isEllipsis ? "default" : "pointer",
@@ -677,7 +677,7 @@ export default function SpecsPage() {
                   width: "42px",
                   height: "42px",
                   borderRadius: "50%",
-                  border: "1px solid rgba(90,157,249,0.18)",
+                  border: "1px solid rgba(var(--sk-a-rgb, 90,157,249), calc(0.18 * var(--sk-k, 1)))",
                   background: "rgba(255,255,255,0.02)",
                   display: "flex",
                   alignItems: "center",
@@ -720,7 +720,7 @@ export default function SpecsPage() {
                   width: "68px",
                   textAlign: "center",
                   background: "rgba(255,255,255,0.02)",
-                  border: "1px solid rgba(90,157,249,0.18)",
+                  border: "1px solid rgba(var(--sk-a-rgb, 90,157,249), calc(0.18 * var(--sk-k, 1)))",
                   color: "var(--text-primary)",
                   outline: "none",
                   fontVariantNumeric: "tabular-nums",
@@ -735,9 +735,9 @@ export default function SpecsPage() {
                   textTransform: "uppercase",
                   padding: "7px 14px",
                   borderRadius: "7px",
-                  border: "1px solid rgba(90,157,249,0.25)",
-                  background: "rgba(90,157,249,0.08)",
-                  color: "#5a9df9",
+                  border: "1px solid rgba(var(--sk-a-rgb, 90,157,249), calc(0.25 * var(--sk-k, 1)))",
+                  background: "rgba(var(--sk-a-rgb, 90,157,249), calc(0.08 * var(--sk-k, 1)))",
+                  color: "var(--sk-a, #5a9df9)",
                   cursor: "pointer",
                 }}
               >

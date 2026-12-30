@@ -1,11 +1,13 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, Space_Grotesk, JetBrains_Mono, Figtree } from "next/font/google";
+import { Inter, Space_Grotesk, JetBrains_Mono, Figtree, Poppins } from "next/font/google";
+import localFont from "next/font/local";
 import { headers } from "next/headers";
 import "./globals.css";
 import Navigation from "@/components/Navigation";
 import TopBar from "@/components/TopBar";
 import Footer from "@/components/Footer";
 import ThemeProvider from "@/components/ThemeProvider";
+import SkinScope from "@/components/SkinScope";
 import { siteConfig } from "@/config/site";
 
 const inter = Inter({
@@ -38,6 +40,22 @@ const figtree = Figtree({
   display: "swap",
   preload: false,
   weight: ["300", "400", "500", "600", "700", "800", "900"],
+});
+
+// Volt skin fonts — the same two faces the Pickleball Drills app uses.
+const poppins = Poppins({
+  subsets: ["latin"],
+  variable: "--font-poppins",
+  display: "swap",
+  preload: false,
+  weight: ["300", "400", "500", "600", "700", "800"],
+});
+
+const archivo = localFont({
+  src: "./fonts/Archivo-ExpandedBlack.woff2",
+  variable: "--font-archivo",
+  display: "swap",
+  weight: "900",
 });
 
 export const viewport: Viewport = {
@@ -110,7 +128,7 @@ export default function RootLayout({
   const isMembers = pathname.startsWith("/members");
 
   return (
-    <html lang="en" className={`${inter.variable} ${spaceGrotesk.variable} ${jetbrainsMono.variable} ${figtree.variable}`}>
+    <html lang="en" className={`${inter.variable} ${spaceGrotesk.variable} ${jetbrainsMono.variable} ${figtree.variable} ${poppins.variable} ${archivo.variable}`}>
       <head>
         {/* Google AdSense — loader script + site-ownership verification
             for pub-1759885338421837. Once AdSense verifies + approves
@@ -160,23 +178,25 @@ export default function RootLayout({
       </head>
       <body className="font-sans antialiased">
         <ThemeProvider>
-          {!isAdmin && !isStandalone && !isMembers && (
-            <>
-              <div
-                className="fixed inset-x-0 top-0 pointer-events-none"
-                style={{ height: "env(safe-area-inset-top, 0px)", background: "#171717", zIndex: 200 }}
-              />
-              <div
-                className="fixed inset-x-0 top-0 z-50"
-                style={{ paddingTop: "env(safe-area-inset-top)" }}
-              >
-                <TopBar />
-                <Navigation />
-              </div>
-            </>
-          )}
-          <main>{children}</main>
-          {!isAdmin && !isStandalone && !isMembers && <Footer />}
+          <SkinScope>
+            {!isAdmin && !isStandalone && !isMembers && (
+              <>
+                <div
+                  className="fixed inset-x-0 top-0 pointer-events-none"
+                  style={{ height: "env(safe-area-inset-top, 0px)", background: "#171717", zIndex: 200 }}
+                />
+                <div
+                  className="fixed inset-x-0 top-0 z-50"
+                  style={{ paddingTop: "env(safe-area-inset-top)" }}
+                >
+                  <TopBar />
+                  <Navigation />
+                </div>
+              </>
+            )}
+            <main>{children}</main>
+            {!isAdmin && !isStandalone && !isMembers && <Footer />}
+          </SkinScope>
         </ThemeProvider>
       </body>
     </html>

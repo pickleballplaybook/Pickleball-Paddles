@@ -7,8 +7,8 @@ export default function Loading() {
       <div
         className="w-8 h-8 rounded-full border-2 animate-spin"
         style={{
-          borderColor: "rgba(96,165,250,0.2)",
-          borderTopColor: "#60a5fa",
+          borderColor: "rgba(var(--sk-a-rgb, 96,165,250), calc(0.2 * var(--sk-k, 1)))",
+          borderTopColor: "var(--sk-a, #60a5fa)",
         }}
       />
     </div>

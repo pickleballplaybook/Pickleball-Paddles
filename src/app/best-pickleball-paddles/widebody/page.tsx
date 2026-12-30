@@ -25,7 +25,7 @@ const CONFIG: AudienceConfig = {
   intro:
     "Widebody paddles have the largest sweet spot in pickleball — the wider face geometry means off-center hits get punished less than any other shape. This is the right shape for anyone who values forgiveness over reach: beginners, recreational players, doubles specialists who live at the kitchen, and anyone managing arm pain. Below are the 8 best widebody paddles, ranked by measured twist weight (forgiveness) and swing weight (ease of use).",
   trustSignals: ["Lab-Measured Specs", "Twist-Weight Ranked", "All Widebody Shapes", "Discount Codes Included"],
-  accent: "#22d3ee",
+  accent: "var(--sk-a, #22d3ee)",
   picks: TOP_WIDEBODY.map((p, i) => paddleToPick(p, {
     label: i === 0 ? "Best Overall Widebody" : i === 1 ? "Biggest Sweet Spot" : `#${i + 1} Widebody`,
     angle: "forgiveness",
@@ -50,12 +50,12 @@ const CONFIG: AudienceConfig = {
       </p>,
       <p key="4">
         <strong style={{ color: "var(--text-primary)" }}>Skip widebody if: you played tennis and want reach, or you&apos;re a singles-heavy power player.</strong>{" "}
-        See our <a href="/best-pickleball-paddles/elongated" style={{ color: "#22d3ee" }}>best elongated paddles</a> page
+        See our <a href="/best-pickleball-paddles/elongated" style={{ color: "var(--sk-a, #22d3ee)" }}>best elongated paddles</a> page
         — that shape will fit your game better.
       </p>,
       <p key="5">
-        Compare against the other shapes in <a href="/best-pickleball-paddles/hybrid" style={{ color: "#22d3ee" }}>best hybrid paddles</a>{" "}
-        (middle ground), or browse all paddles in our <a href="/paddles" style={{ color: "#22d3ee" }}>full paddle database</a>.
+        Compare against the other shapes in <a href="/best-pickleball-paddles/hybrid" style={{ color: "var(--sk-a, #22d3ee)" }}>best hybrid paddles</a>{" "}
+        (middle ground), or browse all paddles in our <a href="/paddles" style={{ color: "var(--sk-a, #22d3ee)" }}>full paddle database</a>.
       </p>,
     ],
   },

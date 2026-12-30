@@ -10,10 +10,10 @@ export default function ContactPage() {
           <p className="text-xs font-bold text-brand-500 uppercase tracking-widest mb-4">
             Get in Touch
           </p>
-          <h1 className="text-5xl font-extrabold text-slate-900 tracking-tight mb-4">
+          <h1 className="text-5xl font-extrabold text-white tracking-tight mb-4">
             Contact Us
           </h1>
-          <p className="text-slate-400 text-lg mb-12">
+          <p className="text-neutral-400 text-lg mb-12">
             Have a question about a paddle, a discount code issue, or want to
             suggest a paddle we should review? We&apos;d love to hear from you.
           </p>
@@ -27,10 +27,10 @@ export default function ContactPage() {
                 <Mail className="w-5 h-5 text-brand-500" />
               </div>
               <div>
-                <p className="text-xs font-semibold text-slate-400 mb-0.5">
+                <p className="text-xs font-semibold text-neutral-400 mb-0.5">
                   Email
                 </p>
-                <p className="text-sm font-bold text-slate-900 group-hover:text-brand-600 transition-colors">
+                <p className="text-sm font-bold text-white group-hover:text-brand-600 transition-colors">
                   hello@playbookpickleball.com
                 </p>
               </div>
@@ -40,10 +40,10 @@ export default function ContactPage() {
                 <MessageCircle className="w-5 h-5 text-brand-500" />
               </div>
               <div>
-                <p className="text-xs font-semibold text-slate-400 mb-0.5">
+                <p className="text-xs font-semibold text-neutral-400 mb-0.5">
                   Response Time
                 </p>
-                <p className="text-sm font-bold text-slate-900">
+                <p className="text-sm font-bold text-white">
                   Usually within 24 hours
                 </p>
               </div>
@@ -53,35 +53,35 @@ export default function ContactPage() {
           {/* Simple contact form */}
           <form className="space-y-5" onSubmit={(e) => e.preventDefault()}>
             <div>
-              <label className="block text-sm font-semibold text-slate-700 mb-1.5">
+              <label className="block text-sm font-semibold text-white mb-1.5">
                 Your Name
               </label>
               <input
                 type="text"
                 placeholder="John Smith"
-                className="w-full text-sm text-slate-800 placeholder:text-slate-300 bg-white border border-slate-200 rounded-xl px-4 py-3
+                className="w-full text-sm text-white placeholder:text-slate-300 bg-white border border-slate-200 rounded-xl px-4 py-3
                            focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-transparent transition-shadow"
               />
             </div>
             <div>
-              <label className="block text-sm font-semibold text-slate-700 mb-1.5">
+              <label className="block text-sm font-semibold text-white mb-1.5">
                 Email Address
               </label>
               <input
                 type="email"
                 placeholder="john@example.com"
-                className="w-full text-sm text-slate-800 placeholder:text-slate-300 bg-white border border-slate-200 rounded-xl px-4 py-3
+                className="w-full text-sm text-white placeholder:text-slate-300 bg-white border border-slate-200 rounded-xl px-4 py-3
                            focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-transparent transition-shadow"
               />
             </div>
             <div>
-              <label className="block text-sm font-semibold text-slate-700 mb-1.5">
+              <label className="block text-sm font-semibold text-white mb-1.5">
                 Message
               </label>
               <textarea
                 rows={5}
                 placeholder="Tell us how we can help..."
-                className="w-full text-sm text-slate-800 placeholder:text-slate-300 bg-white border border-slate-200 rounded-xl px-4 py-3
+                className="w-full text-sm text-white placeholder:text-slate-300 bg-white border border-slate-200 rounded-xl px-4 py-3
                            focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-transparent transition-shadow resize-none"
               />
             </div>

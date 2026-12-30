@@ -1,5 +1,6 @@
 "use client";
 
+import { mixColor } from "@/lib/skin";
 import { useState, useMemo, useEffect } from "react";
 import Link from "next/link";
 import Image from "next/image";
@@ -14,7 +15,7 @@ const BROWSE_SIZES = [20, 50];
 function norm(s: string): string {
   return s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
 }
-const COLORS = ["#5a9df9", "#f97316", "#a855f7", "#4ade80"];
+const COLORS = ["var(--sk-a, #5a9df9)", "var(--sk-b, #f97316)", "var(--sk-c, #a855f7)", "#4ade80"];
 
 function getCode(brand: string, discountLink?: string): string {
   if (brand === "Selkirk" || brand === "SLK") {
@@ -40,7 +41,7 @@ function BrowsePagination({
       {Array.from({ length: totalPages }, (_, i) => i + 1).map((p) => (
         <button key={p} onClick={() => onPage(p)}
           className="w-8 h-8 flex items-center justify-center rounded-lg text-xs font-semibold transition-colors"
-          style={p === page ? { background: "#0a64bc", color: "#fff" } : { background: "var(--bg-card)", border: "1px solid var(--border)", color: "var(--text-primary)" }}>
+          style={p === page ? { background: "var(--sk-fill, #0a64bc)", color: "#fff" } : { background: "var(--bg-card)", border: "1px solid var(--border)", color: "var(--text-primary)" }}>
           {p}
         </button>
       ))}
@@ -147,7 +148,7 @@ function CombinedFeelMap({ paddles, colors }: { paddles: Paddle[]; colors: strin
               const color = colors[i];
               return (
                 <g key={p.id}>
-                  <circle cx={cx} cy={cy} r={18} fill={`${color}10`} />
+                  <circle cx={cx} cy={cy} r={18} fill={mixColor(color, 6)} />
                   <circle cx={cx} cy={cy} r={10} fill={color} opacity={0.9} />
                   <circle cx={cx} cy={cy} r={14} fill="none" stroke={color} strokeWidth={1.5} opacity={0.4} />
                   <text x={cx} y={cy + 24} textAnchor="middle" fontSize={8} fontFamily="ui-monospace,monospace" fontWeight="700" fill={color}>{String.fromCharCode(65 + i)}</text>
@@ -194,7 +195,7 @@ function BalanceRow({ paddles, colors }: { paddles: Paddle[]; colors: string[] }
           const pct = Math.max(2, Math.min(98, ((p.balancePoint - min) / (max - min)) * 100));
           const color = colors[i];
           return (
-            <div key={p.id} style={{ position: "absolute", left: `${pct}%`, top: "50%", transform: "translate(-50%, -50%)", width: 18, height: 18, borderRadius: "50%", background: color, boxShadow: `0 0 10px ${color}80`, border: "2px solid rgba(10,16,30,0.9)", zIndex: i + 1 }} />
+            <div key={p.id} style={{ position: "absolute", left: `${pct}%`, top: "50%", transform: "translate(-50%, -50%)", width: 18, height: 18, borderRadius: "50%", background: color, boxShadow: `0 0 10px ${mixColor(color, 50)}`, border: "2px solid rgba(var(--sk-ink-rgb, 10,16,30), 0.9)", zIndex: i + 1 }} />
           );
         })}
       </div>
@@ -445,8 +446,8 @@ export default function ComparePage({ paddles, initialSlugs = [] }: { paddles: P
                             {p.playStyle && (
                               <span className="text-[9px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full"
                                 style={{
-                                  background: p.playStyle === "power" ? "rgba(251,146,60,0.15)" : p.playStyle === "control" ? "rgba(99,102,241,0.15)" : "rgba(34,197,94,0.15)",
-                                  color: p.playStyle === "power" ? "#fb923c" : p.playStyle === "control" ? "#818cf8" : "#4ade80",
+                                  background: p.playStyle === "power" ? "var(--sk-chip-bg, rgba(251,146,60,0.15))" : p.playStyle === "control" ? "var(--sk-chip-bg, rgba(99,102,241,0.15))" : "var(--sk-chip-bg, rgba(34,197,94,0.15))",
+                                  color: p.playStyle === "power" ? "var(--sk-chip-text, #fb923c)" : p.playStyle === "control" ? "var(--sk-chip-text, #818cf8)" : "var(--sk-chip-text, #4ade80)",
                                 }}>
                                 {p.playStyle}
                               </span>
@@ -532,7 +533,7 @@ export default function ComparePage({ paddles, initialSlugs = [] }: { paddles: P
                         <span>
                           <a href={p.discountLink} target="_blank" rel="noopener noreferrer sponsored"
                             className="inline-flex items-center gap-0.5 text-[10px] font-bold px-2 py-0.5 rounded-md hover:opacity-80"
-                            style={{ background: "rgba(10,100,188,0.3)", color: "#5a9df9" }}>
+                            style={{ background: "rgba(var(--sk-a-rgb, 10,100,188), calc(0.3 * var(--sk-k, 1)))", color: "var(--sk-a, #5a9df9)" }}>
                             {p.amountOff} off
                           </a>
                           <span className="ml-1 text-[9px] font-mono" style={{ color: "var(--text-muted)" }}>{code}</span>
@@ -577,17 +578,17 @@ export default function ComparePage({ paddles, initialSlugs = [] }: { paddles: P
         {/* Single-paddle prompt */}
         {selected.length === 1 && (
           <div className="rounded-2xl p-6 mb-8 flex items-center gap-4"
-            style={{ background: "rgba(10, 100, 188,0.28)", border: "1px solid rgba(10, 100, 188,0.30)" }}>
+            style={{ background: "rgba(var(--sk-a-rgb, 10,100,188), calc(0.28 * var(--sk-k, 1)))", border: "1px solid rgba(var(--sk-a-rgb, 10,100,188), calc(0.30 * var(--sk-k, 1)))" }}>
             {selected[0].image && (
               <div className="w-12 h-12 flex-shrink-0 relative">
                 <Image src={selected[0].image} alt={selected[0].name} fill className="object-contain" />
               </div>
             )}
             <div className="flex-1">
-              <p className="text-[11px] font-bold uppercase tracking-widest" style={{ color: "#60a5fa" }}>{selected[0].brand}</p>
+              <p className="text-[11px] font-bold uppercase tracking-widest" style={{ color: "var(--sk-a, #60a5fa)" }}>{selected[0].brand}</p>
               <p className="text-sm font-extrabold" style={{ color: "var(--text-primary)" }}>{selected[0].name}</p>
             </div>
-            <p className="text-sm font-semibold" style={{ color: "#60a5fa" }}>What would you like to compare it to?</p>
+            <p className="text-sm font-semibold" style={{ color: "var(--sk-a, #60a5fa)" }}>What would you like to compare it to?</p>
           </div>
         )}
 
@@ -611,7 +612,7 @@ export default function ComparePage({ paddles, initialSlugs = [] }: { paddles: P
                 {BROWSE_SIZES.map((s) => (
                   <button key={s} onClick={() => handleBrowseSize(s)}
                     className="px-3 py-1 rounded-lg text-xs font-semibold transition-colors"
-                    style={s === browseSize ? { background: "#0a64bc", color: "#fff" } : { background: "var(--bg-card)", border: "1px solid var(--border)", color: "var(--text-muted)" }}>
+                    style={s === browseSize ? { background: "var(--sk-fill, #0a64bc)", color: "#fff" } : { background: "var(--bg-card)", border: "1px solid var(--border)", color: "var(--text-muted)" }}>
                     {s}
                   </button>
                 ))}
@@ -631,11 +632,11 @@ export default function ComparePage({ paddles, initialSlugs = [] }: { paddles: P
                           <Image src={p.image} alt={p.name} fill className="object-contain" />
                         </div>
                       )}
-                      <p className="text-[10px] font-bold uppercase tracking-widest mb-0.5" style={{ color: "#60a5fa" }}>{p.brand}</p>
+                      <p className="text-[10px] font-bold uppercase tracking-widest mb-0.5" style={{ color: "var(--sk-a, #60a5fa)" }}>{p.brand}</p>
                       <p className="text-sm font-extrabold leading-snug group-hover:text-brand-500 transition-colors" style={{ color: "var(--text-primary)" }}>{p.name}</p>
                       <p className="text-xs mt-1" style={{ color: "var(--text-muted)" }}>{p.shape} · {p.thickness} · {p.price ?? "—"}</p>
                       <div className="mt-3 inline-flex items-center gap-1 text-xs font-semibold px-2.5 py-1 rounded-lg transition-colors"
-                        style={{ background: "rgba(10, 100, 188,0.30)", color: "#60a5fa", border: "1px solid rgba(10, 100, 188,0.30)" }}>
+                        style={{ background: "rgba(var(--sk-a-rgb, 10,100,188), calc(0.30 * var(--sk-k, 1)))", color: "var(--sk-a, #60a5fa)", border: "1px solid rgba(var(--sk-a-rgb, 10,100,188), calc(0.30 * var(--sk-k, 1)))" }}>
                         <Plus className="w-3 h-3" /> Add to compare
                       </div>
                     </button>

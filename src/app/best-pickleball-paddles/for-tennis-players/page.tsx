@@ -15,7 +15,7 @@ const CONFIG: AudienceConfig = {
   intro:
     "Tennis players want a paddle that swings like a racket — longer reach, higher swing weight, real drive power. The wrong paddle feels light and twitchy. These five all have swing weights above 116, elongated shapes, and the racket-like feel that lets you skip the awkward conversion phase entirely.",
   trustSignals: ["Highest Swing Weights", "Elongated Shapes", "Lab-Measured Specs", "Discount Codes Included"],
-  accent: "#ef4444",
+  accent: "var(--sk-a, #ef4444)",
   picks: [
     {
       slug: "selkirk-boomstik-elongated",
@@ -64,7 +64,7 @@ const CONFIG: AudienceConfig = {
         also have soft 16mm cores, so they don&apos;t punish you when you start working on the kitchen game.
       </p>,
       <p key="4">
-        Compare any two paddles head-to-head with our <a href="/compare" style={{ color: "#ef4444" }}>comparison tool</a> —
+        Compare any two paddles head-to-head with our <a href="/compare" style={{ color: "var(--sk-a, #ef4444)" }}>comparison tool</a> —
         we have 400+ matchups for the top-trending paddles already built out.
       </p>,
     ],

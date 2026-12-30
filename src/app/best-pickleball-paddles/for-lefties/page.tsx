@@ -15,7 +15,7 @@ const CONFIG: AudienceConfig = {
   intro:
     "There's no such thing as a left-handed pickleball paddle — the same specs that make a paddle great for right-handed players make it great for lefties. What does change is strategy: left-handed players naturally place the ball to opponents' weaker backhands, creating a structural advantage that rewards control, spin, and placement over raw power. The paddles below were chosen for their combination of touch, precision grit surfaces, and enough swing weight to execute left-handed angles — with elongated shapes that give you full reach on your dominant backhand court side.",
   trustSignals: ["Control & Touch Emphasis", "Premium Spin Surfaces", "Lab-Measured Swing Weight", "Discount Codes Included"],
-  accent: "#6366f1",
+  accent: "var(--sk-a, #6366f1)",
   picks: [
     {
       slug: "holbrook-fuze-vantagrit-elongated",
@@ -64,7 +64,7 @@ const CONFIG: AudienceConfig = {
         Many lefties coming from tennis use a two-handed backhand, which requires a longer handle for proper grip
         without finger crowding. All five picks above use elongated shapes, which standard run 5.5&quot; handles or
         longer — enough for a two-handed grip. See the{" "}
-        <a href="/best-pickleball-paddles/for-two-handed-backhand" style={{ color: "#6366f1" }}>two-handed backhand guide</a>{" "}
+        <a href="/best-pickleball-paddles/for-two-handed-backhand" style={{ color: "var(--sk-a, #6366f1)" }}>two-handed backhand guide</a>{" "}
         for more detail on handle specs.
       </p>,
       <p key="3">

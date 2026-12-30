@@ -53,7 +53,7 @@ export default function CategoriesPage() {
           <p className="text-xs font-bold text-brand-500 uppercase tracking-widest mb-2">
             Shop By Category
           </p>
-          <h1 className="text-5xl md:text-6xl font-extrabold text-slate-900 tracking-tight mb-3">
+          <h1 className="text-5xl md:text-6xl font-extrabold text-white tracking-tight mb-3">
             Categories
           </h1>
           <p className="text-slate-400 text-lg">
@@ -74,7 +74,7 @@ export default function CategoriesPage() {
               }`}
             >
               <div className="flex items-start justify-between mb-3">
-                <h2 className="text-lg font-bold text-slate-900">{label}</h2>
+                <h2 className="text-lg font-bold text-white">{label}</h2>
                 {available ? (
                   <span className="badge badge-green">{count}</span>
                 ) : (

@@ -98,7 +98,7 @@ export function PlaybookProductCard({
           <div className="flex items-center flex-wrap gap-2">
             <span
               className="inline-block px-3 py-1.5 rounded-lg text-sm font-bold"
-              style={{ background: "#FFFFFF", color: "#0A0A0F" }}
+              style={{ background: "#FFFFFF", color: "var(--sk-ink, #0A0A0F)" }}
             >
               {product.ctaText}
             </span>
@@ -106,8 +106,8 @@ export function PlaybookProductCard({
               <span
                 className="inline-block px-2.5 py-1 rounded-md text-[11px] font-bold uppercase tracking-wide"
                 style={{
-                  background: "#DEFA32",
-                  color: "#0A0A0F",
+                  background: "var(--sk-fill, #DEFA32)",
+                  color: "var(--sk-ink, #0A0A0F)",
                 }}
               >
                 {product.badge}

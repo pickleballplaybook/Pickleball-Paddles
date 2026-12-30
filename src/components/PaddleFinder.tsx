@@ -43,7 +43,7 @@ function OptionButton({
       className="px-4 py-2.5 rounded-xl text-sm font-semibold border-2 transition-all duration-150 active:scale-[0.97]"
       style={
         selected
-          ? { background: "#163a6a", borderColor: "#163a6a", color: "#fff" }
+          ? { background: "var(--sk-ink, #163a6a)", borderColor: "var(--sk-ink, #163a6a)", color: "#fff" }
           : { background: "#fff", borderColor: "#e2e8f0", color: "#475569" }
       }
     >
@@ -73,12 +73,12 @@ export default function PaddleFinder() {
 
           {/* Heading */}
           <div className="text-center mb-10">
-            <p className="text-xs font-bold uppercase tracking-widest mb-3" style={{ color: "#60a5fa" }}>
+            <p className="text-xs font-bold uppercase tracking-widest mb-3" style={{ color: "var(--sk-a, #60a5fa)" }}>
               Paddle Finder
             </p>
             <h2
               className="text-4xl md:text-5xl font-extrabold tracking-tight mb-3"
-              style={{ color: "#163a6a" }}
+              style={{ color: "var(--sk-ink, #163a6a)" }}
             >
               Find the Right Paddle for Your Game
             </h2>
@@ -148,9 +148,9 @@ export default function PaddleFinder() {
               type="button"
               onClick={handleFind}
               className="inline-flex items-center gap-2 font-bold text-base px-8 py-4 rounded-xl text-white transition-all duration-200 active:scale-[0.98] shadow-sm"
-              style={{ background: "#163a6a" }}
-              onMouseEnter={e => ((e.currentTarget as HTMLElement).style.background = "#0f2848")}
-              onMouseLeave={e => ((e.currentTarget as HTMLElement).style.background = "#163a6a")}
+              style={{ background: "var(--sk-ink, #163a6a)" }}
+              onMouseEnter={e => ((e.currentTarget as HTMLElement).style.background = "var(--sk-ink, #0f2848)")}
+              onMouseLeave={e => ((e.currentTarget as HTMLElement).style.background = "var(--sk-ink, #163a6a)")}
             >
               <Search className="w-4 h-4" strokeWidth={2.5} />
               Find My Paddle

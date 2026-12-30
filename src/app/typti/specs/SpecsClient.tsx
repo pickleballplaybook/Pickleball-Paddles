@@ -41,7 +41,7 @@ function SpecSheetCard({ racket }: { racket: Racket }) {
       style={{
         width: CARD_W,
         height: CARD_H,
-        background: "linear-gradient(135deg, #0d1526 0%, #070e1c 100%)",
+        background: "linear-gradient(135deg, var(--sk-ink, #0d1526) 0%, var(--sk-ink, #070e1c) 100%)",
         color: "#ffffff",
         fontFamily: "system-ui, -apple-system, 'Segoe UI', Arial, sans-serif",
         display: "flex",
@@ -51,7 +51,7 @@ function SpecSheetCard({ racket }: { racket: Racket }) {
       }}
     >
       {/* Top accent bar */}
-      <div style={{ height: 4, flexShrink: 0, background: "linear-gradient(90deg, #0a64bc 0%, #5a9df9 50%, #0a64bc 100%)" }} />
+      <div style={{ height: 4, flexShrink: 0, background: "linear-gradient(90deg, var(--sk-fill, #0a64bc) 0%, var(--sk-fill, #5a9df9) 50%, var(--sk-fill, #0a64bc) 100%)" }} />
 
       {/* Body: image panel + specs panel */}
       <div style={{ display: "flex", flex: 1, overflow: "hidden" }}>
@@ -80,10 +80,10 @@ function SpecSheetCard({ racket }: { racket: Racket }) {
             <div style={{
               width: 120, height: 160,
               display: "flex", alignItems: "center", justifyContent: "center",
-              background: "rgba(90,157,249,0.08)",
+              background: "rgba(var(--sk-a-rgb, 90,157,249), calc(0.08 * var(--sk-k, 1)))",
               borderRadius: 10,
             }}>
-              <span style={{ fontSize: 42, fontWeight: 900, color: "#5a9df9" }}>T</span>
+              <span style={{ fontSize: 42, fontWeight: 900, color: "var(--sk-a, #5a9df9)" }}>T</span>
             </div>
           )}
 
@@ -94,7 +94,7 @@ function SpecSheetCard({ racket }: { racket: Racket }) {
               fontWeight: 800,
               letterSpacing: "0.18em",
               textTransform: "uppercase" as const,
-              color: "rgba(90,157,249,0.85)",
+              color: "rgba(var(--sk-dim-rgb, 90,157,249), 0.85)",
               marginBottom: 3,
             }}>
               {racket.brand}
@@ -132,7 +132,7 @@ function SpecSheetCard({ racket }: { racket: Racket }) {
               fontWeight: 800,
               letterSpacing: "0.22em",
               textTransform: "uppercase" as const,
-              color: "#5a9df9",
+              color: "var(--sk-a, #5a9df9)",
               paddingTop: 6,
             }}>
               Typti Racket · Specifications
@@ -153,7 +153,7 @@ function SpecSheetCard({ racket }: { racket: Racket }) {
                   display: "inline-block",
                   fontWeight: 900,
                   color: "#000",
-                  background: "#fff800",
+                  background: "var(--sk-fill, #fff800)",
                   padding: "5px 14px",
                   borderRadius: 4,
                   fontSize: 20,
@@ -211,7 +211,7 @@ function SpecSheetCard({ racket }: { racket: Racket }) {
       </div>
 
       {/* Bottom accent bar */}
-      <div style={{ height: 3, flexShrink: 0, background: "rgba(90,157,249,0.35)" }} />
+      <div style={{ height: 3, flexShrink: 0, background: "rgba(var(--sk-a-rgb, 90,157,249), calc(0.35 * var(--sk-k, 1)))" }} />
     </div>
   );
 }
@@ -263,7 +263,7 @@ export default function SpecsClient({ rackets }: { rackets: Racket[] }) {
 
         {/* Page header */}
         <div className="pt-6 pb-6 mb-8" style={{ borderBottom: "1px solid var(--border)" }}>
-          <p className="text-xs font-bold uppercase tracking-widest mb-1.5" style={{ color: "#5a9df9" }}>
+          <p className="text-xs font-bold uppercase tracking-widest mb-1.5" style={{ color: "var(--sk-a, #5a9df9)" }}>
             {rackets.length} Spec Sheets
           </p>
           <h1
@@ -280,9 +280,9 @@ export default function SpecsClient({ rackets }: { rackets: Racket[] }) {
             disabled={downloadingAll || downloading !== null}
             className="inline-flex items-center gap-2 font-bold text-sm px-6 py-3 rounded-xl transition-all"
             style={{
-              background: "rgba(90,157,249,0.15)",
-              color: "#5a9df9",
-              border: "1px solid rgba(90,157,249,0.35)",
+              background: "rgba(var(--sk-a-rgb, 90,157,249), calc(0.15 * var(--sk-k, 1)))",
+              color: "var(--sk-a, #5a9df9)",
+              border: "1px solid rgba(var(--sk-a-rgb, 90,157,249), calc(0.35 * var(--sk-k, 1)))",
               opacity: (downloadingAll || downloading !== null) ? 0.6 : 1,
             }}
           >
@@ -306,7 +306,7 @@ export default function SpecsClient({ rackets }: { rackets: Racket[] }) {
                     height: CARD_H,
                     borderRadius: 16,
                     overflow: "hidden",
-                    border: "1px solid rgba(90,157,249,0.15)",
+                    border: "1px solid rgba(var(--sk-a-rgb, 90,157,249), calc(0.15 * var(--sk-k, 1)))",
                   }}
                 >
                   <SpecSheetCard racket={racket} />
@@ -319,9 +319,9 @@ export default function SpecsClient({ rackets }: { rackets: Racket[] }) {
                 disabled={downloading !== null || downloadingAll}
                 className="inline-flex items-center gap-2 font-bold text-sm px-4 py-2.5 rounded-xl transition-all active:scale-95 w-fit"
                 style={{
-                  background: downloading === racket.slug ? "rgba(90,157,249,0.20)" : "rgba(90,157,249,0.10)",
-                  color: "#5a9df9",
-                  border: "1px solid rgba(90,157,249,0.28)",
+                  background: downloading === racket.slug ? "rgba(var(--sk-a-rgb, 90,157,249), calc(0.20 * var(--sk-k, 1)))" : "rgba(var(--sk-a-rgb, 90,157,249), calc(0.10 * var(--sk-k, 1)))",
+                  color: "var(--sk-a, #5a9df9)",
+                  border: "1px solid rgba(var(--sk-a-rgb, 90,157,249), calc(0.28 * var(--sk-k, 1)))",
                 }}
               >
                 {downloading === racket.slug

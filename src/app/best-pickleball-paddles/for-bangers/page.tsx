@@ -15,7 +15,7 @@ const CONFIG: AudienceConfig = {
   intro:
     "Bangers drive hard from the baseline and rely on pace to end rallies. If that's your game, you need high swing weight (mass behind the ball), elongated shape (leverage for groundstrokes), and a grit surface that holds spin to keep hard drives in play. These five paddles are the highest-swinging, hardest-hitting options in our lab-tested database — all on-court reviewed by Austin.",
   trustSignals: ["Highest Swing Weights", "Lab-Measured Power Specs", "On-Court Tested", "Discount Codes Included"],
-  accent: "#fb923c",
+  accent: "var(--sk-a, #fb923c)",
   picks: [
     {
       slug: "luzz-tornazo-elongated",
@@ -65,7 +65,7 @@ const CONFIG: AudienceConfig = {
       </p>,
       <p key="3">
         Want to convert your banger game to a more complete all-court approach? See our{" "}
-        <a href="/best-pickleball-paddles/for-4.0-players" style={{ color: "#fb923c" }}>best paddles for 4.0 players</a>{" "}
+        <a href="/best-pickleball-paddles/for-4.0-players" style={{ color: "var(--sk-a, #fb923c)" }}>best paddles for 4.0 players</a>{" "}
         — the Loco 2 Hybrid at SW 111 is a more balanced version of the banger&apos;s favorite paddle.
       </p>,
     ],

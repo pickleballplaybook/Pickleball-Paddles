@@ -15,7 +15,7 @@ const CONFIG: AudienceConfig = {
   intro:
     "Intermediate players (3.5–4.5) are at the level where spec choice actually starts to change your game. You're past needing maximum forgiveness, but not yet ready for the brutal swing weights pros play with. These five paddles hit the sweet spot — real spec sheets at fair prices.",
   trustSignals: ["Lab-Measured Specs", "Tour-Level Builds", "Unsponsored Reviews", "Discount Codes Included"],
-  accent: "#0a64bc",
+  accent: "var(--sk-a, #0a64bc)",
   picks: [
     {
       slug: "gruvn-lazr-16hd-hybrid",
@@ -61,7 +61,7 @@ const CONFIG: AudienceConfig = {
         paddle if you have one paddle you love already.
       </p>,
       <p key="3">
-        Looking at every option in this price tier? See our <a href="/best-pickleball-paddles/under-200" style={{ color: "#60a5fa" }}>best paddles under $200</a> —
+        Looking at every option in this price tier? See our <a href="/best-pickleball-paddles/under-200" style={{ color: "var(--sk-a, #60a5fa)" }}>best paddles under $200</a> —
         every paddle on this list lives there, plus the full filterable grid of sub-$200 options.
       </p>,
     ],

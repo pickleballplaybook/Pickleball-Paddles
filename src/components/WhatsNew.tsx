@@ -1,3 +1,4 @@
+import { mixColor } from "@/lib/skin";
 import Link from "next/link";
 import { ArrowRight, Sparkles, Zap, Star, Play } from "lucide-react";
 import { Paddle } from "@/types";
@@ -10,8 +11,8 @@ export interface AnnouncementItem {
 }
 
 const TAG_META: Record<string, { color: string; icon: React.ReactNode }> = {
-  "New Arrival":   { color: "#60a5fa", icon: <Zap  className="w-3.5 h-3.5" /> },
-  "Latest Review": { color: "#818cf8", icon: <Play className="w-3.5 h-3.5" /> },
+  "New Arrival":   { color: "var(--sk-a, #60a5fa)", icon: <Zap  className="w-3.5 h-3.5" /> },
+  "Latest Review": { color: "var(--sk-a, #818cf8)", icon: <Play className="w-3.5 h-3.5" /> },
   "Deal Alert":    { color: "var(--brand-yellow-on-bg)", icon: <Star className="w-3.5 h-3.5" /> },
 };
 
@@ -65,7 +66,7 @@ export default function WhatsNew({
                 >
                   <div
                     className="w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0 mt-0.5"
-                    style={{ background: `${meta.color}18`, color: meta.color }}
+                    style={{ background: mixColor(meta.color, 9), color: meta.color }}
                   >
                     {meta.icon}
                   </div>
@@ -73,7 +74,7 @@ export default function WhatsNew({
                     <div className="flex items-center gap-2 mb-1">
                       <span
                         className="text-[10px] font-bold uppercase tracking-widest px-2 py-0.5 rounded-full"
-                        style={{ background: `${meta.color}18`, color: meta.color }}
+                        style={{ background: mixColor(meta.color, 9), color: meta.color }}
                       >
                         {item.tag}
                       </span>
@@ -121,8 +122,8 @@ export default function WhatsNew({
                     <img src={paddle.image} alt={paddle.name} className="w-9 h-9 object-contain" />
                   ) : (
                     <svg viewBox="0 0 60 80" fill="none" className="w-6 h-auto opacity-30" aria-hidden="true">
-                      <rect x="2" y="2" width="56" height="58" rx="28" fill="#60a5fa" />
-                      <rect x="22" y="58" width="16" height="20" rx="8" fill="#11295f" />
+                      <rect x="2" y="2" width="56" height="58" rx="28" fill="var(--sk-a, #60a5fa)" />
+                      <rect x="22" y="58" width="16" height="20" rx="8" fill="var(--sk-ink, #11295f)" />
                     </svg>
                   )}
                 </div>
@@ -144,9 +145,9 @@ export default function WhatsNew({
                   <span
                     className="text-[10px] font-bold px-2 py-0.5 rounded-lg flex-shrink-0 font-mono"
                     style={{
-                      background: "rgba(10, 100, 188,0.30)",
-                      color: "#60a5fa",
-                      border: "1px solid rgba(10, 100, 188,0.30)",
+                      background: "rgba(var(--sk-a-rgb, 10,100,188), calc(0.30 * var(--sk-k, 1)))",
+                      color: "var(--sk-a, #60a5fa)",
+                      border: "1px solid rgba(var(--sk-a-rgb, 10,100,188), calc(0.30 * var(--sk-k, 1)))",
                     }}
                   >
                     {paddle.amountOff}

@@ -2,7 +2,7 @@
 
 import { useState, useEffect, useRef, useMemo } from "react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { Menu, X, Search, BookOpen, FileText, Tag } from "lucide-react";
 import { siteConfig } from "@/config/site";
 import { paddles } from "@/data/paddles";
@@ -202,7 +202,7 @@ function GlobalSearch({ onClose }: { onClose: () => void }) {
                     <button
                       key={`paddle-${p.id}`}
                       onClick={() => go(`/paddles/${p.slug}`)}
-                      className="w-full flex items-center gap-3 px-4 py-3 text-left transition-colors hover:text-[#e11d48]"
+                      className="w-full flex items-center gap-3 px-4 py-3 text-left transition-colors hover:text-[var(--sk-a,#e11d48)]"
                       style={{ borderBottom: "1px solid var(--border)", color: "var(--text-primary)" }}
                     >
                       {p.image && (
@@ -212,7 +212,7 @@ function GlobalSearch({ onClose }: { onClose: () => void }) {
                         </div>
                       )}
                       <div className="flex-1 min-w-0">
-                        <p className="text-[10px] font-bold uppercase tracking-widest" style={{ color: "#e11d48" }}>{p.brand}</p>
+                        <p className="text-[10px] font-bold uppercase tracking-widest" style={{ color: "var(--sk-a, #e11d48)" }}>{p.brand}</p>
                         <p className="text-sm font-bold truncate">{p.name}</p>
                       </div>
                       <p className="text-xs flex-shrink-0" style={{ color: "var(--text-muted)" }}>
@@ -231,17 +231,17 @@ function GlobalSearch({ onClose }: { onClose: () => void }) {
                     <button
                       key={`review-${b.slug}`}
                       onClick={() => go(`/blog/${b.slug}`)}
-                      className="w-full flex items-center gap-3 px-4 py-3 text-left transition-colors hover:text-[#e11d48]"
+                      className="w-full flex items-center gap-3 px-4 py-3 text-left transition-colors hover:text-[var(--sk-a,#e11d48)]"
                       style={{ borderBottom: "1px solid var(--border)", color: "var(--text-primary)" }}
                     >
                       <div
                         className="w-9 h-9 flex-shrink-0 rounded-lg flex items-center justify-center"
-                        style={{ background: "rgba(225,29,72,0.08)" }}
+                        style={{ background: "rgba(var(--sk-a-rgb, 225,29,72), calc(0.08 * var(--sk-k, 1)))" }}
                       >
-                        <FileText className="w-4 h-4" style={{ color: "#e11d48" }} />
+                        <FileText className="w-4 h-4" style={{ color: "var(--sk-a, #e11d48)" }} />
                       </div>
                       <div className="flex-1 min-w-0">
-                        <p className="text-[10px] font-bold uppercase tracking-widest" style={{ color: "#5a9df9" }}>
+                        <p className="text-[10px] font-bold uppercase tracking-widest" style={{ color: "var(--sk-a, #5a9df9)" }}>
                           {b.brand} Review
                         </p>
                         <p className="text-sm font-bold truncate">{b.title.replace(/ Review:.*$/, "")}</p>
@@ -259,17 +259,17 @@ function GlobalSearch({ onClose }: { onClose: () => void }) {
                     <button
                       key={`guide-${g.slug}`}
                       onClick={() => go(`/guides/${g.slug}`)}
-                      className="w-full flex items-center gap-3 px-4 py-3 text-left transition-colors hover:text-[#e11d48]"
+                      className="w-full flex items-center gap-3 px-4 py-3 text-left transition-colors hover:text-[var(--sk-a,#e11d48)]"
                       style={{ borderBottom: "1px solid var(--border)", color: "var(--text-primary)" }}
                     >
                       <div
                         className="w-9 h-9 flex-shrink-0 rounded-lg flex items-center justify-center"
-                        style={{ background: "rgba(225,29,72,0.08)" }}
+                        style={{ background: "rgba(var(--sk-a-rgb, 225,29,72), calc(0.08 * var(--sk-k, 1)))" }}
                       >
-                        <BookOpen className="w-4 h-4" style={{ color: "#e11d48" }} />
+                        <BookOpen className="w-4 h-4" style={{ color: "var(--sk-a, #e11d48)" }} />
                       </div>
                       <div className="flex-1 min-w-0">
-                        <p className="text-[10px] font-bold uppercase tracking-widest" style={{ color: "#5a9df9" }}>
+                        <p className="text-[10px] font-bold uppercase tracking-widest" style={{ color: "var(--sk-a, #5a9df9)" }}>
                           {GUIDE_CATEGORIES[g.category].label}
                         </p>
                         <p className="text-sm font-bold truncate">{g.title}</p>
@@ -287,17 +287,17 @@ function GlobalSearch({ onClose }: { onClose: () => void }) {
                     <button
                       key={`brand-${b.slug}`}
                       onClick={() => go(`/brands/${b.slug}`)}
-                      className="w-full flex items-center gap-3 px-4 py-3 text-left transition-colors hover:text-[#e11d48]"
+                      className="w-full flex items-center gap-3 px-4 py-3 text-left transition-colors hover:text-[var(--sk-a,#e11d48)]"
                       style={{ borderBottom: "1px solid var(--border)", color: "var(--text-primary)" }}
                     >
                       <div
                         className="w-9 h-9 flex-shrink-0 rounded-lg flex items-center justify-center"
-                        style={{ background: "rgba(225,29,72,0.08)" }}
+                        style={{ background: "rgba(var(--sk-a-rgb, 225,29,72), calc(0.08 * var(--sk-k, 1)))" }}
                       >
-                        <Tag className="w-4 h-4" style={{ color: "#e11d48" }} />
+                        <Tag className="w-4 h-4" style={{ color: "var(--sk-a, #e11d48)" }} />
                       </div>
                       <div className="flex-1 min-w-0">
-                        <p className="text-[10px] font-bold uppercase tracking-widest" style={{ color: "#5a9df9" }}>Brand</p>
+                        <p className="text-[10px] font-bold uppercase tracking-widest" style={{ color: "var(--sk-a, #5a9df9)" }}>Brand</p>
                         <p className="text-sm font-bold truncate">{b.name}</p>
                       </div>
                     </button>
@@ -313,7 +313,7 @@ function GlobalSearch({ onClose }: { onClose: () => void }) {
                     <button
                       key={`racket-${r.id}`}
                       onClick={() => go(`/typti/${r.slug}`)}
-                      className="w-full flex items-center gap-3 px-4 py-3 text-left transition-colors hover:text-[#e11d48]"
+                      className="w-full flex items-center gap-3 px-4 py-3 text-left transition-colors hover:text-[var(--sk-a,#e11d48)]"
                       style={{ borderBottom: "1px solid var(--border)", color: "var(--text-primary)" }}
                     >
                       {r.image && (
@@ -323,7 +323,7 @@ function GlobalSearch({ onClose }: { onClose: () => void }) {
                         </div>
                       )}
                       <div className="flex-1 min-w-0">
-                        <p className="text-[10px] font-bold uppercase tracking-widest" style={{ color: "#e11d48" }}>{r.brand}</p>
+                        <p className="text-[10px] font-bold uppercase tracking-widest" style={{ color: "var(--sk-a, #e11d48)" }}>{r.brand}</p>
                         <p className="text-sm font-bold truncate">{r.name}</p>
                       </div>
                       <p className="text-xs flex-shrink-0" style={{ color: "var(--text-muted)" }}>Rally</p>
@@ -364,6 +364,8 @@ export default function Navigation() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const [quizOpen,   setQuizOpen]   = useState(false);
+  const pathname = usePathname() ?? "/";
+  const isCurrent = (href: string) => pathname === href || pathname.startsWith(`${href}/`);
 
   useEffect(() => {
     const onScroll = () => setIsScrolled(window.scrollY > 12);
@@ -409,9 +411,10 @@ export default function Navigation() {
                   alt={siteConfig.name}
                   width={siteConfig.logoWidth}
                   height={siteConfig.logoHeight}
+                  className="site-logo"
                 />
               </div>
-              <div className="flex flex-col leading-none">
+              <div className="volt-display flex flex-col leading-none">
                 <span className="font-extrabold text-[14px] tracking-tight leading-tight" style={{ color: "#ffffff" }}>
                   Pickleball
                 </span>
@@ -448,9 +451,10 @@ export default function Navigation() {
                   alt={siteConfig.name}
                   width={siteConfig.logoWidth}
                   height={siteConfig.logoHeight}
+                  className="site-logo"
                 />
               </div>
-              <div className="flex flex-col leading-none">
+              <div className="volt-display flex flex-col leading-none">
                 <span className="font-extrabold text-[14px] tracking-tight leading-tight" style={{ color: "#ffffff" }}>
                   Pickleball
                 </span>
@@ -466,7 +470,8 @@ export default function Navigation() {
                 <Link
                   key={link.href}
                   href={link.href}
-                  className="text-sm font-medium px-3 py-2 rounded-lg transition-colors hover:text-[#e11d48]"
+                  className="nav-link text-sm font-medium px-3 py-2 rounded-lg transition-colors hover:text-[var(--sk-a,#e11d48)]"
+                  aria-current={isCurrent(link.href) ? "page" : undefined}
                   style={{ color: "var(--nav-text)" }}
                 >
                   {link.label}
@@ -479,7 +484,7 @@ export default function Navigation() {
               <button
                 onClick={() => setSearchOpen(true)}
                 aria-label="Search paddles"
-                className="w-9 h-9 flex items-center justify-center rounded-lg transition-all hover:text-[#e11d48]"
+                className="w-9 h-9 flex items-center justify-center rounded-lg transition-all hover:text-[var(--sk-a,#e11d48)]"
                 style={{ color: "var(--text-muted)" }}
               >
                 <Search className="w-4 h-4" strokeWidth={2} />
@@ -501,7 +506,8 @@ export default function Navigation() {
               <Link
                 key={link.href}
                 href={link.href}
-                className="text-sm font-medium px-4 py-3 rounded-xl transition-all hover:text-brand-500"
+                className="nav-link text-sm font-medium px-4 py-3 rounded-xl transition-all hover:text-brand-500"
+                aria-current={isCurrent(link.href) ? "page" : undefined}
                 style={{ color: "var(--nav-text)" }}
                 onClick={() => setIsMenuOpen(false)}
               >

@@ -15,7 +15,7 @@ const CONFIG: AudienceConfig = {
   intro:
     "Selkirk is one of the most trusted names in pickleball — and their lineup covers more price points and playing styles than almost any other brand. The SLK line (Selkirk's value sub-brand) starts under $100 while the Labs Project Tesla tops out at $450. The constant across the lineup: build quality that outperforms the price, and consistent lab-measured swing weights across every shape. These are the five Selkirk paddles worth buying right now.",
   trustSignals: ["Lab-Measured Swing Weight", "Full Selkirk Lineup", "Budget to Premium", "Discount Codes Included"],
-  accent: "#8b5cf6",
+  accent: "var(--sk-a, #8b5cf6)",
   picks: [
     {
       slug: "slk-halo-pro-elongated",

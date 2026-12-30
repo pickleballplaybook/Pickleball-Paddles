@@ -1,5 +1,6 @@
 "use client";
 
+import { mixColor } from "@/lib/skin";
 import { useState, useEffect, useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
@@ -54,8 +55,8 @@ function FanDisplay() {
 const PAD = 8;
 const ATOP = PAD, ABOTTOM = 100 - PAD, ALEFT = PAD, ARIGHT = 100 - PAD;
 const ASPAN = ABOTTOM - ATOP;
-const ABLUE = "rgb(90,157,249)";
-const ABLUE_FAINT = "rgba(90,157,249,0.45)";
+const ABLUE = "var(--sk-a, rgb(90,157,249))";
+const ABLUE_FAINT = "rgba(var(--sk-a-rgb, 90,157,249), calc(0.45 * var(--sk-k, 1)))";
 
 // ── Screen 1: Lab specs + dimension annotations ───────────────────────────────
 
@@ -96,7 +97,7 @@ function SpecsScreen({ paddle }: { paddle: Paddle }) {
                 <line x1={lenX}  y1={ATOP}    x2={lenX} y2={ABOTTOM} stroke={ABLUE} strokeWidth={0.9} />
                 <line x1={lenX - 1.8} y1={ATOP}    x2={lenX + 1.8} y2={ATOP}    stroke={ABLUE} strokeWidth={0.9} />
                 <line x1={lenX - 1.8} y1={ABOTTOM} x2={lenX + 1.8} y2={ABOTTOM} stroke={ABLUE} strokeWidth={0.9} />
-                <text x={lenX - 4} y={50} fontSize={5} fontFamily="ui-monospace,monospace" fontWeight="800" fill={ABLUE} paintOrder="stroke fill" stroke="rgba(10,16,30,0.9)" strokeWidth={3} textAnchor="middle" dominantBaseline="middle" transform={`rotate(-90,${lenX - 4},50)`}>{paddle.paddleLength}</text>
+                <text x={lenX - 4} y={50} fontSize={5} fontFamily="ui-monospace,monospace" fontWeight="800" fill={ABLUE} paintOrder="stroke fill" stroke="rgba(var(--sk-ink-rgb, 10,16,30), 0.9)" strokeWidth={3} textAnchor="middle" dominantBaseline="middle" transform={`rotate(-90,${lenX - 4},50)`}>{paddle.paddleLength}</text>
               </g>
             )}
             {paddle.paddleWidth && (
@@ -106,7 +107,7 @@ function SpecsScreen({ paddle }: { paddle: Paddle }) {
                 <line x1={wLeft}  y1={widthY} x2={wRight} y2={widthY} stroke={ABLUE} strokeWidth={0.9} />
                 <line x1={wLeft}  y1={widthY - 1.8} x2={wLeft}  y2={widthY + 1.8} stroke={ABLUE} strokeWidth={0.9} />
                 <line x1={wRight} y1={widthY - 1.8} x2={wRight} y2={widthY + 1.8} stroke={ABLUE} strokeWidth={0.9} />
-                <text x={(wLeft + wRight) / 2} y={widthY - 5} fontSize={5} fontFamily="ui-monospace,monospace" fontWeight="800" fill={ABLUE} paintOrder="stroke fill" stroke="rgba(10,16,30,0.9)" strokeWidth={3} textAnchor="middle" dominantBaseline="middle">{paddle.paddleWidth}</text>
+                <text x={(wLeft + wRight) / 2} y={widthY - 5} fontSize={5} fontFamily="ui-monospace,monospace" fontWeight="800" fill={ABLUE} paintOrder="stroke fill" stroke="rgba(var(--sk-ink-rgb, 10,16,30), 0.9)" strokeWidth={3} textAnchor="middle" dominantBaseline="middle">{paddle.paddleWidth}</text>
               </g>
             )}
           </svg>
@@ -116,21 +117,21 @@ function SpecsScreen({ paddle }: { paddle: Paddle }) {
         {hasSpecs && (
           <div style={{ position: "absolute", right: "-52px", top: "50%", transform: "translateY(-50%)", display: "flex", flexDirection: "column", gap: 8 }}>
             {paddle.swingWeight > 0 && (
-              <div style={{ background: "rgba(10,16,30,0.92)", border: "1px solid rgba(90,157,249,0.3)", borderRadius: 12, padding: "8px 10px", textAlign: "center", backdropFilter: "blur(8px)", minWidth: 44 }}>
+              <div style={{ background: "rgba(var(--sk-ink-rgb, 10,16,30), 0.92)", border: "1px solid rgba(var(--sk-a-rgb, 90,157,249), calc(0.3 * var(--sk-k, 1)))", borderRadius: 12, padding: "8px 10px", textAlign: "center", backdropFilter: "blur(8px)", minWidth: 44 }}>
                 <div style={{ fontSize: 15, fontWeight: 800, color: "#fff", lineHeight: 1 }}>{paddle.swingWeight}</div>
-                <div style={{ fontSize: 8, fontWeight: 700, letterSpacing: "0.1em", color: "rgba(90,157,249,0.75)", marginTop: 2, textTransform: "uppercase" }}>SW</div>
+                <div style={{ fontSize: 8, fontWeight: 700, letterSpacing: "0.1em", color: "rgba(var(--sk-dim-rgb, 90,157,249), 0.75)", marginTop: 2, textTransform: "uppercase" }}>SW</div>
               </div>
             )}
             {paddle.twistWeight > 0 && (
-              <div style={{ background: "rgba(10,16,30,0.92)", border: "1px solid rgba(90,157,249,0.3)", borderRadius: 12, padding: "8px 10px", textAlign: "center", backdropFilter: "blur(8px)", minWidth: 44 }}>
+              <div style={{ background: "rgba(var(--sk-ink-rgb, 10,16,30), 0.92)", border: "1px solid rgba(var(--sk-a-rgb, 90,157,249), calc(0.3 * var(--sk-k, 1)))", borderRadius: 12, padding: "8px 10px", textAlign: "center", backdropFilter: "blur(8px)", minWidth: 44 }}>
                 <div style={{ fontSize: 15, fontWeight: 800, color: "#fff", lineHeight: 1 }}>{paddle.twistWeight}</div>
-                <div style={{ fontSize: 8, fontWeight: 700, letterSpacing: "0.1em", color: "rgba(90,157,249,0.75)", marginTop: 2, textTransform: "uppercase" }}>TW</div>
+                <div style={{ fontSize: 8, fontWeight: 700, letterSpacing: "0.1em", color: "rgba(var(--sk-dim-rgb, 90,157,249), 0.75)", marginTop: 2, textTransform: "uppercase" }}>TW</div>
               </div>
             )}
             {paddle.weight && parseFloat(paddle.weight) > 0 && (
-              <div style={{ background: "rgba(10,16,30,0.92)", border: "1px solid rgba(90,157,249,0.3)", borderRadius: 12, padding: "8px 10px", textAlign: "center", backdropFilter: "blur(8px)", minWidth: 44 }}>
+              <div style={{ background: "rgba(var(--sk-ink-rgb, 10,16,30), 0.92)", border: "1px solid rgba(var(--sk-a-rgb, 90,157,249), calc(0.3 * var(--sk-k, 1)))", borderRadius: 12, padding: "8px 10px", textAlign: "center", backdropFilter: "blur(8px)", minWidth: 44 }}>
                 <div style={{ fontSize: 15, fontWeight: 800, color: "#fff", lineHeight: 1 }}>{paddle.weight.replace(/ oz.*/, "")}</div>
-                <div style={{ fontSize: 8, fontWeight: 700, letterSpacing: "0.1em", color: "rgba(90,157,249,0.75)", marginTop: 2, textTransform: "uppercase" }}>oz</div>
+                <div style={{ fontSize: 8, fontWeight: 700, letterSpacing: "0.1em", color: "rgba(var(--sk-dim-rgb, 90,157,249), 0.75)", marginTop: 2, textTransform: "uppercase" }}>oz</div>
               </div>
             )}
           </div>
@@ -151,7 +152,7 @@ function FeelScreen({ paddle }: { paddle: Paddle }) {
   const hasCoords = paddle.feelX != null && paddle.feelY != null;
   const cx = hasCoords ? pad + ((paddle.feelX! + 1) / 2) * inner : W / 2;
   const cy = hasCoords ? pad + ((1 - paddle.feelY!) / 2) * inner : W / 2;
-  const blue = "rgba(90,157,249,0.6)";
+  const blue = "rgba(var(--sk-a-rgb, 90,157,249), calc(0.6 * var(--sk-k, 1)))";
 
   return (
     <div className="w-full h-full flex flex-col items-center justify-center gap-2 px-2">
@@ -164,26 +165,26 @@ function FeelScreen({ paddle }: { paddle: Paddle }) {
           const v = i * (inner / 4);
           return (
             <g key={i}>
-              <line x1={pad + v} y1={pad} x2={pad + v} y2={pad + inner} style={{ stroke: "rgba(90,157,249,0.12)", strokeWidth: 1 }} />
-              <line x1={pad} y1={pad + v} x2={pad + inner} y2={pad + v} style={{ stroke: "rgba(90,157,249,0.12)", strokeWidth: 1 }} />
+              <line x1={pad + v} y1={pad} x2={pad + v} y2={pad + inner} style={{ stroke: "rgba(var(--sk-a-rgb, 90,157,249), calc(0.12 * var(--sk-k, 1)))", strokeWidth: 1 }} />
+              <line x1={pad} y1={pad + v} x2={pad + inner} y2={pad + v} style={{ stroke: "rgba(var(--sk-a-rgb, 90,157,249), calc(0.12 * var(--sk-k, 1)))", strokeWidth: 1 }} />
             </g>
           );
         })}
-        <line x1={pad + inner / 2} y1={pad} x2={pad + inner / 2} y2={pad + inner} strokeDasharray="3,2" style={{ stroke: "rgba(90,157,249,0.28)", strokeWidth: 0.8 }} />
-        <line x1={pad} y1={pad + inner / 2} x2={pad + inner} y2={pad + inner / 2} strokeDasharray="3,2" style={{ stroke: "rgba(90,157,249,0.28)", strokeWidth: 0.8 }} />
+        <line x1={pad + inner / 2} y1={pad} x2={pad + inner / 2} y2={pad + inner} strokeDasharray="3,2" style={{ stroke: "rgba(var(--sk-a-rgb, 90,157,249), calc(0.28 * var(--sk-k, 1)))", strokeWidth: 0.8 }} />
+        <line x1={pad} y1={pad + inner / 2} x2={pad + inner} y2={pad + inner / 2} strokeDasharray="3,2" style={{ stroke: "rgba(var(--sk-a-rgb, 90,157,249), calc(0.28 * var(--sk-k, 1)))", strokeWidth: 0.8 }} />
         {[
           { x: pad + inner / 2, y: pad - 14, anchor: "middle", text: "CRISP" },
           { x: pad + inner / 2, y: pad + inner + 22, anchor: "middle", text: "BUTTERY" },
           { x: pad + 4,         y: pad + inner / 2 + 5, anchor: "start", text: "DENSE" },
           { x: pad + inner - 4, y: pad + inner / 2 + 5, anchor: "end",   text: "HOLLOW" },
         ].map(({ x, y, anchor, text }) => (
-          <text key={text} x={x} y={y} textAnchor={anchor as "middle" | "start" | "end"} fontSize={11} fontFamily="ui-monospace,monospace" fontWeight="800" letterSpacing="0.12em" style={{ fill: "rgba(90,157,249,0.6)" }}>{text}</text>
+          <text key={text} x={x} y={y} textAnchor={anchor as "middle" | "start" | "end"} fontSize={11} fontFamily="ui-monospace,monospace" fontWeight="800" letterSpacing="0.12em" style={{ fill: "rgba(var(--sk-dim-rgb, 90,157,249), 0.6)" }}>{text}</text>
         ))}
         {hasCoords && (
           <>
-            <circle cx={cx} cy={cy} r={22} fill="rgba(90,157,249,0.06)" />
-            <circle cx={cx} cy={cy} r={10} fill="rgb(90,157,249)" />
-            <circle cx={cx} cy={cy} r={16} fill="none" stroke="rgba(90,157,249,0.3)" strokeWidth={1.5} />
+            <circle cx={cx} cy={cy} r={22} fill="rgba(var(--sk-a-rgb, 90,157,249), calc(0.06 * var(--sk-k, 1)))" />
+            <circle cx={cx} cy={cy} r={10} fill="var(--sk-a, rgb(90,157,249))" />
+            <circle cx={cx} cy={cy} r={16} fill="none" stroke="rgba(var(--sk-a-rgb, 90,157,249), calc(0.3 * var(--sk-k, 1)))" strokeWidth={1.5} />
           </>
         )}
         {!hasCoords && (
@@ -216,7 +217,7 @@ function BalanceScreen({ paddle }: { paddle: Paddle }) {
   const trackPct = hasBalance ? Math.max(0, Math.min(1, (bp! - min) / (max - min))) : 0.5;
 
   const label   = !hasBalance ? "—" : bp! < 23.5 ? "Head-Light" : bp! < 24.0 ? "Balanced" : "Head-Heavy";
-  const accent  = !hasBalance ? "rgba(255,255,255,0.3)" : bp! < 23.5 ? "#60a5fa" : bp! < 24.0 ? "#4ade80" : "#fb923c";
+  const accent  = !hasBalance ? "rgba(255,255,255,0.3)" : bp! < 23.5 ? "var(--sk-a, #60a5fa)" : bp! < 24.0 ? "var(--sk-a, #4ade80)" : "var(--sk-a, #fb923c)";
   const explainMap: Record<string, string> = {
     "Head-Light": "Fast swing, easy on the wrist — great for quick hands at the kitchen.",
     "Balanced":   "Even swing, predictable feel — suits all-around play at any level.",
@@ -247,8 +248,8 @@ function BalanceScreen({ paddle }: { paddle: Paddle }) {
                   right: "12%",
                   top: `${topPct}%`,
                   height: 1.5,
-                  background: `linear-gradient(90deg, transparent, ${accent}99, ${accent}, ${accent}99, transparent)`,
-                  boxShadow: `0 0 6px ${accent}80`,
+                  background: `linear-gradient(90deg, transparent, ${mixColor(accent, 60)}, ${accent}, ${mixColor(accent, 60)}, transparent)`,
+                  boxShadow: `0 0 6px ${mixColor(accent, 50)}`,
                 }}
               />
               {/* Dot at balance point center */}
@@ -262,7 +263,7 @@ function BalanceScreen({ paddle }: { paddle: Paddle }) {
                   borderRadius: "50%",
                   background: accent,
                   boxShadow: `0 0 18px ${accent}, 0 0 6px ${accent}`,
-                  border: "2px solid rgba(10,16,30,0.9)",
+                  border: "2px solid rgba(var(--sk-ink-rgb, 10,16,30), 0.9)",
                 }}
               />
             </>
@@ -275,10 +276,10 @@ function BalanceScreen({ paddle }: { paddle: Paddle }) {
           <span>Head-Light</span>
           <span>Head-Heavy</span>
         </div>
-        <div className="relative h-2 rounded-full" style={{ background: "rgba(90,157,249,0.1)" }}>
-          <div style={{ position: "absolute", left: "30%", right: "30%", top: 0, bottom: 0, background: "rgba(74,222,128,0.14)", borderRadius: 4 }} />
+        <div className="relative h-2 rounded-full" style={{ background: "rgba(var(--sk-a-rgb, 90,157,249), calc(0.1 * var(--sk-k, 1)))" }}>
+          <div style={{ position: "absolute", left: "30%", right: "30%", top: 0, bottom: 0, background: "rgba(var(--sk-a-rgb, 74,222,128), calc(0.14 * var(--sk-k, 1)))", borderRadius: 4 }} />
           {hasBalance && (
-            <div style={{ position: "absolute", left: `${trackPct * 100}%`, top: "50%", transform: "translate(-50%, -50%)", width: 18, height: 18, borderRadius: "50%", background: accent, boxShadow: `0 0 12px ${accent}`, border: "2px solid rgba(10,16,30,0.9)" }} />
+            <div style={{ position: "absolute", left: `${trackPct * 100}%`, top: "50%", transform: "translate(-50%, -50%)", width: 18, height: 18, borderRadius: "50%", background: accent, boxShadow: `0 0 12px ${accent}`, border: "2px solid rgba(var(--sk-ink-rgb, 10,16,30), 0.9)" }} />
           )}
         </div>
         <div className="mt-3 text-center">
@@ -296,11 +297,11 @@ function BalanceScreen({ paddle }: { paddle: Paddle }) {
 // ── Screen 4: 5 tested categories (animated bars) ────────────────────────────
 
 const STAT_DEFS = [
-  { label: "POWER",      color: "#fb923c", desc: "Serves from the baseline." },
-  { label: "SPIN",       color: "#f472b6", desc: "Topspin drives and cross-court penetration." },
-  { label: "CONTROL",    color: "#818cf8", desc: "Drops, resets, and dinks at the kitchen." },
-  { label: "POP",        color: "#fff800", desc: "Countering speed-ups." },
-  { label: "HAND SPEED", color: "#4ade80", desc: "Hands battles at the kitchen." },
+  { label: "POWER",      color: "var(--sk-a, #fb923c)", desc: "Serves from the baseline." },
+  { label: "SPIN",       color: "var(--sk-a, #f472b6)", desc: "Topspin drives and cross-court penetration." },
+  { label: "CONTROL",    color: "var(--sk-a, #818cf8)", desc: "Drops, resets, and dinks at the kitchen." },
+  { label: "POP",        color: "var(--sk-a, #fff800)", desc: "Countering speed-ups." },
+  { label: "HAND SPEED", color: "var(--sk-a, #4ade80)", desc: "Hands battles at the kitchen." },
 ] as const;
 
 function deriveStats(paddle: Paddle): number[] {
@@ -339,7 +340,7 @@ function StatsScreen({ paddle }: { paddle: Paddle }) {
     <div className="w-full h-full flex flex-col justify-center px-5 gap-2">
       <div
         className="text-center mb-2"
-        style={{ fontFamily: "var(--font-jetbrains-mono, ui-monospace)", fontSize: 10, fontWeight: 800, letterSpacing: "0.2em", textTransform: "uppercase", color: "rgba(90,157,249,0.6)" }}
+        style={{ fontFamily: "var(--font-jetbrains-mono, ui-monospace)", fontSize: 10, fontWeight: 800, letterSpacing: "0.2em", textTransform: "uppercase", color: "rgba(var(--sk-dim-rgb, 90,157,249), 0.6)" }}
       >
         5 Categories · Tested On Court
       </div>
@@ -379,9 +380,9 @@ function StatsScreen({ paddle }: { paddle: Paddle }) {
                   left: 0, top: 0, bottom: 0,
                   width: isFilled ? `${pct}%` : "0%",
                   borderRadius: "inherit",
-                  background: `linear-gradient(90deg, ${stat.color}55, ${stat.color})`,
+                  background: `linear-gradient(90deg, ${mixColor(stat.color, 33)}, ${stat.color})`,
                   transition: isFilled ? "width 0.55s cubic-bezier(0.4,0,0.2,1)" : "none",
-                  boxShadow: isActive ? `0 0 10px ${stat.color}80` : "none",
+                  boxShadow: isActive ? `0 0 10px ${mixColor(stat.color, 50)}` : "none",
                 }}
               />
             </div>
@@ -389,7 +390,7 @@ function StatsScreen({ paddle }: { paddle: Paddle }) {
         );
       })}
 
-      <p className="text-center mt-2" style={{ fontSize: 10, color: "rgba(90,157,249,0.4)", letterSpacing: "0.06em", lineHeight: 1.5 }}>
+      <p className="text-center mt-2" style={{ fontSize: 10, color: "rgba(var(--sk-dim-rgb, 90,157,249), 0.4)", letterSpacing: "0.06em", lineHeight: 1.5 }}>
         Every paddle rated on our on-court test methodology
       </p>
     </div>
@@ -413,7 +414,7 @@ function CredScreen() {
       <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr", gap: "16px 10px" }}>
         {PILLARS_NUMBERED.map((p) => (
           <div key={p.num}>
-            <div style={{ fontFamily: "var(--font-jetbrains-mono, ui-monospace)", fontSize: 28, fontWeight: 900, color: "#5a9df9", lineHeight: 1, marginBottom: 5 }}>
+            <div style={{ fontFamily: "var(--font-jetbrains-mono, ui-monospace)", fontSize: 28, fontWeight: 900, color: "var(--sk-a, #5a9df9)", lineHeight: 1, marginBottom: 5 }}>
               {p.num}
             </div>
             <div style={{ fontSize: 13, fontWeight: 800, color: "#fff", marginBottom: 3 }}>{p.label}</div>
@@ -487,7 +488,7 @@ function PaddleShowcase({ paddle }: { paddle: Paddle }) {
           style={{
             fontFamily: "var(--font-jetbrains-mono, ui-monospace)",
             fontSize: 10, fontWeight: 800, letterSpacing: "0.22em", textTransform: "uppercase",
-            color: "rgba(90,157,249,0.65)",
+            color: "rgba(var(--sk-dim-rgb, 90,157,249), 0.65)",
           }}
         >
           {screen.label}
@@ -495,7 +496,7 @@ function PaddleShowcase({ paddle }: { paddle: Paddle }) {
         <Link
           href={`/paddles/${paddle.slug}`}
           className="flex items-center gap-1 hover:opacity-80 transition-opacity"
-          style={{ fontSize: 11, fontWeight: 700, color: "rgba(90,157,249,0.6)" }}
+          style={{ fontSize: 11, fontWeight: 700, color: "rgba(var(--sk-dim-rgb, 90,157,249), 0.6)" }}
         >
           {paddle.brand} {paddle.name}
           <svg className="w-2.5 h-2.5" viewBox="0 0 16 16" fill="none" aria-hidden>
@@ -514,7 +515,7 @@ function PaddleShowcase({ paddle }: { paddle: Paddle }) {
             style={{
               width: i === screenIdx ? 22 : 6,
               height: 6, borderRadius: 3,
-              background: i === screenIdx ? "rgb(90,157,249)" : "rgba(90,157,249,0.22)",
+              background: i === screenIdx ? "var(--sk-a, rgb(90,157,249))" : "rgba(var(--sk-a-rgb, 90,157,249), calc(0.22 * var(--sk-k, 1)))",
               border: "none", cursor: "pointer",
               transition: "width 0.3s ease, background 0.3s ease",
               padding: 0,

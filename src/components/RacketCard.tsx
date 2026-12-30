@@ -74,7 +74,7 @@ export default function RacketCard({ racket, index = 0 }: { racket: Racket; inde
         {/* Hover glow */}
         <div
           className="absolute inset-0 pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-300"
-          style={{ background: "radial-gradient(ellipse 70% 60% at 50% 50%, rgba(10,100,188,0.30) 0%, transparent 70%)" }}
+          style={{ background: "radial-gradient(ellipse 70% 60% at 50% 50%, rgba(var(--sk-glow-rgb, 10,100,188), 0.30) 0%, transparent 70%)" }}
         />
 
         {racket.image ? (
@@ -85,7 +85,7 @@ export default function RacketCard({ racket, index = 0 }: { racket: Racket; inde
             className="relative z-10 w-full h-full object-contain"
           />
         ) : (
-          <div className="w-16 h-16 rounded-full bg-[#5a9df9]/10" />
+          <div className="w-16 h-16 rounded-full bg-[rgba(var(--sk-a-rgb,90,157,249),0.1)]" />
         )}
 
         {/* NEW badge */}
@@ -114,7 +114,7 @@ export default function RacketCard({ racket, index = 0 }: { racket: Racket; inde
             <span
               style={{
                 display: "block",
-                color: "rgba(0,0,0,0.55)",
+                color: "var(--sk-muted, rgba(0,0,0,0.55))",
                 fontSize: "9px",
                 fontWeight: 700,
                 textTransform: "uppercase" as const,
@@ -164,8 +164,8 @@ export default function RacketCard({ racket, index = 0 }: { racket: Racket; inde
                 fontWeight: 700,
                 letterSpacing: "0.12em",
                 textTransform: "uppercase",
-                color: "#4ade80",
-                background: "rgba(34,197,94,0.18)",
+                color: "var(--sk-on, #4ade80)",
+                background: "var(--sk-fill, rgba(34,197,94,0.18))",
                 backdropFilter: "blur(6px)",
                 padding: "3px 7px 3px",
                 borderRadius: 6,
@@ -206,7 +206,7 @@ export default function RacketCard({ racket, index = 0 }: { racket: Racket; inde
       <div className="px-1 pt-3 pb-2 flex flex-col" style={{ minHeight: 148 }}>
         <div className="flex-1 flex items-start justify-between gap-2">
           <div className="min-w-0">
-            <p className="text-[10px] font-bold uppercase tracking-widest mb-0.5" style={{ color: "#60a5fa" }}>
+            <p className="text-[10px] font-bold uppercase tracking-widest mb-0.5" style={{ color: "var(--sk-a, #60a5fa)" }}>
               {racket.brand}
             </p>
             <p className="font-bold text-sm leading-snug" style={{ color: "var(--text-primary)" }}>
@@ -249,7 +249,7 @@ export default function RacketCard({ racket, index = 0 }: { racket: Racket; inde
               fontSize: "12px",
               fontWeight: 800,
               letterSpacing: "0.06em",
-              background: "#fff800",
+              background: "var(--sk-fill, #fff800)",
               color: "#000000",
               padding: "3px 8px 4px",
               borderRadius: 3,
@@ -259,7 +259,7 @@ export default function RacketCard({ racket, index = 0 }: { racket: Racket; inde
             PLAYBOOK
           </span>
         </div>
-        <div className="mt-2 flex items-center gap-1 text-xs font-semibold opacity-0 group-hover:opacity-100 transition-opacity duration-200" style={{ color: "#60a5fa" }}>
+        <div className="mt-2 flex items-center gap-1 text-xs font-semibold opacity-0 group-hover:opacity-100 transition-opacity duration-200" style={{ color: "var(--sk-a, #60a5fa)" }}>
           View Deal <span>→</span>
         </div>
       </div>

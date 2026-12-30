@@ -125,7 +125,7 @@ export default function PaddleFeelMap({ feelX, feelY, paddleName }: Props) {
 
           {/* Active quadrant — very subtle blue tint (brand color) */}
           <rect x={qx} y={qy} width={inner / 2} height={inner / 2}
-            fill="rgba(90,157,249,0.07)"
+            fill="rgba(var(--sk-a-rgb, 90,157,249), calc(0.07 * var(--sk-k, 1)))"
             clipPath={`url(#clip-${uid})`} />
 
           {/* Outer border */}
@@ -177,12 +177,12 @@ export default function PaddleFeelMap({ feelX, feelY, paddleName }: Props) {
 
           {/* Reticle dot — yellow fill with brand-blue outer ring + tick marks */}
           {/* Outer tick lines (crosshair reticle style) */}
-          <line x1={cx - 18} y1={cy} x2={cx - 10} y2={cy} stroke="#5a9df9" strokeWidth={1.5} strokeLinecap="round" opacity={0.7} />
-          <line x1={cx + 10} y1={cy} x2={cx + 18} y2={cy} stroke="#5a9df9" strokeWidth={1.5} strokeLinecap="round" opacity={0.7} />
-          <line x1={cx} y1={cy - 18} x2={cx} y2={cy - 10} stroke="#5a9df9" strokeWidth={1.5} strokeLinecap="round" opacity={0.7} />
-          <line x1={cx} y1={cy + 10} x2={cx} y2={cy + 18} stroke="#5a9df9" strokeWidth={1.5} strokeLinecap="round" opacity={0.7} />
+          <line x1={cx - 18} y1={cy} x2={cx - 10} y2={cy} stroke="var(--sk-a, #5a9df9)" strokeWidth={1.5} strokeLinecap="round" opacity={0.7} />
+          <line x1={cx + 10} y1={cy} x2={cx + 18} y2={cy} stroke="var(--sk-a, #5a9df9)" strokeWidth={1.5} strokeLinecap="round" opacity={0.7} />
+          <line x1={cx} y1={cy - 18} x2={cx} y2={cy - 10} stroke="var(--sk-a, #5a9df9)" strokeWidth={1.5} strokeLinecap="round" opacity={0.7} />
+          <line x1={cx} y1={cy + 10} x2={cx} y2={cy + 18} stroke="var(--sk-a, #5a9df9)" strokeWidth={1.5} strokeLinecap="round" opacity={0.7} />
           {/* Outer ring — brand blue */}
-          <circle cx={cx} cy={cy} r={9}   fill="none" stroke="#5a9df9" strokeWidth={1.5} opacity={0.85} />
+          <circle cx={cx} cy={cy} r={9}   fill="none" stroke="var(--sk-a, #5a9df9)" strokeWidth={1.5} opacity={0.85} />
           {/* Inner dot — brand yellow */}
           <circle cx={cx} cy={cy} r={4.5} style={{ fill: "var(--feelmap-dot)" }} />
         </svg>

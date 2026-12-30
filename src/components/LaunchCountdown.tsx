@@ -65,21 +65,21 @@ export default function LaunchCountdown({ launchAt, paddleName }: Props) {
       className="relative rounded-2xl overflow-hidden px-6 py-7 md:px-10 md:py-9"
       style={{
         background: "var(--flip-bg-card)",
-        border: "1px solid rgba(90,157,249,0.28)",
-        boxShadow: "0 0 48px rgba(90,157,249,0.07)",
+        border: "1px solid rgba(var(--sk-a-rgb, 90,157,249), calc(0.28 * var(--sk-k, 1)))",
+        boxShadow: "0 0 48px rgba(var(--sk-glow-rgb, 90,157,249), 0.07)",
       }}
     >
       {/* Subtle top glow */}
       <div
         className="absolute inset-x-0 top-0 h-px pointer-events-none"
-        style={{ background: "linear-gradient(90deg, transparent, rgba(90,157,249,0.5) 50%, transparent)" }}
+        style={{ background: "linear-gradient(90deg, transparent, rgba(var(--sk-a-rgb, 90,157,249), calc(0.5 * var(--sk-k, 1))) 50%, transparent)" }}
         aria-hidden
       />
 
       {/* Header */}
       <p
         className="text-center text-xs md:text-sm font-extrabold uppercase tracking-[0.22em] mb-7"
-        style={{ color: "#60a5fa" }}
+        style={{ color: "var(--sk-a, #60a5fa)" }}
       >
         Launching {dateStr} at {timeStr} MT
       </p>
@@ -94,7 +94,7 @@ export default function LaunchCountdown({ launchAt, paddleName }: Props) {
                 width:  "clamp(62px, 16vw, 92px)",
                 height: "clamp(62px, 16vw, 92px)",
                 background: "var(--flip-bg)",
-                border: "1px solid rgba(90,157,249,0.18)",
+                border: "1px solid rgba(var(--sk-a-rgb, 90,157,249), calc(0.18 * var(--sk-k, 1)))",
                 fontFamily: "var(--font-jetbrains-mono, ui-monospace, monospace)",
                 fontSize: "clamp(1.6rem, 5vw, 2.6rem)",
                 fontWeight: 800,

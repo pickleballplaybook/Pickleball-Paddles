@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { gearProducts } from "@/data/products";
+import { skinImage } from "@/lib/skin";
 
 
 // Exclude the academy (no image / free) from the scroll
@@ -56,7 +57,7 @@ export default function GearScroll() {
               >
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
-                  src={p.image}
+                  src={skinImage(p.image)}
                   alt={`${p.brand} ${p.name}`}
                   className="w-full h-full object-cover object-center"
                 />
@@ -68,9 +69,9 @@ export default function GearScroll() {
                   <span
                     className="self-start text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full mb-1.5"
                     style={{
-                      background: "rgba(90,157,249,0.15)",
-                      color: "#5a9df9",
-                      border: "1px solid rgba(90,157,249,0.3)",
+                      background: "rgba(var(--sk-a-rgb, 90,157,249), calc(0.15 * var(--sk-k, 1)))",
+                      color: "var(--sk-a, #5a9df9)",
+                      border: "1px solid rgba(var(--sk-a-rgb, 90,157,249), calc(0.3 * var(--sk-k, 1)))",
                     }}
                   >
                     {p.badge}
@@ -88,7 +89,7 @@ export default function GearScroll() {
                 <div className="mt-auto">
                   <span
                     className="inline-flex items-center justify-center w-full gap-1 text-xs font-bold py-2 rounded-xl text-white"
-                    style={{ background: "#5a9df9" }}
+                    style={{ background: "var(--sk-fill, #5a9df9)" }}
                   >
                     {p.ctaText}
                   </span>

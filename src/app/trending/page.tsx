@@ -190,7 +190,7 @@ export default function TrendingPage() {
     // Warm-up pass: html-to-image populates its internal image cache on
     // the first call, so the second call renders reliably. Swallow any
     // warm-up error so a transient failure doesn't abort the real capture.
-    const opts = { pixelRatio: EXPORT_PIXEL_RATIO, cacheBust: false, backgroundColor: "#060e1a" };
+    const opts = { pixelRatio: EXPORT_PIXEL_RATIO, cacheBust: false, backgroundColor: "var(--sk-ink, #060e1a)" };
     try { await toPng(node, opts); } catch { /* warm-up only */ }
     return toPng(node, opts);
   }
@@ -259,7 +259,7 @@ export default function TrendingPage() {
 
         {/* Header */}
         <div className="mb-10 text-center">
-          <p className="text-xs font-bold uppercase tracking-widest mb-2" style={{ color: "#5a9df9" }}>
+          <p className="text-xs font-bold uppercase tracking-widest mb-2" style={{ color: "var(--sk-a, #5a9df9)" }}>
             Weekly Trending
           </p>
           <h1
@@ -276,7 +276,7 @@ export default function TrendingPage() {
         {/* Single card display — wait for data to avoid order jumps */}
         {!dataReady && (
           <div className="flex items-center justify-center py-20">
-            <div className="w-8 h-8 border-2 border-[#5a9df9] border-t-transparent rounded-full animate-spin" />
+            <div className="w-8 h-8 border-2 border-[var(--sk-a,#5a9df9)] border-t-transparent rounded-full animate-spin" />
           </div>
         )}
         {dataReady && top10.length > 0 && (
@@ -329,7 +329,7 @@ export default function TrendingPage() {
                 onClick={() => downloadOne(currentIndex)}
                 disabled={exporting !== "none"}
                 className="inline-flex items-center justify-center gap-2 font-bold text-sm px-6 py-3 rounded-xl text-white transition-all hover:scale-[1.02] disabled:opacity-50 disabled:hover:scale-100 w-full sm:w-auto"
-                style={{ background: "#5a9df9" }}
+                style={{ background: "var(--sk-fill, #5a9df9)" }}
               >
                 {exporting === currentIndex
                   ? <><Loader2 className="w-4 h-4 animate-spin" /> Saving…</>
@@ -360,7 +360,7 @@ export default function TrendingPage() {
                   onClick={() => setCurrentIndex(i)}
                   className="w-2.5 h-2.5 rounded-full transition-all"
                   style={{
-                    background: i === currentIndex ? "#5a9df9" : "var(--border)",
+                    background: i === currentIndex ? "var(--sk-fill, #5a9df9)" : "var(--border)",
                     transform: i === currentIndex ? "scale(1.3)" : "scale(1)",
                   }}
                 />
@@ -381,13 +381,13 @@ export default function TrendingPage() {
               const code = getCode(paddle.brand, paddle.discountLink);
               const podiumStyles = [
                 { bg: "linear-gradient(135deg, #f4d28a 0%, #d4a35a 100%)", border: "rgba(244,210,138,0.75)", shadow: "0 4px 12px rgba(212,163,90,0.35)", num: "#1a0f00" },
-                { bg: "linear-gradient(135deg, #e5e7eb 0%, #94a3b8 100%)", border: "rgba(229,231,235,0.75)", shadow: "0 4px 12px rgba(148,163,184,0.30)", num: "#0f172a" },
+                { bg: "linear-gradient(135deg, #e5e7eb 0%, #94a3b8 100%)", border: "rgba(229,231,235,0.75)", shadow: "0 4px 12px rgba(148,163,184,0.30)", num: "var(--sk-ink, #0f172a)" },
                 { bg: "linear-gradient(135deg, #d97a3a 0%, #92451c 100%)", border: "rgba(217,122,58,0.80)", shadow: "0 4px 12px rgba(146,69,28,0.30)", num: "#1a0a05" },
               ];
               const pod = i < 3 ? podiumStyles[i] : {
-                bg: "linear-gradient(135deg, rgba(90,157,249,0.45) 0%, rgba(42,100,200,0.25) 100%)",
-                border: "rgba(90,157,249,0.50)",
-                shadow: "0 4px 12px rgba(90,157,249,0.20)",
+                bg: "linear-gradient(135deg, rgba(var(--sk-a-rgb, 90,157,249), calc(0.45 * var(--sk-k, 1))) 0%, rgba(var(--sk-a-rgb, 42,100,200), calc(0.25 * var(--sk-k, 1))) 100%)",
+                border: "rgba(var(--sk-a-rgb, 90,157,249), calc(0.50 * var(--sk-k, 1)))",
+                shadow: "0 4px 12px rgba(var(--sk-a-rgb, 90,157,249), calc(0.20 * var(--sk-k, 1)))",
                 num: "#fff",
               };
               return (
@@ -396,8 +396,8 @@ export default function TrendingPage() {
                   href={`/paddles/${paddle.slug}`}
                   className="block rounded-2xl overflow-hidden transition-all hover:scale-[1.01] active:scale-[0.99]"
                   style={{
-                    background: "linear-gradient(135deg, rgba(10,100,188,0.10) 0%, var(--bg-card) 55%)",
-                    border: "1px solid rgba(90,157,249,0.18)",
+                    background: "linear-gradient(135deg, rgba(var(--sk-a-rgb, 10,100,188), calc(0.10 * var(--sk-k, 1))) 0%, var(--bg-card) 55%)",
+                    border: "1px solid rgba(var(--sk-a-rgb, 90,157,249), calc(0.18 * var(--sk-k, 1)))",
                     boxShadow: "0 4px 20px rgba(0,0,0,0.12), inset 0 1px 0 rgba(255,255,255,0.03)",
                   }}
                 >
@@ -426,7 +426,7 @@ export default function TrendingPage() {
                     {hasLink && (
                       <span
                         className="text-[10px] font-bold font-mono px-2 py-1 rounded-lg flex-shrink-0"
-                        style={{ background: "rgba(90,157,249,0.12)", color: "#5a9df9", border: "1px solid rgba(90,157,249,0.28)" }}
+                        style={{ background: "rgba(var(--sk-a-rgb, 90,157,249), calc(0.12 * var(--sk-k, 1)))", color: "var(--sk-a, #5a9df9)", border: "1px solid rgba(var(--sk-a-rgb, 90,157,249), calc(0.28 * var(--sk-k, 1)))" }}
                       >
                         {code}
                       </span>
@@ -436,25 +436,25 @@ export default function TrendingPage() {
                   {/* Stats strip */}
                   <div className="flex gap-2 px-4 pb-4">
                     {paddle.weight && (
-                      <div className="flex-1 rounded-xl p-2 text-center" style={{ background: "rgba(90,157,249,0.06)", border: "1px solid rgba(90,157,249,0.10)" }}>
+                      <div className="flex-1 rounded-xl p-2 text-center" style={{ background: "rgba(var(--sk-a-rgb, 90,157,249), calc(0.06 * var(--sk-k, 1)))", border: "1px solid rgba(var(--sk-a-rgb, 90,157,249), calc(0.10 * var(--sk-k, 1)))" }}>
                         <p className="text-[9px] font-bold uppercase tracking-widest mb-0.5" style={{ color: "var(--text-muted)" }}>Weight</p>
                         <p className="text-sm font-extrabold font-mono tabular-nums leading-none" style={{ color: "var(--text-primary)" }}>{paddle.weight}</p>
                       </div>
                     )}
                     {paddle.swingWeight > 0 && (
-                      <div className="flex-1 rounded-xl p-2 text-center" style={{ background: "rgba(90,157,249,0.06)", border: "1px solid rgba(90,157,249,0.10)" }}>
+                      <div className="flex-1 rounded-xl p-2 text-center" style={{ background: "rgba(var(--sk-a-rgb, 90,157,249), calc(0.06 * var(--sk-k, 1)))", border: "1px solid rgba(var(--sk-a-rgb, 90,157,249), calc(0.10 * var(--sk-k, 1)))" }}>
                         <p className="text-[9px] font-bold uppercase tracking-widest mb-0.5" style={{ color: "var(--text-muted)" }}>Swing Wt</p>
                         <p className="text-sm font-extrabold font-mono tabular-nums leading-none" style={{ color: "var(--text-primary)" }}>{paddle.swingWeight.toFixed(1)}</p>
                       </div>
                     )}
                     {paddle.twistWeight > 0 && (
-                      <div className="flex-1 rounded-xl p-2 text-center" style={{ background: "rgba(90,157,249,0.06)", border: "1px solid rgba(90,157,249,0.10)" }}>
+                      <div className="flex-1 rounded-xl p-2 text-center" style={{ background: "rgba(var(--sk-a-rgb, 90,157,249), calc(0.06 * var(--sk-k, 1)))", border: "1px solid rgba(var(--sk-a-rgb, 90,157,249), calc(0.10 * var(--sk-k, 1)))" }}>
                         <p className="text-[9px] font-bold uppercase tracking-widest mb-0.5" style={{ color: "var(--text-muted)" }}>Twist Wt</p>
                         <p className="text-sm font-extrabold font-mono tabular-nums leading-none" style={{ color: "var(--text-primary)" }}>{paddle.twistWeight.toFixed(2)}</p>
                       </div>
                     )}
                     {paddle.balancePoint && (
-                      <div className="flex-1 rounded-xl p-2 text-center" style={{ background: "rgba(90,157,249,0.06)", border: "1px solid rgba(90,157,249,0.10)" }}>
+                      <div className="flex-1 rounded-xl p-2 text-center" style={{ background: "rgba(var(--sk-a-rgb, 90,157,249), calc(0.06 * var(--sk-k, 1)))", border: "1px solid rgba(var(--sk-a-rgb, 90,157,249), calc(0.10 * var(--sk-k, 1)))" }}>
                         <p className="text-[9px] font-bold uppercase tracking-widest mb-0.5" style={{ color: "var(--text-muted)" }}>Bal Pt</p>
                         <p className="text-sm font-extrabold font-mono tabular-nums leading-none" style={{ color: "var(--text-primary)" }}>
                           {paddle.balancePoint.toFixed(1)}<span className="text-[9px] font-semibold ml-0.5" style={{ color: "var(--text-muted)" }}>cm</span>

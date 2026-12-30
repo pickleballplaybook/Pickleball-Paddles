@@ -86,7 +86,7 @@ export default function DiscountCodesSearch({ deals }: Props) {
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Search by paddle, brand, or code…"
             className="w-full text-sm font-semibold rounded-xl pl-9 pr-9 py-3 focus:outline-none focus:ring-2"
-            style={{ ...inputStyle, outlineColor: "#60a5fa" }}
+            style={{ ...inputStyle, outlineColor: "var(--sk-a, #60a5fa)" }}
             aria-label="Search discount codes"
           />
           {query && (
@@ -118,7 +118,7 @@ export default function DiscountCodesSearch({ deals }: Props) {
           <button
             onClick={reset}
             className="inline-flex items-center justify-center gap-1 text-sm font-semibold px-4 py-3 rounded-xl"
-            style={{ color: "#60a5fa" }}
+            style={{ color: "var(--sk-a, #60a5fa)" }}
           >
             <X className="w-3.5 h-3.5" /> Reset
           </button>
@@ -134,7 +134,7 @@ export default function DiscountCodesSearch({ deals }: Props) {
       {filtered.length === 0 ? (
         <div className="text-center py-16 rounded-2xl" style={{ background: "var(--bg-card)", border: "1px solid rgba(255,255,255,0.08)" }}>
           <p className="text-base mb-4" style={{ color: "var(--text-muted)" }}>No discount codes match your search.</p>
-          <button onClick={reset} className="inline-flex items-center gap-1.5 font-bold text-sm px-5 py-2.5 rounded-xl text-white" style={{ background: "#0a64bc" }}>
+          <button onClick={reset} className="inline-flex items-center gap-1.5 font-bold text-sm px-5 py-2.5 rounded-xl text-white" style={{ background: "var(--sk-fill, #0a64bc)" }}>
             Clear filters
           </button>
         </div>
@@ -159,13 +159,13 @@ export default function DiscountCodesSearch({ deals }: Props) {
                     // eslint-disable-next-line @next/next/no-img-element
                     <img src={d.image} alt={`${d.brand} ${d.name}`} className="w-full h-full object-contain p-1.5" />
                   ) : (
-                    <div className="w-6 h-6 rounded-full bg-[#5a9df9]/10" />
+                    <div className="w-6 h-6 rounded-full bg-[rgba(var(--sk-a-rgb,90,157,249),0.1)]" />
                   )}
                 </Link>
 
                 {/* Brand + paddle name + spec */}
                 <div className="min-w-0">
-                  <p className="text-[10px] font-bold uppercase tracking-widest" style={{ color: "#60a5fa" }}>
+                  <p className="text-[10px] font-bold uppercase tracking-widest" style={{ color: "var(--sk-a, #60a5fa)" }}>
                     {d.brand}
                   </p>
                   <Link href={`/paddles/${d.paddleSlug}`} className="block">
@@ -174,7 +174,7 @@ export default function DiscountCodesSearch({ deals }: Props) {
                     </p>
                   </Link>
                   <p className="text-xs truncate" style={{ color: "var(--text-muted)" }}>
-                    {d.shape} · {d.thickness} · <span style={{ color: d.isGiftCard ? "#fff800" : "#4ade80" }}>{discountLabel(d)}</span>
+                    {d.shape} · {d.thickness} · <span style={{ color: d.isGiftCard ? "var(--sk-a, #fff800)" : "var(--sk-a, #4ade80)" }}>{discountLabel(d)}</span>
                   </p>
                 </div>
 
@@ -183,9 +183,9 @@ export default function DiscountCodesSearch({ deals }: Props) {
                   onClick={() => copyCode(key, d.code)}
                   className="col-span-2 sm:col-span-1 inline-flex items-center justify-center gap-2 px-3 py-2 rounded-lg font-mono font-extrabold text-sm tracking-widest transition-all hover:scale-[1.02]"
                   style={{
-                    background: copied ? "rgba(74,222,128,0.15)" : "rgba(10, 100, 188,0.30)",
-                    border: `1px solid ${copied ? "rgba(74,222,128,0.45)" : "rgba(10, 100, 188,0.35)"}`,
-                    color: copied ? "#4ade80" : "#0a64bc",
+                    background: copied ? "rgba(var(--sk-a-rgb, 74,222,128), calc(0.15 * var(--sk-k, 1)))" : "rgba(var(--sk-a-rgb, 10,100,188), calc(0.30 * var(--sk-k, 1)))",
+                    border: `1px solid ${copied ? "rgba(var(--sk-a-rgb, 74,222,128), calc(0.45 * var(--sk-k, 1)))" : "rgba(var(--sk-a-rgb, 10,100,188), calc(0.35 * var(--sk-k, 1)))"}`,
+                    color: copied ? "var(--sk-a, #4ade80)" : "var(--sk-a, #0a64bc)",
                   }}
                   aria-label={`Copy code ${d.code}`}
                   title="Click to copy"
@@ -200,7 +200,7 @@ export default function DiscountCodesSearch({ deals }: Props) {
                   target="_blank"
                   rel="noopener noreferrer sponsored"
                   className="hidden sm:inline-flex items-center gap-1.5 font-bold text-xs px-3 py-2 rounded-lg text-white transition-all hover:scale-[1.02]"
-                  style={{ background: "#0a64bc" }}
+                  style={{ background: "var(--sk-fill, #0a64bc)" }}
                 >
                   Shop <ExternalLink className="w-3 h-3" />
                 </a>

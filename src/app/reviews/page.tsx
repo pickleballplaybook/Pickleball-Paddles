@@ -45,7 +45,7 @@ export default async function ReviewsHubPage() {
 
         {/* Header */}
         <div className="mb-12">
-          <p className="text-xs font-bold uppercase tracking-widest mb-2" style={{ color: "var(--flip-accent, #5a9df9)" }}>
+          <p className="text-xs font-bold uppercase tracking-widest mb-2" style={{ color: "var(--flip-accent, var(--sk-a, #5a9df9))" }}>
             Paddle Reviews
           </p>
           <h1

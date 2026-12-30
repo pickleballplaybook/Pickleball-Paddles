@@ -219,13 +219,13 @@ export default async function PlaybookPost({
           <aside
             className="my-10 p-6 md:p-8 rounded-2xl text-center"
             style={{
-              background: "linear-gradient(180deg, rgba(96,165,250,0.08), rgba(96,165,250,0.02))",
-              border: "1px solid rgba(96,165,250,0.30)",
+              background: "linear-gradient(180deg, rgba(var(--sk-a-rgb, 96,165,250), calc(0.08 * var(--sk-k, 1))), rgba(var(--sk-a-rgb, 96,165,250), calc(0.02 * var(--sk-k, 1))))",
+              border: "1px solid rgba(var(--sk-a-rgb, 96,165,250), calc(0.30 * var(--sk-k, 1)))",
             }}
           >
             <p
               className="text-[10px] font-bold uppercase tracking-widest mb-2"
-              style={{ color: "#60a5fa" }}
+              style={{ color: "var(--sk-a, #60a5fa)" }}
             >
               Get the next one in your inbox
             </p>
@@ -278,7 +278,7 @@ export default async function PlaybookPost({
         .playbook-content h3 { font-size: 1.3rem; font-weight: 800; margin-top: 1.6em; margin-bottom: 0.4em; }
         .playbook-content ul, .playbook-content ol { margin: 1em 0; padding-left: 1.5em; }
         .playbook-content li { margin: 0.35em 0; }
-        .playbook-content a { color: #2563eb; text-decoration: underline; }
+        .playbook-content a { color: var(--sk-a, #2563eb); text-decoration: underline; }
         .playbook-content img { border-radius: 12px; margin: 1em auto; }
         .playbook-content .youtube-wrap { margin: 1.5em 0; }
         .playbook-content .youtube-wrap iframe { width: 100%; aspect-ratio: 16/9; height: auto; border-radius: 12px; }

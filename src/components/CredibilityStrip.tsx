@@ -48,7 +48,7 @@ export default function CredibilityStrip() {
           className="rounded-2xl p-6 md:p-8 flex flex-col"
           style={{
             background: "linear-gradient(135deg, #060d1c 0%, #0a1526 100%)",
-            border: "1px solid rgba(90,157,249,0.18)",
+            border: "1px solid rgba(var(--sk-a-rgb, 90,157,249), calc(0.18 * var(--sk-k, 1)))",
           }}
         >
           <h2
@@ -59,7 +59,7 @@ export default function CredibilityStrip() {
           </h2>
           <h2
             className="text-2xl md:text-3xl font-black tracking-tight mb-6"
-            style={{ color: "#5a9df9", lineHeight: 1.2 }}
+            style={{ color: "var(--sk-a, #5a9df9)", lineHeight: 1.2 }}
           >
             Not just on paper.
           </h2>
@@ -71,7 +71,7 @@ export default function CredibilityStrip() {
                 <div
                   className="text-3xl font-black mb-2"
                   style={{
-                    color: "#5a9df9",
+                    color: "var(--sk-a, #5a9df9)",
                     fontFamily: "var(--font-jetbrains-mono)",
                     lineHeight: 1,
                   }}
@@ -104,7 +104,7 @@ export default function CredibilityStrip() {
                 <span
                   className="text-xs font-black flex-shrink-0 mt-0.5"
                   style={{
-                    color: "#5a9df9",
+                    color: "var(--sk-a, #5a9df9)",
                     fontFamily: "var(--font-jetbrains-mono)",
                     letterSpacing: "0.05em",
                   }}
@@ -136,7 +136,7 @@ export default function CredibilityStrip() {
               src="/images/Austin-head-shot.png"
               alt="Austin Hardy"
               className="w-8 h-8 rounded-full object-cover flex-shrink-0"
-              style={{ border: "2px solid rgba(90,157,249,0.4)" }}
+              style={{ border: "2px solid rgba(var(--sk-a-rgb, 90,157,249), calc(0.4 * var(--sk-k, 1)))" }}
             />
             <div>
               <p className="text-xs font-bold" style={{ color: "rgba(255,255,255,0.85)" }}>
@@ -149,7 +149,7 @@ export default function CredibilityStrip() {
             <Link
               href="/how-we-test"
               className="ml-auto text-[10px] font-bold uppercase tracking-widest transition-opacity hover:opacity-70"
-              style={{ color: "#5a9df9", letterSpacing: "0.12em" }}
+              style={{ color: "var(--sk-a, #5a9df9)", letterSpacing: "0.12em" }}
             >
               How we test →
             </Link>
@@ -203,7 +203,7 @@ export default function CredibilityStrip() {
               <div className="absolute bottom-4 left-5 right-5 z-10">
                 <p
                   className="text-xs font-bold uppercase tracking-widest mb-0.5"
-                  style={{ color: "#5a9df9" }}
+                  style={{ color: "var(--sk-a, #5a9df9)" }}
                 >
                   On-Court Review
                 </p>

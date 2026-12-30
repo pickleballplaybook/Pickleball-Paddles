@@ -130,8 +130,8 @@ export default function LockerRoomPage() {
           {/* Hero */}
           <div className="mb-14 max-w-3xl">
             <div className="flex items-center gap-2 mb-4">
-              <Tag className="w-4 h-4" style={{ color: "#EF4444" }} />
-              <p className="text-xs font-bold uppercase tracking-widest" style={{ color: "#EF4444" }}>
+              <Tag className="w-4 h-4" style={{ color: "var(--sk-a, #EF4444)" }} />
+              <p className="text-xs font-bold uppercase tracking-widest" style={{ color: "var(--sk-a, #EF4444)" }}>
                 Shop Locker Room Pickleball
               </p>
             </div>
@@ -145,7 +145,7 @@ export default function LockerRoomPage() {
               Use code{" "}
               <code
                 className="font-mono font-bold px-2 py-0.5 rounded"
-                style={{ background: "rgba(239,68,68,0.15)", color: "#EF4444" }}
+                style={{ background: "rgba(var(--sk-a-rgb, 239,68,68), calc(0.15 * var(--sk-k, 1)))", color: "var(--sk-a, #EF4444)" }}
               >
                 {DISCOUNT_CODE}
               </code>{" "}
@@ -155,7 +155,7 @@ export default function LockerRoomPage() {
                 target="_blank"
                 rel="noopener noreferrer"
                 className="font-semibold underline underline-offset-2"
-                style={{ color: "#EF4444" }}
+                style={{ color: "var(--sk-a, #EF4444)" }}
               >
                 lockerroompickleball.com
               </a>{" "}
@@ -165,11 +165,11 @@ export default function LockerRoomPage() {
             {/* Code callout */}
             <div
               className="inline-flex items-center gap-3 px-5 py-3.5 rounded-2xl mb-6"
-              style={{ background: "rgba(239,68,68,0.1)", border: "1px solid rgba(239,68,68,0.35)" }}
+              style={{ background: "rgba(var(--sk-a-rgb, 239,68,68), calc(0.1 * var(--sk-k, 1)))", border: "1px solid rgba(var(--sk-a-rgb, 239,68,68), calc(0.35 * var(--sk-k, 1)))" }}
             >
-              <Zap className="w-5 h-5 flex-shrink-0" style={{ color: "#EF4444" }} />
+              <Zap className="w-5 h-5 flex-shrink-0" style={{ color: "var(--sk-a, #EF4444)" }} />
               <div>
-                <p className="text-sm font-bold" style={{ color: "#EF4444" }}>
+                <p className="text-sm font-bold" style={{ color: "var(--sk-a, #EF4444)" }}>
                   15% off — enter code at checkout
                 </p>
                 <p className="text-xs" style={{ color: "var(--text-muted)" }}>
@@ -183,7 +183,7 @@ export default function LockerRoomPage() {
             <div className="flex flex-wrap gap-4">
               {["15% Off Any Paddle", "Huge Brand Selection", "Free Shipping Available"].map((t) => (
                 <div key={t} className="flex items-center gap-1.5">
-                  <CheckCircle2 className="w-4 h-4 flex-shrink-0" style={{ color: "#EF4444" }} />
+                  <CheckCircle2 className="w-4 h-4 flex-shrink-0" style={{ color: "var(--sk-a, #EF4444)" }} />
                   <span className="text-sm font-medium" style={{ color: "var(--text-muted)" }}>{t}</span>
                 </div>
               ))}
@@ -230,7 +230,7 @@ export default function LockerRoomPage() {
                   {/* Info */}
                   <div className="p-6 flex flex-col flex-1">
                     <div className="mb-4">
-                      <p className="text-xs font-bold uppercase tracking-widest mb-1" style={{ color: "#EF4444" }}>
+                      <p className="text-xs font-bold uppercase tracking-widest mb-1" style={{ color: "var(--sk-a, #EF4444)" }}>
                         {paddle.brand}
                       </p>
                       <Link href={`/locker-room/${paddle.slug}`} className="hover:underline underline-offset-2">
@@ -286,9 +286,9 @@ export default function LockerRoomPage() {
                           </div>
                           <div
                             className="px-3 py-1.5 rounded-xl"
-                            style={{ background: "rgba(239,68,68,0.15)", border: "1px solid rgba(239,68,68,0.3)" }}
+                            style={{ background: "rgba(var(--sk-a-rgb, 239,68,68), calc(0.15 * var(--sk-k, 1)))", border: "1px solid rgba(var(--sk-a-rgb, 239,68,68), calc(0.3 * var(--sk-k, 1)))" }}
                           >
-                            <p className="text-[10px] font-bold uppercase tracking-wider" style={{ color: "#EF4444" }}>
+                            <p className="text-[10px] font-bold uppercase tracking-wider" style={{ color: "var(--sk-a, #EF4444)" }}>
                               {DISCOUNT_PCT}% OFF
                             </p>
                           </div>
@@ -300,7 +300,7 @@ export default function LockerRoomPage() {
                         target="_blank"
                         rel="noopener noreferrer sponsored"
                         className="w-full inline-flex items-center justify-center gap-2 font-bold text-sm py-3.5 rounded-xl text-white transition-all hover:scale-[1.01]"
-                        style={{ background: "#DC2626" }}
+                        style={{ background: "var(--sk-fill, #DC2626)" }}
                       >
                         Shop at Locker Room <ArrowRight className="w-4 h-4" />
                       </a>
@@ -324,7 +324,7 @@ export default function LockerRoomPage() {
             </h2>
             <p className="text-sm leading-relaxed mb-4" style={{ color: "var(--text-muted)" }}>
               Click any paddle above to go to Locker Room Pickleball, then enter code{" "}
-              <span className="font-mono font-semibold" style={{ color: "#EF4444" }}>{DISCOUNT_CODE}</span> at checkout
+              <span className="font-mono font-semibold" style={{ color: "var(--sk-a, #EF4444)" }}>{DISCOUNT_CODE}</span> at checkout
               for <strong style={{ color: "var(--text-primary)" }}>{DISCOUNT_PCT}% off</strong>. The code works on any paddle
               in their catalog — not just the ones listed here.
             </p>
@@ -346,7 +346,7 @@ export default function LockerRoomPage() {
             <Link
               href="/paddles"
               className="inline-flex items-center gap-2 font-bold text-sm px-6 py-3 rounded-xl text-white transition-all hover:scale-[1.02]"
-              style={{ background: "#DC2626" }}
+              style={{ background: "var(--sk-fill, #DC2626)" }}
             >
               Browse all paddles <ArrowRight className="w-4 h-4" />
             </Link>

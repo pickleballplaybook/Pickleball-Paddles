@@ -15,7 +15,7 @@ const CONFIG: AudienceConfig = {
   intro:
     "Outdoor pickleball puts unique demands on a paddle: UV exposure, humidity, temperature swings, and the rougher bounce of outdoor courts all accelerate wear. The key spec for outdoor play is surface durability — how long the grit and texture hold up under real outdoor conditions. Every pick below prioritizes durable surface treatment, solid build quality, and resistance to the elements, based on Austin's on-court testing.",
   trustSignals: ["Durable Surface Treatments", "Weather-Resistant Builds", "On-Court Tested", "Discount Codes Included"],
-  accent: "#4ade80",
+  accent: "var(--sk-a, #4ade80)",
   picks: [
     {
       slug: "honolulu-j2cr-crystal-blue-hybrid",

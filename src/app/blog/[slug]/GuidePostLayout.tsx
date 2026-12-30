@@ -9,8 +9,8 @@ import { siteConfig } from "@/config/site";
 // schema from `post.faqs` so the post is eligible for Google rich results.
 
 const PBDRILLS_URL = "https://pbdrills.com";
-const CHARTREUSE = "#defa32";
-const TEAL = "#3cacae";
+const CHARTREUSE = "var(--sk-a, #defa32)";
+const TEAL = "var(--sk-a, #3cacae)";
 
 type CTAConfig = {
   eyebrow: string;
@@ -98,7 +98,7 @@ function RenderSection({ section }: { section: BlogSection }) {
         <div
           className="rounded-2xl p-5 my-6"
           style={{
-            background: "rgba(60,172,174,0.10)",
+            background: "rgba(var(--sk-a-rgb, 60,172,174), calc(0.10 * var(--sk-k, 1)))",
             border: `1px solid ${TEAL}`,
           }}
         >
@@ -146,7 +146,7 @@ function AppCTACard({
     <div
       className={`rounded-2xl ${padding}`}
       style={{
-        background: "linear-gradient(160deg, #0a1628 0%, #0d1e3a 100%)",
+        background: "linear-gradient(160deg, var(--sk-ink, #0a1628) 0%, var(--sk-ink, #0d1e3a) 100%)",
         border: `1px solid ${CHARTREUSE}`,
         boxShadow: "0 20px 60px -20px rgba(0,0,0,0.5)",
       }}
@@ -165,7 +165,7 @@ function AppCTACard({
           <li key={line} className="flex items-start gap-2">
             <span
               className="flex-shrink-0 mt-0.5 w-4 h-4 rounded-full flex items-center justify-center text-[10px] font-extrabold"
-              style={{ background: CHARTREUSE, color: "#0a1628" }}
+              style={{ background: CHARTREUSE, color: "var(--sk-ink, #0a1628)" }}
               aria-hidden
             >
               ✓
@@ -181,7 +181,7 @@ function AppCTACard({
         className="block w-full text-center font-extrabold text-sm px-5 py-3 rounded-xl transition-transform hover:scale-[1.02] active:scale-[0.98]"
         style={{
           background: CHARTREUSE,
-          color: "#0a1628",
+          color: "var(--sk-ink, #0a1628)",
           boxShadow: "0 0 24px rgba(222,250,50,0.30)",
         }}
       >
@@ -248,7 +248,7 @@ export default function GuidePostLayout({ post }: { post: BlogPost }) {
         {/* Top tag strip — uses chartreuse to signal "this is a guide, not a paddle review" */}
         <div className="w-full" style={{ background: CHARTREUSE }}>
           <div className="container-xl">
-            <p className="text-[11px] md:text-xs font-extrabold uppercase tracking-[0.2em] py-2.5" style={{ color: "#0a1628" }}>
+            <p className="text-[11px] md:text-xs font-extrabold uppercase tracking-[0.2em] py-2.5" style={{ color: "var(--sk-ink, #0a1628)" }}>
               {post.guideTag || "Pickleball Guide"} · Pickleball Playbook
             </p>
           </div>
@@ -259,7 +259,7 @@ export default function GuidePostLayout({ post }: { post: BlogPost }) {
           <div className="max-w-6xl mx-auto mb-6">
             <Link
               href="/blog"
-              className="inline-flex items-center gap-1.5 text-sm font-medium transition-colors hover:text-[#5a9df9]"
+              className="inline-flex items-center gap-1.5 text-sm font-medium transition-colors hover:text-[var(--sk-a,#5a9df9)]"
               style={{ color: "var(--text-muted)" }}
             >
               <ArrowLeft className="w-4 h-4" /> All Articles
@@ -271,7 +271,7 @@ export default function GuidePostLayout({ post }: { post: BlogPost }) {
               <div className="mb-3">
                 <span
                   className="inline-block text-[11px] font-extrabold uppercase tracking-widest px-2.5 py-1 rounded"
-                  style={{ background: "#0a1628", color: CHARTREUSE, border: `1px solid ${CHARTREUSE}` }}
+                  style={{ background: "var(--sk-ink, #0a1628)", color: CHARTREUSE, border: `1px solid ${CHARTREUSE}` }}
                 >
                   {post.guideTag}
                 </span>
@@ -312,7 +312,7 @@ export default function GuidePostLayout({ post }: { post: BlogPost }) {
                       <li key={t.id}>
                         <a
                           href={`#${t.id}`}
-                          className="inline-flex items-center gap-1.5 text-base font-medium hover:text-[#5a9df9] transition-colors"
+                          className="inline-flex items-center gap-1.5 text-base font-medium hover:text-[var(--sk-a,#5a9df9)] transition-colors"
                           style={{ color: "var(--flip-text-head)" }}
                         >
                           <ChevronRight className="w-3.5 h-3.5 opacity-70" /> {t.text}
@@ -356,7 +356,7 @@ export default function GuidePostLayout({ post }: { post: BlogPost }) {
                           <span>{f.q}</span>
                           <span
                             className="flex-shrink-0 mt-0.5 w-7 h-7 rounded-full flex items-center justify-center transition-transform group-open:rotate-45 text-lg font-bold"
-                            style={{ background: "rgba(60,172,174,0.15)", color: TEAL, border: `1px solid ${TEAL}` }}
+                            style={{ background: "rgba(var(--sk-a-rgb, 60,172,174), calc(0.15 * var(--sk-k, 1)))", color: TEAL, border: `1px solid ${TEAL}` }}
                             aria-hidden
                           >
                             +
@@ -390,7 +390,7 @@ export default function GuidePostLayout({ post }: { post: BlogPost }) {
         <div
           className="fixed bottom-0 left-0 right-0 z-40 lg:hidden p-3"
           style={{
-            background: "linear-gradient(180deg, transparent 0%, #0a1628 25%)",
+            background: "linear-gradient(180deg, transparent 0%, var(--sk-ink, #0a1628) 25%)",
           }}
         >
           <a
@@ -400,7 +400,7 @@ export default function GuidePostLayout({ post }: { post: BlogPost }) {
             className="flex items-center justify-center gap-2 w-full font-extrabold text-sm px-5 py-3.5 rounded-2xl"
             style={{
               background: CHARTREUSE,
-              color: "#0a1628",
+              color: "var(--sk-ink, #0a1628)",
               boxShadow: "0 12px 28px rgba(222,250,50,0.30)",
             }}
           >

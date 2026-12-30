@@ -15,7 +15,7 @@ const CONFIG: AudienceConfig = {
   intro:
     "Raw carbon fiber surfaces are unfinished — the carbon weave texture is left exposed rather than sanded smooth, creating a naturally rough surface that grips the ball and generates more spin than painted or laminated faces. The best raw carbon paddles pair this textured face with an engineered grit treatment to add even more RPMs. Every pick below has been reviewed by Austin on-court for spin generation and surface performance.",
   trustSignals: ["Raw Carbon Surfaces", "Lab-Measured Specs", "On-Court Spin Testing", "Discount Codes Included"],
-  accent: "#60a5fa",
+  accent: "var(--sk-a, #60a5fa)",
   picks: [
     {
       slug: "volair-cmd-hyb-hybrid",

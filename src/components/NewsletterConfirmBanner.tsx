@@ -45,15 +45,15 @@ export default function NewsletterConfirmBanner({ email, onDismiss }: Props) {
     <div
       className="rounded-2xl px-5 py-4 mb-6 flex items-start gap-3 relative"
       style={{
-        background: "linear-gradient(135deg, rgba(10, 100, 188,0.30) 0%, rgba(10, 100, 188,0.19) 100%)",
-        border: "1px solid rgba(10, 100, 188,0.35)",
+        background: "linear-gradient(135deg, rgba(var(--sk-a-rgb, 10,100,188), calc(0.30 * var(--sk-k, 1))) 0%, rgba(var(--sk-a-rgb, 10,100,188), calc(0.19 * var(--sk-k, 1))) 100%)",
+        border: "1px solid rgba(var(--sk-a-rgb, 10,100,188), calc(0.35 * var(--sk-k, 1)))",
       }}
     >
       <div
         className="flex-shrink-0 w-10 h-10 rounded-xl flex items-center justify-center"
-        style={{ background: "rgba(10, 100, 188,0.30)" }}
+        style={{ background: "rgba(var(--sk-a-rgb, 10,100,188), calc(0.30 * var(--sk-k, 1)))" }}
       >
-        <Mail className="w-5 h-5" style={{ color: "#60a5fa" }} />
+        <Mail className="w-5 h-5" style={{ color: "var(--sk-a, #60a5fa)" }} />
       </div>
       <div className="flex-1 min-w-0 pr-6">
         <p className="text-sm font-bold mb-0.5" style={{ color: "var(--text-primary)" }}>
@@ -68,7 +68,7 @@ export default function NewsletterConfirmBanner({ email, onDismiss }: Props) {
           onClick={handleSubscribe}
           disabled={busy}
           className="inline-flex items-center gap-1.5 text-xs font-bold px-3.5 py-2 rounded-lg transition-all active:scale-[0.98] disabled:opacity-50"
-          style={{ background: "#0a64bc", color: "#0a1628" }}
+          style={{ background: "var(--sk-fill, #0a64bc)", color: "var(--sk-ink, #0a1628)" }}
         >
           Confirm subscription <ExternalLink className="w-3 h-3" />
         </button>

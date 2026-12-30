@@ -36,18 +36,19 @@ const config: Config = {
         //    overrides to the deeper brand navy #11295f via inline style so
         //    the wordmark itself stays distinct from accent text. Red CTA
         //    palette stays separate for affiliate buy actions.
+        // Skinned pages override these through --sk-brand-* (see globals.css).
         brand: {
-          50:  "#e7f1fb",
-          100: "#c3dcf4",
-          200: "#8db9e8",
-          300: "#4d95d8",
-          400: "#1d77ca",
-          500: "#0a64bc",  // ← primary brand blue
-          600: "#0954a1",
-          700: "#084585",
-          800: "#06366a",
-          900: "#042549",
-          950: "#021631",
+          50:  "rgb(var(--sk-brand-50, 231 241 251) / <alpha-value>)",
+          100: "rgb(var(--sk-brand-100, 195 220 244) / <alpha-value>)",
+          200: "rgb(var(--sk-brand-200, 141 185 232) / <alpha-value>)",
+          300: "rgb(var(--sk-brand-300, 77 149 216) / <alpha-value>)",
+          400: "rgb(var(--sk-brand-400, 29 119 202) / <alpha-value>)",
+          500: "rgb(var(--sk-brand-500, 10 100 188) / <alpha-value>)",  // ← primary brand blue
+          600: "rgb(var(--sk-brand-600, 9 84 161) / <alpha-value>)",
+          700: "rgb(var(--sk-brand-700, 8 69 133) / <alpha-value>)",
+          800: "rgb(var(--sk-brand-800, 6 54 106) / <alpha-value>)",
+          900: "rgb(var(--sk-brand-900, 4 37 73) / <alpha-value>)",
+          950: "rgb(var(--sk-brand-950, 2 22 49) / <alpha-value>)",
         },
         // ── CTA red — primary affiliate/buy/shop action. Matches the blog's
         //    red+white-outline button style and the YouTube thumbnail palette.

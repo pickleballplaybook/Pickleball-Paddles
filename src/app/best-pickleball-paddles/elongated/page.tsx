@@ -24,7 +24,7 @@ const CONFIG: AudienceConfig = {
   intro:
     "Elongated paddles trade sweet-spot size for reach, leverage, and natural power. The longer face puts more mass farther from your hand — which means more pop on drives, more reach on dig shots, and a more &quot;tennis-like&quot; swing feel. Best for advanced players, former tennis players, and anyone whose game is built on power. Below are the 10 best elongated paddles, ranked by swing weight + measured trending engagement.",
   trustSignals: ["Lab-Measured Specs", "Power-First Ranking", "Pro-Player Geometry", "Discount Codes Included"],
-  accent: "#ef4444",
+  accent: "var(--sk-a, #ef4444)",
   picks: TOP_ELONGATED.map((p, i) => paddleToPick(p, {
     label: i === 0 ? "Best Overall Elongated" : i === 1 ? "Best for Power" : `#${i + 1} Elongated`,
     angle: "power",
@@ -50,12 +50,12 @@ const CONFIG: AudienceConfig = {
       </p>,
       <p key="4">
         <strong style={{ color: "var(--text-primary)" }}>Skip elongated if: you&apos;re still learning, you play touch-heavy doubles, or you mishit often.</strong>{" "}
-        See our <a href="/best-pickleball-paddles/widebody" style={{ color: "#ef4444" }}>best widebody paddles</a> page —
+        See our <a href="/best-pickleball-paddles/widebody" style={{ color: "var(--sk-a, #ef4444)" }}>best widebody paddles</a> page —
         you&apos;ll enjoy the game more with a more forgiving shape.
       </p>,
       <p key="5">
-        Looking for a middle ground? See <a href="/best-pickleball-paddles/hybrid" style={{ color: "#ef4444" }}>best hybrid paddles</a>{" "}
-        — between elongated and widebody. Or browse all paddles in our <a href="/paddles" style={{ color: "#ef4444" }}>full paddle database</a>.
+        Looking for a middle ground? See <a href="/best-pickleball-paddles/hybrid" style={{ color: "var(--sk-a, #ef4444)" }}>best hybrid paddles</a>{" "}
+        — between elongated and widebody. Or browse all paddles in our <a href="/paddles" style={{ color: "var(--sk-a, #ef4444)" }}>full paddle database</a>.
       </p>,
     ],
   },

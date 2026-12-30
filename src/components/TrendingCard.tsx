@@ -92,7 +92,7 @@ function NumStat({
         fontWeight: 800,
         letterSpacing: "0.14em",
         textTransform: "uppercase",
-        color: "#5a9df9",
+        color: "var(--sk-a, #5a9df9)",
         marginTop: "3px",
         whiteSpace: "nowrap",
       }}>
@@ -137,17 +137,17 @@ export default function TrendingCard({
     : paddle.shape;
   const playColors = {
     power:       { dot: "#f87171", text: "rgba(248,113,113,0.95)" },
-    control:     { dot: "#4ade80", text: "rgba(74,222,128,0.95)" },
-    "all-court": { dot: "#fff800", text: "rgba(255,248,0,0.95)"  },
-    spin:        { dot: "#fb923c", text: "rgba(251,146,60,0.95)" },
+    control:     { dot: "var(--sk-a, #4ade80)", text: "rgba(var(--sk-a-rgb, 74,222,128), calc(0.95 * var(--sk-k, 1)))" },
+    "all-court": { dot: "var(--sk-a, #fff800)", text: "rgba(var(--sk-a-rgb, 255,248,0), calc(0.95 * var(--sk-k, 1)))"  },
+    spin:        { dot: "var(--sk-a, #fb923c)", text: "rgba(var(--sk-a-rgb, 251,146,60), calc(0.95 * var(--sk-k, 1)))" },
   } as const;
-  const pc = playColors[paddle.playStyle as keyof typeof playColors] ?? { dot: "#5a9df9", text: "rgba(90,157,249,0.95)" };
+  const pc = playColors[paddle.playStyle as keyof typeof playColors] ?? { dot: "var(--sk-a, #5a9df9)", text: "rgba(var(--sk-a-rgb, 90,157,249), calc(0.95 * var(--sk-k, 1)))" };
 
   const rankStyles = {
     gold:   { bg: "linear-gradient(135deg, #f4d28a 0%, #d4a35a 100%)", border: "rgba(244,210,138,0.75)", shadow: "0 8px 24px rgba(212,163,90,0.40), inset 0 1px 0 rgba(255,255,255,0.45)", num: "#1a0f00" },
-    silver: { bg: "linear-gradient(135deg, #e5e7eb 0%, #94a3b8 100%)", border: "rgba(229,231,235,0.75)", shadow: "0 8px 24px rgba(148,163,184,0.38), inset 0 1px 0 rgba(255,255,255,0.50)", num: "#0f172a" },
+    silver: { bg: "linear-gradient(135deg, #e5e7eb 0%, #94a3b8 100%)", border: "rgba(229,231,235,0.75)", shadow: "0 8px 24px rgba(148,163,184,0.38), inset 0 1px 0 rgba(255,255,255,0.50)", num: "var(--sk-ink, #0f172a)" },
     bronze: { bg: "linear-gradient(135deg, #d97a3a 0%, #92451c 100%)", border: "rgba(217,122,58,0.80)",  shadow: "0 8px 24px rgba(146,69,28,0.40), inset 0 1px 0 rgba(255,255,255,0.30)",  num: "#1a0a05" },
-    teal:   { bg: "linear-gradient(135deg, rgba(90,157,249,0.55) 0%, rgba(42,100,200,0.30) 100%)", border: "rgba(90,157,249,0.55)", shadow: "0 6px 20px rgba(90,157,249,0.30), inset 0 1px 0 rgba(255,255,255,0.18)", num: "#fff" },
+    teal:   { bg: "linear-gradient(135deg, rgba(var(--sk-a-rgb, 90,157,249), calc(0.55 * var(--sk-k, 1))) 0%, rgba(var(--sk-a-rgb, 42,100,200), calc(0.30 * var(--sk-k, 1))) 100%)", border: "rgba(var(--sk-a-rgb, 90,157,249), calc(0.55 * var(--sk-k, 1)))", shadow: "0 6px 20px rgba(var(--sk-a-rgb, 90,157,249), calc(0.30 * var(--sk-k, 1))), inset 0 1px 0 rgba(255,255,255,0.18)", num: "#fff" },
   };
   const podium    = rank === 1 ? rankStyles.gold : rank === 2 ? rankStyles.silver : rank === 3 ? rankStyles.bronze : rankStyles.teal;
   const isTopRank = rank === 1;
@@ -158,15 +158,15 @@ export default function TrendingCard({
   const siteBannerColor  = "rgba(255,255,255,0.60)";
   const inactiveDotColor = "rgba(255,255,255,0.18)";
   const panelBg          = forExport
-    ? "linear-gradient(180deg, rgba(5,11,22,0.94) 0%, rgba(4,9,18,0.98) 100%)"
+    ? "linear-gradient(180deg, rgba(var(--sk-ink-rgb, 5,11,22), 0.94) 0%, rgba(var(--sk-ink-rgb, 4,9,18), 0.98) 100%)"
     : "var(--bg-section)";
-  const panelBorder      = forExport ? "rgba(90,157,249,0.22)"          : "rgba(90,157,249,0.20)";
+  const panelBorder      = forExport ? "rgba(var(--sk-a-rgb, 90,157,249), calc(0.22 * var(--sk-k, 1)))"          : "rgba(var(--sk-a-rgb, 90,157,249), calc(0.20 * var(--sk-k, 1)))";
 
   // ── Card-level background ────────────────────────────────────────────────
   // Page mode: always dark navy so the card looks premium regardless of theme.
   const cardBackground =
-    "radial-gradient(ellipse 72% 55% at 50% 36%, rgba(10,100,188,0.22) 0%, transparent 68%), " +
-    "linear-gradient(170deg, #060c18 0%, #091525 52%, #0b1b30 100%)";
+    "radial-gradient(ellipse 72% 55% at 50% 36%, rgba(var(--sk-glow-rgb, 10,100,188), 0.22) 0%, transparent 68%), " +
+    "linear-gradient(170deg, var(--sk-ink, #060c18) 0%, var(--sk-ink, #091525) 52%, var(--sk-ink, #0b1b30) 100%)";
 
   const cardBoxShadow = forExport
     ? "0 20px 50px rgba(0,0,0,0.60), inset 0 1px 0 rgba(255,255,255,0.06)"
@@ -192,7 +192,7 @@ export default function TrendingCard({
       style={{
         aspectRatio: FORMAT_SPECS[format].aspect,
         background: cardBackground,
-        border: "1px solid rgba(90,157,249,0.18)",
+        border: "1px solid rgba(var(--sk-a-rgb, 90,157,249), calc(0.18 * var(--sk-k, 1)))",
         boxShadow: cardBoxShadow,
       }}
     >
@@ -254,7 +254,7 @@ export default function TrendingCard({
             width:  `${exportImgDim}px`,
             objectFit: "contain",
             zIndex: 5,
-            filter: "drop-shadow(0 28px 52px rgba(0,0,0,0.75)) drop-shadow(0 6px 20px rgba(10,100,188,0.40))",
+            filter: "drop-shadow(0 28px 52px rgba(0,0,0,0.75)) drop-shadow(0 6px 20px rgba(var(--sk-glow-rgb, 10,100,188), 0.40))",
           } : {
             position: "absolute",
             bottom: `${PANEL_PCT - 6}%`,
@@ -265,7 +265,7 @@ export default function TrendingCard({
             maxWidth: "78%",
             objectFit: "contain",
             zIndex: 5,
-            filter: "drop-shadow(0 14px 32px rgba(0,0,0,0.50)) drop-shadow(0 2px 12px rgba(10,100,188,0.30))",
+            filter: "drop-shadow(0 14px 32px rgba(0,0,0,0.50)) drop-shadow(0 2px 12px rgba(var(--sk-glow-rgb, 10,100,188), 0.30))",
           }}
         />
       )}
@@ -279,7 +279,7 @@ export default function TrendingCard({
             background: panelBg,
             borderTop: `1px solid ${panelBorder}`,
             backdropFilter: forExport ? undefined : "blur(16px)",
-            boxShadow: forExport ? "inset 0 1px 0 rgba(90,157,249,0.10)" : undefined,
+            boxShadow: forExport ? "inset 0 1px 0 rgba(var(--sk-glow-rgb, 90,157,249), 0.10)" : undefined,
             padding: forExport
               ? `${Math.round(exportPanelH * 0.11)}px 22px ${Math.round(exportPanelH * 0.14)}px`
               : "clamp(10px,2.5%,14px) 18px clamp(14px,4%,22px)",
@@ -385,7 +385,7 @@ export default function TrendingCard({
               textTransform: "uppercase",
               padding: forExport ? "3px 9px" : "3px 7px",
               borderRadius: "999px",
-              background: forExport ? "rgba(8,18,32,0.75)" : "var(--bg-section)",
+              background: forExport ? "rgba(var(--sk-ink-rgb, 8,18,32), 0.75)" : "var(--bg-section)",
               border: `1px solid ${forExport ? "rgba(255,255,255,0.10)" : "var(--border)"}`,
               color: pc.text,
               whiteSpace: "nowrap",
@@ -409,7 +409,7 @@ export default function TrendingCard({
                 width:  i === rank - 1 ? 12 : 4,
                 height: 3,
                 background: i === rank - 1
-                  ? (isTopRank ? "linear-gradient(90deg, #f4d28a, #d4a35a)" : "linear-gradient(90deg, #5a9df9, #3a8bf0)")
+                  ? (isTopRank ? "linear-gradient(90deg, #f4d28a, #d4a35a)" : "linear-gradient(90deg, var(--sk-fill, #5a9df9), var(--sk-fill, #3a8bf0))")
                   : inactiveDotColor,
               }}
             />

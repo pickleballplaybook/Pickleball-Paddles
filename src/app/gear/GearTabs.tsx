@@ -4,6 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import type { GearProduct, GearCategory } from "@/data/products";
+import { skinImage } from "@/lib/skin";
 
 const TABS: { label: string; value: GearCategory | "all" }[] = [
   { label: "All", value: "all" },
@@ -32,7 +33,7 @@ function GridCard({ p }: { p: GearProduct }) {
           {p.imageAspect !== "none" && p.image ? (
             // eslint-disable-next-line @next/next/no-img-element
             <img
-              src={p.image}
+              src={skinImage(p.image)}
               alt={`${p.brand} ${p.name}`}
               className="w-full h-full object-contain"
               style={{ maxHeight: "170px" }}
@@ -40,7 +41,7 @@ function GridCard({ p }: { p: GearProduct }) {
           ) : (
             <div
               className="w-14 h-14 rounded-full flex items-center justify-center"
-              style={{ background: "rgba(90,157,249,0.15)" }}
+              style={{ background: "rgba(var(--sk-a-rgb, 90,157,249), calc(0.15 * var(--sk-k, 1)))" }}
             >
               <span className="text-2xl">🎾</span>
             </div>
@@ -66,7 +67,7 @@ function GridCard({ p }: { p: GearProduct }) {
           <div className="mt-auto flex items-center justify-between gap-2">
             <span
               className="text-base font-bold"
-              style={{ color: p.price === "Free" ? "#5a9df9" : "var(--text-primary)" }}
+              style={{ color: p.price === "Free" ? "var(--sk-a, #5a9df9)" : "var(--text-primary)" }}
             >
               {p.price || ""}
             </span>
@@ -74,9 +75,9 @@ function GridCard({ p }: { p: GearProduct }) {
               <span
                 className="text-[10px] font-bold px-2.5 py-1 rounded-full whitespace-nowrap"
                 style={{
-                  background: "rgba(34,197,94,0.14)",
-                  color: "#4ade80",
-                  border: "1px solid rgba(34,197,94,0.28)",
+                  background: "rgba(var(--sk-a-rgb, 34,197,94), calc(0.14 * var(--sk-k, 1)))",
+                  color: "var(--sk-a, #4ade80)",
+                  border: "1px solid rgba(var(--sk-a-rgb, 34,197,94), calc(0.28 * var(--sk-k, 1)))",
                 }}
               >
                 {p.badge}
@@ -121,9 +122,9 @@ export default function GearTabs({ products }: { products: GearProduct[] }) {
               style={
                 isActive
                   ? {
-                      background: "linear-gradient(135deg, #3a8bf0, #2066d0)",
+                      background: "linear-gradient(135deg, var(--sk-fill, #3a8bf0), var(--sk-fill, #2066d0))",
                       color: "#fff",
-                      boxShadow: "0 0 18px rgba(90,157,249,0.35)",
+                      boxShadow: "0 0 18px rgba(var(--sk-glow-rgb, 90,157,249), 0.35)",
                     }
                   : {
                       background: "var(--bg-card)",

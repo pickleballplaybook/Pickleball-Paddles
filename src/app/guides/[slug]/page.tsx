@@ -90,7 +90,7 @@ function RenderSection({ section }: { section: GuideSection }) {
             >
               <span
                 className="mt-2 w-1.5 h-1.5 rounded-full flex-shrink-0"
-                style={{ background: "#5a9df9" }}
+                style={{ background: "var(--sk-fill, #5a9df9)" }}
               />
               <span>{item}</span>
             </li>
@@ -116,12 +116,12 @@ function RenderSection({ section }: { section: GuideSection }) {
         <div className="overflow-x-auto mb-6 rounded-xl" style={{ border: "1px solid var(--border)" }}>
           <table className="w-full text-sm">
             <thead>
-              <tr style={{ background: "rgba(90,157,249,0.15)" }}>
+              <tr style={{ background: "rgba(var(--sk-a-rgb, 90,157,249), calc(0.15 * var(--sk-k, 1)))" }}>
                 {section.headers?.map((h, i) => (
                   <th
                     key={i}
                     className="text-left font-extrabold uppercase text-xs tracking-wider px-4 py-3"
-                    style={{ color: "#5a9df9" }}
+                    style={{ color: "var(--sk-a, #5a9df9)" }}
                   >
                     {h}
                   </th>
@@ -155,9 +155,9 @@ function RenderSection({ section }: { section: GuideSection }) {
     case "callout": {
       const v = section.variant ?? "info";
       const colors = {
-        info:    { bg: "rgba(90,157,249,0.15)", border: "rgba(90,157,249,0.15)", label: "Note" },
-        tip:     { bg: "rgba(90,157,249,0.15)", border: "rgba(90,157,249,0.15)", label: "Tip" },
-        warning: { bg: "rgba(255,248,0,0.10)", border: "rgba(255,248,0,0.30)", label: "Heads up" },
+        info:    { bg: "rgba(var(--sk-a-rgb, 90,157,249), calc(0.15 * var(--sk-k, 1)))", border: "rgba(var(--sk-a-rgb, 90,157,249), calc(0.15 * var(--sk-k, 1)))", label: "Note" },
+        tip:     { bg: "rgba(var(--sk-a-rgb, 90,157,249), calc(0.15 * var(--sk-k, 1)))", border: "rgba(var(--sk-a-rgb, 90,157,249), calc(0.15 * var(--sk-k, 1)))", label: "Tip" },
+        warning: { bg: "rgba(var(--sk-a-rgb, 255,248,0), calc(0.10 * var(--sk-k, 1)))", border: "rgba(var(--sk-a-rgb, 255,248,0), calc(0.30 * var(--sk-k, 1)))", label: "Heads up" },
       }[v];
       return (
         <div
@@ -178,11 +178,11 @@ function RenderSection({ section }: { section: GuideSection }) {
         <div
           className="rounded-2xl p-5 my-8"
           style={{
-            background: "linear-gradient(135deg, rgba(90,157,249,0.15) 0%, rgba(90,157,249,0.08) 100%)",
-            border: "1px solid rgba(90,157,249,0.15)",
+            background: "linear-gradient(135deg, rgba(var(--sk-a-rgb, 90,157,249), calc(0.15 * var(--sk-k, 1))) 0%, rgba(var(--sk-a-rgb, 90,157,249), calc(0.08 * var(--sk-k, 1))) 100%)",
+            border: "1px solid rgba(var(--sk-a-rgb, 90,157,249), calc(0.15 * var(--sk-k, 1)))",
           }}
         >
-          <p className="text-xs font-extrabold uppercase tracking-widest mb-2" style={{ color: "#5a9df9" }}>
+          <p className="text-xs font-extrabold uppercase tracking-widest mb-2" style={{ color: "var(--sk-a, #5a9df9)" }}>
             Bottom Line
           </p>
           <p className="text-base leading-relaxed" style={{ color: "var(--flip-text-body, var(--text-primary))" }}>
@@ -231,7 +231,7 @@ function PaddleRecCard({ slug }: { slug: string }) {
         )}
       </div>
       <div className="flex-1 min-w-0">
-        <p className="text-[10px] font-extrabold uppercase tracking-widest" style={{ color: "#5a9df9" }}>
+        <p className="text-[10px] font-extrabold uppercase tracking-widest" style={{ color: "var(--sk-a, #5a9df9)" }}>
           {paddle.brand}
         </p>
         <p className="text-base font-bold leading-tight" style={{ color: "var(--flip-text-head)" }}>
@@ -244,7 +244,7 @@ function PaddleRecCard({ slug }: { slug: string }) {
       {hasDiscount && (
         <span
           className="text-[10px] font-extrabold font-mono px-2 py-1 rounded-md flex-shrink-0"
-          style={{ background: "rgba(90,157,249,0.15)", color: "#5a9df9" }}
+          style={{ background: "rgba(var(--sk-a-rgb, 90,157,249), calc(0.15 * var(--sk-k, 1)))", color: "var(--sk-a, #5a9df9)" }}
         >
           {paddle.amountOff} OFF
         </span>
@@ -300,7 +300,7 @@ export default function GuidePage({ params }: Props) {
         <Link
           href="/guides"
           className="inline-flex items-center gap-1.5 text-sm font-bold mb-4 transition hover:opacity-80"
-          style={{ color: "#5a9df9" }}
+          style={{ color: "var(--sk-a, #5a9df9)" }}
         >
           <ArrowLeft className="w-4 h-4" />
           All Guides
@@ -309,7 +309,7 @@ export default function GuidePage({ params }: Props) {
         {/* Category chip */}
         <p
           className="inline-block text-[10px] font-extrabold uppercase tracking-widest px-2.5 py-1 rounded-full mb-3"
-          style={{ background: "rgba(90,157,249,0.15)", color: "#5a9df9", border: "1px solid rgba(90,157,249,0.15)" }}
+          style={{ background: "rgba(var(--sk-a-rgb, 90,157,249), calc(0.15 * var(--sk-k, 1)))", color: "var(--sk-a, #5a9df9)", border: "1px solid rgba(var(--sk-a-rgb, 90,157,249), calc(0.15 * var(--sk-k, 1)))" }}
         >
           {category.label}
         </p>
@@ -391,7 +391,7 @@ export default function GuidePage({ params }: Props) {
                   className="block p-4 rounded-xl transition hover:scale-[1.01]"
                   style={{ background: "var(--bg-section)", border: "1px solid var(--border)" }}
                 >
-                  <p className="text-[10px] font-extrabold uppercase tracking-widest mb-1" style={{ color: "#5a9df9" }}>
+                  <p className="text-[10px] font-extrabold uppercase tracking-widest mb-1" style={{ color: "var(--sk-a, #5a9df9)" }}>
                     {GUIDE_CATEGORIES[r.category].label}
                   </p>
                   <p className="font-bold text-base" style={{ color: "var(--flip-text-head)" }}>

@@ -15,7 +15,7 @@ const CONFIG: AudienceConfig = {
   intro:
     "At 3.0 you understand the game and you're developing consistency — you can rally, you're learning the kitchen game, and you have real shots. What you need from a paddle is maximum forgiveness (for the mishits you still make), a comfortable swing weight, and a widebody shape that rewards improving mechanics without punishing off days. Every pick below is optimized for the developing 3.0 player.",
   trustSignals: ["High Twist Weight", "Widebody Shapes", "Lab-Measured Specs", "Discount Codes Included"],
-  accent: "#4ade80",
+  accent: "var(--sk-a, #4ade80)",
   picks: [
     {
       slug: "chorus-coda-harmony-grit-widebody",
@@ -63,7 +63,7 @@ const CONFIG: AudienceConfig = {
       </p>,
       <p key="3">
         Improving to 3.5? See our{" "}
-        <a href="/best-pickleball-paddles/for-3.5-players" style={{ color: "#4ade80" }}>best paddles for 3.5 players</a>{" "}
+        <a href="/best-pickleball-paddles/for-3.5-players" style={{ color: "var(--sk-a, #4ade80)" }}>best paddles for 3.5 players</a>{" "}
         — several picks here (especially the Coda Harmony Grit) carry through to 3.5 without replacement.
       </p>,
     ],

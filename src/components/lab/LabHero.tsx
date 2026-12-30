@@ -187,13 +187,13 @@ export default function LabHero({
               href="/paddles"
               className="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 font-bold rounded-xl px-4 py-3 sm:px-8 sm:py-4 transition-all duration-200 hover:scale-[1.02] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2"
               style={{
-                background: "#f5e642",
+                background: "var(--sk-fill, #f5e642)",
                 color: "#0a0c0d",
                 fontSize: "0.875rem",
                 letterSpacing: "0.02em",
-                boxShadow: "0 0 32px rgba(245,230,66,0.35), 0 4px 16px rgba(0,0,0,0.3)",
+                boxShadow: "0 0 32px rgba(var(--sk-glow-rgb, 245,230,66), 0.35), 0 4px 16px rgba(0,0,0,0.3)",
                 // eslint-disable-next-line @typescript-eslint/no-explicit-any
-                ["--tw-ring-color" as any]: "#f5e642",
+                ["--tw-ring-color" as any]: "var(--sk-a, #f5e642)",
               }}
             >
               Find Your Perfect Paddle
@@ -205,9 +205,9 @@ export default function LabHero({
               href="/best-pickleball-paddles/weekly"
               className="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 font-semibold rounded-xl px-4 py-3 sm:px-8 sm:py-4 transition-all duration-200 hover:scale-[1.02] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2"
               style={{
-                background: "var(--lab-green-dim)",
+                background: "transparent",
                 color: "var(--lab-text-primary)",
-                border: "1px solid var(--lab-border-accent)",
+                border: "1.5px solid #4a4a4a",
                 fontSize: "0.875rem",
                 backdropFilter: "blur(8px)",
                 // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -236,7 +236,7 @@ export default function LabHero({
           <div className="hidden sm:flex justify-start mt-3">
             <div
               className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full"
-              style={{ background: "rgba(74,222,128,0.07)", border: "1px solid rgba(74,222,128,0.18)" }}
+              style={{ background: "rgba(var(--sk-a-rgb, 74,222,128), calc(0.07 * var(--sk-k, 1)))", border: "1px solid rgba(var(--sk-a-rgb, 74,222,128), calc(0.18 * var(--sk-k, 1)))" }}
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img

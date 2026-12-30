@@ -22,7 +22,7 @@ function ColumnCard({ icon, title, subtitle, children }: {
       <div className="flex items-start gap-3">
         <div
           className="w-9 h-9 rounded-xl flex items-center justify-center flex-shrink-0"
-          style={{ background: "rgba(90,157,249,0.15)", border: "1px solid rgba(90,157,249,0.25)" }}
+          style={{ background: "rgba(var(--sk-a-rgb, 90,157,249), calc(0.15 * var(--sk-k, 1)))", border: "1px solid rgba(var(--sk-a-rgb, 90,157,249), calc(0.25 * var(--sk-k, 1)))" }}
         >
           {icon}
         </div>
@@ -236,7 +236,7 @@ export default function TrendingSection({ paddles }: { paddles: Paddle[] }) {
                     className="text-xs font-bold px-3.5 py-1.5 rounded-[10px] transition-all"
                     style={
                       timeRange === r
-                        ? { background: "#5a9df9", color: "#fff" }
+                        ? { background: "var(--sk-fill, #5a9df9)", color: "#fff" }
                         : { color: "var(--flip-text-muted)" }
                     }
                   >
@@ -253,7 +253,7 @@ export default function TrendingSection({ paddles }: { paddles: Paddle[] }) {
           {/* ── Trending Paddles ─────────────────────────────────────────── */}
           <div>
             <div className="flex items-center gap-2 mb-4">
-              <TrendingUp className="w-4 h-4" style={{ color: "#5a9df9" }} strokeWidth={2} />
+              <TrendingUp className="w-4 h-4" style={{ color: "var(--sk-a, #5a9df9)" }} strokeWidth={2} />
               <p className="font-extrabold text-base" style={{ color: "var(--flip-text-head)" }}>Trending Paddles</p>
             </div>
             <div className="flex flex-col gap-2">
@@ -295,11 +295,11 @@ export default function TrendingSection({ paddles }: { paddles: Paddle[] }) {
                           // eslint-disable-next-line @next/next/no-img-element
                           <img src={paddle.image} alt={paddle.name} className="w-full h-full object-contain p-1.5" />
                         ) : (
-                          <div className="w-8 h-8 rounded-full bg-[#5a9df9]/20" />
+                          <div className="w-8 h-8 rounded-full bg-[rgba(var(--sk-a-rgb,90,157,249),0.2)]" />
                         )}
                       </Link>
                       <Link href={`/paddles/${paddle.slug}`} className="flex-1 min-w-0 group">
-                        <p className="text-base font-bold truncate group-hover:text-[#5a9df9] transition-colors" style={{ color: "var(--flip-text-head)" }}>
+                        <p className="text-base font-bold truncate group-hover:text-[var(--sk-a,#5a9df9)] transition-colors" style={{ color: "var(--flip-text-head)" }}>
                           {paddle.name} {paddle.thickness}
                         </p>
                         <p className="text-xs truncate mt-0.5" style={{ color: "var(--flip-text-muted)" }}>
@@ -319,14 +319,14 @@ export default function TrendingSection({ paddles }: { paddles: Paddle[] }) {
                             className="text-[11px] font-bold uppercase tracking-widest leading-none"
                             style={{ color: "var(--flip-text-muted)" }}
                           >
-                            Code: <span style={{ color: "#5a9df9" }}>{code}</span>
+                            Code: <span style={{ color: "var(--sk-a, #5a9df9)" }}>{code}</span>
                           </span>
                           <a
                             href={paddle.discountLink}
                             target="_blank"
                             rel="noopener noreferrer sponsored"
                             className="inline-flex items-center gap-1 text-xs font-bold px-3 py-1.5 rounded-lg text-white transition-all hover:scale-105"
-                            style={{ background: "#5a9df9" }}
+                            style={{ background: "var(--sk-fill, #5a9df9)" }}
                             onClick={(e) => e.stopPropagation()}
                           >
                             Buy <ArrowRight className="w-3 h-3" />
@@ -343,7 +343,7 @@ export default function TrendingSection({ paddles }: { paddles: Paddle[] }) {
           {/* ── Rising Brands ────────────────────────────────────────────── */}
           <div>
             <div className="flex items-center gap-2 mb-4">
-              <Bookmark className="w-4 h-4" style={{ color: "#5a9df9" }} strokeWidth={2} />
+              <Bookmark className="w-4 h-4" style={{ color: "var(--sk-a, #5a9df9)" }} strokeWidth={2} />
               <p className="font-extrabold text-base" style={{ color: "var(--flip-text-head)" }}>Rising Brands</p>
             </div>
             <div className="flex flex-col gap-2">
@@ -376,11 +376,11 @@ export default function TrendingSection({ paddles }: { paddles: Paddle[] }) {
                           // eslint-disable-next-line @next/next/no-img-element
                           <img src={brandData.logo} alt={brand} className="w-full h-full object-contain p-2" />
                         ) : (
-                          <div className="w-8 h-8 rounded-full bg-[#5a9df9]/20" />
+                          <div className="w-8 h-8 rounded-full bg-[rgba(var(--sk-a-rgb,90,157,249),0.2)]" />
                         )}
                       </div>
                       <div className="flex-1 min-w-0">
-                        <p className="text-base font-bold truncate group-hover:text-[#5a9df9] transition-colors" style={{ color: "var(--flip-text-head)" }}>
+                        <p className="text-base font-bold truncate group-hover:text-[var(--sk-a,#5a9df9)] transition-colors" style={{ color: "var(--flip-text-head)" }}>
                           {brand}
                         </p>
                         <p className="text-xs truncate mt-0.5" style={{ color: "var(--flip-text-muted)" }}>
@@ -408,7 +408,7 @@ export default function TrendingSection({ paddles }: { paddles: Paddle[] }) {
           <Link
             href="/trending"
             className="inline-flex items-center gap-2 font-bold text-sm px-8 py-3 rounded-xl text-white transition-all hover:scale-[1.02]"
-            style={{ background: "#5a9df9" }}
+            style={{ background: "var(--sk-fill, #5a9df9)" }}
           >
             View All Trending Paddles <ArrowRight className="w-4 h-4" />
           </Link>

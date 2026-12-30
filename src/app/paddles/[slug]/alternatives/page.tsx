@@ -182,7 +182,7 @@ export default function AlternativesPage({ params }: Props) {
         {/* ── HERO ──────────────────────────────────────────────────────── */}
         <section className="py-12" style={{ background: "var(--flip-bg-card)" }}>
           <div className="container-xl max-w-4xl">
-            <p className="text-xs font-bold uppercase tracking-widest mb-3" style={{ color: "#60a5fa" }}>
+            <p className="text-xs font-bold uppercase tracking-widest mb-3" style={{ color: "var(--sk-a, #60a5fa)" }}>
               Paddle Alternatives
             </p>
             <h1 className="text-3xl md:text-4xl font-extrabold mb-4" style={{ color: "var(--flip-text-head)" }}>
@@ -223,7 +223,7 @@ export default function AlternativesPage({ params }: Props) {
             <Link
               href={`/paddles/${paddle.slug}`}
               className="inline-flex items-center gap-2 text-sm font-semibold hover:underline"
-              style={{ color: "#60a5fa" }}
+              style={{ color: "var(--sk-a, #60a5fa)" }}
             >
               <ArrowLeft size={14} />
               Back to {paddle.brand} {paddle.name} full review
@@ -254,7 +254,7 @@ export default function AlternativesPage({ params }: Props) {
                   <div className="relative">
                     <div
                       className="absolute top-3 left-3 z-10 w-7 h-7 rounded-full flex items-center justify-center text-xs font-extrabold"
-                      style={{ background: "#1e3a5f", color: "#60a5fa", border: "1px solid #2d5a9e" }}
+                      style={{ background: "var(--sk-ink, #1e3a5f)", color: "var(--sk-a, #60a5fa)", border: "1px solid #2d5a9e" }}
                     >
                       {i + 1}
                     </div>
@@ -269,7 +269,7 @@ export default function AlternativesPage({ params }: Props) {
                       <Link
                         href={`/paddles/${alt.slug}`}
                         className="text-xs font-semibold px-3 py-1.5 rounded-lg transition-colors hover:opacity-90"
-                        style={{ background: "#1e3a5f", color: "#60a5fa" }}
+                        style={{ background: "var(--sk-ink, #1e3a5f)", color: "var(--sk-a, #60a5fa)" }}
                       >
                         View Review
                       </Link>
@@ -326,7 +326,7 @@ export default function AlternativesPage({ params }: Props) {
           <section className="py-16">
             <div className="container-xl">
               <div className="flex items-center gap-3 mb-2">
-                <BarChart2 size={22} style={{ color: "#60a5fa" }} />
+                <BarChart2 size={22} style={{ color: "var(--sk-a, #60a5fa)" }} />
                 <h2 className="text-2xl font-extrabold" style={{ color: "var(--flip-text-head)" }}>
                   Compare {paddle.brand} {paddle.name} Head-to-Head
                 </h2>
@@ -341,7 +341,7 @@ export default function AlternativesPage({ params }: Props) {
                     <Link
                       key={p.id}
                       href={`/compare/${matchup}`}
-                      className="group flex items-center justify-between gap-3 rounded-xl px-4 py-3 transition-all hover:border-[#5a9df9]/50"
+                      className="group flex items-center justify-between gap-3 rounded-xl px-4 py-3 transition-all hover:border-[rgba(var(--sk-a-rgb,90,157,249),0.5)]"
                       style={{
                         background: "var(--flip-bg-card)",
                         border: "1px solid var(--flip-card-border)",
@@ -349,14 +349,14 @@ export default function AlternativesPage({ params }: Props) {
                     >
                       <div className="min-w-0">
                         <p className="text-[11px] uppercase tracking-wider mb-0.5" style={{ color: "var(--flip-text-muted)" }}>vs.</p>
-                        <p className="text-sm font-bold truncate group-hover:text-[#5a9df9] transition-colors" style={{ color: "var(--flip-text-head)" }}>
+                        <p className="text-sm font-bold truncate group-hover:text-[var(--sk-a,#5a9df9)] transition-colors" style={{ color: "var(--flip-text-head)" }}>
                           {p.brand} {p.name}
                         </p>
                         <p className="text-[11px] truncate" style={{ color: "var(--flip-text-muted)" }}>
                           {p.shape} · {p.thickness}{p.price ? ` · ${p.price}` : ""}
                         </p>
                       </div>
-                      <ChevronRight size={16} className="shrink-0 group-hover:translate-x-0.5 transition-transform" style={{ color: "#60a5fa" }} />
+                      <ChevronRight size={16} className="shrink-0 group-hover:translate-x-0.5 transition-transform" style={{ color: "var(--sk-a, #60a5fa)" }} />
                     </Link>
                   );
                 })}
@@ -374,7 +374,7 @@ export default function AlternativesPage({ params }: Props) {
             <Link
               href={`/paddles/${paddle.slug}`}
               className="inline-flex items-center gap-2 font-bold text-sm px-5 py-2.5 rounded-xl transition-colors hover:opacity-90"
-              style={{ background: "#1e3a5f", color: "#60a5fa", border: "1px solid #2d5a9e" }}
+              style={{ background: "var(--sk-ink, #1e3a5f)", color: "var(--sk-a, #60a5fa)", border: "1px solid #2d5a9e" }}
             >
               <ArrowLeft size={14} />
               Full {paddle.brand} {paddle.name} Review →

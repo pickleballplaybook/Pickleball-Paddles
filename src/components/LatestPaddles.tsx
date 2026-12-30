@@ -94,7 +94,7 @@ function PaddleCard({ paddle, className }: { paddle: Paddle; className?: string 
         {/* subtle teal glow */}
         <div
           className="absolute inset-0 pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-300"
-          style={{ background: "radial-gradient(ellipse 70% 60% at 50% 50%, rgba(10, 100, 188,0.30) 0%, transparent 70%)" }}
+          style={{ background: "radial-gradient(ellipse 70% 60% at 50% 50%, rgba(var(--sk-glow-rgb, 10,100,188), 0.30) 0%, transparent 70%)" }}
         />
         {paddle.image ? (
           // eslint-disable-next-line @next/next/no-img-element
@@ -105,7 +105,7 @@ function PaddleCard({ paddle, className }: { paddle: Paddle; className?: string 
             style={{ filter: "drop-shadow(0 8px 24px rgba(0,0,0,0.38))" }}
           />
         ) : (
-          <div className="w-16 h-16 rounded-full bg-[#5a9df9]/10" />
+          <div className="w-16 h-16 rounded-full bg-[rgba(var(--sk-a-rgb,90,157,249),0.1)]" />
         )}
         {/* NEW badge */}
         {isNew && (
@@ -133,7 +133,7 @@ function PaddleCard({ paddle, className }: { paddle: Paddle; className?: string 
             <span
               style={{
                 display: "block",
-                color: "rgba(0,0,0,0.55)",
+                color: "var(--sk-muted, rgba(0,0,0,0.55))",
                 fontSize: "9px",
                 fontWeight: 700,
                 textTransform: "uppercase" as const,
@@ -177,7 +177,7 @@ function PaddleCard({ paddle, className }: { paddle: Paddle; className?: string 
       <div className="px-1 pt-3 pb-2 flex flex-col" style={{ minHeight: 148 }}>
         {/* Top section grows to push code row down */}
         <div className="flex-1">
-          <p className="text-[10px] font-bold uppercase tracking-widest mb-0.5" style={{ color: "#60a5fa" }}>
+          <p className="text-[10px] font-bold uppercase tracking-widest mb-0.5" style={{ color: "var(--sk-a, #60a5fa)" }}>
             {paddle.brand}
           </p>
           <p className="font-bold text-sm leading-snug" style={{ color: "var(--text-primary)" }}>
@@ -218,7 +218,7 @@ function PaddleCard({ paddle, className }: { paddle: Paddle; className?: string 
                 fontSize: "12px",
                 fontWeight: 800,
                 letterSpacing: "0.06em",
-                background: "#fff800",
+                background: "var(--sk-fill, #fff800)",
                 color: "#000000",
                 padding: "3px 8px 4px",
                 borderRadius: 3,
@@ -228,7 +228,7 @@ function PaddleCard({ paddle, className }: { paddle: Paddle; className?: string 
               {code}
             </span>
           </div>
-          <div className="mt-2 flex items-center gap-1 text-xs font-semibold opacity-0 group-hover:opacity-100 transition-opacity duration-200" style={{ color: "#60a5fa" }}>
+          <div className="mt-2 flex items-center gap-1 text-xs font-semibold opacity-0 group-hover:opacity-100 transition-opacity duration-200" style={{ color: "var(--sk-a, #60a5fa)" }}>
             View Deal <span>→</span>
           </div>
         </div>
@@ -264,7 +264,7 @@ export default function LatestPaddles({ paddles }: { paddles: Paddle[] }) {
           <Link
             href="/paddles"
             className="text-sm font-semibold transition-opacity hover:opacity-70"
-            style={{ color: "#60a5fa" }}
+            style={{ color: "var(--sk-a, #60a5fa)" }}
           >
             View All
           </Link>

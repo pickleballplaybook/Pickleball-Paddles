@@ -41,8 +41,8 @@ export default function VotePill({ paddleId, upCount, downCount, size = "sm" }: 
     <div
       className={`inline-flex items-stretch rounded-full overflow-hidden ${fontSize} font-bold tabular-nums`}
       style={{
-        border: "1px solid rgba(10, 100, 188,0.30)",
-        background: "rgba(10, 100, 188,0.19)",
+        border: "1px solid rgba(var(--sk-a-rgb, 10,100,188), calc(0.30 * var(--sk-k, 1)))",
+        background: "rgba(var(--sk-a-rgb, 10,100,188), calc(0.19 * var(--sk-k, 1)))",
       }}
     >
       {/* ── Thumbs up ── */}
@@ -52,8 +52,8 @@ export default function VotePill({ paddleId, upCount, downCount, size = "sm" }: 
         aria-pressed={isUp}
         className={`inline-flex items-center ${gapBetween} ${pad} transition-colors`}
         style={{
-          color: isUp ? "#0a64bc" : "var(--text-muted)",
-          background: isUp ? "rgba(10, 100, 188,0.30)" : "transparent",
+          color: isUp ? "var(--sk-a, #0a64bc)" : "var(--text-muted)",
+          background: isUp ? "rgba(var(--sk-a-rgb, 10,100,188), calc(0.30 * var(--sk-k, 1)))" : "transparent",
         }}
       >
         <ThumbsUp
@@ -65,7 +65,7 @@ export default function VotePill({ paddleId, upCount, downCount, size = "sm" }: 
       </button>
 
       {/* Divider — same hairline as the outer border so it reads as one shape */}
-      <span aria-hidden style={{ width: 1, background: "rgba(10, 100, 188,0.30)" }} />
+      <span aria-hidden style={{ width: 1, background: "rgba(var(--sk-a-rgb, 10,100,188), calc(0.30 * var(--sk-k, 1)))" }} />
 
       {/* ── Thumbs down ── */}
       <button
@@ -74,7 +74,7 @@ export default function VotePill({ paddleId, upCount, downCount, size = "sm" }: 
         aria-pressed={isDown}
         className={`inline-flex items-center ${gapBetween} ${pad} transition-colors`}
         style={{
-          color: isDown ? "#fb7185" : "var(--text-muted)",
+          color: isDown ? "var(--sk-a, #fb7185)" : "var(--text-muted)",
           background: isDown ? "rgba(251,113,133,0.12)" : "transparent",
         }}
       >

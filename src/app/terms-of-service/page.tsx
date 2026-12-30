@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 
 export default function TermsOfServicePage() {
   return (
-    <main className="max-w-3xl mx-auto px-6 py-16 text-gray-200">
+    <main className="max-w-3xl mx-auto px-6 pt-32 pb-16 text-gray-200">
       <h1 className="text-3xl font-bold mb-2">Terms of Service</h1>
       <p className="text-sm text-gray-500 mb-2">
         <strong className="text-gray-400">Effective Date:</strong> December 27, 2026
@@ -23,7 +23,7 @@ export default function TermsOfServicePage() {
         Playbook LLC (&quot;Pickleball Playbook,&quot; &quot;we,&quot; &quot;us,&quot; or
         &quot;our&quot;). They govern your access to and use of the Pickleball Drills app (available
         on iOS, Android, and web), the website at{" "}
-        <a href="https://playbookpaddles.com" className="text-[#5a9df9] underline">
+        <a href="https://playbookpaddles.com" className="text-[var(--sk-a,#5a9df9)] underline">
           playbookpaddles.com
         </a>
         , and all related services, features, and content (collectively, the &quot;Service&quot;).{" "}
@@ -81,7 +81,7 @@ export default function TermsOfServicePage() {
             </li>
             <li>
               Notify us immediately at{" "}
-              <a href="mailto:austin@pbdrills.com" className="text-[#5a9df9] underline">
+              <a href="mailto:austin@pbdrills.com" className="text-[var(--sk-a,#5a9df9)] underline">
                 austin@pbdrills.com
               </a>{" "}
               if you suspect unauthorized access to your account.
@@ -438,7 +438,7 @@ export default function TermsOfServicePage() {
           <h2 className="text-lg font-semibold text-white mb-3">10. Privacy</h2>
           <p>
             Your use of the Service is also governed by our{" "}
-            <a href="/privacy-policy" className="text-[#5a9df9] underline">
+            <a href="/privacy-policy" className="text-[var(--sk-a,#5a9df9)] underline">
               Privacy Policy
             </a>
             , which is incorporated into these Terms by reference. By using the Service, you consent
@@ -587,7 +587,7 @@ export default function TermsOfServicePage() {
           <h2 className="text-lg font-semibold text-white mb-3">19. Entire Agreement</h2>
           <p>
             These Terms, together with our{" "}
-            <a href="/privacy-policy" className="text-[#5a9df9] underline">
+            <a href="/privacy-policy" className="text-[var(--sk-a,#5a9df9)] underline">
               Privacy Policy
             </a>
             , constitute the entire agreement between you and Pickleball Playbook LLC regarding your
@@ -607,7 +607,7 @@ export default function TermsOfServicePage() {
             <br />
             St. George, UT, USA
             <br />
-            <a href="mailto:austin@pbdrills.com" className="text-[#5a9df9] underline">
+            <a href="mailto:austin@pbdrills.com" className="text-[var(--sk-a,#5a9df9)] underline">
               austin@pbdrills.com
             </a>
           </address>

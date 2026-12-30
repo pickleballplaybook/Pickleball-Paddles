@@ -94,7 +94,7 @@ export default function PlaybookSubscribeModal() {
             borderRadius: 999,
             border: "none",
             background: "#F3F4F6",
-            color: "#0A0A0F",
+            color: "var(--sk-ink, #0A0A0F)",
             fontSize: 18,
             fontWeight: 700,
             cursor: "pointer",
@@ -113,7 +113,7 @@ export default function PlaybookSubscribeModal() {
             fontSize: 28,
             lineHeight: 1.15,
             fontWeight: 800,
-            color: "#0A0A0F",
+            color: "var(--sk-ink, #0A0A0F)",
             margin: "0 0 14px",
           }}
         >
@@ -163,7 +163,7 @@ export default function PlaybookSubscribeModal() {
               borderRadius: 10,
               border: "1px solid #E5E7EB",
               fontSize: 15,
-              color: "#0A0A0F",
+              color: "var(--sk-ink, #0A0A0F)",
               outline: "none",
               minWidth: 0,
             }}
@@ -174,7 +174,7 @@ export default function PlaybookSubscribeModal() {
               padding: "14px 22px",
               borderRadius: 10,
               border: "none",
-              background: "#0A0A0F",
+              background: "var(--sk-ink, #0A0A0F)",
               color: "#FFFFFF",
               fontSize: 15,
               fontWeight: 700,
