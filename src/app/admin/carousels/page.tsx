@@ -9,6 +9,8 @@ import type { Slide, Carousel } from "@/app/api/admin/carousels/generate/route";
 import type { PaddleSlide, PaddleCarousel } from "@/app/api/admin/carousels/generate-paddle/route";
 import type { ComparisonSlide, ComparisonCarousel } from "@/app/api/admin/carousels/generate-comparison/route";
 import { paddles as paddleData } from "@/data/paddles";
+import { ListSlideEditor, ListSlideView, isListSlide, type ListSlide } from "./ListSlides";
+import { TOP10_SEED_KEY, buildTop10December2026 } from "./top10-december-2026";
 
 const STORAGE_KEY = "pb_carousels_v7";
 const LOGO = "/images/carousel-covers/logo.png";
@@ -1354,6 +1356,7 @@ function PaddleSlidePreview({ slide, coverLabel, palette, paddleImage }: { slide
       {slide.type === "paddle-discount"    && <PaddleDiscountSlide slide={slide} palette={palette} />}
       {slide.type === "paddle-youtube"     && <PaddleYouTubeSlide slide={slide} palette={palette} fallbackImage={paddleImage} />}
       {slide.type === "paddle-drills-cta" && <PaddleDrillsCTASlide />}
+      {isListSlide(slide) && <ListSlideView slide={slide} label={coverLabel} />}
     </div>
   );
 }
@@ -1374,6 +1377,7 @@ function PaddleCarouselCard({ carousel, onUpdate, onDelete }: {
   const [editFeelDetail, setEditFeelDetail] = useState("");
   const [editFeelX, setEditFeelX] = useState(0);
   const [editFeelY, setEditFeelY] = useState(0);
+  const [editList, setEditList] = useState<ListSlide | null>(null);
   const slideRefs = useRef<(HTMLDivElement | null)[]>([]);
   const feelGridRef = useRef<HTMLDivElement>(null);
 
@@ -1388,6 +1392,7 @@ function PaddleCarouselCard({ carousel, onUpdate, onDelete }: {
     if (s.type === "paddle-performance") { setEditHeadline(s.headline); setEditSubtext(s.subtext ?? ""); }
     else if (s.type === "paddle-cover") { setEditTagline(s.tagline); }
     else if (s.type === "paddle-feel") { setEditFeelLabel(s.feelLabel); setEditFeelDetail(s.feelDetail); setEditFeelX(s.feelX); setEditFeelY(s.feelY); }
+    setEditList(isListSlide(s) ? s : null);
   }, [page, carousel]);
 
   function saveEdit() {
@@ -1397,15 +1402,16 @@ function PaddleCarouselCard({ carousel, onUpdate, onDelete }: {
     if (s.type === "paddle-performance") updated = { ...s, headline: editHeadline.toUpperCase(), subtext: editSubtext || undefined };
     else if (s.type === "paddle-cover") updated = { ...s, tagline: editTagline };
     else if (s.type === "paddle-feel") updated = { ...s, feelLabel: editFeelLabel, feelDetail: editFeelDetail, feelX: editFeelX, feelY: editFeelY };
+    else if (isListSlide(s) && editList) updated = editList;
     onUpdate({ ...carousel, slides: carousel.slides.map((sl, i) => i === page ? updated : sl) });
     setEditing(false);
   }
 
   const totalSlides = carousel.slides.length;
   const currentSlide = carousel.slides[page];
-  const isPhotoSlide = currentSlide?.type !== "paddle-youtube" && currentSlide?.type !== "paddle-drills-cta";
+  const isPhotoSlide = currentSlide?.type !== "paddle-youtube" && currentSlide?.type !== "paddle-drills-cta" && !isListSlide(currentSlide);
   const canSwapImage = isPhotoSlide && (carousel.allImages?.length ?? 0) > 1;
-  const canEdit = currentSlide?.type === "paddle-performance" || currentSlide?.type === "paddle-cover" || currentSlide?.type === "paddle-feel";
+  const canEdit = currentSlide?.type === "paddle-performance" || currentSlide?.type === "paddle-cover" || currentSlide?.type === "paddle-feel" || isListSlide(currentSlide);
 
   function updateFeelFromPointer(clientX: number, clientY: number) {
     const el = feelGridRef.current;
@@ -1423,14 +1429,14 @@ function PaddleCarouselCard({ carousel, onUpdate, onDelete }: {
   function swapImage() {
     if (!carousel.allImages?.length) return;
     const s = carousel.slides[page];
-    if (s.type === "paddle-youtube" || s.type === "paddle-drills-cta") return;
+    if (s.type === "paddle-youtube" || s.type === "paddle-drills-cta" || isListSlide(s)) return;
     const currentUrl = (s as Extract<PaddleSlide, { type: "paddle-cover" | "paddle-specs" | "paddle-feel" | "paddle-performance" }>).imageUrl;
     const pool = carousel.allImages;
     const currentIdx = pool.indexOf(currentUrl);
     const nextIdx = (currentIdx + 1) % pool.length;
     const nextUrl = pool[nextIdx];
     const newSlides = carousel.slides.map((slide, i) => {
-      if (i !== page || slide.type === "paddle-youtube" || slide.type === "paddle-drills-cta") return slide;
+      if (i !== page || slide.type === "paddle-youtube" || slide.type === "paddle-drills-cta" || isListSlide(slide)) return slide;
       return { ...slide, imageUrl: nextUrl };
     });
     onUpdate({ ...carousel, slides: newSlides });
@@ -1467,6 +1473,8 @@ function PaddleCarouselCard({ carousel, onUpdate, onDelete }: {
           : s.type === "paddle-specs" ? `${pad}-specs`
           : s.type === "paddle-feel" ? `${pad}-feel`
           : s.type === "paddle-performance" ? `${pad}-${s.category.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`
+          : s.type === "paddle-rank" ? `${pad}-rank-${s.rank}`
+          : s.type === "paddle-list-cover" ? `${pad}-cover`
           : `${pad}-slide`;
         zip.file(`${name}.png`, blob);
       }
@@ -1498,6 +1506,7 @@ function PaddleCarouselCard({ carousel, onUpdate, onDelete }: {
             {slide.type === "paddle-discount"    && <PaddleDiscountSlide slide={slide} palette={carousel.palette} />}
             {slide.type === "paddle-youtube"     && <PaddleYouTubeSlide slide={slide} palette={carousel.palette} fallbackImage={carousel.allImages?.[0]} />}
             {slide.type === "paddle-drills-cta" && <PaddleDrillsCTASlide />}
+            {isListSlide(slide) && <ListSlideView slide={slide} label={coverLabel} />}
           </div>
         ))}
       </div>
@@ -1558,6 +1567,7 @@ function PaddleCarouselCard({ carousel, onUpdate, onDelete }: {
           {currentSlide && <PaddleSlidePreview
             slide={editing && currentSlide.type === "paddle-feel"
               ? { ...currentSlide, feelX: editFeelX, feelY: editFeelY, feelLabel: editFeelLabel, feelDetail: editFeelDetail }
+              : editing && editList ? editList
               : currentSlide}
             coverLabel={coverLabel} palette={carousel.palette} paddleImage={carousel.allImages?.[0]} />}
 
@@ -1618,6 +1628,7 @@ function PaddleCarouselCard({ carousel, onUpdate, onDelete }: {
                   style={{ border: "1px solid rgba(255,255,255,0.15)" }} />
               </div>
             </>)}
+            {editList && <ListSlideEditor slide={editList} onChange={setEditList} />}
             {currentSlide.type === "paddle-cover" && (
               <div>
                 <label className="text-[10px] font-bold uppercase tracking-widest block mb-1.5" style={{ color: "rgba(255,255,255,0.3)" }}>Tagline</label>
@@ -2635,6 +2646,13 @@ export default function CarouselGeneratorPage() {
       }
     } catch {}
     try {
+      // Add the December top 10 once per browser. After that it behaves like any other
+      // saved carousel: edits stick, and deleting it is permanent.
+      if (!localStorage.getItem(TOP10_SEED_KEY)) {
+        const saved = JSON.parse(localStorage.getItem(PADDLE_STORAGE_KEY) ?? "[]") as PaddleCarousel[];
+        localStorage.setItem(PADDLE_STORAGE_KEY, JSON.stringify([buildTop10December2026(), ...saved]));
+        localStorage.setItem(TOP10_SEED_KEY, "1");
+      }
       const cached = localStorage.getItem(PADDLE_STORAGE_KEY);
       if (cached) {
         const CHANNEL_URL = "https://www.youtube.com/@PlaybookPaddles";

@@ -12,7 +12,11 @@ export type PaddleSlide =
   | { type: "paddle-performance"; imageUrl: string; category: string; headline: string; subtext?: string; points: string[] }
   | { type: "paddle-discount";    imageUrl: string; discount?: string; paddleName: string; brand: string }
   | { type: "paddle-youtube";     youtubeUrl: string; headline: string; subtext: string }
-  | { type: "paddle-drills-cta" };
+  | { type: "paddle-drills-cta" }
+  // Ranked-list carousels (e.g. a monthly top 10). Rendered by carousels/ListSlides.tsx.
+  | { type: "paddle-list-cover";  title: string; tagline: string; images: string[] }
+  | { type: "paddle-rank";        rank: number; slug: string; imageUrl: string; paddleName: string; brand: string; note: string; price?: string; salePrice?: string; code: string }
+  | { type: "paddle-list-cta";    title: string; tagline: string; code: string };
 
 export interface PaddleCarousel {
   id: string;
