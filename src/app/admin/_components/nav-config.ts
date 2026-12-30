@@ -73,10 +73,9 @@ export const HUBS: Hub[] = [
       { label: "Paddle carousels", href: "/admin/paddle-preview", match: "/admin/paddle-preview" },
       { label: "Shorts", href: "/admin/shorts", match: "/admin/shorts" },
       { label: "Cal series", href: "/admin/cal", match: "/admin/cal" },
-      { label: "Weekly thumbnail", href: "/admin/weekly-thumbnail", match: "/admin/weekly-thumbnail" },
       { label: "Video dubbing", href: "/admin/dub", match: "/admin/dub" },
       { label: "Publish", href: "/admin/publish", match: "/admin/publish" },
-      { label: "Scheduled", href: "/admin/scheduled", match: "/admin/scheduled" },
+      { label: "Schedule", href: "/admin/scheduled", match: "/admin/scheduled" },
     ],
   },
   {

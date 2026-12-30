@@ -107,26 +107,12 @@ export default async function UsagePage({
               ))}
             </div>
 
-            <h2 className="text-lg font-bold mb-3" style={{ color: "var(--text-primary)" }}>Share of time by area</h2>
-            <div className="rounded-2xl p-5 mb-8 space-y-4" style={{ background: "var(--flip-bg-card)", border: "1px solid var(--flip-card-border)" }}>
-              {r.sections.map((s) => (
-                <div key={s.section}>
-                  <div className="flex justify-between text-sm mb-1" style={{ color: "var(--text-primary)" }}>
-                    <span className="font-semibold">{s.section}</span>
-                    <span>{s.pct.toFixed(1)}% · {fmtDuration(s.seconds)}</span>
-                  </div>
-                  <Bar pct={s.pct} />
-                </div>
-              ))}
-            </div>
-
             <h2 className="text-lg font-bold mb-3" style={{ color: "var(--text-primary)" }}>Every screen</h2>
             <div className="rounded-2xl overflow-x-auto mb-8" style={{ background: "var(--flip-bg-card)", border: "1px solid var(--flip-card-border)" }}>
               <table className="w-full text-sm" style={{ color: "var(--text-primary)" }}>
                 <thead>
                   <tr className="text-left text-xs uppercase tracking-widest" style={{ color: "var(--text-muted)" }}>
                     <th className="px-4 py-3">Screen</th>
-                    <th className="px-4 py-3">Area</th>
                     <th className="px-4 py-3 text-right">% of time</th>
                     <th className="px-4 py-3 text-right">Total time</th>
                     <th className="px-4 py-3 text-right">People</th>
@@ -137,7 +123,6 @@ export default async function UsagePage({
                   {r.screens.map((s) => (
                     <tr key={s.section + s.name} style={{ borderTop: "1px solid var(--flip-card-border)" }}>
                       <td className="px-4 py-3 font-medium">{s.name}</td>
-                      <td className="px-4 py-3" style={{ color: "var(--text-muted)" }}>{s.section}</td>
                       <td className="px-4 py-3 text-right font-bold">{s.pct.toFixed(1)}%</td>
                       <td className="px-4 py-3 text-right">{fmtDuration(s.seconds)}</td>
                       <td className="px-4 py-3 text-right">{s.users}</td>

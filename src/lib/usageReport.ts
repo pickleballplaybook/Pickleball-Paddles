@@ -39,7 +39,7 @@ const SCREENS: Record<string, [string, string]> = {
   "/list": ["Drill list", "Drills"],
   "/video": ["Drill video player", "Drills"],
   "session_intro": ["Session intro video", "Daily session"],
-  "session_warmup": ["Warm-up / hand-eye session", "Daily session"],
+  "session_warmup": ["Daily session", "Daily session"],
   "/session": ["Session preview", "Daily session"],
   "/schedule/create": ["Create schedule", "Schedule"],
   "/schedule/events": ["Schedule for a day", "Schedule"],
