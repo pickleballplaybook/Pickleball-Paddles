@@ -21,7 +21,7 @@ export function isTempSaleActive(
 /**
  * isPreLaunch
  * -----------
- * Returns true if the paddle has a future launch date — meaning the buy
+ * Returns true if the paddle is flagged notLaunched or has a future launch date — meaning the buy
  * buttons should render in "Coming Soon" mode and the affiliate links
  * shouldn't fire yet.
  *
@@ -29,7 +29,8 @@ export function isTempSaleActive(
  * (`export const revalidate = 3600`) will flip from Coming Soon → live
  * within an hour of the launch moment as cached pages revalidate.
  */
-export function isPreLaunch(paddle: Pick<Paddle, "launchAt">): boolean {
+export function isPreLaunch(paddle: Pick<Paddle, "launchAt" | "notLaunched">): boolean {
+  if (paddle.notLaunched) return true;
   if (!paddle.launchAt) return false;
   const launchTime = new Date(paddle.launchAt).getTime();
   if (Number.isNaN(launchTime)) return false;

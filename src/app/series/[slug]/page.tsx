@@ -276,7 +276,7 @@ export default function SeriesPage({ params }: Props) {
                             </a>
                           ) : (
                             <span className="flex-1 flex items-center justify-center text-sm py-3 rounded-xl font-bold" style={{ background: "var(--flip-bg)", color: "var(--flip-text-muted)", border: "1px dashed rgba(var(--sk-a-rgb, 90,157,249), calc(0.3 * var(--sk-k, 1)))" }}>
-                              {formatLaunchButtonLabel(paddle.launchAt) ?? "Coming Soon"}
+                              {formatLaunchButtonLabel(paddle.launchAt) ?? (paddle.notLaunched ? "Not Launched Yet" : "Coming Soon")}
                             </span>
                           )}
                           <Link

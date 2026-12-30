@@ -106,6 +106,10 @@ export interface Paddle {
   // (e.g. "2026-06-15T00:00:00-04:00" for midnight ET). Helper: isPreLaunch().
   launchAt?: string;
 
+  // Announced but not released, with no date yet. Buy buttons read "Not Launched
+  // Yet" until this is removed. Use launchAt instead once the date is known.
+  notLaunched?: boolean;
+
   // Temporary sale window. When server time is within [tempSaleStartAt, tempSaleEndsAt),
   // these values override amountOff, discountLink, and the shown discount code.
   // Pages revalidate hourly (ISR), so the override flips on/off within ~1 hour.

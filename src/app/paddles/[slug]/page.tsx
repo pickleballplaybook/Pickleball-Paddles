@@ -92,7 +92,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const hasDiscount = !!(paddle.amountOff && paddle.amountOff !== "$0");
   // Title targets both "[paddle] review" and "[paddle] discount code" searches
   const title = `${paddle.brand} ${paddle.name} Pickleball Paddle Review + Discount Code`;
-  const description = hasDiscount
+  const description = isPreLaunch(paddle)
+    ? `The ${paddle.brand} ${paddle.name} has not launched yet. ${paddle.shape}, ${paddle.thickness} core, ${paddle.weight}. See photos and what we know so far.`
+    : hasDiscount
     ? `${paddle.brand} ${paddle.name} review — save ${paddle.amountOff} with code ${code} at checkout. ${paddle.shape}, ${paddle.thickness} core, ${paddle.weight}. Expert specs, performance ratings & video review.`
     : `${paddle.brand} ${paddle.name} review — ${paddle.shape}, ${paddle.thickness} core, ${paddle.weight}. Expert specs, performance ratings, video review & discount code ${code}.`;
   const imageUrl = paddle.image ? `${siteConfig.siteUrl}${paddle.image}` : undefined;
@@ -112,7 +114,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     twitter: {
       card: "summary_large_image",
       title,
-      description: hasDiscount
+      description: isPreLaunch(paddle)
+        ? description
+        : hasDiscount
         ? `Save ${paddle.amountOff} with code ${code} — ${paddle.shape} ${paddle.thickness}, ${paddle.weight}${paddle.swingWeight ? `, SW ${paddle.swingWeight}` : ""}.`
         : `${paddle.shape} ${paddle.thickness} — ${paddle.weight}${paddle.swingWeight ? `, SW ${paddle.swingWeight}` : ""}. Use code ${code} for discount.`,
       ...(imageUrl ? { images: [imageUrl] } : {}),
@@ -241,7 +245,8 @@ export default async function PaddleDetailPage({ params }: Props) {
   const hasLink        = !!effectiveDiscountLink?.trim();
   // No code applies when there's no discount AND it's not a Selkirk gift card
   const noCode         = (!effectiveAmountOff || effectiveAmountOff === "$0" || effectiveAmountOff === "") && !giftCard;
-  const discountedPrice = paddle.price && effectiveAmountOff
+  // No sale price or code until an unlaunched paddle can actually be bought
+  const discountedPrice = paddle.price && effectiveAmountOff && !paddle.notLaunched
     ? calcDiscountedPrice(paddle.price, effectiveAmountOff)
     : null;
 
@@ -437,8 +442,8 @@ export default async function PaddleDetailPage({ params }: Props) {
         "@type": "Offer",
         "priceCurrency": "USD",
         "price": priceNum.toFixed(2),
-        "availability": "https://schema.org/InStock",
-        "url": effectiveDiscountLink || `${siteConfig.siteUrl}/paddles/${paddle.slug}`,
+        "availability": preLaunch ? "https://schema.org/OutOfStock" : "https://schema.org/InStock",
+        "url": (!preLaunch && effectiveDiscountLink) || `${siteConfig.siteUrl}/paddles/${paddle.slug}`,
         "priceValidUntil": "2027-01-01",
         "seller": { "@type": "Organization", "name": paddle.brand },
       },
@@ -538,7 +543,9 @@ export default async function PaddleDetailPage({ params }: Props) {
         "name": `Is there a discount code for the ${paddle.brand} ${paddle.name}?`,
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": effectiveAmountOff && effectiveAmountOff !== "$0"
+          "text": preLaunch
+            ? `The ${paddle.brand} ${paddle.name} has not launched yet.`
+            : effectiveAmountOff && effectiveAmountOff !== "$0"
             ? `Yes! Use code ${code} at checkout to save ${effectiveAmountOff} on the ${paddle.brand} ${paddle.name}.`
             : `Check Pickleball Playbook for the latest deals on the ${paddle.brand} ${paddle.name}.`,
         },
@@ -588,7 +595,9 @@ export default async function PaddleDetailPage({ params }: Props) {
         "name": `How much does the ${paddle.brand} ${paddle.name} cost?`,
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": priceNum
+          "text": preLaunch
+            ? `The ${paddle.brand} ${paddle.name} has not launched yet.${paddle.price ? ` Its listed price is ${paddle.price}.` : ""}`
+            : priceNum
             ? effectiveAmountOff && effectiveAmountOff !== "$0"
               ? `The ${paddle.brand} ${paddle.name} retails for ${paddle.price}. Use code ${code} at checkout to save ${effectiveAmountOff}, bringing it down to $${(priceNum - parseFloat(effectiveAmountOff.replace(/[^0-9.]/g, ""))).toFixed(2)}.`
               : `The ${paddle.brand} ${paddle.name} retails for ${paddle.price}. Check Pickleball Playbook for the latest deals and discount codes.`
@@ -774,7 +783,7 @@ export default async function PaddleDetailPage({ params }: Props) {
               >
                 {paddle.brand}
               </p>
-              {preLaunch && launchDateLong && (
+              {preLaunch && (
                 <span
                   className="inline-flex items-center gap-1.5 text-[10px] font-extrabold uppercase tracking-widest px-2.5 py-1 rounded-full"
                   style={{
@@ -783,7 +792,7 @@ export default async function PaddleDetailPage({ params }: Props) {
                     border: "1px solid var(--code-border)",
                   }}
                 >
-                  Launches {launchDateLong}
+                  {launchDateLong ? `Launches ${launchDateLong}` : "Not Launched Yet"}
                 </span>
               )}
             </div>
@@ -999,6 +1008,7 @@ export default async function PaddleDetailPage({ params }: Props) {
                     );
                   })()}
                 </div>
+                {!paddle.notLaunched && (
                 <div className="text-right flex-shrink-0">
                   <p className="text-[10px] font-bold uppercase tracking-widest font-mono mb-1" style={{ color: "var(--flip-text-muted)" }}>
                     Code
@@ -1016,6 +1026,7 @@ export default async function PaddleDetailPage({ params }: Props) {
                     <DiscountCodeBox code={code} giftCard={giftCard} giftCardAmount={paddle.giftCardAmount} savings={savings} compact />
                   )}
                 </div>
+                )}
               </div>
 
               {preLaunch ? (
@@ -1024,9 +1035,9 @@ export default async function PaddleDetailPage({ params }: Props) {
                     disabled
                     className="flex items-center justify-center gap-2 w-full font-bold text-base py-4 rounded-full cursor-not-allowed"
                     style={{ background: "var(--flip-bg-card)", color: "var(--flip-text-muted)", border: "1px dashed var(--code-border)" }}
-                    aria-label={`${paddle.brand} ${paddle.name} launches ${launchDateLong ?? "soon"}`}
+                    aria-label={launchDateLong ? `${paddle.brand} ${paddle.name} launches ${launchDateLong}` : `${paddle.brand} ${paddle.name} has not launched yet`}
                   >
-                    Coming Soon{launchDateLong ? ` · ${launchDateLong}` : ""}
+                    {launchDateLong ? `Coming Soon · ${launchDateLong}` : "Not Launched Yet"}
                   </button>
                   {paddle.launchAt && (
                     <div className="mt-4">
@@ -1059,9 +1070,11 @@ export default async function PaddleDetailPage({ params }: Props) {
                   Click link to <strong style={{ color: "var(--code-text)" }}>support Playbook Reviews</strong>
                 </p>
               )}
+              {!paddle.notLaunched && (
               <p className="text-[11px] mt-1.5 text-center" style={{ color: "var(--flip-text-faint)" }}>
                 Affiliate links. We may earn a commission — it never affects our ratings.
               </p>
+              )}
             </div>
 
             {/* Action row */}
@@ -1482,7 +1495,7 @@ export default async function PaddleDetailPage({ params }: Props) {
           <WhoItsFor paddle={paddle} />
 
           {/* Buy CTA */}
-          {hasLink && (
+          {hasLink && !preLaunch && (
             <div
               className="rounded-2xl p-5 mt-8 flex items-center justify-between flex-wrap gap-4"
               style={{ background: "rgba(var(--sk-a-rgb, 10,100,188), calc(0.23 * var(--sk-k, 1)))", border: "1px solid rgba(var(--sk-a-rgb, 10,100,188), calc(0.30 * var(--sk-k, 1)))" }}
@@ -1797,7 +1810,9 @@ export default async function PaddleDetailPage({ params }: Props) {
                 Is there a discount code for the {paddle.brand} {paddle.name}?
               </h3>
               <p className="text-sm leading-relaxed" style={{ color: "var(--flip-text-body)" }}>
-                {effectiveAmountOff && effectiveAmountOff !== "$0"
+                {preLaunch
+                  ? `The ${paddle.brand} ${paddle.name} has not launched yet. Once it goes on sale, check back here for the discount code.`
+                  : effectiveAmountOff && effectiveAmountOff !== "$0"
                   ? `Yes! Use code ${code} at checkout to save ${effectiveAmountOff} on the ${paddle.brand} ${paddle.name}. This code is verified and active.`
                   : `Check Pickleball Playbook regularly for the latest deals and discount codes for the ${paddle.brand} ${paddle.name}.`}
               </p>

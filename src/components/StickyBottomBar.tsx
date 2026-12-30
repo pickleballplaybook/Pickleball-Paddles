@@ -177,7 +177,7 @@ export default function StickyBottomBar({ name, brand, price, discountLink, slug
                 border: preLaunch ? "1px dashed var(--code-border)" : undefined,
               }}
             >
-              {(preLaunch && formatLaunchButtonLabel(launchAt)) ?? "Coming Soon"}
+              {(preLaunch ? formatLaunchButtonLabel(launchAt) : null) ?? (preLaunch ? "Not Launched Yet" : "Coming Soon")}
             </span>
           )}
         </div>
