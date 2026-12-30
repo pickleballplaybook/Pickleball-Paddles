@@ -773,3 +773,30 @@ html.dark {
   .playbook-badge { animation: none; }
   .btn-shimmer:hover::after { animation: none; }
 }
+
+
+/* ───────────────────────────── Admin shell polish ─────────────────────────────
+   Scoped to .admin-shell (src/app/admin/layout.tsx) so the public site is untouched.
+   The admin pages were written with plain Tailwind greys; these rules give them one
+   consistent, premium look (true black, soft borders, rounder cards, wider pages). */
+.admin-shell { font-feature-settings: "cv11", "ss01"; -webkit-font-smoothing: antialiased; }
+.admin-shell .bg-gray-950 { background-color: #000; }
+.admin-shell .bg-gray-900 { background-color: #0b0b0c; }
+.admin-shell .bg-gray-900\/50 { background-color: rgba(11, 11, 12, 0.6); }
+.admin-shell .bg-gray-800 { background-color: #151517; }
+.admin-shell .border-gray-800 { border-color: rgba(255, 255, 255, 0.08); }
+.admin-shell .border-gray-700 { border-color: rgba(255, 255, 255, 0.14); }
+.admin-shell .divide-gray-800 > :not([hidden]) ~ :not([hidden]) { border-color: rgba(255, 255, 255, 0.07); }
+.admin-shell .text-gray-400 { color: rgba(255, 255, 255, 0.58); }
+.admin-shell .text-gray-500 { color: rgba(255, 255, 255, 0.45); }
+.admin-shell .max-w-3xl { max-width: 60rem; }
+.admin-shell .max-w-4xl,
+.admin-shell .max-w-5xl { max-width: 72rem; }
+.admin-shell h1 { letter-spacing: -0.02em; }
+.admin-shell input:focus,
+.admin-shell select:focus,
+.admin-shell textarea:focus { outline: none; border-color: rgba(222, 250, 50, 0.6); }
+.admin-shell ::selection { background: rgba(222, 250, 50, 0.35); }
+@media (max-width: 1023px) {
+  .admin-shell table { font-size: 13px; }
+}

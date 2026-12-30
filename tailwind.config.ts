@@ -14,21 +14,21 @@ const config: Config = {
         display: ["var(--font-inter)", "system-ui", "sans-serif"],
       },
       colors: {
-        // ── Admin accent (#3cacae) — used across /admin/* dark pages in place
-        //    of the old green-* utilities. Public/marketing pages keep the
-        //    existing `brand` teal palette.
+        // ── Admin accent (lime #defa32) — used across /admin/* dark pages.
+        //    Anything on a lime background must use black text.
+        //    Public/marketing pages keep the existing `brand` palette.
         accent: {
-          50:  "#eaf7f7",
-          100: "#cfeded",
-          200: "#a7dfdf",
-          300: "#7dd0d1",
-          400: "#5cbfc1",
-          500: "#3cacae",
-          600: "#338f91",
-          700: "#2a7375",
-          800: "#205758",
-          900: "#173e3f",
-          950: "#0c2222",
+          50:  "#fbffe3",
+          100: "#f4ffb8",
+          200: "#eaff82",
+          300: "#e6fc5e",
+          400: "#e2fb46",
+          500: "#defa32",
+          600: "#b8cf28",
+          700: "#8b9a1f",
+          800: "#5f6a16",
+          900: "#3b420e",
+          950: "#1f2407",
         },
         // ── Brand blue #0a64bc — primary accent across the site. Every
         //    text-brand-*, bg-brand-*, border-brand-* token reads as this

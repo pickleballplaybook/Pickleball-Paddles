@@ -58,6 +58,12 @@ export async function middleware(request: NextRequest) {
   const isNotifApi  = pathname.startsWith("/api/admin/notifications");
   const isNotifPage = pathname.startsWith("/admin/notifications");
   const isTrialsPage = pathname.startsWith("/admin/trials");
+  // Every page under /admin requires the admin login (the waitlist / affiliate /
+  // paddle-preview pages used to be reachable without one).
+  const isAnyAdminPage = pathname === "/admin" || pathname.startsWith("/admin/");
+  // Same for the admin API: sessions, courses, uploads, user deletion and the waitlist
+  // exports had no lock at all. (Login/logout are exempt further down.)
+  const isAnyAdminApi = pathname.startsWith("/api/admin/");
   const isWelcomeApi  = pathname.startsWith("/api/admin/welcome");
   const isWelcomePage = pathname.startsWith("/admin/welcome");
   const isChallengesApi  = pathname.startsWith("/api/admin/challenges");
@@ -76,7 +82,7 @@ export async function middleware(request: NextRequest) {
     pathname.startsWith("/api/admin/winback-diagnostic") ||
     pathname.startsWith("/api/admin/send-test-comeback-email") ||
     pathname.startsWith("/api/admin/sync-substack");
-  const isApiGated = isShortsApi || isPublishApi || isNewsletterApi || isDrillsApi || isEmailApi || isChurnApi || isAcquisitionApi || isUsageApi || isPopupsApi || isNotifApi || isWelcomeApi || isChallengesApi || isAdminMaintenanceApi || isBundlesApi || isDubApi || isCalApi;
+  const isApiGated = isShortsApi || isPublishApi || isNewsletterApi || isDrillsApi || isEmailApi || isChurnApi || isAcquisitionApi || isUsageApi || isPopupsApi || isNotifApi || isWelcomeApi || isAnyAdminApi || isChallengesApi || isAdminMaintenanceApi || isBundlesApi || isDubApi || isCalApi;
   const isGated =
     isShortsPage || isShortsApi || isPublishPage || isPublishApi || isPublishOAuth ||
     isNewsletterApi || isNewsletterPage || isDrillsApi || isDrillsPage ||
@@ -88,6 +94,7 @@ export async function middleware(request: NextRequest) {
     isNotifApi || isNotifPage ||
     isTrialsPage ||
     isWelcomeApi || isWelcomePage ||
+    isAnyAdminPage || isAnyAdminApi ||
     isChallengesApi || isChallengesPage ||
     isScheduledPage ||
     isAdminMaintenanceApi ||
@@ -113,7 +120,7 @@ export async function middleware(request: NextRequest) {
     }
     if (hasCookie && isLoginPage) {
       const url = request.nextUrl.clone();
-      url.pathname = "/admin/shorts";
+      url.pathname = "/admin";
       url.searchParams.delete("next");
       return NextResponse.redirect(url);
     }

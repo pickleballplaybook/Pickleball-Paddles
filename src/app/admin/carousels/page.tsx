@@ -2234,8 +2234,11 @@ function CarouselCard({ carousel, index, loading, error, onUpdate, onDelete }: {
 
   if (!carousel) {
     return (
-      <div className="rounded-2xl border h-[520px]"
-        style={{ background: "#0a0a0a", borderColor: "rgba(255,255,255,0.05)" }} />
+      <div className="rounded-2xl border border-dashed h-[520px] flex flex-col items-center justify-center gap-2 p-6 text-center"
+        style={{ background: "#0a0a0a", borderColor: "rgba(255,255,255,0.12)" }}>
+        <p className="text-sm font-semibold text-white/70">Carousel {index + 1}</p>
+        <p className="text-xs text-gray-500">Nothing generated yet. Press Generate at the top to fill all five.</p>
+      </div>
     );
   }
 
@@ -2621,8 +2624,14 @@ export default function CarouselGeneratorPage() {
       const cached = localStorage.getItem(STORAGE_KEY);
       if (cached) {
         const data = JSON.parse(cached) as { carousels: (Carousel | null)[]; generatedAt: string };
-        setSlots(data.carousels.map((c) => ({ carousel: c, loading: false, error: null })));
-        setGeneratedAt(data.generatedAt);
+        // A failed generation used to be saved as five empty slots, which then showed as
+        // blank cards on every visit. Ignore (and clear) a saved set with nothing in it.
+        if (data.carousels.some((c) => c)) {
+          setSlots(data.carousels.map((c) => ({ carousel: c, loading: false, error: null })));
+          setGeneratedAt(data.generatedAt);
+        } else {
+          localStorage.removeItem(STORAGE_KEY);
+        }
       }
     } catch {}
     try {
@@ -2781,6 +2790,9 @@ export default function CarouselGeneratorPage() {
 
     setSlots(finalSlots);
 
+    // Only save when something was actually generated, so a failed run can't wipe the
+    // last good set with empty slots.
+    if (!finalSlots.some((s) => s.carousel)) return;
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify({
         carousels: finalSlots.map((s) => s.carousel),

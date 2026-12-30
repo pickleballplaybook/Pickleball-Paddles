@@ -6,7 +6,7 @@ import { useRouter, useSearchParams } from "next/navigation";
 export default function ShortsLoginPage() {
   const router = useRouter();
   const params = useSearchParams();
-  const next = params.get("next") || "/admin/shorts";
+  const next = params.get("next") || "/admin";
 
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
