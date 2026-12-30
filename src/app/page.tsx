@@ -1,4 +1,4 @@
-import { paddles, getJustAdded, getLatestPaddles, reviewDates, getPaddleBySlug, getTrending } from "@/data/paddles";
+import { paddles, getJustAdded, getLatestPaddles, reviewDates, getTrending } from "@/data/paddles";
 import { gearProducts } from "@/data/products";
 import { getReviewGroups } from "@/lib/youtube";
 import { siteConfig } from "@/config/site";
@@ -6,7 +6,8 @@ import { getPaddleCountLabel, getReviewedCount, getBrandCount, getCatalogStats }
 import { Paddle, ReviewGroup } from "@/types";
 import { Smartphone, GraduationCap, Play } from "lucide-react";
 
-import LabHero          from "@/components/lab/LabHero";
+import HomeHero          from "@/components/HomeHero";
+import { getDealCount, getHeroReviews, getPinnedReview } from "@/lib/homeHero";
 import HomeCompare, { PaddleSummary } from "@/components/HomeCompare";
 import LatestPaddles    from "@/components/LatestPaddles";
 import Link           from "next/link";
@@ -139,13 +140,12 @@ export default async function HomePage() {
   const latestPaddles = getLatestPaddles(12);
   const allGroups = await getReviewGroups(paddles, reviewDates);
 
-  // ── Computed stats for LabHero (all from data at build time, never hardcoded) ──
+  // ── Computed stats for HomeHero (all from data at build time, never hardcoded) ──
   const totalPaddles  = paddles.length;
   const reviewedCount = getReviewedCount();
   const brandCount    = getBrandCount();
   const catalogStats  = getCatalogStats();
-  // Featured paddle for HUD readout chips — uses the configured hottest paddle
-  const featuredPaddle = getPaddleBySlug(siteConfig.hottestPaddleSlug) ?? null;
+  const heroReviews   = [getPinnedReview(paddles), ...getHeroReviews(allGroups, paddles, 3)];
 
   const paddleSummaries: PaddleSummary[] = paddles.map((p) => ({
     slug: p.slug,
@@ -178,8 +178,8 @@ export default async function HomePage() {
   ]);
   const homeEligible = allGroups.filter((g) => !HOME_REVIEWS_EXCLUDE.has(g.videoId));
   const pinnedId = siteConfig.pinnedFeaturedVideoId;
-  const pinnedGroup = pinnedId ? homeEligible.find((g) => g.videoId === pinnedId) ?? null : null;
-  const baseItems = pinnedGroup ? homeEligible.filter((g) => g.videoId !== pinnedId) : homeEligible;
+  // The pinned video plays in the header, so this section leads with the newest review.
+  const baseItems = homeEligible.filter((g) => g.videoId !== pinnedId);
   const latestReviewItems = spreadGroups(baseItems, siteConfig.latestReviewsCount);
   const announcements = computeAnnouncements(paddles, allGroups);
 
@@ -188,11 +188,13 @@ export default async function HomePage() {
 
   return (
     <>
-      <LabHero
+      <HomeHero
+        reviews={heroReviews}
+        code={siteConfig.discountCode}
+        dealCount={getDealCount(paddles)}
         totalPaddles={totalPaddles}
         reviewedCount={reviewedCount}
         brandCount={brandCount}
-        featuredPaddle={featuredPaddle}
       />
 
       <LatestPaddles paddles={latestPaddles} />
@@ -203,8 +205,8 @@ export default async function HomePage() {
 
       <div id="latest-reviews">
         <LatestReviews
-          featuredGroup={pinnedGroup ?? latestReviewItems[0]}
-          items={(pinnedGroup ? latestReviewItems : latestReviewItems.slice(1)).slice(0, 2)}
+          featuredGroup={latestReviewItems[0]}
+          items={latestReviewItems.slice(1, 3)}
         />
       </div>
 

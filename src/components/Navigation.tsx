@@ -11,6 +11,7 @@ import { guides, GUIDE_CATEGORIES } from "@/data/guides";
 import { brands } from "@/data/brands";
 import { rackets } from "@/data/rackets";
 import PaddleQuiz from "@/components/PaddleQuiz";
+import { CodePill } from "@/components/CopyCode";
 
 // Primary nav — high-intent, conversion-driving destinations only. Compare
 // and Guides moved to footer-only to slim the hamburger; both still reachable
@@ -481,8 +482,8 @@ export default function Navigation() {
               ))}
             </nav>
 
-            {/* Right actions: search + theme */}
-            <div className="flex items-center gap-1 flex-shrink-0">
+            {/* Right actions: search + code */}
+            <div className="flex items-center gap-2 flex-shrink-0">
               <button
                 onClick={() => setSearchOpen(true)}
                 aria-label="Search paddles"
@@ -491,6 +492,7 @@ export default function Navigation() {
               >
                 <Search className="w-4 h-4" strokeWidth={2} />
               </button>
+              <div className="hidden xl:block"><CodePill code={siteConfig.discountCode} /></div>
             </div>
           </div>
         </div>
