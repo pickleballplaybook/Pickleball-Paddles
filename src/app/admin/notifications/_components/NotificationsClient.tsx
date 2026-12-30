@@ -78,7 +78,7 @@ export function NotificationsClient({ log }: { log: LogRow[] }) {
         </div>
         <div>
           <label className="block text-xs text-gray-400 mb-1">
-            Link opened when tapped (https, pickleball-playbook.web.app or pballdrills.app; blank = just opens the app)
+            Link opened when tapped: a pickleball-playbook.web.app / pballdrills.app link, or an in-app screen like /community or /drills (blank = just opens the app)
           </label>
           <input className={input} value={url} onChange={(e) => setUrl(e.target.value)} />
         </div>

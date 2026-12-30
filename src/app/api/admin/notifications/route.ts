@@ -36,7 +36,8 @@ export async function POST(req: NextRequest) {
 
   if (!title || title.length > 80) return NextResponse.json({ error: "Title is required (80 characters max)." }, { status: 400 });
   if (!body || body.length > 240) return NextResponse.json({ error: "Message is required (240 characters max)." }, { status: 400 });
-  if (url) {
+  const inAppPath = url.startsWith("/") && !url.startsWith("//");
+  if (url && !inAppPath) {
     let ok = false;
     try {
       const u = new URL(url);
