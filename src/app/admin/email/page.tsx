@@ -799,43 +799,9 @@ export default async function EmailAdminPage({
             needs to orient is in one line: page name + when-refreshed action. */}
         <div className="flex items-start justify-between gap-4 mb-6 flex-wrap">
           <h1 className="text-3xl md:text-4xl font-extrabold tracking-tight" style={{ color: "var(--text-primary)" }}>
-            Email
+            {view === "churn" ? "Churn" : view === "acquisition" ? "Acquisition" : "Signups"}
           </h1>
           <SyncFromStripeButton />
-        </div>
-
-        {/* View toggle */}
-        <div
-          className="inline-flex p-1 rounded-xl mb-5"
-          style={{
-            background: "rgba(255,255,255,0.03)",
-            border: "1px solid var(--flip-card-border)",
-          }}
-        >
-          {([
-            { key: "funnel",      label: "Signups" },
-            { key: "acquisition", label: "Acquisition" },
-            { key: "churn",       label: "Churn" },
-          ] as const).map((v) => {
-            const isActive = view === v.key;
-            const href =
-              v.key === "funnel"
-                ? `/admin/email?window=${winKey}`
-                : `/admin/email?view=${v.key}&window=${winKey}`;
-            return (
-              <Link
-                key={v.key}
-                href={href}
-                className="px-4 py-2 rounded-lg text-sm font-semibold transition"
-                style={{
-                  background: isActive ? "var(--text-primary)" : "transparent",
-                  color: isActive ? "var(--bg-page)" : "var(--text-muted)",
-                }}
-              >
-                {v.label}
-              </Link>
-            );
-          })}
         </div>
 
         {/* Time window selector — only shows on Win-backs / Landing, which

@@ -800,3 +800,5 @@ html.dark {
 @media (max-width: 1023px) {
   .admin-shell table { font-size: 13px; }
 }
+/* Old admin pages reserved room for the public site's top bar; the admin shell has its own. */
+.admin-shell [style*="--topbar-h"] { padding-top: 1rem !important; }

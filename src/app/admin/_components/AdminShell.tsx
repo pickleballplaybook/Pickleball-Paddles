@@ -4,16 +4,7 @@ import { Suspense, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { ExternalLink, LogOut, Menu, Search, X } from "lucide-react";
-import { NAV_GROUPS, type NavItem } from "./nav-config";
-
-function isActive(item: NavItem, pathname: string, view: string | null): boolean {
-  if (item.match === "/admin") return pathname === "/admin";
-  if (!pathname.startsWith(item.match)) return false;
-  if (item.view) return (view ?? "funnel") === item.view;
-  // /admin/email has two sidebar entries that differ only by ?view=.
-  if (item.match === "/admin/email") return false;
-  return true;
-}
+import { HUBS, OVERVIEW, findActive } from "./nav-config";
 
 function SidebarBody({ onNavigate }: { onNavigate?: () => void }) {
   const pathname = usePathname();
@@ -35,12 +26,15 @@ function SidebarBody({ onNavigate }: { onNavigate?: () => void }) {
   }, []);
 
   const query = q.trim().toLowerCase();
-  const groups = useMemo(
+  const active = findActive(pathname, view);
+  // Searching jumps straight to any tab; otherwise the sidebar shows the sections.
+  const results = useMemo(
     () =>
-      NAV_GROUPS.map((g) => ({
-        ...g,
-        items: g.items.filter((i) => !query || i.label.toLowerCase().includes(query)),
-      })).filter((g) => g.items.length > 0),
+      query
+        ? HUBS.flatMap((h) => h.tabs.map((t) => ({ ...t, hub: h.label }))).filter((t) =>
+            `${t.label} ${t.hub}`.toLowerCase().includes(query)
+          )
+        : [],
     [query]
   );
 
@@ -66,8 +60,8 @@ function SidebarBody({ onNavigate }: { onNavigate?: () => void }) {
             value={q}
             onChange={(e) => setQ(e.target.value)}
             onKeyDown={(e) => {
-              if (e.key === "Enter" && groups[0]?.items[0]) {
-                router.push(groups[0].items[0].href);
+              if (e.key === "Enter" && results[0]) {
+                router.push(results[0].href);
                 setQ("");
                 onNavigate?.();
               }
@@ -84,34 +78,42 @@ function SidebarBody({ onNavigate }: { onNavigate?: () => void }) {
       </div>
 
       <nav className="flex-1 overflow-y-auto px-3 pb-4">
-        {groups.map((g) => (
-          <div key={g.title || "top"} className="mb-4">
-            {g.title && (
-              <p className="px-3 pb-1.5 pt-2 text-[10px] font-semibold uppercase tracking-[0.18em] text-white/35">{g.title}</p>
-            )}
-            {g.items.map((item) => {
-              const active = isActive(item, pathname, view);
-              const Icon = item.icon;
-              return (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  onClick={() => {
-                    setQ("");
-                    onNavigate?.();
-                  }}
-                  className={`group mb-0.5 flex items-center gap-3 rounded-xl px-3 py-2 text-[13.5px] font-medium transition ${
-                    active ? "bg-[#defa32] text-black" : "text-white/70 hover:bg-white/[0.06] hover:text-white"
-                  }`}
-                >
-                  <Icon className={`h-[17px] w-[17px] shrink-0 ${active ? "text-black" : "text-white/45 group-hover:text-white/80"}`} />
-                  <span className="truncate">{item.label}</span>
-                </Link>
-              );
-            })}
-          </div>
-        ))}
-        {groups.length === 0 && <p className="px-3 py-6 text-sm text-white/40">Nothing matches “{q}”.</p>}
+        {query ? (
+          <>
+            {results.map((t) => (
+              <Link
+                key={t.href}
+                href={t.href}
+                onClick={() => {
+                  setQ("");
+                  onNavigate?.();
+                }}
+                className="mb-0.5 block rounded-xl px-3 py-2 text-[13.5px] text-white/75 hover:bg-white/[0.06] hover:text-white"
+              >
+                {t.label} <span className="text-white/35">· {t.hub}</span>
+              </Link>
+            ))}
+            {results.length === 0 && <p className="px-3 py-6 text-sm text-white/40">Nothing matches “{q}”.</p>}
+          </>
+        ) : (
+          [{ key: "overview", label: OVERVIEW.label, icon: OVERVIEW.icon, href: OVERVIEW.href }, ...HUBS].map((h) => {
+            const on = h.key === "overview" ? pathname === "/admin" : active?.hub.key === h.key;
+            const Icon = h.icon;
+            return (
+              <Link
+                key={h.key}
+                href={h.href}
+                onClick={onNavigate}
+                className={`mb-1 flex items-center gap-3 rounded-xl px-3 py-2.5 text-[14px] font-semibold transition ${
+                  on ? "bg-[#defa32] text-black" : "text-white/70 hover:bg-white/[0.06] hover:text-white"
+                }`}
+              >
+                <Icon className={`h-[18px] w-[18px] shrink-0 ${on ? "text-black" : "text-white/45"}`} />
+                <span className="truncate">{h.label}</span>
+              </Link>
+            );
+          })
+        )}
       </nav>
 
       <div className="border-t border-white/10 p-3">
@@ -129,6 +131,36 @@ function SidebarBody({ onNavigate }: { onNavigate?: () => void }) {
         >
           <LogOut className="h-4 w-4" /> Sign out
         </button>
+      </div>
+    </div>
+  );
+}
+
+function TabBar() {
+  const pathname = usePathname();
+  const params = useSearchParams();
+  const active = findActive(pathname, params.get("view"));
+  if (!active) return null;
+  return (
+    <div className="sticky top-[57px] z-30 border-b border-white/[0.07] bg-black/90 backdrop-blur lg:top-0">
+      <div className="flex items-center gap-1 overflow-x-auto px-4 py-2.5 lg:px-10 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+        <span className="mr-3 hidden shrink-0 text-[11px] font-semibold uppercase tracking-[0.18em] text-white/35 md:block">
+          {active.hub.label}
+        </span>
+        {active.hub.tabs.map((t) => {
+          const on = t === active.tab;
+          return (
+            <Link
+              key={t.href}
+              href={t.href}
+              className={`shrink-0 rounded-full px-4 py-1.5 text-[13.5px] font-semibold transition ${
+                on ? "bg-[#defa32] text-black" : "text-white/60 hover:bg-white/[0.07] hover:text-white"
+              }`}
+            >
+              {t.label}
+            </Link>
+          );
+        })}
       </div>
     </div>
   );
@@ -175,7 +207,12 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
         </div>
       )}
 
-      <main className="lg:pl-[256px]">{children}</main>
+      <main className="lg:pl-[256px]">
+        <Suspense fallback={null}>
+          <TabBar />
+        </Suspense>
+        {children}
+      </main>
     </div>
   );
 }
