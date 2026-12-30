@@ -1,7 +1,8 @@
 import { AdminNav } from "../_components/AdminNav";
 import { getFirebaseFirestore } from "@/lib/firebase-admin";
 import { Timestamp } from "firebase-admin/firestore";
-import { POPUP_COLLECTION } from "@/lib/appPopups";
+import { POPUP_COLLECTION, BUILTIN_ID } from "@/lib/appPopups";
+import { BuiltInEditor, type Builtin } from "./_components/BuiltInEditor";
 import { PopupsClient, type Popup } from "./_components/PopupsClient";
 
 export const runtime = "nodejs";
@@ -12,6 +13,7 @@ async function load(): Promise<Popup[]> {
   const iso = (v: unknown) => (v as Timestamp | undefined)?.toDate().toISOString() ?? null;
   const s = (v: unknown) => (typeof v === "string" ? v : "");
   return snap.docs
+    .filter((d) => d.id !== BUILTIN_ID)
     .map((d) => {
       const r = d.data();
       return {
@@ -41,11 +43,43 @@ async function load(): Promise<Popup[]> {
 // The New Year offer built into the app (lib/pages/sale/sale_popup.dart). It needs no
 // admin entry: it shows to non-members whose free trial is over, on every app open,
 // until this moment, unless one of the pop-ups below is live for that person.
-const BUILT_IN_ENDS = new Date("2027-02-01T00:00:00");
+const DEFAULT_ENDS = new Date("2027-02-01T00:00:00-07:00");
+const DEFAULTS: Builtin = {
+  enabled: true,
+  endsAt: DEFAULT_ENDS.toISOString(),
+  headline: "NEW YEAR OFFER",
+  banner: "NEW YEAR OFFER  ·  SAVE 67%",
+  strikePrice: "$299",
+  price: "$99",
+  priceNote: "first year",
+  body: "Start the year with a full year of world-class pickleball coaching from the pros, at our lowest price of the year. Offer ends January 31.",
+  ctaText: "CLAIM OFFER",
+  finePrint: "$99 is charged today for your first year, then your membership renews at $179.99/yr. Cancel anytime. Terms apply.",
+};
+
+async function loadBuiltin(): Promise<Builtin> {
+  const d = await getFirebaseFirestore().collection(POPUP_COLLECTION).doc(BUILTIN_ID).get();
+  const r = d.data();
+  if (!r) return DEFAULTS;
+  const t = (k: keyof Builtin) => (typeof r[k] === "string" && (r[k] as string).trim() ? (r[k] as string) : (DEFAULTS[k] as string));
+  const e = (r.endsAt as Timestamp | undefined)?.toDate();
+  return {
+    enabled: r.enabled !== false,
+    endsAt: (e ?? DEFAULT_ENDS).toISOString(),
+    headline: t("headline"),
+    banner: t("banner"),
+    strikePrice: t("strikePrice"),
+    price: t("price"),
+    priceNote: t("priceNote"),
+    body: t("body"),
+    ctaText: t("ctaText"),
+    finePrint: t("finePrint"),
+  };
+}
 
 type Who = "trial" | "expired";
 
-function liveFor(who: Who, popups: Popup[], now: Date) {
+function liveFor(who: Who, popups: Popup[], now: Date, bi: Builtin) {
   const hit = popups
     .filter((p) => p.active)
     .filter((p) => !p.startsAt || now >= new Date(p.startsAt))
@@ -53,7 +87,7 @@ function liveFor(who: Who, popups: Popup[], now: Date) {
     .filter((p) => p.audience === "both" || (who === "trial" ? p.audience === "trial" : p.audience === "nonsubscribed"))
     .sort((a, b) => b.updated.localeCompare(a.updated))[0];
   if (hit) return { kind: "admin" as const, name: hit.name || "(unnamed)", ends: hit.endsAt };
-  if (who === "expired" && now < BUILT_IN_ENDS) return { kind: "builtin" as const, name: "New Year Offer (built in)", ends: BUILT_IN_ENDS.toISOString() };
+  if (who === "expired" && bi.enabled && now < new Date(bi.endsAt)) return { kind: "builtin" as const, name: "New Year Offer (built in)", ends: bi.endsAt };
   return null;
 }
 
@@ -62,8 +96,8 @@ const fmt = (iso: string | null) =>
 
 export default async function PopupsPage() {
   const popups = await load();
+  const bi = await loadBuiltin();
   const now = new Date();
-  const builtInLive = now < BUILT_IN_ENDS;
   const rows: { label: string; who: Who }[] = [
     { label: "Non-member whose free trial ended", who: "expired" },
     { label: "Person in their 7-day free trial", who: "trial" },
@@ -82,7 +116,7 @@ export default async function PopupsPage() {
           <h2 className="text-lg font-bold mb-3">What people see right now</h2>
           <div className="space-y-2 mb-5">
             {rows.map((r) => {
-              const live = liveFor(r.who, popups, now);
+              const live = liveFor(r.who, popups, now, bi);
               return (
                 <div key={r.who} className="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-gray-950 px-4 py-3 text-sm">
                   <span className="text-gray-300">{r.label}</span>
@@ -102,19 +136,12 @@ export default async function PopupsPage() {
             </div>
           </div>
 
-          <h3 className="text-base font-bold mb-2">Built into the app: New Year Offer</h3>
-          <div className="rounded-xl border border-gray-800 p-4 text-sm space-y-1.5">
-            <div>
-              <b>Status:</b>{" "}
-              {builtInLive ? <span className="text-green-400">Live</span> : <span className="text-gray-500">Ended</span>}
-              {" "}· ends <b>{fmt(BUILT_IN_ENDS.toISOString())}</b> (the last day is Jan 31, 2027)
-            </div>
-            <div><b>Who sees it:</b> non-members whose free trial is over. People in their trial never see it.</div>
-            <div><b>How often:</b> every time the app is opened.</div>
-            <div><b>Hidden when:</b> one of the pop-ups below is live for that person (theirs shows instead).</div>
-            <div><b>What it says:</b> &ldquo;NEW YEAR OFFER · SAVE 67%&rdquo;, $299 crossed out, <b>$99</b> first year, button &ldquo;CLAIM OFFER&rdquo;. Fine print: $99 is charged today for the first year, then it renews at $179.99/yr.</div>
-            <div className="text-gray-500">To change its text, price or end date it needs an app update. To replace it right away, add a pop-up below and turn it on.</div>
-          </div>
+          <h3 className="text-base font-bold mb-1">New Year Offer (live in the app now)</h3>
+          <p className="text-xs text-gray-400 mb-3">
+            Shown to non-members whose free trial is over, every time they open the app. Edit it here and it updates
+            right away. Anything you turn on in the list below replaces it for the people it targets.
+          </p>
+          <BuiltInEditor key={JSON.stringify(bi)} initial={bi} />
         </section>
         <PopupsClient initial={popups} />
       </div>

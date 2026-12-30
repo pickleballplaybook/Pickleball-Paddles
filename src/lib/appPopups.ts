@@ -88,3 +88,29 @@ export function parsePopup(body: PopupInput): {
     },
   };
 }
+
+/** The New Year offer built into the app lives at this doc id in the same collection.
+ *  The app reads it (lib/pages/sale/sale_popup.dart); it has no `active` field so the
+ *  generic pop-up flow ignores it. */
+export const BUILTIN_ID = "builtin_new_year";
+
+export function parseBuiltin(body: PopupInput): { data?: Record<string, unknown>; error?: string } {
+  const errors: string[] = [];
+  const endsAt = dateOrNull(body.endsAt, "End", errors);
+  if (!endsAt) errors.push("Pick an end date.");
+  if (errors.length) return { error: errors.join(" ") };
+  return {
+    data: {
+      enabled: body.enabled !== false,
+      endsAt,
+      headline: str(body.headline, 40),
+      banner: str(body.banner, 70),
+      strikePrice: str(body.strikePrice, 20),
+      price: str(body.price, 20),
+      priceNote: str(body.priceNote, 30),
+      body: str(body.body, 500),
+      ctaText: str(body.ctaText, 24),
+      finePrint: str(body.finePrint, 400),
+    },
+  };
+}
