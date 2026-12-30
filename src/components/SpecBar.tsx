@@ -91,9 +91,9 @@ const SPEC_META: Record<SpecKind, {
 // so the card color doesn't need to differentiate. Cohesive premium look
 // instead of the previous indigo/teal/orange spread.
 const ZONE_COLORS = {
-  low:  { accent: "90, 157, 249" }, // brand blue
-  avg:  { accent: "90, 157, 249" }, // brand blue
-  high: { accent: "90, 157, 249" }, // brand blue
+  low:  { accent: "var(--sk-a-rgb, 90, 157, 249)" },
+  avg:  { accent: "var(--sk-a-rgb, 90, 157, 249)" },
+  high: { accent: "var(--sk-a-rgb, 90, 157, 249)" },
 } as const;
 
 export default function SpecBar({ label, value, unit = "", min, max, avg, kind = "generic", descriptor, compact, showDescription }: Props) {
@@ -124,8 +124,8 @@ export default function SpecBar({ label, value, unit = "", min, max, avg, kind =
       <div
         className="rounded-xl px-3 py-2.5 mb-2"
         style={{
-          background: `linear-gradient(135deg, rgba(${accent},0.06) 0%, rgba(255,255,255,0.02) 100%)`,
-          border: `1px solid rgba(${accent},0.20)`,
+          background: "var(--flip-bg-alt)",
+          border: "1px solid var(--flip-card-border)",
         }}
       >
         <div className="flex items-center justify-between gap-2 mb-1.5">
@@ -180,8 +180,8 @@ export default function SpecBar({ label, value, unit = "", min, max, avg, kind =
     <div
       className="rounded-2xl p-5 md:p-6 mb-3"
       style={{
-        background: `linear-gradient(135deg, rgba(${accent},0.06) 0%, rgba(255,255,255,0.02) 100%)`,
-        border: `1px solid rgba(${accent},0.20)`,
+        background: "var(--flip-bg-alt)",
+        border: "1px solid var(--flip-card-border)",
       }}
     >
       {/* Header: spec name + zone badge */}

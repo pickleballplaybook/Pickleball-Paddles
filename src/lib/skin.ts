@@ -1,15 +1,16 @@
 // Site skin helpers.
 //
-// Every page except the individual paddle pages (/paddles/<slug>) and the
-// standalone app / admin / member pages wears the "volt" skin: the Pickleball
-// Drills app palette (lime #E6FF03 on near-black, Poppins + Archivo Expanded).
+// Every page except the standalone app / admin / member pages wears the "volt"
+// skin: the Pickleball Drills app palette (lime #E6FF03 on near-black, Poppins +
+// Archivo Expanded). Buy buttons on paddle pages are the one exception: they
+// keep each paddle's own accentColor.
 //
 // Components read skin colors as `var(--sk-*, <original color>)`. The --sk-*
 // tokens only exist inside [data-skin="volt"] (see globals.css), so anything
 // rendered outside it falls back to its original color.
 
 const UNSKINNED =
-  /^\/(paddles\/[^/]+|admin|members|app-update|start|pbdrills|pickleball-drills|coach|student|welcome-back|match|scorecard|login)(\/|$)/;
+  /^\/(admin|members|app-update|start|pbdrills|pickleball-drills|coach|student|welcome-back|match|scorecard|login)(\/|$)/;
 
 export function usesVoltSkin(pathname: string): boolean {
   return !UNSKINNED.test(pathname);

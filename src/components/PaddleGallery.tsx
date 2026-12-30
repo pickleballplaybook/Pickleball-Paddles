@@ -1,6 +1,5 @@
 "use client";
 
-import { mixColor } from "@/lib/skin";
 import { useState } from "react";
 
 interface Props {
@@ -14,6 +13,7 @@ interface Props {
 
 export default function PaddleGallery({ mainImage, alt, additionalImages = [], badge, heroName, accentColor }: Props) {
   const accent = accentColor ?? "var(--sk-a, #e11d48)";
+  const longestWord = Math.max(4, ...(heroName ?? "").split(/\s+/).map((w) => w.length));
   const allImages = [mainImage, ...additionalImages.filter(Boolean)];
   const [selected, setSelected] = useState(0);
   const hasMultiple = allImages.length > 1;
@@ -104,9 +104,9 @@ export default function PaddleGallery({ mainImage, alt, additionalImages = [], b
             inset: 0,
             borderRadius: 24,
             overflow: "hidden",
-            background: "#0a0a0a",
-            border: `1px solid ${mixColor(accent, 20)}`,
-            boxShadow: `0 24px 72px rgba(0,0,0,0.6), 0 0 60px ${mixColor(accent, 7)}`,
+            background: "var(--flip-bg-card)",
+            border: "1px solid var(--flip-card-border)",
+            containerType: "inline-size",
           }}
         >
           {/* Product name at the very top — peeks above/behind the product */}
@@ -124,7 +124,8 @@ export default function PaddleGallery({ mainImage, alt, additionalImages = [], b
             <span
               style={{
                 display: "block",
-                fontSize: "clamp(50px, 14vw, 120px)",
+                // Shrinks so the longest word fits the card on one line
+                fontSize: `min(clamp(50px, 14vw, 120px), calc(88cqw / ${(longestWord * 0.72).toFixed(2)}))`,
                 fontWeight: 900,
                 textTransform: "uppercase",
                 letterSpacing: "-0.035em",
@@ -139,7 +140,7 @@ export default function PaddleGallery({ mainImage, alt, additionalImages = [], b
             </span>
           </div>
 
-          {/* Accent glow at the bottom */}
+          {/* Soft light at the bottom */}
           <div
             style={{
               position: "absolute",
@@ -147,7 +148,7 @@ export default function PaddleGallery({ mainImage, alt, additionalImages = [], b
               left: 0,
               right: 0,
               height: "40%",
-              background: `linear-gradient(to bottom, transparent, ${mixColor(accent, 9)})`,
+              background: `linear-gradient(to bottom, transparent, rgba(255,255,255,0.05))`,
               pointerEvents: "none",
               zIndex: 2,
             }}
@@ -189,7 +190,7 @@ export default function PaddleGallery({ mainImage, alt, additionalImages = [], b
             height: "114%",
             objectFit: "contain",
             objectPosition: "center bottom",
-            filter: `drop-shadow(0 32px 64px rgba(0,0,0,0.95)) drop-shadow(0 8px 24px rgba(0,0,0,0.7)) drop-shadow(0 0 32px ${mixColor(accent, 13)})`,
+            filter: `drop-shadow(0 32px 64px rgba(0,0,0,0.95)) drop-shadow(0 8px 24px rgba(0,0,0,0.7))`,
             transition: "opacity 0.12s ease",
             zIndex: 10,
           }}

@@ -262,8 +262,8 @@ export default function WeightBalanceSection({
               <span
                 className="text-[10px] font-bold uppercase tracking-wider px-3 py-1.5 rounded-full"
                 style={{
-                  background: paddle.playStyle === "power" ? "rgba(251,146,60,0.15)" : paddle.playStyle === "control" ? "rgba(var(--sk-a-rgb, 99,102,241), calc(0.15 * var(--sk-k, 1)))" : "rgba(34,197,94,0.15)",
-                  color: paddle.playStyle === "power" ? "#fb923c" : paddle.playStyle === "control" ? "#818cf8" : "#4ade80",
+                  background: "rgba(var(--sk-a-rgb, 34,197,94), 0.12)",
+                  color: "var(--sk-a, #4ade80)",
                 }}
               >
                 {STYLE_LABELS[paddle.playStyle] ?? paddle.playStyle}

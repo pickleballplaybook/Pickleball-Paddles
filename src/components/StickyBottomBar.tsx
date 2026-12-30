@@ -18,6 +18,8 @@ interface Props {
   preLaunch?: boolean;
   launchAt?: string;
   paddleId?: string;
+  /** The paddle's own buy-button color. */
+  buyStyle?: React.CSSProperties;
 }
 
 function fmt(n: number): string {
@@ -115,7 +117,7 @@ function ReactionButtons({ paddleId }: { paddleId: string }) {
   );
 }
 
-export default function StickyBottomBar({ name, brand, price, discountLink, slug, code, preLaunch, launchAt, paddleId }: Props) {
+export default function StickyBottomBar({ name, brand, price, discountLink, slug, code, preLaunch, launchAt, paddleId, buyStyle }: Props) {
   const hasLink = !!discountLink?.trim() && !preLaunch;
   const hasCode = !!code?.trim();
 
@@ -160,8 +162,8 @@ export default function StickyBottomBar({ name, brand, price, discountLink, slug
             <AffiliateBuyButton
               href={discountLink as string}
               code={hasCode ? code : undefined}
-              className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl text-sm font-bold text-white transition-all active:scale-[0.97]"
-              style={{ background: "var(--sk-fill, #0a64bc)" }}
+              className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl text-sm font-bold transition-all active:scale-[0.97]"
+              style={buyStyle ?? { background: "var(--sk-fill, #0a64bc)", color: "#fff" }}
               ariaLabel={hasCode ? `Buy ${brand} ${name} with discount code ${code}` : `Buy ${brand} ${name}`}
             >
               Apply Discount <ExternalLink className="w-3.5 h-3.5" />

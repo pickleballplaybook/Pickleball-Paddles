@@ -188,7 +188,7 @@ export default function PaddleAdSidebar({ excludeSlug, fallback }: Props) {
                   {savePct && (
                     <span
                       className="text-[10px] font-extrabold px-1.5 py-0.5 rounded"
-                      style={{ background: "rgba(74,222,128,0.12)", color: "#4ade80" }}
+                      style={{ background: "rgba(var(--sk-a-rgb, 74,222,128), 0.12)", color: "var(--sk-a, #4ade80)" }}
                     >
                       Save {savePct}
                     </span>

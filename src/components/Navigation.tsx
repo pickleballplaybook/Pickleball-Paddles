@@ -365,7 +365,9 @@ export default function Navigation() {
   const [searchOpen, setSearchOpen] = useState(false);
   const [quizOpen,   setQuizOpen]   = useState(false);
   const pathname = usePathname() ?? "/";
-  const isCurrent = (href: string) => pathname === href || pathname.startsWith(`${href}/`);
+  // Individual paddle pages highlight no tab, so their header matches the home page.
+  const isCurrent = (href: string) =>
+    pathname === href || (href !== "/paddles" && pathname.startsWith(`${href}/`));
 
   useEffect(() => {
     const onScroll = () => setIsScrolled(window.scrollY > 12);

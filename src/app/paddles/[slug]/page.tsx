@@ -1,3 +1,4 @@
+import { mixColor } from "@/lib/skin";
 import { notFound } from "next/navigation";
 import { Metadata } from "next";
 import Link from "next/link";
@@ -213,14 +214,20 @@ export default async function PaddleDetailPage({ params }: Props) {
 
   const blogPost       = getBlogPostForPaddle(params.slug);
 
-  // Per-paddle accent color — drives button, card border, and highlight colors
-  const accent = paddle.accentColor ?? "#e11d48";
-  const accentTextColor = (() => {
-    const r = parseInt(accent.slice(1, 3), 16);
-    const g = parseInt(accent.slice(3, 5), 16);
-    const b = parseInt(accent.slice(5, 7), 16);
+  // Per-paddle color — drives the buy buttons. Everything else uses the site accent.
+  const buyColor = paddle.accentColor ?? "#e11d48";
+  const accent = "var(--sk-a, #e11d48)";
+  const buyTextColor = (() => {
+    const r = parseInt(buyColor.slice(1, 3), 16);
+    const g = parseInt(buyColor.slice(3, 5), 16);
+    const b = parseInt(buyColor.slice(5, 7), 16);
     return (0.299 * r + 0.587 * g + 0.114 * b) / 255 > 0.5 ? "#000000" : "#ffffff";
   })();
+  const buyButtonStyle: React.CSSProperties = {
+    background: buyColor,
+    color: buyTextColor,
+    border: `2px solid ${buyTextColor === "#000000" ? "rgba(0,0,0,0.12)" : "rgba(255,255,255,0.15)"}`,
+  };
 
   const tempSale = isTempSaleActive(paddle);
   const effectiveAmountOff    = (tempSale && paddle.tempSaleAmountOff) ? paddle.tempSaleAmountOff : paddle.amountOff;
@@ -724,14 +731,7 @@ export default async function PaddleDetailPage({ params }: Props) {
       </nav>
 
       {/* ── HERO ──────────────────────────────────────────────────────────── */}
-      <section className="container-xl pb-10" style={{
-        "--paddle-accent": accent,
-        "--btn-buy-bg": accent,
-        "--btn-buy-bg-hover": accent,
-        "--btn-buy-text": accentTextColor,
-        "--btn-buy-border": `2px solid ${accentTextColor === "#000000" ? "rgba(0,0,0,0.12)" : "rgba(255,255,255,0.15)"}`,
-        "--btn-buy-shadow": `0 0 0 1px ${accent}66, 0 4px 24px ${accent}44`,
-      } as React.CSSProperties}>
+      <section className="container-xl pb-10">
         {/*
           Responsive 2-col layout:
           Mobile  → single column: [top-info] → [image] → [bottom-info]
@@ -754,7 +754,7 @@ export default async function PaddleDetailPage({ params }: Props) {
                 src="/images/Austin-head-shot.png"
                 alt="Austin Hardy"
                 className="w-9 h-9 rounded-full object-cover flex-shrink-0"
-                style={{ border: `2px solid ${accent}66` }}
+                style={{ border: `2px solid ${mixColor(accent, 40)}` }}
               />
               <div>
                 <p className="text-sm font-semibold transition-colors" style={{ color: "var(--flip-text-head)" }}>
@@ -790,7 +790,7 @@ export default async function PaddleDetailPage({ params }: Props) {
 
             {/* H1 */}
             <h1
-              className="text-4xl md:text-5xl font-extrabold tracking-tight leading-[1.05] mb-2"
+              className="volt-h1-compact text-4xl md:text-5xl font-extrabold tracking-tight leading-[1.05] mb-4"
               style={{ color: "var(--flip-text-head)" }}
             >
               {paddle.name} Pickleball Paddle Review + Discount Code
@@ -820,9 +820,9 @@ export default async function PaddleDetailPage({ params }: Props) {
                 <span
                   className="text-xs font-bold uppercase tracking-wider px-3 py-1.5 rounded-full"
                   style={{
-                    background: paddle.playStyle === "power" ? "rgba(251,146,60,0.15)" : paddle.playStyle === "control" ? "rgba(99,102,241,0.15)" : "rgba(34,197,94,0.15)",
-                    color: paddle.playStyle === "power" ? "#fb923c" : paddle.playStyle === "control" ? "#818cf8" : "#4ade80",
-                    border: paddle.playStyle === "power" ? "1px solid rgba(251,146,60,0.35)" : paddle.playStyle === "control" ? "1px solid rgba(99,102,241,0.35)" : "1px solid rgba(34,197,94,0.35)",
+                    background: "rgba(230,255,3,0.10)",
+                    color: "var(--sk-a, #fb923c)",
+                    border: "1px solid rgba(230,255,3,0.35)",
                   }}
                 >
                   {STYLE_LABELS[paddle.playStyle] ?? paddle.playStyle}
@@ -835,8 +835,8 @@ export default async function PaddleDetailPage({ params }: Props) {
               <div
                 className="mt-5 rounded-2xl p-4"
                 style={{
-                  background: "rgba(74,222,128,0.06)",
-                  border: "1px solid rgba(74,222,128,0.2)",
+                  background: "rgba(var(--sk-a-rgb, 74,222,128), 0.06)",
+                  border: "1px solid rgba(var(--sk-a-rgb, 74,222,128), 0.2)",
                 }}
               >
                 <div className="flex items-start gap-4">
@@ -847,12 +847,12 @@ export default async function PaddleDetailPage({ params }: Props) {
                         fontSize: "clamp(2.2rem, 5vw, 2.8rem)",
                         fontWeight: 800,
                         lineHeight: 1,
-                        color: "#4ade80",
+                        color: "var(--sk-a, #4ade80)",
                         letterSpacing: "-0.02em",
                       }}
                     >
                       {paddle.overallRating.toFixed(1)}
-                      <span style={{ fontSize: "1rem", fontWeight: 600, color: "rgba(74,222,128,0.6)" }}>/10</span>
+                      <span style={{ fontSize: "1rem", fontWeight: 600, color: "rgba(var(--sk-a-rgb, 74,222,128), 0.6)" }}>/10</span>
                     </div>
                     <p
                       style={{
@@ -861,7 +861,7 @@ export default async function PaddleDetailPage({ params }: Props) {
                         fontWeight: 600,
                         letterSpacing: "0.14em",
                         textTransform: "uppercase",
-                        color: "rgba(74,222,128,0.5)",
+                        color: "rgba(var(--sk-a-rgb, 74,222,128), 0.5)",
                         marginTop: 3,
                       }}
                     >
@@ -871,11 +871,11 @@ export default async function PaddleDetailPage({ params }: Props) {
                   {paddle.verdict && (
                     <div
                       className="border-l pl-4"
-                      style={{ borderColor: "rgba(74,222,128,0.2)" }}
+                      style={{ borderColor: "rgba(var(--sk-a-rgb, 74,222,128), 0.2)" }}
                     >
                       <p
                         className="text-xs font-extrabold uppercase tracking-widest mb-1"
-                        style={{ color: "rgba(74,222,128,0.7)" }}
+                        style={{ color: "rgba(var(--sk-a-rgb, 74,222,128), 0.7)" }}
                       >
                         Why we recommend it
                       </p>
@@ -905,9 +905,9 @@ export default async function PaddleDetailPage({ params }: Props) {
                         key={name}
                         className="inline-flex items-center gap-2 text-xs font-semibold pl-1 pr-3 py-1 rounded-full"
                         style={{
-                          background: "rgba(90,157,249,0.1)",
-                          color: "#5a9df9",
-                          border: "1px solid rgba(90,157,249,0.25)",
+                          background: "rgba(var(--sk-a-rgb, 90,157,249), calc(0.1 * var(--sk-k, 1)))",
+                          color: "var(--sk-a, #5a9df9)",
+                          border: "1px solid rgba(var(--sk-a-rgb, 90,157,249), calc(0.25 * var(--sk-k, 1)))",
                         }}
                       >
                         {img ? (
@@ -916,13 +916,13 @@ export default async function PaddleDetailPage({ params }: Props) {
                             src={img}
                             alt={name}
                             className="w-6 h-6 rounded-full object-cover flex-shrink-0"
-                            style={{ border: "1.5px solid rgba(90,157,249,0.4)" }}
+                            style={{ border: "1.5px solid rgba(var(--sk-a-rgb, 90,157,249), calc(0.4 * var(--sk-k, 1)))" }}
                           />
                         ) : (
-                          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true" className="rounded-full flex-shrink-0" style={{ background: "rgba(90,157,249,0.2)" }}>
-                            <circle cx="12" cy="12" r="12" fill="rgba(90,157,249,0.15)" />
-                            <circle cx="12" cy="9" r="3.5" fill="#5a9df9" opacity="0.7" />
-                            <path d="M5 20c0-3.866 3.134-7 7-7s7 3.134 7 7" stroke="#5a9df9" strokeWidth="1.5" strokeLinecap="round" opacity="0.7" />
+                          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true" className="rounded-full flex-shrink-0" style={{ background: "rgba(var(--sk-a-rgb, 90,157,249), calc(0.2 * var(--sk-k, 1)))" }}>
+                            <circle cx="12" cy="12" r="12" fill="rgba(var(--sk-a-rgb, 90,157,249), calc(0.15 * var(--sk-k, 1)))" />
+                            <circle cx="12" cy="9" r="3.5" fill="var(--sk-a, #5a9df9)" opacity="0.7" />
+                            <path d="M5 20c0-3.866 3.134-7 7-7s7 3.134 7 7" stroke="var(--sk-a, #5a9df9)" strokeWidth="1.5" strokeLinecap="round" opacity="0.7" />
                           </svg>
                         )}
                         {name}
@@ -963,9 +963,8 @@ export default async function PaddleDetailPage({ params }: Props) {
             <div
               className="rounded-2xl p-4 mb-5 relative overflow-hidden"
               style={{
-                background: `linear-gradient(135deg, ${accent}22 0%, var(--flip-bg-card) 50%, var(--flip-bg-card) 100%)`,
-                border: `1px solid ${accent}44`,
-                boxShadow: `0 8px 24px ${accent}22, inset 0 1px 0 rgba(255,255,255,0.04)`,
+                background: "var(--flip-bg-card)",
+                border: "1px solid var(--flip-card-border)",
               }}
             >
               <div className="flex items-center justify-between gap-4 mb-4">
@@ -994,7 +993,7 @@ export default async function PaddleDetailPage({ params }: Props) {
                     if (isNaN(retail) || isNaN(sale) || retail <= sale) return null;
                     const saved = retail - sale;
                     return (
-                      <span className="text-xs font-bold px-1.5 py-0.5 rounded" style={{ background: "rgba(74,222,128,0.12)", color: "#4ade80" }}>
+                      <span className="text-xs font-bold px-1.5 py-0.5 rounded" style={{ background: "rgba(var(--sk-a-rgb, 74,222,128), 0.12)", color: "var(--sk-a, #4ade80)" }}>
                         Save ${saved.toFixed(0)}
                       </span>
                     );
@@ -1023,7 +1022,7 @@ export default async function PaddleDetailPage({ params }: Props) {
                 <>
                   <button
                     disabled
-                    className="flex items-center justify-center gap-2 w-full font-bold text-base py-4 rounded-2xl cursor-not-allowed"
+                    className="flex items-center justify-center gap-2 w-full font-bold text-base py-4 rounded-full cursor-not-allowed"
                     style={{ background: "var(--flip-bg-card)", color: "var(--flip-text-muted)", border: "1px dashed var(--code-border)" }}
                     aria-label={`${paddle.brand} ${paddle.name} launches ${launchDateLong ?? "soon"}`}
                   >
@@ -1039,8 +1038,8 @@ export default async function PaddleDetailPage({ params }: Props) {
                 <AffiliateBuyButton
                   href={effectiveDiscountLink}
                   code={noCode ? undefined : code}
-                  className="flex items-center justify-between w-full font-bold text-base py-4 px-6 rounded-2xl transition-all duration-200 active:scale-[0.98]"
-                  style={{ background: "var(--btn-buy-bg)", color: "var(--btn-buy-text)", border: "var(--btn-buy-border)", boxShadow: "var(--btn-buy-shadow)" }}
+                  className="flex items-center justify-between w-full font-bold text-base py-4 px-6 rounded-full transition-all duration-200 active:scale-[0.98]"
+                  style={buyButtonStyle}
                   ariaLabel={noCode ? `Buy ${paddle.brand} ${paddle.name}` : `Buy ${paddle.brand} ${paddle.name} with discount code ${code}`}
                 >
                   {buyAtLabel(paddle.brand)}
@@ -1049,7 +1048,7 @@ export default async function PaddleDetailPage({ params }: Props) {
               ) : (
                 <button
                   disabled
-                  className="flex items-center justify-center gap-2 w-full font-bold text-base py-4 rounded-2xl cursor-not-allowed"
+                  className="flex items-center justify-center gap-2 w-full font-bold text-base py-4 rounded-full cursor-not-allowed"
                   style={{ background: "var(--flip-bg-card)", color: "var(--flip-text-muted)", border: "1px solid var(--flip-card-border)" }}
                 >
                   Link Coming Soon
@@ -1078,7 +1077,7 @@ export default async function PaddleDetailPage({ params }: Props) {
                 <Link
                   href={`/series/${paddle.seriesSlug}`}
                   className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-sm font-semibold transition-colors"
-                  style={{ background: `${accent}22`, color: accent, border: `1px solid ${accent}44` }}
+                  style={{ background: mixColor(accent, 13), color: accent, border: `1px solid ${mixColor(accent, 27)}` }}
                 >
                   View All Shapes <ArrowRight className="w-3.5 h-3.5" />
                 </Link>
@@ -1109,8 +1108,8 @@ export default async function PaddleDetailPage({ params }: Props) {
                 }}
               >
                 <svg viewBox="0 0 120 160" fill="none" className="w-32 h-auto mb-4 opacity-20" aria-hidden="true">
-                  <rect x="5" y="5" width="110" height="115" rx="55" fill="#60a5fa" />
-                  <rect x="45" y="116" width="30" height="40" rx="15" fill="#11295f" />
+                  <rect x="5" y="5" width="110" height="115" rx="55" fill="var(--sk-a, #60a5fa)" />
+                  <rect x="45" y="116" width="30" height="40" rx="15" fill="var(--sk-ink, #11295f)" />
                 </svg>
                 <p className="text-sm font-medium" style={{ color: "var(--flip-text-muted)" }}>
                   Image coming soon
@@ -1163,8 +1162,8 @@ export default async function PaddleDetailPage({ params }: Props) {
                     Austin&apos;s Take
                   </p>
                   <div className="flex items-start gap-3 mb-4">
-                    <div className="w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0" style={{ background: "rgba(10, 100, 188,0.30)" }}>
-                      <User className="w-4 h-4" style={{ color: "#60a5fa" }} />
+                    <div className="w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0" style={{ background: "rgba(var(--sk-a-rgb, 10,100,188), calc(0.30 * var(--sk-k, 1)))" }}>
+                      <User className="w-4 h-4" style={{ color: "var(--sk-a, #60a5fa)" }} />
                     </div>
                     <div>
                       <p className="text-sm font-semibold" style={{ color: "var(--flip-text-head)" }}>Austin Hardy</p>
@@ -1181,9 +1180,9 @@ export default async function PaddleDetailPage({ params }: Props) {
                       <div
                         key={i}
                         className="rounded-xl p-4 mt-4"
-                        style={{ background: "rgba(10, 100, 188,0.28)", border: "1px solid rgba(10, 100, 188,0.30)" }}
+                        style={{ background: "rgba(var(--sk-a-rgb, 10,100,188), calc(0.28 * var(--sk-k, 1)))", border: "1px solid rgba(var(--sk-a-rgb, 10,100,188), calc(0.30 * var(--sk-k, 1)))" }}
                       >
-                        <p className="text-xs font-bold uppercase tracking-widest mb-1" style={{ color: "#60a5fa" }}>
+                        <p className="text-xs font-bold uppercase tracking-widest mb-1" style={{ color: "var(--sk-a, #60a5fa)" }}>
                           Verdict
                         </p>
                         <p className="text-sm font-semibold leading-relaxed" style={{ color: "var(--flip-text-head)" }}>
@@ -1195,8 +1194,8 @@ export default async function PaddleDetailPage({ params }: Props) {
                   })}
                   <Link
                     href={`/blog/${blogPost.slug}`}
-                    className="inline-flex items-center gap-1 text-sm font-semibold mt-4 transition-colors hover:text-[#5a9df9]"
-                    style={{ color: "#60a5fa" }}
+                    className="inline-flex items-center gap-1 text-sm font-semibold mt-4 transition-colors hover:text-[var(--sk-a,#5a9df9)]"
+                    style={{ color: "var(--sk-a, #60a5fa)" }}
                   >
                     Read full review <ArrowRight className="w-3.5 h-3.5" />
                   </Link>
@@ -1210,7 +1209,7 @@ export default async function PaddleDetailPage({ params }: Props) {
                   style={{ background: "var(--flip-bg-card)", border: "1px solid var(--flip-card-border)" }}
                 >
                   <div className="flex items-center gap-2 mb-6">
-                    <BarChart2 className="w-5 h-5" style={{ color: "#60a5fa" }} />
+                    <BarChart2 className="w-5 h-5" style={{ color: "var(--sk-a, #60a5fa)" }} />
                     <h2 className="text-xl font-extrabold" style={{ color: "var(--flip-text-head)" }}>
                       Performance Profile
                     </h2>
@@ -1233,11 +1232,11 @@ export default async function PaddleDetailPage({ params }: Props) {
                     style={{
                       backdropFilter: "blur(10px)",
                       WebkitBackdropFilter: "blur(10px)",
-                      background: "rgba(6,14,31,0.65)",
-                      border: "1px solid rgba(90,157,249,0.18)",
+                      background: "rgba(11,11,11,0.65)",
+                      border: "1px solid rgba(var(--sk-a-rgb, 90,157,249), calc(0.18 * var(--sk-k, 1)))",
                     }}
                   >
-                    <p className="text-xs font-bold uppercase tracking-widest" style={{ color: "#5a9df9" }}>
+                    <p className="text-xs font-bold uppercase tracking-widest" style={{ color: "var(--sk-a, #5a9df9)" }}>
                       Pickleball Apes
                     </p>
                     <p className="text-xl font-extrabold text-center px-6" style={{ color: "var(--flip-text-head)" }}>
@@ -1406,8 +1405,8 @@ export default async function PaddleDetailPage({ params }: Props) {
                 </p>
                 <Link
                   href="/best-pickleball-paddles"
-                  className="text-sm font-semibold transition-colors hover:text-[#5a9df9]"
-                  style={{ color: "#60a5fa" }}
+                  className="text-sm font-semibold transition-colors hover:text-[var(--sk-a,#5a9df9)]"
+                  style={{ color: "var(--sk-a, #60a5fa)" }}
                 >
                   Best Pickleball Paddles (2026) &rarr;
                 </Link>
@@ -1418,7 +1417,7 @@ export default async function PaddleDetailPage({ params }: Props) {
                 className="rounded-2xl p-5"
                 style={{ background: "var(--flip-bg-card)", border: "1px solid var(--flip-card-border)" }}
               >
-                <p className="text-xs font-bold uppercase tracking-widest mb-4" style={{ color: "#60a5fa" }}>
+                <p className="text-xs font-bold uppercase tracking-widest mb-4" style={{ color: "var(--sk-a, #60a5fa)" }}>
                   Recommended Gear
                 </p>
                 <div className="space-y-4">
@@ -1440,7 +1439,7 @@ export default async function PaddleDetailPage({ params }: Props) {
                         />
                       )}
                       <div className="min-w-0 flex-1">
-                        <p className="text-sm font-semibold truncate group-hover:text-[#5a9df9] transition-colors" style={{ color: "var(--flip-text-head)" }}>
+                        <p className="text-sm font-semibold truncate group-hover:text-[var(--sk-a,#5a9df9)] transition-colors" style={{ color: "var(--flip-text-head)" }}>
                           {gear.brand ? `${gear.brand} ` : ""}{gear.name}
                         </p>
                         <p className="text-xs" style={{ color: "var(--flip-text-muted)" }}>
@@ -1452,8 +1451,8 @@ export default async function PaddleDetailPage({ params }: Props) {
                 </div>
                 <Link
                   href="/gear"
-                  className="inline-flex items-center gap-1 text-xs font-semibold mt-4 transition-colors hover:text-[#5a9df9]"
-                  style={{ color: "#60a5fa" }}
+                  className="inline-flex items-center gap-1 text-xs font-semibold mt-4 transition-colors hover:text-[var(--sk-a,#5a9df9)]"
+                  style={{ color: "var(--sk-a, #60a5fa)" }}
                 >
                   View all gear <ArrowRight className="w-3 h-3" />
                 </Link>
@@ -1486,19 +1485,19 @@ export default async function PaddleDetailPage({ params }: Props) {
           {hasLink && (
             <div
               className="rounded-2xl p-5 mt-8 flex items-center justify-between flex-wrap gap-4"
-              style={{ background: "rgba(10, 100, 188,0.23)", border: "1px solid rgba(10, 100, 188,0.30)" }}
+              style={{ background: "rgba(var(--sk-a-rgb, 10,100,188), calc(0.23 * var(--sk-k, 1)))", border: "1px solid rgba(var(--sk-a-rgb, 10,100,188), calc(0.30 * var(--sk-k, 1)))" }}
             >
               <p className="text-sm font-semibold" style={{ color: "var(--flip-text-head)" }}>
                 {noCode
                   ? "Ready to buy? Use our link to support Playbook Reviews."
-                  : <>Ready to buy? Use code <strong style={{ color: "#60a5fa" }}>{code}</strong> for a discount.</>}
+                  : <>Ready to buy? Use code <strong style={{ color: "var(--sk-a, #60a5fa)" }}>{code}</strong> for a discount.</>}
               </p>
               <a
                 href={effectiveDiscountLink}
                 target="_blank"
                 rel="noopener noreferrer sponsored"
-                className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl text-sm font-bold text-white transition-all active:scale-[0.97]"
-                style={{ background: "#0a64bc" }}
+                className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl text-sm font-bold transition-all active:scale-[0.97]"
+                style={buyButtonStyle}
               >
                 Buy at {paddle.brand}
               </a>
@@ -1517,8 +1516,8 @@ export default async function PaddleDetailPage({ params }: Props) {
             </h2>
             <Link
               href="/gear"
-              className="inline-flex items-center gap-1 text-sm font-semibold transition-colors hover:text-[#5a9df9]"
-              style={{ color: "#60a5fa" }}
+              className="inline-flex items-center gap-1 text-sm font-semibold transition-colors hover:text-[var(--sk-a,#5a9df9)]"
+              style={{ color: "var(--sk-a, #60a5fa)" }}
             >
               All Gear <ArrowRight className="w-4 h-4" />
             </Link>
@@ -1550,7 +1549,7 @@ export default async function PaddleDetailPage({ params }: Props) {
                     {gear.badge && (
                       <span
                         className="absolute top-3 left-3 text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full text-white"
-                        style={{ background: "#0a64bc" }}
+                        style={{ background: "var(--sk-fill, #0a64bc)" }}
                       >
                         {gear.badge}
                       </span>
@@ -1558,14 +1557,14 @@ export default async function PaddleDetailPage({ params }: Props) {
                   </div>
                 )}
                 <div className="p-4">
-                  <p className="text-sm font-bold group-hover:text-[#5a9df9] transition-colors" style={{ color: "var(--flip-text-head)" }}>
+                  <p className="text-sm font-bold group-hover:text-[var(--sk-a,#5a9df9)] transition-colors" style={{ color: "var(--flip-text-head)" }}>
                     {gear.brand ? `${gear.brand} ` : ""}{gear.name}
                   </p>
                   <p className="text-xs mt-1 line-clamp-2" style={{ color: "var(--flip-text-muted)" }}>
                     {gear.subtitle}
                   </p>
                   {gear.price && (
-                    <p className="text-sm font-bold mt-2" style={{ color: "#60a5fa" }}>
+                    <p className="text-sm font-bold mt-2" style={{ color: "var(--sk-a, #60a5fa)" }}>
                       {gear.price}
                     </p>
                   )}
@@ -1604,8 +1603,8 @@ export default async function PaddleDetailPage({ params }: Props) {
             })}
           </div>
           <div className="mt-5 flex flex-wrap gap-4 text-sm" style={{ color: "var(--flip-text-muted)" }}>
-            <span>See all <Link href="/compare" className="font-bold hover:text-[#5a9df9]" style={{ color: "#60a5fa" }}>head-to-head comparisons →</Link></span>
-            <span>Or browse <Link href={`/paddles/${paddle.slug}/alternatives`} className="font-bold hover:text-[#5a9df9]" style={{ color: "#60a5fa" }}>all {paddle.name} alternatives →</Link></span>
+            <span>See all <Link href="/compare" className="font-bold hover:text-[var(--sk-a,#5a9df9)]" style={{ color: "var(--sk-a, #60a5fa)" }}>head-to-head comparisons →</Link></span>
+            <span>Or browse <Link href={`/paddles/${paddle.slug}/alternatives`} className="font-bold hover:text-[var(--sk-a,#5a9df9)]" style={{ color: "var(--sk-a, #60a5fa)" }}>all {paddle.name} alternatives →</Link></span>
           </div>
         </div>
       </section>
@@ -1627,7 +1626,7 @@ export default async function PaddleDetailPage({ params }: Props) {
             </div>
             {brandRecord && (
               <div className="mt-6 text-sm" style={{ color: "var(--flip-text-muted)" }}>
-                Browse the full <Link href={`/brands/${brandRecord.slug}`} className="font-bold hover:text-[#5a9df9]" style={{ color: "#60a5fa" }}>{paddle.brand} brand page →</Link>
+                Browse the full <Link href={`/brands/${brandRecord.slug}`} className="font-bold hover:text-[var(--sk-a,#5a9df9)]" style={{ color: "var(--sk-a, #60a5fa)" }}>{paddle.brand} brand page →</Link>
               </div>
             )}
           </div>
@@ -1662,9 +1661,9 @@ export default async function PaddleDetailPage({ params }: Props) {
                   <span
                     className="absolute bottom-4 left-1/2 -translate-x-1/2 text-xs font-bold uppercase tracking-wider px-4 py-1.5 rounded-full"
                     style={{
-                      background: "rgba(10, 100, 188,0.30)",
-                      color: "#60a5fa",
-                      border: "1px solid rgba(10, 100, 188,0.3)",
+                      background: "rgba(var(--sk-a-rgb, 10,100,188), calc(0.30 * var(--sk-k, 1)))",
+                      color: "var(--sk-a, #60a5fa)",
+                      border: "1px solid rgba(var(--sk-a-rgb, 10,100,188), calc(0.3 * var(--sk-k, 1)))",
                       backdropFilter: "blur(8px)",
                     }}
                   >
@@ -1702,8 +1701,8 @@ export default async function PaddleDetailPage({ params }: Props) {
           <div className="container-xl max-w-3xl mx-auto">
 
             <div className="flex items-center gap-2 mb-8">
-              <BookOpen className="w-5 h-5" style={{ color: "#60a5fa" }} />
-              <p className="text-xs font-bold uppercase tracking-widest" style={{ color: "#60a5fa" }}>
+              <BookOpen className="w-5 h-5" style={{ color: "var(--sk-a, #60a5fa)" }} />
+              <p className="text-xs font-bold uppercase tracking-widest" style={{ color: "var(--sk-a, #60a5fa)" }}>
                 Written Review
               </p>
             </div>
@@ -1728,7 +1727,7 @@ export default async function PaddleDetailPage({ params }: Props) {
                   <ul key={i} className="mb-4 space-y-1.5 pl-1">
                     {section.items?.map((item, j) => (
                       <li key={j} className="flex items-start gap-2 text-sm" style={{ color: "var(--flip-text-body, var(--text-primary))" }}>
-                        <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: "#0a64bc" }} />
+                        <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: "var(--sk-fill, #0a64bc)" }} />
                         {item}
                       </li>
                     ))}
@@ -1738,9 +1737,9 @@ export default async function PaddleDetailPage({ params }: Props) {
                   <div
                     key={i}
                     className="rounded-2xl p-5 my-6"
-                    style={{ background: "rgba(10, 100, 188,0.28)", border: "1px solid rgba(10, 100, 188,0.30)" }}
+                    style={{ background: "rgba(var(--sk-a-rgb, 10,100,188), calc(0.28 * var(--sk-k, 1)))", border: "1px solid rgba(var(--sk-a-rgb, 10,100,188), calc(0.30 * var(--sk-k, 1)))" }}
                   >
-                    <p className="text-xs font-bold uppercase tracking-widest mb-2" style={{ color: "#60a5fa" }}>
+                    <p className="text-xs font-bold uppercase tracking-widest mb-2" style={{ color: "var(--sk-a, #60a5fa)" }}>
                       Verdict
                     </p>
                     <p className="text-base font-semibold leading-relaxed" style={{ color: "var(--flip-text-head)" }}>
@@ -1755,8 +1754,8 @@ export default async function PaddleDetailPage({ params }: Props) {
             <div className="mt-8 pt-6" style={{ borderTop: "1px solid var(--flip-divider)" }}>
               <Link
                 href={`/blog/${blogPost.slug}`}
-                className="inline-flex items-center gap-1.5 text-sm font-semibold transition-colors hover:text-[#5a9df9]"
-                style={{ color: "#60a5fa" }}
+                className="inline-flex items-center gap-1.5 text-sm font-semibold transition-colors hover:text-[var(--sk-a,#5a9df9)]"
+                style={{ color: "var(--sk-a, #60a5fa)" }}
               >
                 Read full review post <ArrowRight className="w-4 h-4" />
               </Link>
@@ -1838,6 +1837,7 @@ export default async function PaddleDetailPage({ params }: Props) {
       preLaunch={preLaunch}
       launchAt={paddle.launchAt}
       paddleId={paddle.id}
+      buyStyle={buyButtonStyle}
     />
     <RatePromptBar paddleId={paddle.id} paddleName={`${paddle.brand} ${paddle.name}`} />
     </>

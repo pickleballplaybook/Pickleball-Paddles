@@ -148,7 +148,7 @@ export default function RootLayout({
             "url": siteConfig.siteUrl,
             "logo": {
               "@type": "ImageObject",
-              "url": `${siteConfig.siteUrl}/images/Logo.png`,
+              "url": `${siteConfig.siteUrl}/favicon-512.png`,
               "width": 512,
               "height": 512,
             },

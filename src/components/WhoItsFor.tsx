@@ -92,16 +92,16 @@ export default function WhoItsFor({ paddle }: { paddle: Paddle }) {
         {/* Buy reasons */}
         <div
           className="rounded-xl p-5"
-          style={{ background: "rgba(34,197,94,0.06)", border: "1px solid rgba(34,197,94,0.2)" }}
+          style={{ background: "rgba(var(--sk-a-rgb, 34,197,94), 0.05)", border: "1px solid rgba(var(--sk-a-rgb, 34,197,94), 0.25)" }}
         >
           <div className="flex items-center gap-2 mb-4">
-            <CheckCircle2 className="w-5 h-5 text-green-400 flex-shrink-0" />
-            <span className="font-bold text-green-400">Reasons to Buy</span>
+            <CheckCircle2 className="w-5 h-5 text-[var(--sk-a,#4ade80)] flex-shrink-0" />
+            <span className="font-bold text-[var(--sk-a,#4ade80)]">Reasons to Buy</span>
           </div>
           <ul className="space-y-3">
             {buyReasons.map((b, i) => (
               <li key={i} className="flex items-start gap-2.5 text-sm" style={{ color: "var(--flip-text-body)" }}>
-                <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-green-400 flex-shrink-0" />
+                <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-[var(--sk-a,#4ade80)] flex-shrink-0" />
                 {b}
               </li>
             ))}
@@ -111,14 +111,14 @@ export default function WhoItsFor({ paddle }: { paddle: Paddle }) {
         {/* Single skip reason */}
         <div
           className="rounded-xl p-5"
-          style={{ background: "rgba(239,68,68,0.06)", border: "1px solid rgba(239,68,68,0.2)" }}
+          style={{ background: "var(--flip-bg-alt)", border: "1px solid var(--flip-card-border)" }}
         >
           <div className="flex items-center gap-2 mb-3">
-            <XCircle className="w-5 h-5 text-red-400 flex-shrink-0" />
-            <span className="font-bold text-red-400">When to Skip</span>
+            <XCircle className="w-5 h-5 text-neutral-300 flex-shrink-0" />
+            <span className="font-bold text-neutral-300">When to Skip</span>
           </div>
           <p className="flex items-start gap-2.5 text-sm" style={{ color: "var(--flip-text-body)" }}>
-            <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-red-400 flex-shrink-0" />
+            <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-neutral-400 flex-shrink-0" />
             {skipReason}
           </p>
         </div>
