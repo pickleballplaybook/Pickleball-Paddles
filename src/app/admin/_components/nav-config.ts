@@ -49,6 +49,7 @@ export const HUBS: Hub[] = [
       { label: "Pop-ups", href: "/admin/popups", match: "/admin/popups" },
       { label: "Challenges", href: "/admin/challenges", match: "/admin/challenges" },
       { label: "Auto reply", href: "/admin/auto-reply", match: "/admin/auto-reply" },
+      { label: "Support inbox", href: "/admin/support", match: "/admin/support" },
     ],
   },
   {

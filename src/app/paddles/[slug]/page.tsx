@@ -429,7 +429,7 @@ export default async function PaddleDetailPage({ params }: Props) {
     "@type": "Product",
     "name": `${paddle.brand} ${paddle.name}`,
     "brand": { "@type": "Brand", "name": paddle.brand },
-    "image": `${siteConfig.siteUrl}${paddle.image ?? ""}`,
+    ...(paddle.image ? { "image": `${siteConfig.siteUrl}${paddle.image}` } : {}),
     "description": `${paddle.brand} ${paddle.name} — ${paddle.shape} shape, ${paddle.thickness} core, ${paddle.weight}. Swing weight ${paddle.swingWeight}${paddle.twistWeight > 0 ? `, twist weight ${paddle.twistWeight}` : ""}${paddle.balancePoint ? `, balance point ${paddle.balancePoint} cm` : ""}. Independently reviewed by Austin Hardy at Pickleball Playbook.`,
     ...(additionalProperties.length > 0 ? { "additionalProperty": additionalProperties } : {}),
     ...(priceNum ? {

@@ -105,7 +105,13 @@ function PaddleCard({ paddle, className }: { paddle: Paddle; className?: string 
             style={{ filter: "drop-shadow(0 8px 24px rgba(0,0,0,0.38))" }}
           />
         ) : (
-          <div className="w-16 h-16 rounded-full bg-[rgba(var(--sk-a-rgb,90,157,249),0.1)]" />
+          <div className="relative z-10 flex flex-col items-center gap-3">
+            <svg viewBox="0 0 120 160" fill="none" className="w-14 h-auto opacity-20" aria-hidden="true">
+              <rect x="5" y="5" width="110" height="115" rx="55" fill="var(--sk-a, #60a5fa)" />
+              <rect x="45" y="116" width="30" height="40" rx="15" fill="var(--sk-a, #60a5fa)" />
+            </svg>
+            <span className="text-xs font-medium" style={{ color: "var(--text-muted)" }}>Image coming soon</span>
+          </div>
         )}
         {/* NEW badge */}
         {isNew && (

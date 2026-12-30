@@ -156,20 +156,18 @@ export default function BalancePointSpec({ paddle }: Props) {
           How heavy the paddle feels and where the mass sits.
         </p>
 
-        {/* Paddle image with overlaid balance + center lines. */}
+        {/* Paddle image with overlaid balance + center lines. Without a photo
+            the lines mean nothing; the measurement still shows below. */}
+        {paddle.image && (
         <div className="flex justify-center my-4 md:my-6">
           <div className="relative" style={{ width: 600, maxWidth: "98%" }}>
-            {paddle.image ? (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img
-                src={paddle.image}
-                alt={`${paddle.brand} ${paddle.name} balance point visualization`}
-                className="w-full h-auto object-contain"
-                style={{ filter: "drop-shadow(0 12px 24px rgba(0,0,0,0.5))" }}
-              />
-            ) : (
-              <div className="aspect-[1/2.4] rounded-xl" style={{ background: "rgba(255,255,255,0.04)" }} />
-            )}
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={paddle.image}
+              alt={`${paddle.brand} ${paddle.name} balance point visualization`}
+              className="w-full h-auto object-contain"
+              style={{ filter: "drop-shadow(0 12px 24px rgba(0,0,0,0.5))" }}
+            />
 
             {/* Solid balance line — color-coded to category */}
             <div
@@ -236,6 +234,7 @@ export default function BalancePointSpec({ paddle }: Props) {
             </div>
           </div>
         </div>
+        )}
 
         {/* Range bar */}
         <div className="mt-8 md:mt-10">
