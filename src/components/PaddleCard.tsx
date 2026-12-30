@@ -46,7 +46,8 @@ const BRAND_ACCENT: Record<string, string> = {
 };
 
 function daysAgo(iso: string): number {
-  return Math.floor((Date.now() - new Date(iso).getTime()) / 86400000);
+  // addedAt is a Mountain Time calendar date; a UTC reading turns "today" into "1d ago" by evening.
+  return Math.max(0, Math.floor((Date.now() - new Date(`${iso.slice(0, 10)}T00:00:00-07:00`).getTime()) / 86400000));
 }
 
 function calcDiscountedPrice(price: string, amountOff: string): string | null {

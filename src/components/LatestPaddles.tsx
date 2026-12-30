@@ -8,7 +8,8 @@ import { Paddle } from "@/types";
 const NEW_DAYS = 14;
 
 function daysAgo(iso: string): number {
-  return Math.floor((Date.now() - new Date(iso).getTime()) / 86400000);
+  // addedAt is a Mountain Time calendar date; a UTC reading turns "today" into "1d ago" by evening.
+  return Math.max(0, Math.floor((Date.now() - new Date(`${iso.slice(0, 10)}T00:00:00-07:00`).getTime()) / 86400000));
 }
 
 function ArrowBtn({ dir, onClick }: { dir: "left" | "right"; onClick: () => void }) {
