@@ -1001,8 +1001,8 @@ html.dark {
 [data-skin="volt"] .perf-fill { background: var(--volt); }
 [data-skin="volt"] .badge { background: rgba(230,255,3,0.10); color: var(--volt); border-color: rgba(230,255,3,0.35); }
 
-/* The app's logo is plain white */
-[data-skin="volt"] .site-logo { filter: brightness(0) invert(1); }
+/* White logo with the lime ball, matching the favicon */
+[data-skin="volt"] .site-logo { content: url("/images/Logo-volt.svg"); }
 
 /* Nav: the current page sits in a charcoal pill, like the app's sidebar */
 [data-skin="volt"] .nav-link { border-radius: 9999px; }
