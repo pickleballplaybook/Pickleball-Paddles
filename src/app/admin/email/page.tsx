@@ -3,6 +3,7 @@ import { Download, UserCheck, UserX, AlertTriangle, Mail, TrendingDown, Clock, M
 import { AdminNav } from "../_components/AdminNav";
 import { getSupabaseAdmin } from "@/lib/supabaseAdmin";
 import { getFirebaseFirestore } from "@/lib/firebase-admin";
+import { loadNoCardTrialStats, type NoCardTrialStats } from "@/lib/noCardTrialStats";
 import { fetchStripeStatusByEmail, type StripeSubInfo } from "@/lib/stripeSubscriptionStatus";
 import LocalDateTime from "./LocalDateTime";
 import DeleteRowButton from "./DeleteRowButton";
@@ -787,6 +788,14 @@ export default async function EmailAdminPage({
   // surface a diagnostic banner so the user knows status is broken without
   // having to read Vercel logs. Matched = Stripe rows that survived the
   // window filter (i.e., status came from Stripe and we kept the row).
+  // The no-card free trial has no Stripe record, so it is counted from the app's own data.
+  let noCardTrial: NoCardTrialStats | null = null;
+  try {
+    noCardTrial = await loadNoCardTrialStats();
+  } catch {
+    noCardTrial = null;
+  }
+
   const sampleSignupEmails = rows.slice(0, 5).map((r) => r.email.toLowerCase().trim());
   const matchedFromStripe = categorized.filter((r) => r.source === "stripe").length;
 
@@ -855,7 +864,9 @@ export default async function EmailAdminPage({
                 tab. Independent of the window selector below. */}
             <LiveTotalsView
               activeNow={liveActiveTotal}
-              trialNow={liveTrialTotal}
+              trialNow={liveTrialTotal + (noCardTrial?.inTrial ?? 0)}
+              noCardTrial={noCardTrial}
+              stripeTrial={liveTrialTotal}
               ever={{
                 paid: liveTotalEverPaid,
                 trialStarters: liveAllTimeTrialStarters,
@@ -1138,10 +1149,14 @@ export default async function EmailAdminPage({
 function LiveTotalsView({
   activeNow,
   trialNow,
+  noCardTrial,
+  stripeTrial,
   ever,
 }: {
   activeNow: number;
   trialNow: number;
+  noCardTrial: NoCardTrialStats | null;
+  stripeTrial: number;
   ever: {
     paid: number;
     trialStarters: number;
@@ -1170,7 +1185,11 @@ function LiveTotalsView({
           label="In free trial"
           value={trialNow}
           accent="#defa32"
-          tagline="Currently inside their 7-day Stripe trial"
+          tagline={
+            noCardTrial
+              ? `${noCardTrial.inTrial} no-card · ${stripeTrial} with a card · ${noCardTrial.waitingOnWelcome} still need to finish the welcome session`
+              : "Couldn't load the no-card trial count just now"
+          }
         />
       </div>
 

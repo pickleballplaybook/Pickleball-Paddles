@@ -181,6 +181,8 @@ export default async function TrialsPage() {
     active: list.filter((u) => u.paidActive).length,
     push: list.filter((u) => u.pushOn).length,
   });
+  const inTrialNow = users.filter((u) => hasStarted(u) && !isOver(u) && !u.paidStarted).length;
+  const waitingNow = users.filter((u) => !hasStarted(u) && !u.paidStarted).length;
   const t = sum(users);
   const e = sum(ended);
   const th = "px-3 py-2 text-left text-xs font-semibold text-gray-400 uppercase tracking-wide";
@@ -197,8 +199,10 @@ export default async function TrialsPage() {
         </p>
         {error && <p className="text-red-400 mb-4">{error}</p>}
 
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-3 mb-8">
+        <div className="grid grid-cols-2 md:grid-cols-3 gap-3 mb-8">
           {[
+            ["In free trial now", inTrialNow, "inside their 7 days"],
+            ["Waiting on welcome session", waitingNow, "7 days not started"],
             ["Signed up", t.n, ""],
             ["Did 1+ session", t.session1, pct(t.session1, t.n)],
             ["Trial period over", t.ended, pct(t.ended, t.n)],

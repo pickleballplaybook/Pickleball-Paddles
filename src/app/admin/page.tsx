@@ -4,6 +4,7 @@ import {
 } from "lucide-react";
 import { getFirebaseFirestore } from "@/lib/firebase-admin";
 import { getSupabaseAdmin } from "@/lib/supabaseAdmin";
+import { loadNoCardTrialStats } from "@/lib/noCardTrialStats";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -98,13 +99,13 @@ export default async function AdminHome() {
   const d7iso = d7.toISOString();
 
   const [
-    active, trialing, cancels30, cancels7, signups7, welcomeRequired, welcomeDone, welcome,
+    active, trialing, cancels30, cancels7, noCard, welcomeRequired, welcomeDone, welcome,
   ] = await Promise.all([
     safe(() => mirrorCount((q) => q.eq("status", "active"))),
     safe(() => mirrorCount((q) => q.eq("status", "trialing"))),
     safe(() => mirrorCount((q) => q.eq("status", "canceled").gte("canceled_at", d30iso))),
     safe(() => mirrorCount((q) => q.eq("status", "canceled").gte("canceled_at", d7iso))),
-    safe(() => usersCount((c) => c.where("trialStartAt", ">=", d7))),
+    safe(() => loadNoCardTrialStats()),
     safe(() => usersCount((c) => c.where("welcomeRequired", "==", true))),
     safe(() => usersCount((c) => c.where("welcomeCompletedAt", ">=", NO_CARD_TRIAL_LIVE))),
     safe(() => welcomeStatus()),
@@ -124,9 +125,19 @@ export default async function AdminHome() {
 
       <div className="mt-8 grid grid-cols-2 gap-4 lg:grid-cols-4">
         <Stat label="Paying members" value={active} hint="Active in Stripe" href="/admin/email?view=funnel" />
-        <Stat label="In a Stripe trial" value={trialing} hint="Card-based trials" />
+        <Stat
+          label="In free trial now"
+          value={noCard === null && trialing === null ? null : (noCard?.inTrial ?? 0) + (trialing ?? 0)}
+          hint={noCard ? `${noCard.inTrial} no-card · ${trialing ?? 0} with a card` : undefined}
+          href="/admin/trials"
+        />
         <Stat label="Cancelled, last 30 days" value={cancels30} hint={cancels7 === null ? undefined : `${cancels7} in the last 7 days`} href="/admin/email?view=churn&window=365" />
-        <Stat label="New free trials, 7 days" value={signups7} hint="No-card signups" href="/admin/trials" />
+        <Stat
+          label="Waiting on welcome session"
+          value={noCard ? noCard.waitingOnWelcome : null}
+          hint="Signed up, 7 days not started"
+          href="/admin/welcome"
+        />
       </div>
 
       <div className="mt-4 grid grid-cols-1 gap-4 lg:grid-cols-2">
