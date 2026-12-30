@@ -6674,6 +6674,7 @@ addedAt: "2026-12-07",
     price: "$165.99",
     amountOff: "15%",
     discountLink: "https://www.arronaxsport.com/discount/PLAYBOOK?redirect=/collections/pro/products/arronax-thunder-10",
+    reviewUrl: "https://youtu.be/gZYGYBot8CA",
     accentColor: "#7C3AED",
     playStyle: "power",
     addedAt: "2026-12-15",
@@ -6698,6 +6699,7 @@ addedAt: "2026-12-07",
     price: "$246.99",
     amountOff: "15%",
     discountLink: "https://www.arronaxsport.com/discount/PLAYBOOK?redirect=/collections/pro/products/arronax-kvl004-upgraded?variant=51095988207863",
+    reviewUrl: "https://youtu.be/gZYGYBot8CA",
     accentColor: "#BEFF00",
     playStyle: "power",
     addedAt: "2026-12-15",
@@ -7196,7 +7198,8 @@ addedAt: "2026-12-07",
 // that moment passes. ISR (revalidate=3600) flips it live within an hour.
 // Date-only strings ("2026-06-06") are treated as already-published.
 export const reviewDates: Record<string, string> = {
-  "0WMrfYJApFU": "2026-12-21",  // Spartus Spitfire                                     ← newest
+  gZYGYBot8CA:   "2026-12-29",  // Arronax KVL 004 vs Thunder 10                       ← newest
+  "0WMrfYJApFU": "2026-12-21",  // Spartus Spitfire
   FCa9vhxORLQ:   "2026-12-18",  // Honolulu J2CR M105 Crystal Blue
   "SM-IuR2XGxw": "2026-12-15",  // Fang 1
   "6vhrRwa7r80": "2026-12-14",  // Six Zero Coral Pro Flat Top Blackout & Whiteout
