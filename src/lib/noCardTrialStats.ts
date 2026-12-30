@@ -17,6 +17,8 @@ export type NoCardTrialStats = {
   waitingOnWelcome: number;
   /** 7 days are over and they never subscribed. */
   endedUnpaid: number;
+  /** Each person's state, by lowercase email (people who already subscribed are left out). */
+  byEmail: Record<string, "trial" | "waiting" | "ended">;
 };
 
 export async function loadNoCardTrialStats(): Promise<NoCardTrialStats> {
@@ -80,11 +82,19 @@ export async function loadNoCardTrialStats(): Promise<NoCardTrialStats> {
 
   const now = Date.now();
   let inTrial = 0, waitingOnWelcome = 0, endedUnpaid = 0;
+  const byEmail: NoCardTrialStats["byEmail"] = {};
   for (const u of people) {
     if (paid.has(u.email)) continue;
-    if (u.start <= 0) waitingOnWelcome++;
-    else if (now - u.start < 7 * DAY) inTrial++;
-    else endedUnpaid++;
+    if (u.start <= 0) {
+      waitingOnWelcome++;
+      if (u.email) byEmail[u.email] = "waiting";
+    } else if (now - u.start < 7 * DAY) {
+      inTrial++;
+      if (u.email) byEmail[u.email] = "trial";
+    } else {
+      endedUnpaid++;
+      if (u.email) byEmail[u.email] = "ended";
+    }
   }
-  return { inTrial, waitingOnWelcome, endedUnpaid };
+  return { inTrial, waitingOnWelcome, endedUnpaid, byEmail };
 }

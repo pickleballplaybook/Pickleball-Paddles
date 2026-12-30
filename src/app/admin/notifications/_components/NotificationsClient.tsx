@@ -31,7 +31,7 @@ export function NotificationsClient({ log }: { log: LogRow[] }) {
     setMsg(null);
     if (mode === "all") {
       const ok = window.confirm(
-        `Send "${title}" to EVERYONE who has the app with notifications on?\n\nThis can't be undone.`
+        `Send "${title}" to everyone in a free trial or past it who has notifications on?\n\nPaying members are skipped. This can't be undone.`
       );
       if (!ok) return;
     }
@@ -103,7 +103,7 @@ export function NotificationsClient({ log }: { log: LogRow[] }) {
           </div>
           <button disabled={busy || !ready} onClick={() => send("all")}
             className="rounded-lg bg-accent-500 text-black px-5 py-2.5 text-sm font-bold disabled:opacity-40">
-            Send to everyone
+            Send to trial + non-members
           </button>
         </div>
         {msg && <p className={`text-sm ${msg.ok ? "text-green-400" : "text-red-400"}`}>{msg.text}</p>}
@@ -125,7 +125,7 @@ export function NotificationsClient({ log }: { log: LogRow[] }) {
                 </div>
                 <div className="text-gray-400">{r.body}</div>
                 <div className="text-xs text-gray-500 mt-1">
-                  {r.mode === "all" ? "Everyone" : "Test"} · delivered {r.sent}/{r.targeted}
+                  {r.mode === "all" ? "Trial + non-members" : "Test"} · delivered {r.sent}/{r.targeted}
                   {r.url ? ` · ${r.url}` : ""}
                 </div>
               </div>

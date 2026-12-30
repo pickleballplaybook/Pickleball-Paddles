@@ -5,6 +5,7 @@ import {
   getFirebaseFirestore,
   getFirebaseMessaging,
 } from "@/lib/firebase-admin";
+import { getSupabaseAdmin } from "@/lib/supabaseAdmin";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -14,8 +15,8 @@ export const maxDuration = 120;
 //
 // POST { title, body, url?, mode: "test" | "all", testEmail?, confirm? }
 //   Sends a push notification to the iOS app. "test" goes to one person's phone;
-//   "all" goes to everyone who has the app with notifications allowed and needs
-//   confirm: true. The app opens `url` in the browser when the notification is tapped
+//   "all" goes to everyone who is in their free trial or past it (NOT paying members)
+//   and has notifications allowed; it needs confirm: true. The app opens `url` in the browser when the notification is tapped
 //   (only our own sites; the app ignores any other link).
 
 const ALLOWED_HOSTS = new Set(["pickleball-playbook.web.app", "pballdrills.app", "www.pballdrills.app"]);
@@ -73,10 +74,30 @@ export async function POST(req: NextRequest) {
     if (input.confirm !== true) {
       return NextResponse.json({ error: "Confirmation required to send to everyone." }, { status: 400 });
     }
+    // Paying members never get promotional pushes: skip anyone with an active/trialing
+    // Stripe subscription (by email) and anyone with free-forever access.
+    const members = new Set<string>();
+    const supa = getSupabaseAdmin();
+    for (let from = 0; ; from += 1000) {
+      const { data, error } = await supa
+        .from("subscription_mirror")
+        .select("email")
+        .in("status", ["active", "trialing"])
+        .range(from, from + 999);
+      if (error) {
+        // Fail closed: if we can't tell who the members are, send nothing.
+        return NextResponse.json({ error: "Couldn't check who is a paying member, so nothing was sent." }, { status: 500 });
+      }
+      for (const r of data ?? []) members.add(String(r.email).toLowerCase().trim());
+      if (!data || data.length < 1000) break;
+    }
     const snap = await db.collection("users").where("fcmToken", "!=", null).get();
     const seen = new Set<string>();
     for (const d of snap.docs) {
-      const t = d.data().fcmToken;
+      const x = d.data();
+      const email = String(x.email ?? "").toLowerCase().trim();
+      if (x.isFreeForever === true || (email && members.has(email))) continue;
+      const t = x.fcmToken;
       if (typeof t === "string" && t && !seen.has(t)) {
         seen.add(t);
         tokens.push(t);

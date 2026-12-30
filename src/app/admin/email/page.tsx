@@ -104,6 +104,8 @@ type CategorizedRow = {
   // we picked them up from a Stripe subscription; "supabase" means they
   // were captured at onboarding but never reached Stripe checkout.
   source: "stripe" | "supabase";
+  // No-card free trial state (from the app's own data, not Stripe).
+  noCard?: "trial" | "waiting" | "ended";
 };
 
 const WINDOWS: Record<string, { label: string; days: number | null }> = {
@@ -651,6 +653,24 @@ export default async function EmailAdminPage({
   const unifiedRows = buildUnifiedRows(rows, stripe.byEmail, platformByEmail).filter(
     (r) => !hiddenEmails.has(r.email.toLowerCase().trim()),
   );
+  // The no-card free trial has no Stripe record, so it is read from the app's own data.
+  // Anyone whose 7 days started counts as having started a trial; people who still have
+  // to finish the welcome session stay "captured" but are labelled.
+  let noCardTrial: NoCardTrialStats | null = null;
+  try {
+    noCardTrial = await loadNoCardTrialStats();
+  } catch {
+    noCardTrial = null;
+  }
+  if (noCardTrial) {
+    for (const r of unifiedRows) {
+      if (r.status !== "captured") continue;
+      const s = noCardTrial.byEmail[r.email.toLowerCase().trim()];
+      if (!s) continue;
+      r.noCard = s;
+      if (s !== "waiting") r.status = "trial";
+    }
+  }
   let categorized = unifiedRows;
 
   // Filter by the per-status event date, so each bucket means "this status
@@ -688,12 +708,16 @@ export default async function EmailAdminPage({
   // window-scoped event counts because that's what funnel analysis
   // requires — mixing all-time active into a 30-day funnel is wrong.
   let liveActiveTotal = 0;
+  let liveNoCardStarted = 0; // no-card trials (in trial or over), already counted separately
   let liveTrialTotal = 0;
   let liveCanceledTotal = 0; // canceled during trial, ever
   let liveChurnedTotal = 0;  // canceled after paying, ever
   let liveCapturedTotal = 0; // captured emails that never reached Stripe
   for (const r of unifiedRows) {
     if (r.status === "active") liveActiveTotal++;
+    else if (r.status === "trial" && r.noCard) {
+      liveNoCardStarted++;
+    }
     else if (r.status === "trial") {
       const trialDays = r.trial_ended_at && r.stripe_sub_created_at
         ? (new Date(r.trial_ended_at).getTime() - new Date(r.stripe_sub_created_at).getTime()) / 86_400_000
@@ -706,7 +730,7 @@ export default async function EmailAdminPage({
   }
   const liveTotalEverPaid = liveActiveTotal + liveChurnedTotal;
   const liveAllTimeTrialStarters =
-    liveTrialTotal + liveActiveTotal + liveCanceledTotal + liveChurnedTotal;
+    liveTrialTotal + liveNoCardStarted + liveActiveTotal + liveCanceledTotal + liveChurnedTotal;
   const liveAllTimeSignups = liveCapturedTotal + liveAllTimeTrialStarters;
 
   // Funnel metrics. The trial-to-paid % below uses the WINDOW numbers
@@ -788,14 +812,6 @@ export default async function EmailAdminPage({
   // surface a diagnostic banner so the user knows status is broken without
   // having to read Vercel logs. Matched = Stripe rows that survived the
   // window filter (i.e., status came from Stripe and we kept the row).
-  // The no-card free trial has no Stripe record, so it is counted from the app's own data.
-  let noCardTrial: NoCardTrialStats | null = null;
-  try {
-    noCardTrial = await loadNoCardTrialStats();
-  } catch {
-    noCardTrial = null;
-  }
-
   const sampleSignupEmails = rows.slice(0, 5).map((r) => r.email.toLowerCase().trim());
   const matchedFromStripe = categorized.filter((r) => r.source === "stripe").length;
 
@@ -1019,7 +1035,13 @@ export default async function EmailAdminPage({
                           className="inline-block px-2 py-0.5 rounded font-bold uppercase tracking-wide"
                           style={{ background: meta.bg, color: meta.color, fontSize: 10, letterSpacing: 0.5 }}
                         >
-                          {meta.label}
+                          {r.noCard === "trial"
+                            ? "free trial"
+                            : r.noCard === "ended"
+                              ? "trial over"
+                              : r.noCard === "waiting"
+                                ? "needs welcome session"
+                                : meta.label}
                         </span>
                         {r.canceled_at && (
                           <span className="ml-2 text-[10px]" style={{ color: "var(--text-muted)" }}>
@@ -1187,7 +1209,7 @@ function LiveTotalsView({
           accent="#defa32"
           tagline={
             noCardTrial
-              ? `${noCardTrial.inTrial} no-card · ${stripeTrial} with a card · ${noCardTrial.waitingOnWelcome} still need to finish the welcome session`
+              ? `${noCardTrial.inTrial} in their 7 free days · ${noCardTrial.waitingOnWelcome} still need to finish the welcome session${stripeTrial > 0 ? ` · ${stripeTrial} old card trials` : ""}`
               : "Couldn't load the no-card trial count just now"
           }
         />

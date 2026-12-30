@@ -128,7 +128,7 @@ export default async function AdminHome() {
         <Stat
           label="In free trial now"
           value={noCard === null && trialing === null ? null : (noCard?.inTrial ?? 0) + (trialing ?? 0)}
-          hint={noCard ? `${noCard.inTrial} no-card · ${trialing ?? 0} with a card` : undefined}
+          hint={noCard ? `${noCard.waitingOnWelcome} more still need to finish the welcome session` : undefined}
           href="/admin/trials"
         />
         <Stat label="Cancelled, last 30 days" value={cancels30} hint={cancels7 === null ? undefined : `${cancels7} in the last 7 days`} href="/admin/email?view=churn&window=365" />
