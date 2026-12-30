@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { isAdminRequest } from "@/lib/admin-session";
 import { getSupabaseAdmin } from "@/lib/supabaseAdmin";
 import { pollChannel } from "@/lib/youtube/pollerV2";
 import type { YoutubeConnection } from "@/lib/youtube/tokenRefresh";
@@ -15,8 +16,7 @@ export const maxDuration = 60;
  * Also performs a quick video cache check and reports if it's empty.
  */
 export async function POST(req: NextRequest) {
-  const cookie = req.cookies.get("shorts_auth");
-  if (cookie?.value !== "ok") {
+  if (!(await isAdminRequest(req))) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
 

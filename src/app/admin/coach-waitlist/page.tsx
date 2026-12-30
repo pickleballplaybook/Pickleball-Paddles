@@ -1,5 +1,7 @@
 import { Download, Users } from "lucide-react";
 import { revalidatePath } from "next/cache";
+import { cookies } from "next/headers";
+import { ADMIN_COOKIE, isAdminSession } from "@/lib/admin-session";
 import { getSupabaseAdmin } from "@/lib/supabaseAdmin";
 import { DeleteButton } from "../_components/DeleteButton";
 
@@ -7,6 +9,8 @@ export const dynamic = "force-dynamic";
 
 async function deleteCoachSignup(formData: FormData) {
   "use server";
+  // Server actions can be called without loading this page, so check the sign-in here too.
+  if (!(await isAdminSession(cookies().get(ADMIN_COOKIE)?.value))) throw new Error("Unauthorized");
   const id = Number(formData.get("id"));
   const supabase = getSupabaseAdmin();
   await supabase.from("coach_waitlist").delete().eq("id", id);

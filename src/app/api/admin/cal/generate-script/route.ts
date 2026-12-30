@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { isAdminRequest } from "@/lib/admin-session";
 import { CAL_EPISODES, ACT_LABELS } from "@/data/calStory";
 
 export const runtime = "nodejs";
@@ -262,8 +263,7 @@ Remember: 60-90 second voiceover script, 5-6 visual scenes, one AI video prompt,
 
 export async function POST(req: NextRequest): Promise<NextResponse> {
   // Auth check
-  const cookie = req.cookies.get("shorts_auth");
-  if (cookie?.value !== "ok") {
+  if (!(await isAdminRequest(req))) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
 

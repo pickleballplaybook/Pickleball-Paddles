@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { isAdminRequest } from "@/lib/admin-session";
 
 export const runtime = "nodejs";
 export const maxDuration = 120;
@@ -36,8 +37,7 @@ interface GeminiResponse {
 }
 
 export async function POST(req: NextRequest): Promise<NextResponse> {
-  const cookie = req.cookies.get("shorts_auth");
-  if (cookie?.value !== "ok") {
+  if (!(await isAdminRequest(req))) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
 

@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { isAdminRequest } from "@/lib/admin-session";
 import { getSupabaseAdmin } from "@/lib/supabaseAdmin";
 
 export const runtime = "nodejs";
@@ -17,8 +18,7 @@ const GRAPH = "https://graph.facebook.com/v21.0";
  *  - Recent webhook pings (from webhook_pings table if it exists)
  */
 export async function GET(req: NextRequest) {
-  const cookie = req.cookies.get("shorts_auth");
-  if (cookie?.value !== "ok") {
+  if (!(await isAdminRequest(req))) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
 

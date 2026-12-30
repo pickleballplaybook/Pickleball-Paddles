@@ -1,8 +1,7 @@
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
 import { updateSession } from "@/lib/supabase/middleware";
-
-const SHORTS_COOKIE = "shorts_auth";
+import { isAdminRequest } from "@/lib/admin-session";
 
 export async function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
@@ -107,9 +106,9 @@ export async function middleware(request: NextRequest) {
     const isAuthApi =
       pathname === "/api/admin/shorts/login" ||
       pathname === "/api/admin/shorts/logout";
-    const hasCookie = request.cookies.get(SHORTS_COOKIE)?.value === "ok";
+    const signedIn = await isAdminRequest(request);
 
-    if (!hasCookie && !isLoginPage && !isAuthApi) {
+    if (!signedIn && !isLoginPage && !isAuthApi) {
       if (isApiGated) {
         return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
       }
@@ -118,7 +117,7 @@ export async function middleware(request: NextRequest) {
       url.searchParams.set("next", pathname);
       return NextResponse.redirect(url);
     }
-    if (hasCookie && isLoginPage) {
+    if (signedIn && isLoginPage) {
       const url = request.nextUrl.clone();
       url.pathname = "/admin";
       url.searchParams.delete("next");

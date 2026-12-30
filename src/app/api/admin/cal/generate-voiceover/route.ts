@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { isAdminRequest } from "@/lib/admin-session";
 
 export const runtime = "nodejs";
 export const maxDuration = 60;
@@ -7,8 +8,7 @@ const VOICE_ID = "sEvGe9OwdHzYMnAxOHZM"; // Mike Mills
 const MODEL_ID = "eleven_multilingual_v2";
 
 export async function POST(req: NextRequest): Promise<NextResponse> {
-  const cookie = req.cookies.get("shorts_auth");
-  if (cookie?.value !== "ok") {
+  if (!(await isAdminRequest(req))) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
 

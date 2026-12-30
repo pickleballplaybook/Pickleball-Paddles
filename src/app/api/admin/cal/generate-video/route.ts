@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { isAdminRequest } from "@/lib/admin-session";
 
 export const runtime = "nodejs";
 export const maxDuration = 30;
@@ -12,11 +13,6 @@ const STYLE_PREFIX =
   "All human characters have round yellow-green pickleball balls for their heads on otherwise realistic athletic bodies — " +
   "this is the show's signature visual style. Identify characters by their build, clothing, and context, never by facial features. ";
 
-function checkAdminAuth(req: NextRequest): boolean {
-  const cookie = req.cookies.get("shorts_auth");
-  return cookie?.value === "ok";
-}
-
 function higgsfieldAuth(): string {
   const key = process.env.HIGGSFIELD_API_KEY;
   if (!key) throw new Error("Missing HIGGSFIELD_API_KEY env var");
@@ -25,7 +21,7 @@ function higgsfieldAuth(): string {
 
 // POST — submit a video generation job to Higgsfield Cinema Studio 4.0
 export async function POST(req: NextRequest): Promise<NextResponse> {
-  if (!checkAdminAuth(req)) {
+  if (!(await isAdminRequest(req))) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
 
@@ -95,7 +91,7 @@ export async function POST(req: NextRequest): Promise<NextResponse> {
 
 // GET — proxy a status check for an in-progress video generation job
 export async function GET(req: NextRequest): Promise<NextResponse> {
-  if (!checkAdminAuth(req)) {
+  if (!(await isAdminRequest(req))) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
 

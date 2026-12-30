@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { isAdminRequest } from "@/lib/admin-session";
 import { getSupabaseAdmin } from "@/lib/supabaseAdmin";
 import { getConnection } from "@/lib/autoReply/connections";
 import {
@@ -20,8 +21,7 @@ export const dynamic = "force-dynamic";
  * For Instagram: pass page_account_id = your IG Business Account ID.
  */
 export async function POST(req: NextRequest): Promise<NextResponse> {
-  const cookie = req.cookies.get("shorts_auth");
-  if (cookie?.value !== "ok") {
+  if (!(await isAdminRequest(req))) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
 

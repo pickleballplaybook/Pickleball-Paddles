@@ -1,7 +1,5 @@
 import { NextResponse } from "next/server";
-
-const COOKIE = "shorts_auth";
-const TTL_SECONDS = 60 * 60 * 24 * 30; // 30 days
+import { ADMIN_COOKIE, ADMIN_TTL_SECONDS, createAdminSession } from "@/lib/admin-session";
 
 export async function POST(req: Request) {
   const expected = process.env.ADMIN_SHORTS_PASSWORD;
@@ -19,19 +17,19 @@ export async function POST(req: Request) {
     // ignore — handled below
   }
   const password = body.password ?? "";
-  const next = body.next && body.next.startsWith("/") ? body.next : "/admin/shorts";
+  const next = typeof body.next === "string" && /^\/(?![\/\\])/.test(body.next) ? body.next : "/admin/shorts";
 
   if (password !== expected) {
     return NextResponse.json({ error: "Wrong password" }, { status: 401 });
   }
 
   const res = NextResponse.json({ ok: true, next });
-  res.cookies.set(COOKIE, "ok", {
+  res.cookies.set(ADMIN_COOKIE, await createAdminSession(), {
     httpOnly: true,
     secure: process.env.NODE_ENV === "production",
     sameSite: "lax",
     path: "/",
-    maxAge: TTL_SECONDS,
+    maxAge: ADMIN_TTL_SECONDS,
   });
   return res;
 }
