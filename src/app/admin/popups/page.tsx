@@ -48,13 +48,13 @@ const DEFAULTS: Builtin = {
   enabled: true,
   endsAt: DEFAULT_ENDS.toISOString(),
   headline: "NEW YEAR OFFER",
-  banner: "NEW YEAR OFFER  ·  SAVE 67%",
+  banner: "NEW YEAR OFFER  ·  SAVE {percent}%",
   strikePrice: "$299",
   price: "$99",
   priceNote: "first year",
   body: "Start the year with a full year of world-class pickleball coaching from the pros, at our lowest price of the year. Offer ends January 31.",
   ctaText: "CLAIM OFFER",
-  finePrint: "$99 is charged today for your first year, then your membership renews at $179.99/yr. Cancel anytime. Terms apply.",
+  finePrint: "{price} is charged today for your first year, then your membership renews at $179.99/yr. Cancel anytime. Terms apply.",
 };
 
 async function loadBuiltin(): Promise<Builtin> {

@@ -33,6 +33,10 @@ export function BuiltInEditor({ initial }: { initial: Builtin }) {
   const [busy, setBusy] = useState(false);
   const [msg, setMsg] = useState("");
   const set = (k: keyof Builtin, v: string | boolean) => setF((p) => ({ ...p, [k]: v }));
+  const num = (s: string) => parseFloat(s.replace(/[^0-9.]/g, ""));
+  const a = num(f.strikePrice);
+  const b = num(f.price);
+  const percent = a > 0 && b > 0 && b < a ? Math.round(((a - b) / a) * 100) : 0;
 
   async function save() {
     setBusy(true);
@@ -85,15 +89,21 @@ export function BuiltInEditor({ initial }: { initial: Builtin }) {
         {field("headline", "Big headline on the photo")}
         {field("banner", "Yellow banner text")}
         {field("priceNote", "Under the price (e.g. first year)")}
-        {field("strikePrice", "Crossed-out price")}
-        {field("price", "Price")}
+        {field("strikePrice", "Crossed-out price (display only)")}
+        {field("price", "Price people pay")}
         {field("ctaText", "Button text")}
+        <div className="flex items-end text-sm text-gray-300 pb-2">
+          Saves <b className="mx-1 text-[#defa32]">{percent}%</b> (worked out from the two prices)
+        </div>
       </div>
       {field("body", "Description", true)}
       {field("finePrint", "Fine print under the button", true)}
-      <div className="rounded-lg bg-yellow-950/40 border border-yellow-900 px-3 py-2 text-xs text-yellow-200">
-        These are the words people see. The amount they are actually charged comes from the checkout in Stripe, so if
-        you change the price here, change the checkout price too or the words and the charge will not match.
+      <div className="rounded-lg bg-gray-900 border border-gray-800 px-3 py-2 text-xs text-gray-300">
+        <b>The price here is the price people are charged.</b> Checkout uses it automatically (a new Stripe price is
+        created for the amount behind the scenes), so you never touch Stripe. In the text you can type{" "}
+        <code className="text-[#defa32]">{"{percent}"}</code>, <code className="text-[#defa32]">{"{price}"}</code> and{" "}
+        <code className="text-[#defa32]">{"{strike}"}</code> and they fill in from the prices. The renewal price after the
+        first year ($179.99) is separate and unchanged.
       </div>
       <div className="flex items-center gap-3">
         <button onClick={save} disabled={busy} className="rounded-lg bg-[#defa32] text-black font-semibold px-4 py-2 disabled:opacity-50">
