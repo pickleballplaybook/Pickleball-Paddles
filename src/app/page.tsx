@@ -145,7 +145,7 @@ export default async function HomePage() {
   const reviewedCount = getReviewedCount();
   const brandCount    = getBrandCount();
   const catalogStats  = getCatalogStats();
-  const heroReviews   = [getPinnedReview(paddles), ...getHeroReviews(allGroups, paddles, 3)];
+  const heroReviews   = [getPinnedReview(), ...getHeroReviews(allGroups, paddles, 3)];
 
   const paddleSummaries: PaddleSummary[] = paddles.map((p) => ({
     slug: p.slug,

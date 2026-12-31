@@ -1,12 +1,10 @@
 "use client";
 
 import { useState } from "react";
-import Link from "next/link";
-import { ArrowRight, Play } from "lucide-react";
-import AffiliateBuyButton from "@/components/AffiliateBuyButton";
-import type { HeroOffer, HeroReview } from "@/lib/homeHero";
+import { Play } from "lucide-react";
+import type { HeroReview } from "@/lib/homeHero";
 
-/** The header's video panel: the pinned video, its paddles to buy, and the newest reviews. */
+/** The header's video panel: the pinned video and the newest reviews. */
 export default function HeroVideos({ reviews }: { reviews: HeroReview[] }) {
   const [active, setActive] = useState(0);
   const [playing, setPlaying] = useState(false);
@@ -38,10 +36,6 @@ export default function HeroVideos({ reviews }: { reviews: HeroReview[] }) {
         )}
       </div>
 
-      <div className="home-hero-offers">
-        {review.offers.map((o) => <Offer key={o.slug} offer={o} />)}
-      </div>
-
       {reviews.length > 1 && (
         <div className="home-hero-picks" role="group" aria-label="More video reviews">
           {reviews.map((r, i) => (
@@ -59,30 +53,3 @@ export default function HeroVideos({ reviews }: { reviews: HeroReview[] }) {
 
 /** "Fang" + "Fang 1" reads as "Fang 1", not "Fang Fang 1". */
 const fullName = (brand: string, name: string) => (name.startsWith(brand) ? name : `${brand} ${name}`);
-
-function Offer({ offer: o }: { offer: HeroOffer }) {
-  return (
-    <div className="home-hero-offer">
-      <Link href={`/paddles/${o.slug}`} className="home-hero-offer-info">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={o.image} alt="" />
-        <span>
-          <strong>{fullName(o.brand, o.name)}</strong>
-          <span className="home-hero-price">
-            {o.price && <b>{o.price}</b>}
-            {o.listPrice && <s>{o.listPrice}</s>}
-            {o.savings && <em>{o.savings} off</em>}
-          </span>
-        </span>
-      </Link>
-      <AffiliateBuyButton
-        href={o.buyUrl}
-        code={o.code ?? undefined}
-        className="home-hero-buy"
-        ariaLabel={`${o.buyLabel}: ${o.brand} ${o.name}${o.code ? `, copies code ${o.code}` : ""}`}
-      >
-        {o.code ? "Copy code & buy" : "Buy now"} <ArrowRight className="w-4 h-4" />
-      </AffiliateBuyButton>
-    </div>
-  );
-}

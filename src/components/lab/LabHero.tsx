@@ -155,7 +155,7 @@ export default function LabHero({
 
           {/* H1 */}
           <h1
-            className="lab-headline mb-5"
+            className="lab-headline home-hero-title mb-5"
             style={{
               fontSize: "clamp(1.9rem, 5vw, 4.4rem)",
             }}
@@ -165,9 +165,9 @@ export default function LabHero({
             <span style={{ color: "var(--lab-green-cta)" }}>Pickleball paddle.</span>
           </h1>
 
-          {/* Subheadline */}
+          {/* Subheadline — hidden on phones */}
           <p
-            className=""
+            className="hidden sm:block"
             style={{
               fontFamily: "var(--font-inter)",
               fontSize: "clamp(0.95rem, 1.6vw, 1.1rem)",

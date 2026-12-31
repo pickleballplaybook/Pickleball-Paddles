@@ -71,13 +71,9 @@ export const siteConfig = {
   // Example: "eUP1SoMcO1I"  → Gherkin vs Enhance comparison stays pinned until changed.
   pinnedFeaturedVideoId: "d0CUbPa1sJQ",
 
-  // The homepage header plays the pinned video. Swap these with it each month:
-  // its short title, and the #1 and #2 paddles to sell under it.
+  // The homepage header plays the pinned video. Swap its short title
+  // with it each month.
   pinnedVideoTitle: "Top 10 Best Paddles",
-  pinnedVideoPaddles: [
-    "honolulu-j6cr-m105-crystal-blue-elongated",
-    "selkirk-boomstik-st-elongated",
-  ],
 
   // ── Newsletter / Substack ────────────────────────────────────────────────────
   // Primary newsletter destination. Used by the popup and SubstackCard.
