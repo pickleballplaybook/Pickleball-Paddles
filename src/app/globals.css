@@ -1019,49 +1019,7 @@ html.dark {
 }
 [data-skin="volt"] :is(input, textarea)::placeholder { color: rgba(255,255,255,0.45); }
 
-/* ── Home hero: code, video review, buy ───────────────────────────────────── */
-.home-hero {
-  background: #0b0b0b;
-  border-bottom: 1px solid #1e1e1e;
-  padding-top: calc(env(safe-area-inset-top, 0px) + var(--topbar-h, 40px) + 64px + clamp(20px, 4vh, 44px));
-  padding-bottom: clamp(24px, 4vh, 44px);
-}
-.home-hero-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; }
-.home-hero-copy, .home-hero-stage { min-width: 0; }
-.home-hero-accent { color: var(--volt); display: block; }
-.home-hero-sub { margin-top: 16px; max-width: 44ch; font-size: 1rem; line-height: 1.6; color: rgba(255,255,255,0.78); }
-
-.code-ticket {
-  display: flex; width: 100%; max-width: 480px; margin-top: 22px;
-  background: var(--volt); color: #000; border-radius: 16px; text-align: left;
-  transition: background-color 0.15s, transform 0.15s;
-  /* punched notches where the stub tears off */
-  -webkit-mask: radial-gradient(circle 9px at calc(100% - 116px) 0, #0000 98%, #000) top / 100% 51% no-repeat,
-                radial-gradient(circle 9px at calc(100% - 116px) 100%, #0000 98%, #000) bottom / 100% 51% no-repeat;
-  mask: radial-gradient(circle 9px at calc(100% - 116px) 0, #0000 98%, #000) top / 100% 51% no-repeat,
-        radial-gradient(circle 9px at calc(100% - 116px) 100%, #0000 98%, #000) bottom / 100% 51% no-repeat;
-}
-.code-ticket:hover { background: #d4eb00; }
-.code-ticket:active { transform: scale(0.985); }
-.code-ticket-main { flex: 1; min-width: 0; padding: 14px 12px 14px 20px; }
-.code-ticket-note { display: block; font-size: 0.8125rem; font-weight: 600; }
-.code-ticket-code { display: block; font-size: clamp(1.6rem, 7vw, 2.25rem); }
-.code-ticket-stub {
-  width: 116px; flex-shrink: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;
-  border-left: 2px dashed rgba(0,0,0,0.45); font-size: 0.875rem; font-weight: 700;
-}
-
-.home-hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 22px; margin-top: 18px; }
-.home-hero-cta, .home-hero-link { display: inline-flex; align-items: center; gap: 8px; font-weight: 700; font-size: 0.9375rem; color: #fff; min-height: 48px; }
-.home-hero-cta { padding: 0 24px; border: 1.5px solid #fff; border-radius: 9999px; transition: background-color 0.15s, color 0.15s; }
-.home-hero-cta:hover { background: #fff; color: #000; }
-.home-hero-link:hover { color: var(--volt); }
-
-.home-hero-proof { display: flex; align-items: center; gap: 12px; margin-top: 22px; font-size: 0.8125rem; line-height: 1.45; }
-.home-hero-proof img { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; }
-.home-hero-proof strong { display: block; color: #fff; font-weight: 600; }
-.home-hero-proof span { color: rgba(255,255,255,0.65); }
-
+/* ── Home hero: video panel ───────────────────────────────────── */
 .home-hero-stage { background: #141414; border: 1px solid #262626; border-radius: 20px; overflow: hidden; }
 .home-hero-video { position: relative; aspect-ratio: 16 / 9; background: #000; }
 .home-hero-video :is(iframe, button, button > img) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border: 0; }
@@ -1094,20 +1052,10 @@ html.dark {
 .home-hero-picks [aria-pressed="true"] img { outline-color: var(--volt); }
 .home-hero-picks span { display: block; margin-top: 7px; font-size: 0.75rem; line-height: 1.3; font-weight: 500; color: rgba(255,255,255,0.75); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
-@media (min-width: 1024px) {
-  .home-hero-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr); gap: 48px; align-items: center; }
-}
 @media (max-width: 1023px) {
-  .home-hero-stage { width: 100%; max-width: 640px; }
+  .home-hero-stage { width: 100%; max-width: 640px; margin-inline: auto; }
 }
 @media (max-width: 480px) {
-  .home-hero-sub { display: none; }
-  .home-hero-grid { gap: 20px; }
-  .home-hero-copy { display: contents; }
-  .home-hero-copy > * { margin-top: 0; }
-  .home-hero-stage { order: 1; }
-  .home-hero-actions { order: 2; }
-  .home-hero-proof { order: 3; }
   .home-hero-offer { padding: 10px 12px; }
   .home-hero-offer-info img { width: 42px; height: 54px; }
   .home-hero-price em { display: none; }
@@ -1116,16 +1064,6 @@ html.dark {
 }
 
 @media (max-width: 359px) {
-  [data-skin="volt"] .home-hero h1 { font-size: 1.5rem !important; }
-  .code-ticket-code { font-size: 1.2rem; }
   .home-hero-offer { flex-wrap: wrap; }
   .home-hero-buy { width: 100%; justify-content: center; }
 }
-
-/* Nav code pill */
-.code-pill {
-  display: inline-flex; align-items: center; gap: 8px; height: 38px; padding: 0 14px; border-radius: 9999px; white-space: nowrap;
-  background: var(--volt, #e6ff03); color: #000; font-size: 0.8125rem; font-weight: 700; transition: background-color 0.15s;
-}
-.code-pill:hover { background: #d4eb00; }
-.code-pill-label { font-weight: 500; }

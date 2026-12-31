@@ -6,8 +6,8 @@ import { getPaddleCountLabel, getReviewedCount, getBrandCount, getCatalogStats }
 import { Paddle, ReviewGroup } from "@/types";
 import { Smartphone, GraduationCap, Play } from "lucide-react";
 
-import HomeHero          from "@/components/HomeHero";
-import { getDealCount, getHeroReviews, getPinnedReview } from "@/lib/homeHero";
+import LabHero          from "@/components/lab/LabHero";
+import { getHeroReviews, getPinnedReview } from "@/lib/homeHero";
 import HomeCompare, { PaddleSummary } from "@/components/HomeCompare";
 import LatestPaddles    from "@/components/LatestPaddles";
 import Link           from "next/link";
@@ -140,7 +140,7 @@ export default async function HomePage() {
   const latestPaddles = getLatestPaddles(12);
   const allGroups = await getReviewGroups(paddles, reviewDates);
 
-  // ── Computed stats for HomeHero (all from data at build time, never hardcoded) ──
+  // ── Computed stats for LabHero (all from data at build time, never hardcoded) ──
   const totalPaddles  = paddles.length;
   const reviewedCount = getReviewedCount();
   const brandCount    = getBrandCount();
@@ -188,10 +188,8 @@ export default async function HomePage() {
 
   return (
     <>
-      <HomeHero
+      <LabHero
         reviews={heroReviews}
-        code={siteConfig.discountCode}
-        dealCount={getDealCount(paddles)}
         totalPaddles={totalPaddles}
         reviewedCount={reviewedCount}
         brandCount={brandCount}

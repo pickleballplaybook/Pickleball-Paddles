@@ -3,8 +3,8 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import LabGrid from "./LabGrid";
-import PaddleCanvas from "./PaddleCanvas";
-import type { Paddle } from "@/types";
+import HeroVideos from "@/components/HeroVideos";
+import type { HeroReview } from "@/lib/homeHero";
 
 // ── Animated count-up number ──────────────────────────────────────────────────
 function CountUp({
@@ -110,14 +110,14 @@ interface LabHeroProps {
   totalPaddles: number;
   reviewedCount: number;
   brandCount: number;
-  featuredPaddle?: Paddle | null;
+  reviews: HeroReview[];
 }
 
 export default function LabHero({
   totalPaddles,
   reviewedCount,
   brandCount,
-  featuredPaddle,
+  reviews,
 }: LabHeroProps) {
   return (
     <section
@@ -151,7 +151,7 @@ export default function LabHero({
         }}
       >
         {/* ── LEFT: copy ────────────────────────────────────────────── */}
-        <div className="flex flex-col items-center text-center lg:items-start lg:text-left order-1">
+        <div className="flex flex-col items-center text-center lg:items-start lg:text-left order-1 self-center lg:self-start">
 
           {/* H1 */}
           <h1
@@ -258,15 +258,9 @@ export default function LabHero({
           </div>
         </div>
 
-        {/* ── RIGHT: paddle showcase ─────────────────────────────── */}
-        <div
-          className="relative order-2 w-full flex-shrink-0"
-          style={{
-            height: "clamp(320px, 40vw, 460px)",
-            maxHeight: "58vh",
-          }}
-        >
-          <PaddleCanvas featuredPaddle={featuredPaddle} />
+        {/* ── RIGHT: pinned video + newest reviews ───────────────── */}
+        <div className="order-2 w-full min-w-0">
+          <HeroVideos reviews={reviews} />
         </div>
       </div>
 

@@ -90,8 +90,3 @@ export function getHeroReviews(groups: ReviewGroup[], paddles: Paddle[], count: 
   }
   return out;
 }
-
-/** How many paddles the main code takes money off today (brands with their own code don't count). */
-export function getDealCount(paddles: Paddle[]): number {
-  return paddles.map(toOffer).filter((o) => o?.savings && o.code === siteConfig.discountCode).length;
-}
