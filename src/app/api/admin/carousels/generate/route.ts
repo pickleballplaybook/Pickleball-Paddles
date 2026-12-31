@@ -283,7 +283,7 @@ async function fetchKnowledgeBase(categories: string[], keywords: string[]): Pro
   return parts.join("\n\n");
 }
 
-function buildPrompt(topic: string, knowledgeBase: string): string {
+function buildPrompt(topic: string, knowledgeBase: string, targetTips = 7): string {
   const kbSection = knowledgeBase
     ? `\nAUSTIN'S KNOWLEDGE BASE (his coaching philosophy, technique notes, and drill catalog — this is the same brain his PickleAI coaching assistant uses):\n${knowledgeBase}\n\nWrite tips that sound exactly like Austin's coaching voice. Use specific cues and positions from above. The carousel should almost always be pure tips, insights, rules, or tactical advice — NOT drills. If you do reference a drill (at most ONE per carousel, and rarely — most carousels should have zero), you must explain exactly what you physically do in it (the movement, the stance, the rep structure) in plain language. Never drop a drill name and assume the reader knows what it means. Be precise and actionable.\n`
     : "";
@@ -297,11 +297,11 @@ STRICT RULES — no exceptions:
 - tip.body: ONE sentence, max 15 words. Specific cue, position, or number.
 - tip.stat: optional — 1-3 words for a real measurable stat (e.g. "7 FT", "50×"). Omit entirely if none.
 - CAROUSEL COHERENCE (CRITICAL): The hook title makes a PROMISE to the reader. Every single tip slide must fulfill EXACTLY that promise — same specific angle, same subject, same problem. If hook says "5 Reasons You Miss Your Dinks" → every tip is about dinking. If hook says "Stop Making Your Third Shot Drop So Hard" → every tip is about the third shot drop. NEVER mix topics within one carousel. Do not drift into related shots, general advice, or other techniques. Lock in on the one thing the hook promised and do not deviate.
-- tip COUNT: Default to 4-6 tips. Only go to 7-10 if you have that many TRULY DISTINCT, non-overlapping points that each stand alone as actionable advice. Before adding a tip, ask: would removing it leave a real gap? If two tips could be merged, merge them. Never pad to reach a round number — 4 sharp tips beat 8 repetitive ones. The count MUST vary carousel to carousel. If hook title references a number ("5 Mistakes"), match exactly that count.
+- tip COUNT: Aim for ${targetTips} tip slides in this carousel (the allowed range is 5 to 10, and the app mixes short and long carousels across a batch). Go lower than the target only if there are not that many TRULY DISTINCT, non-overlapping points that each stand alone as actionable advice, and never go below 5. Never pad with repeats or filler. If the hook title references a number ("7 Mistakes"), match exactly that count.
 - tip.imagePrompt: REQUIRED ON EVERY TIP — omitting it is a critical error that breaks image generation. 12-20 words. ALWAYS describe a dramatic 3D perspective PICKLEBALL court scene. PICKLEBALL courts are small (20x44ft), have a kitchen/non-volley zone line 7ft from the net on each side, and a low net (34" center). NEVER show a tennis court (too large, wrong markings, wrong proportions) — this is the most common mistake. NEVER flat overhead, NEVER 2D diagram, NEVER vector illustration, NEVER flat illustration. The court must feel like you are standing on it. Vary the angle: (A) low-angle ground-level view of pickleball court stretching to the net, player in action, kitchen line visible, (B) behind-the-player POV looking toward net, pickleball court depth visible, (C) side-angle catching mid-swing, pickleball court lines and net in background, (D) close-up of player feet or paddle with pickleball court surface in depth. Always end with one of: "ultra-realistic, no text, no labels" / "photorealistic sports photography, dramatic lighting, no text, no labels" / "cinematic 3D render, no text, no labels". NEVER show faces. COURT POSITION RULES: Drive tips → player at BASELINE, court stretching long. Third shot drop → player at BASELINE. Dink/volley tips → player at KITCHEN LINE, net close. Reset tips → player at MID-COURT.
 - EVERY TIP MUST HAVE imagePrompt (CRITICAL): Every single tip object in the JSON MUST include the imagePrompt field. If even one tip is missing imagePrompt, the image generation pipeline is broken. No exceptions — not for the last tip, not for any tip. Check your JSON before returning it.
 - DRILLING HOOK (last tip slide — required): The final tip in the carousel must naturally weave in that this skill requires deliberate drilling to truly own. Do NOT make it a separate slide — it is still a real coaching tip with a great title and specific instruction. The body of that last tip should finish with a sentence that lands the drilling message, e.g. "This has to be drilled.", "Only deliberate repetition builds this reflex.", "You have to rep this until it's automatic.", "No shortcut here, this takes drilling." — varied, natural, never the same phrasing twice. It should feel like the coach's final punch, not a marketing add-on. Never mention any app, download, or CTA — that is handled separately. The second-to-last tip may optionally do the same if the topic genuinely calls for it, but only when it flows naturally.
-Return ONLY valid JSON — 3 to 10 tip slides, YOU choose the count. NO cta slide — end after the last tip:
+Return ONLY valid JSON — 5 to 10 tip slides (aim for ${targetTips}). NO cta slide — end after the last tip:
 
 {"id":"1","topic":"${topic}","slides":[{"type":"hook","title":"WRITE REAL TITLE FOR ${topic}","subtitle":"WRITE REAL SUBTITLE →"},{"type":"tip","number":1,"title":"WRITE REAL TITLE","body":"WRITE REAL BODY.","imagePrompt":"Low-angle ground-level view of pickleball court, player at kitchen line mid-dink, net close in frame, vivid court lines in perspective, photorealistic sports photography, no text, no labels"},{"type":"tip","number":2,"title":"WRITE REAL TITLE","body":"WRITE REAL BODY.","imagePrompt":"Behind-the-player POV on pickleball court looking toward net, opponent side visible, kitchen line in foreground, dramatic lighting, ultra-realistic, no text, no labels"},{"type":"tip","number":3,"title":"WRITE REAL TITLE","body":"WRITE REAL BODY.","imagePrompt":"Side-angle view of pickleball player mid-swing, pickleball court lines and low net in background, cinematic 3D render, no text, no labels"}]}
 
@@ -391,7 +391,7 @@ async function generateTipImages(openaiKey: string, slides: Slide[]): Promise<Sl
   });
 }
 
-async function callClaude(apiKey: string, topic: string, knowledgeBase: string): Promise<string> {
+async function callClaude(apiKey: string, topic: string, knowledgeBase: string, targetTips: number): Promise<string> {
   const res = await fetch("https://api.anthropic.com/v1/messages", {
     method: "POST",
     headers: {
@@ -401,10 +401,10 @@ async function callClaude(apiKey: string, topic: string, knowledgeBase: string):
     },
     body: JSON.stringify({
       model: "claude-sonnet-4-6",
-      max_tokens: 4096,
+      max_tokens: 8192,
       system:
         "You are a viral Instagram content creator for Pickleball Drills, Austin Hardy's coaching app. You write punchy, specific, coach-level carousel content grounded in Austin's actual drills and methodology. Return only valid JSON — no markdown, no code fences, no commentary.",
-      messages: [{ role: "user", content: buildPrompt(topic, knowledgeBase) }],
+      messages: [{ role: "user", content: buildPrompt(topic, knowledgeBase, targetTips) }],
     }),
   });
   if (!res.ok) {
@@ -433,6 +433,9 @@ export async function POST(req: NextRequest) {
 
   const shuffled = seededShuffle(TOPIC_POOL, batchSeed);
   const topic = shuffled[slot] ?? shuffled[0];
+  // Each carousel in a batch gets a different length between 5 and 10 tips, so the five
+  // carousels are not all the same size (varies with the batch seed and the slot).
+  const targetTips = 5 + ((Math.abs(Math.floor(batchSeed)) + slot * 5) % 6);
   const openaiKey = process.env.OPENAI_API_KEY;
 
   // Step 1: Knowledge base (Firestore + Storage) + DALL-E in parallel
@@ -458,7 +461,7 @@ export async function POST(req: NextRequest) {
   // Step 2: Claude with knowledge base injected
   let rawText: string;
   try {
-    rawText = await callClaude(apiKey, topic.label, knowledgeBase);
+    rawText = await callClaude(apiKey, topic.label, knowledgeBase, targetTips);
   } catch (e) {
     return NextResponse.json(
       { error: `Claude error: ${(e as Error).message}` },
