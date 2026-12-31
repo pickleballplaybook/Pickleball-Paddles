@@ -13,6 +13,8 @@ import { ListSlideEditor, ListSlideView, isListSlide, type ListSlide } from "./L
 import { TOP10_SEED_KEY, buildTop10December2026 } from "./top10-december-2026";
 
 const STORAGE_KEY = "pb_carousels_v7";
+// Topics and cover titles of earlier batches, so new batches avoid repeating them.
+const HISTORY_KEY = "pb_carousel_history_v1";
 const LOGO = "/images/carousel-covers/logo.png";
 const PADDLE_STORAGE_KEY = "pb_paddle_carousels_v3";
 const COMPARISON_STORAGE_KEY = "pb_paddle_carousels_comparison_v1";
@@ -2784,12 +2786,20 @@ export default function CarouselGeneratorPage() {
     // New seed every generation → different 5 topics from the 14-topic pool each time
     const batchSeed = Math.floor(Math.random() * 1_000_000);
 
+    // What earlier batches covered (newest first), so the generator rotates through every topic
+    // and avoids repeating angles and titles.
+    let history: { topics: string[]; titles: string[] } = { topics: [], titles: [] };
+    try {
+      const raw = localStorage.getItem(HISTORY_KEY);
+      if (raw) history = { topics: [], titles: [], ...JSON.parse(raw) };
+    } catch {}
+
     const results = await Promise.allSettled(
       [0, 1, 2, 3, 4].map(async (i) => {
         const res = await fetch("/api/admin/carousels/generate", {
           method: "POST",
           headers: { "content-type": "application/json" },
-          body: JSON.stringify({ slot: i, batchSeed }),
+          body: JSON.stringify({ slot: i, batchSeed, recentTopics: history.topics, recentTitles: history.titles }),
         });
         if (!res.ok) {
           const err = await res.json().catch(() => ({ error: `HTTP ${res.status}` }));
@@ -2811,6 +2821,17 @@ export default function CarouselGeneratorPage() {
     // Only save when something was actually generated, so a failed run can't wipe the
     // last good set with empty slots.
     if (!finalSlots.some((s) => s.carousel)) return;
+    try {
+      const made = finalSlots.map((s) => s.carousel).filter((c): c is Carousel => !!c);
+      const hookTitle = (c: Carousel) => {
+        const h = c.slides.find((x) => x.type === "hook");
+        return h && h.type === "hook" ? h.title : "";
+      };
+      localStorage.setItem(HISTORY_KEY, JSON.stringify({
+        topics: [...made.map((c) => c.topic), ...history.topics].slice(0, 40),
+        titles: [...made.map(hookTitle).filter(Boolean), ...history.titles].slice(0, 30),
+      }));
+    } catch {}
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify({
         carousels: finalSlots.map((s) => s.carousel),

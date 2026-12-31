@@ -64,7 +64,7 @@ async function fetchStorageFile(path: string): Promise<string> {
 }
 
 // Extract the highest-scoring paragraphs matching keywords from a large text file
-function extractRelevantSections(text: string, keywords: string[], maxChars = 2500): string {
+function extractRelevantSections(text: string, keywords: string[], maxChars = 2500, rng?: () => number): string {
   if (!text) return "";
   const lowerKw = keywords.map((k) => k.toLowerCase());
   const paragraphs = text.split(/\n{2,}/);
@@ -79,8 +79,15 @@ function extractRelevantSections(text: string, keywords: string[], maxChars = 25
     if (score > 0) scored.push({ t: trimmed, s: score });
   }
   scored.sort((a, b) => b.s - a.s);
+  // Take a random selection from the best 25 matches (not always the same top few), so
+  // different generations draw on different parts of the notes.
+  let pool = scored;
+  if (rng) {
+    const top = scored.slice(0, 25);
+    pool = shuffleWith(top, rng).concat(scored.slice(25));
+  }
   let out = "";
-  for (const { t } of scored) {
+  for (const { t } of pool) {
     if (out.length + t.length > maxChars) break;
     out += t + "\n\n";
   }
@@ -218,20 +225,62 @@ const TOPIC_POOL: TopicDef[] = [
   },
 ];
 
-// Deterministic seeded shuffle — same seed → same 5 topics
-function seededShuffle(arr: TopicDef[], seed: number): TopicDef[] {
+// Good-quality seeded random numbers (mulberry32). The old generator used the low bits of a
+// simple LCG, which barely varies between seeds, so the same topics kept coming back.
+function makeRng(seed: number): () => number {
+  let a = (Math.floor(seed) ^ 0x9e3779b9) >>> 0;
+  return () => {
+    a = (a + 0x6d2b79f5) >>> 0;
+    let t = a;
+    t = Math.imul(t ^ (t >>> 15), t | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+function shuffleWith<T>(arr: T[], rng: () => number): T[] {
   const a = [...arr];
-  let s = seed;
   for (let i = a.length - 1; i > 0; i--) {
-    s = Math.imul(s, 1664525) + 1013904223;
-    const j = Math.abs(s) % (i + 1);
+    const j = Math.floor(rng() * (i + 1));
     [a[i], a[j]] = [a[j], a[i]];
   }
   return a;
 }
 
+// Topic rotation: topics not used recently come first (never-used, then the least recently
+// used), shuffled within each group. Same seed + same history gives the same order, so all five
+// parallel requests in a batch agree on who gets which topic.
+// recent = topic labels from earlier batches, most recent first.
+function pickTopicOrder(arr: TopicDef[], seed: number, recent: string[]): TopicDef[] {
+  const rng = makeRng(seed);
+  const lastUsed = (t: TopicDef) => {
+    const idx = recent.indexOf(t.label);
+    return idx === -1 ? Infinity : idx; // bigger = longer ago
+  };
+  const shuffled = shuffleWith(arr, rng);
+  return shuffled.sort((a, b) => lastUsed(b) - lastUsed(a));
+}
+
+// A different angle each time, so the same topic does not produce the same carousel.
+const ANGLES = [
+  "the most common mistakes players make, and the fix for each",
+  "what separates 3.0 players from 4.0 players on this topic",
+  "myths and bad habits players believe about this topic",
+  "a step-by-step way to build this skill from scratch",
+  "specific drills and practice setups to improve this (use real drill names from the drill catalog when provided)",
+  "what the pros and top coaches do differently on this topic",
+  "how to use this skill in real match situations and under pressure",
+  "quick cues and checkpoints to think about mid-point",
+  "how to practice this alone, with no partner",
+  "how to practice this with a partner, including simple progressions",
+  "why players lose points on this and how to stop giving them away",
+  "small details most players never notice (grip, paddle angle, stance, timing)",
+  "what to do when it is not working: troubleshooting and adjustments",
+  "how to turn this skill from a weakness into a weapon",
+];
+
 // Pull Austin's full knowledge base: Firestore drills + Storage technique/philosophy text
-async function fetchKnowledgeBase(categories: string[], keywords: string[]): Promise<string> {
+async function fetchKnowledgeBase(categories: string[], keywords: string[], rng: () => number): Promise<string> {
   const parts: string[] = [];
 
   // ── Firestore: actual drill catalog ──────────────────────────────────────
@@ -239,13 +288,14 @@ async function fetchKnowledgeBase(categories: string[], keywords: string[]): Pro
     const db = getFirebaseFirestore();
     const snapshots = await Promise.all(
       categories.map((cat) =>
-        db.collection("programs").where("category", "==", cat).limit(8).get()
+        db.collection("programs").where("category", "==", cat).limit(60).get()
       )
     );
     const lines: string[] = [];
     const seen = new Set<string>();
     for (const snap of snapshots) {
-      for (const doc of snap.docs) {
+      // A random handful of the category's drills, not always the same first few.
+      for (const doc of shuffleWith(snap.docs, rng).slice(0, 8)) {
         const d = doc.data() as Record<string, string>;
         const name = d.name ?? "";
         if (!name || seen.has(name)) continue;
@@ -271,9 +321,9 @@ async function fetchKnowledgeBase(categories: string[], keywords: string[]): Pro
       fetchStorageFile("academy/text/Austin_Intelligence_Drill_Routing_Addendum.txt"),
     ]);
 
-    const technique = extractRelevantSections(techniqueText, keywords, 2500);
-    const philosophy = extractRelevantSections(philosophyText, keywords, 1200);
-    const routing = extractRelevantSections(routingText, keywords, 800);
+    const technique = extractRelevantSections(techniqueText, keywords, 2500, rng);
+    const philosophy = extractRelevantSections(philosophyText, keywords, 1200, rng);
+    const routing = extractRelevantSections(routingText, keywords, 800, rng);
 
     if (technique) parts.push(`TECHNIQUE (Austin's coaching notes):\n${technique}`);
     if (philosophy) parts.push(`PHILOSOPHY (Austin's methodology):\n${philosophy}`);
@@ -283,13 +333,20 @@ async function fetchKnowledgeBase(categories: string[], keywords: string[]): Pro
   return parts.join("\n\n");
 }
 
-function buildPrompt(topic: string, knowledgeBase: string, targetTips = 7): string {
+function buildPrompt(topic: string, knowledgeBase: string, targetTips = 7, angle = "", recentTitles: string[] = []): string {
   const kbSection = knowledgeBase
     ? `\nAUSTIN'S KNOWLEDGE BASE (his coaching philosophy, technique notes, and drill catalog — this is the same brain his PickleAI coaching assistant uses):\n${knowledgeBase}\n\nWrite tips that sound exactly like Austin's coaching voice. Use specific cues and positions from above. The carousel should almost always be pure tips, insights, rules, or tactical advice — NOT drills. If you do reference a drill (at most ONE per carousel, and rarely — most carousels should have zero), you must explain exactly what you physically do in it (the movement, the stance, the rep structure) in plain language. Never drop a drill name and assume the reader knows what it means. Be precise and actionable.\n`
     : "";
 
+  const angleSection = angle
+    ? `\nANGLE FOR THIS CAROUSEL: ${angle}. Build the whole carousel around this angle so it feels different from other carousels on "${topic}".\n`
+    : "";
+  const avoidSection = recentTitles.length
+    ? `\nRECENT CAROUSELS ALREADY MADE (do NOT repeat or closely echo any of these titles, subjects or tips; find a clearly different take):\n${recentTitles.map((t) => `- ${t}`).join("\n")}\n`
+    : "";
+
   return `Generate ONE viral Instagram carousel about "${topic}" as valid JSON.
-${kbSection}
+${kbSection}${angleSection}${avoidSection}
 STRICT RULES — no exceptions:
 - hook.title: 3-8 words. VARY the format every time — pick a DIFFERENT format for every carousel. Options: bold count ("5 Reasons Why Your Dink Keeps Failing"), how-to ("How to Win More Points at the Kitchen"), curiosity gap ("What 4.0 Players Do Differently"), bold command ("STOP Popping the Ball Up"), dramatic insight ("The Shot That Wins Every Rally"), relatable frustration ("Why You Keep Losing at 3.5"), surprising truth ("The Kitchen Rule Nobody Talks About"), direct coaching ("Master the Third Shot Drop Today"). NEVER use: "10 Ways to X", "[X] Is Giving You Away", "[X] Is Giving Points Away", "[X] Is Giving [anything] Away", "You're Hitting [X] Wrong", "You're Doing [X] Wrong". These phrases are overused — banned completely. Urgent, specific, scroll-stopping. NO em dashes (—) anywhere in titles or subtitles. Use commas or periods instead.
 - hook.subtitle: 4-7 words, end with → (e.g. "Your game changes today →"). NO em dashes (—). Use commas or periods only.
@@ -391,7 +448,7 @@ async function generateTipImages(openaiKey: string, slides: Slide[]): Promise<Sl
   });
 }
 
-async function callClaude(apiKey: string, topic: string, knowledgeBase: string, targetTips: number): Promise<string> {
+async function callClaude(apiKey: string, topic: string, knowledgeBase: string, targetTips: number, angle: string, recentTitles: string[]): Promise<string> {
   const res = await fetch("https://api.anthropic.com/v1/messages", {
     method: "POST",
     headers: {
@@ -404,7 +461,7 @@ async function callClaude(apiKey: string, topic: string, knowledgeBase: string, 
       max_tokens: 8192,
       system:
         "You are a viral Instagram content creator for Pickleball Drills, Austin Hardy's coaching app. You write punchy, specific, coach-level carousel content grounded in Austin's actual drills and methodology. Return only valid JSON — no markdown, no code fences, no commentary.",
-      messages: [{ role: "user", content: buildPrompt(topic, knowledgeBase, targetTips) }],
+      messages: [{ role: "user", content: buildPrompt(topic, knowledgeBase, targetTips, angle, recentTitles) }],
     }),
   });
   if (!res.ok) {
@@ -425,17 +482,25 @@ export async function POST(req: NextRequest) {
 
   let slot = 0;
   let batchSeed = Date.now();
+  let recentTopics: string[] = [];
+  let recentTitles: string[] = [];
   try {
     const body = await req.json();
     slot = typeof body.slot === "number" ? Math.max(0, Math.min(4, body.slot)) : 0;
     batchSeed = typeof body.batchSeed === "number" ? body.batchSeed : batchSeed;
+    if (Array.isArray(body.recentTopics)) recentTopics = body.recentTopics.filter((x: unknown) => typeof x === "string").slice(0, 40);
+    if (Array.isArray(body.recentTitles)) recentTitles = body.recentTitles.filter((x: unknown) => typeof x === "string").slice(0, 30);
   } catch { /* use defaults */ }
 
-  const shuffled = seededShuffle(TOPIC_POOL, batchSeed);
+  const shuffled = pickTopicOrder(TOPIC_POOL, batchSeed, recentTopics);
   const topic = shuffled[slot] ?? shuffled[0];
   // Each carousel in a batch gets a different length between 5 and 10 tips, so the five
   // carousels are not all the same size (varies with the batch seed and the slot).
   const targetTips = 5 + ((Math.abs(Math.floor(batchSeed)) + slot * 5) % 6);
+  // Angle: random per request, and different between the five slots of a batch.
+  const angleRng = makeRng(batchSeed + slot * 7919);
+  const angle = shuffleWith(ANGLES, angleRng)[0];
+  const kbRng = makeRng(batchSeed * 31 + slot * 104729);
   const openaiKey = process.env.OPENAI_API_KEY;
 
   // Step 1: Knowledge base (Firestore + Storage) + DALL-E in parallel
@@ -448,7 +513,7 @@ export async function POST(req: NextRequest) {
         });
 
   const [kbResult, dalleResult] = await Promise.allSettled([
-    fetchKnowledgeBase(topic.firestoreCategories, topic.storageKeywords),
+    fetchKnowledgeBase(topic.firestoreCategories, topic.storageKeywords, kbRng),
     dallePromise,
   ]);
 
@@ -461,7 +526,7 @@ export async function POST(req: NextRequest) {
   // Step 2: Claude with knowledge base injected
   let rawText: string;
   try {
-    rawText = await callClaude(apiKey, topic.label, knowledgeBase, targetTips);
+    rawText = await callClaude(apiKey, topic.label, knowledgeBase, targetTips, angle, recentTitles);
   } catch (e) {
     return NextResponse.json(
       { error: `Claude error: ${(e as Error).message}` },
