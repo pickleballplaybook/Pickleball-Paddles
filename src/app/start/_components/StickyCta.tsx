@@ -19,20 +19,36 @@ export default function StickyCta({
 }) {
   const [show, setShow] = useState(false);
 
+  // watchId can list several hero elements (comma separated): the mobile button and the
+  // desktop QR block. Only one of them is displayed at a time (the other is display:none and
+  // never intersects), so the bar shows once none of them is on screen.
   useEffect(() => {
-    const el = document.getElementById(watchId);
-    if (!el) {
+    const els = watchId
+      .split(",")
+      .map((id) => document.getElementById(id.trim()))
+      .filter((el): el is HTMLElement => !!el);
+    if (!els.length) {
       setShow(true);
       return;
     }
-    const io = new IntersectionObserver(([e]) => setShow(!e.isIntersecting), { threshold: 0 });
-    io.observe(el);
+    const visible = new Set<Element>();
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) {
+          if (e.isIntersecting) visible.add(e.target);
+          else visible.delete(e.target);
+        }
+        setShow(visible.size === 0);
+      },
+      { threshold: 0 },
+    );
+    els.forEach((el) => io.observe(el));
     return () => io.disconnect();
   }, [watchId]);
 
   return (
     <div
-      className={`lg:hidden fixed inset-x-0 bottom-0 z-[320] transition-all duration-300 ${
+      className={`fixed inset-x-0 bottom-0 z-[320] transition-all duration-300 ${
         show ? "translate-y-0 opacity-100" : "translate-y-full opacity-0 pointer-events-none"
       }`}
       style={{ paddingBottom: "max(14px, env(safe-area-inset-bottom))" }}

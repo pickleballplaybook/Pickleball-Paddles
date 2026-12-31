@@ -189,7 +189,7 @@ export default function StartLandingPage() {
           <p className="text-[22px] leading-snug text-white/75 mt-6 max-w-[540px]">
             Your weekly plan of guided pickleball drills for every level. Solo or with a partner, with a coach talking you through every drill.
           </p>
-          <div className="mt-8 w-[330px] text-center">
+          <div id="hero-qr" className="mt-8 w-[330px] text-center">
             <div className="rounded-2xl bg-white p-3 w-[180px] h-[180px] mx-auto">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src="/images/start/qr.svg" alt="QR code to get the Pickleball Drills app" width={156} height={156} className="w-full h-full" />
@@ -361,7 +361,7 @@ export default function StartLandingPage() {
         </footer>
       </div>
 
-      <StickyCta href={GET_APP} watchId="hero-cta" label="Get started for free" note="No Credit Card To Start • 100% Risk-Free" />
+      <StickyCta href={GET_APP} watchId="hero-cta,hero-qr" label="Get started for free" note="No Credit Card To Start • 100% Risk-Free" />
     </div>
   );
 }
