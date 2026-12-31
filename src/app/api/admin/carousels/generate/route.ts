@@ -206,9 +206,12 @@ const TOPIC_POOL: TopicDef[] = [
   {
     label: "Erne & ATP Shots",
     coverPhoto: POOL.dink[0],
+    coverPool: POOL.dink,
     titlePosition: "bottom",
     firestoreCategories: ["Dinks"],
-    useAI: true,
+    // AI covers kept failing on every run and left the same single photo behind, so these
+    // use the real photo pool like the other topics. Set back to true to retry AI covers.
+    useAI: false,
     aiPrompt:
       "Dramatic low-angle 3D perspective of a pickleball player mid-air executing an Erne shot leaping around the net post, court surface and net visible in depth, stadium lighting, ultra-realistic sports photography, no text, no faces",
     storageKeywords: ["erne", "ATP", "around the post", "kitchen corner", "advanced", "offensive", "attack"],
@@ -216,9 +219,10 @@ const TOPIC_POOL: TopicDef[] = [
   {
     label: "Spin & Slice Technique",
     coverPhoto: POOL.dink[0],
+    coverPool: [...POOL.dink, ...POOL.drop],
     titlePosition: "bottom",
     firestoreCategories: ["Dinks", "Drops"],
-    useAI: true,
+    useAI: false,
     aiPrompt:
       "Cinematic 3D perspective of a pickleball player mid-swing executing a slice shot, low-angle view with court lines stretching to horizon, paddle face and ball at contact clearly visible, dramatic moody lighting, ultra-realistic, no text, no faces",
     storageKeywords: ["spin", "slice", "topspin", "backspin", "sidespin", "angle", "paddle face", "brush"],
@@ -560,7 +564,12 @@ export async function POST(req: NextRequest) {
   parsed.isAIGenerated = !!dalle.url;
   parsed.aiAttempted = topic.useAI;
   if (dalle.error) parsed.aiError = dalle.error;
-  parsed.titlePosition = topic.titlePosition;
+  // Cover layout varies across a batch (title at the bottom, top or middle) so the five
+  // covers do not all look the same.
+  const POSITIONS = ["bottom", "top", "center"] as const;
+  parsed.titlePosition = topic.coverPhoto.startsWith("color:")
+    ? topic.titlePosition
+    : POSITIONS[(slot + Math.abs(Math.floor(batchSeed))) % POSITIONS.length];
   parsed.id = String(slot + 1);
 
   // Strip any CTA slide Claude may have included — user adds their own manually

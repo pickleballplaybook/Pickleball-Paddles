@@ -251,7 +251,7 @@ function LogoFooter() {
   );
 }
 
-function HookSlide({ slide, coverPhoto, titlePosition: _ }: {
+function HookSlide({ slide, coverPhoto, titlePosition }: {
   slide: Extract<Slide, { type: "hook" }>;
   coverPhoto: string;
   titlePosition: "top" | "center" | "bottom";
@@ -290,20 +290,35 @@ function HookSlide({ slide, coverPhoto, titlePosition: _ }: {
     );
   }
 
+  // Photo cover: the title block sits at the bottom, top or middle of the picture, so a batch
+  // of carousels does not all look the same.
+  const pos = titlePosition === "top" || titlePosition === "center" ? titlePosition : "bottom";
+  const gradient =
+    pos === "top"
+      ? "linear-gradient(to bottom, rgba(0,0,0,0.92) 0%, rgba(0,0,0,0.78) 35%, rgba(0,0,0,0) 62%, rgba(0,0,0,0.25) 100%)"
+      : pos === "center"
+        ? "linear-gradient(to bottom, rgba(0,0,0,0.45) 0%, rgba(0,0,0,0.72) 40%, rgba(0,0,0,0.72) 60%, rgba(0,0,0,0.45) 100%)"
+        : "linear-gradient(to bottom, rgba(0,0,0,0.25) 0%, rgba(0,0,0,0) 25%, rgba(0,0,0,0) 40%, rgba(0,0,0,0.78) 65%, rgba(0,0,0,0.98) 100%)";
+  const block: React.CSSProperties =
+    pos === "top"
+      ? { position: "absolute", top: 0, left: 0, right: 0, padding: "18px 18px 0" }
+      : pos === "center"
+        ? { position: "absolute", top: 0, bottom: 0, left: 0, right: 0, padding: "0 22px", display: "flex", flexDirection: "column", justifyContent: "center", alignItems: "center", textAlign: "center" }
+        : { position: "absolute", bottom: 0, left: 0, right: 0, padding: "0 18px 16px" };
   return (
     <div style={{ position: "relative", width: "100%", height: "100%" }}>
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img src={coverPhoto} alt="" crossOrigin="anonymous" style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover" }} />
-      <div style={{ position: "absolute", inset: 0, background: "linear-gradient(to bottom, rgba(0,0,0,0.25) 0%, rgba(0,0,0,0) 25%, rgba(0,0,0,0) 40%, rgba(0,0,0,0.78) 65%, rgba(0,0,0,0.98) 100%)" }} />
-      {/* Logo — top right */}
-      <div style={{ position: "absolute", top: "12px", right: "12px", background: "rgba(0,0,0,0.5)", backdropFilter: "blur(6px)", borderRadius: "8px", padding: "5px" }}>
+      <div style={{ position: "absolute", inset: 0, background: gradient }} />
+      {/* Logo */}
+      <div style={{ position: "absolute", ...(pos === "top" ? { bottom: "12px" } : { top: "12px" }), right: "12px", background: "rgba(0,0,0,0.5)", backdropFilter: "blur(6px)", borderRadius: "8px", padding: "5px" }}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src={LOGO} alt="PD" crossOrigin="anonymous" style={{ width: "18px", height: "18px", borderRadius: "4px" }} />
       </div>
-      {/* Content — always bottom */}
-      <div style={{ position: "absolute", bottom: 0, left: 0, right: 0, padding: "0 18px 16px" }}>
-        <div style={{ width: "28px", height: "3px", background: "#defa32", borderRadius: "2px", marginBottom: "12px" }} />
-        <p style={{ color: "#fff", fontWeight: 900, fontSize: "26px", lineHeight: 1.1, marginBottom: "10px", textTransform: "uppercase", letterSpacing: "-0.01em" }}>
+      {/* Title block */}
+      <div style={block}>
+        <div style={{ width: "28px", height: "3px", background: "#defa32", borderRadius: "2px", marginBottom: "12px", ...(pos === "center" ? { marginLeft: "auto", marginRight: "auto" } : {}) }} />
+        <p style={{ color: "#fff", fontWeight: 900, fontSize: pos === "center" ? "30px" : "26px", lineHeight: 1.1, marginBottom: "10px", textTransform: "uppercase", letterSpacing: "-0.01em" }}>
           {slide.title}
         </p>
         <p style={{ color: "#defa32", fontWeight: 700, fontSize: "14px", marginBottom: "12px" }}>
